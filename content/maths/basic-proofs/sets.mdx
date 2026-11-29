@@ -277,7 +277,7 @@ every candidate is a solution. Only both together show that the list is exactly 
 The check matters because some steps, like squaring both sides, can add candidates that are not
 solutions.
 
-### Union and intersection
+## Union and intersection
 
 Two sets can be put together in two ways: everything in either one, or only what they share. A class
 trip lists the pupils who chose the museum and the pupils who chose the zoo. The pupils on at least
@@ -300,6 +300,198 @@ numbers less than $$-1$$ or greater than $$2$$ as $$(-\infty, -1) \cup (2, \inft
 The word "or" in the definition includes the elements in both sets, as it does in a statement "$$P$$
 or $$Q$$", which is true when at least one of them is. So $$A \cap B$$ is always a subset of
 $$A \cup B$$.
+
+### Decide membership one object at a time
+
+The definitions are most useful written as tests for a single object $$x$$:
+
+```math
+\begin{aligned}
+x\in A\cup B &\quad\Longleftrightarrow\quad x\in A\text{ or }x\in B,\\
+x\in A\cap B &\quad\Longleftrightarrow\quad x\in A\text{ and }x\in B.
+\end{aligned}
+```
+
+There are only four ways an object can relate to two sets:
+
+| $$x\in A$$ | $$x\in B$$ | $$x\in A\cup B$$ | $$x\in A\cap B$$ |
+| ---------- | ---------- | ---------------- | ---------------- |
+| yes        | yes        | yes              | yes              |
+| yes        | no         | yes              | no               |
+| no         | yes        | yes              | no               |
+| no         | no         | no               | no               |
+
+The union takes the first three rows: anything appearing in at least one set. The intersection takes
+only the first row: things appearing in both sets.
+
+:::example[Ask about one object]
+
+Let $$A$$ be the set of even integers and $$B$$ the set of positive integers.
+
+- $$6\in A\cap B$$ because $$6$$ is even **and** positive.
+- $$-4\in A\cup B$$ because being even is enough, although $$-4$$ is not positive.
+- $$3\in A\cup B$$ because being positive is enough, although $$3$$ is not even.
+- $$-3\notin A\cup B$$ because it is neither even nor positive.
+
+The intersection $$A\cap B$$ is the set of positive even integers. The union $$A\cup B$$ contains
+every positive integer together with the negative even integers and $$0$$.
+
+:::
+
+### The sets fit inside one another
+
+Intersection keeps only shared elements, while union gathers everything. This immediately gives
+
+```math
+A\cap B\subseteq A\subseteq A\cup B
+\qquad\text{and}\qquad
+A\cap B\subseteq B\subseteq A\cup B.
+```
+
+:::proposition[Intersection is inside; union is outside]{#union-intersection-containment}
+
+For any sets $$A$$ and $$B$$,
+
+```math
+A\cap B\subseteq A,
+\qquad
+B\subseteq A\cup B.
+```
+
+:::
+
+:::proof{source="https://proofwiki.org/wiki/Intersection_is_Subset"}
+
+There are two subset statements, so we prove each by following an arbitrary element.
+
+**First statement: prove that $$A\cap B\subseteq A$$.**
+
+- **Assume:** take an arbitrary $$x\in A\cap B$$.
+- **Goal:** show that $$x\in A$$.
+- **Reasoning:** membership in $$A\cap B$$ means that $$x$$ is in both $$A$$ and $$B$$. In
+  particular, $$x\in A$$.
+
+Therefore every element of $$A\cap B$$ belongs to $$A$$, so $$A\cap B\subseteq A$$.
+
+**Second statement: prove that $$B\subseteq A\cup B$$.**
+
+- **Assume:** take an arbitrary $$x\in B$$.
+- **Goal:** show that $$x\in A\cup B$$.
+- **Reasoning:** an object belongs to the union when it belongs to at least one of the sets. We
+  already know that $$x\in B$$, so $$x\in A\cup B$$.
+
+Therefore every element of $$B$$ belongs to $$A\cup B$$, so $$B\subseteq A\cup B$$. The other two
+containments follow in exactly the same way, with $$A$$ and $$B$$ exchanged.
+
+:::
+
+### Disjoint and nested sets
+
+In two common situations, you can read off the union and intersection at once.
+
+**No overlap.** Sets are **disjoint** when they have no shared elements, so $$A\cap B=\varnothing$$.
+For example, the even and odd integers are disjoint. Their union is all the integers because every
+integer is one or the other:
+
+```math
+E\cap O=\varnothing,
+\qquad
+E\cup O=\mathbb Z.
+```
+
+**One set inside the other.** If $$A\subseteq B$$, then every element of $$A$$ is already in $$B$$.
+The intersection keeps the smaller set, while the union gives the larger set:
+
+```math
+A\cap B=A,
+\qquad
+A\cup B=B.
+```
+
+For example, let $$A$$ be the multiples of $$4$$ and $$B$$ the even integers. Since every multiple
+of $$4$$ is even, $$A\subseteq B$$. Therefore $$A\cap B=A$$ and $$A\cup B=B$$.
+
+The empty set gives the most extreme version. It sits inside every set and contributes no elements:
+
+```math
+A\cap\varnothing=\varnothing,
+\qquad
+A\cup\varnothing=A.
+```
+
+### Proving identities by following an element
+
+Set expressions obey useful laws. The order of two sets does not matter,
+
+```math
+A\cup B=B\cup A,
+\qquad
+A\cap B=B\cap A,
+```
+
+and repeating a set adds nothing,
+
+```math
+A\cup A=A,
+\qquad
+A\cap A=A.
+```
+
+These are not rules to memorise without a reason. Translate membership into **or** and **and**, and
+the reason becomes visible. For instance,
+
+```math
+x\in A\cup B
+\quad\Longleftrightarrow\quad
+x\in A\text{ or }x\in B
+\quad\Longleftrightarrow\quad
+x\in B\text{ or }x\in A
+\quad\Longleftrightarrow\quad
+x\in B\cup A.
+```
+
+Since an arbitrary $$x$$ belongs to $$A\cup B$$ exactly when it belongs to $$B\cup A$$, the two sets
+are equal.
+
+The same method handles less obvious identities.
+
+:::example[Intersection distributes over union]
+
+**Claim.** For any sets $$A$$, $$B$$ and $$C$$,
+
+```math
+A\cap(B\cup C)=(A\cap B)\cup(A\cap C).
+```
+
+**Plan.** To prove that the two sets are equal, take an arbitrary object $$x$$ and show that it
+passes the membership test on the left exactly when it passes the test on the right.
+
+```math
+\begin{aligned}
+x\in A\cap(B\cup C)
+&\Longleftrightarrow x\in A\text{ and }x\in B\cup C\\
+&\Longleftrightarrow x\in A\text{ and }(x\in B\text{ or }x\in C)\\
+&\Longleftrightarrow (x\in A\text{ and }x\in B)\text{ or }(x\in A\text{ and }x\in C)\\
+&\Longleftrightarrow x\in A\cap B\text{ or }x\in A\cap C\\
+&\Longleftrightarrow x\in(A\cap B)\cup(A\cap C).
+\end{aligned}
+```
+
+The middle step uses the familiar fact that “$$P$$ and ($$Q$$ or $$R$$)” means the same as “($$P$$
+and $$Q$$) or ($$P$$ and $$R$$).” We have shown that every object belongs to the left-hand set
+exactly when it belongs to the right-hand set. Therefore the sets are equal.
+
+:::
+
+Four mistakes are worth checking for:
+
+- **Do not read “or” as “one but not both.”** An element in both sets belongs to their union.
+- **Do not repeat a shared element in a union.** Sets record membership, not how many times an
+  element appeared.
+- **Do not confuse $$A\cup B$$ with $$\{A,B\}$$.** The first contains the elements gathered from
+  $$A$$ and $$B$$; the second is a set whose elements are the two sets themselves.
+- **Do not assume an intersection is non-empty.** Look for an element satisfying both membership
+  tests; there may be none.
 
 ## Exercises
 
@@ -514,6 +706,76 @@ By :ref{#set-equality}, we prove each set is a subset of the other.
 
 **Conclusion.** Both subset directions hold, so $$A=B$$, although the two tests look quite
 different.
+
+:::
+
+::::
+
+::::exercise{#ex-sets-union-intersection-list}
+
+Let $$A=\{1,2,3,4\}$$ and $$B=\{3,4,5\}$$.
+
+1. Find $$A\cup B$$ and $$A\cap B$$.
+2. For each of $$2$$, $$3$$ and $$5$$, say whether it belongs to the union and whether it belongs to
+   the intersection.
+3. Explain why $$A\cup B$$ is not the same set as $$\{A,B\}$$.
+
+:::solution
+
+1. The union contains every number appearing in at least one list, with no repeats. The intersection
+   contains only the numbers appearing in both:
+
+   ```math
+   A\cup B=\{1,2,3,4,5\},
+   \qquad
+   A\cap B=\{3,4\}.
+   ```
+
+2. - $$2\in A\cup B$$ because $$2\in A$$, but $$2\notin A\cap B$$ because $$2\notin B$$.
+   - $$3$$ belongs to both the union and the intersection because $$3$$ belongs to both $$A$$ and
+     $$B$$.
+   - $$5\in A\cup B$$ because $$5\in B$$, but $$5\notin A\cap B$$ because $$5\notin A$$.
+
+3. The elements of $$A\cup B$$ are the numbers $$1,2,3,4,5$$. The set $$\{A,B\}$$ has only two
+   elements, and those elements are the sets $$A$$ and $$B$$ themselves. It is a set of sets, not a
+   combined list of their numbers.
+
+:::
+
+::::
+
+::::exercise{#ex-sets-union-intersection-subset}
+
+Suppose $$A\subseteq B$$. Prove that
+
+```math
+A\cap B=A
+\qquad\text{and}\qquad
+A\cup B=B.
+```
+
+:::solution
+
+We prove each equality by showing that its two sets contain exactly the same elements.
+
+**First identity: prove that $$A\cap B=A$$.**
+
+- **From left to right:** assume $$x\in A\cap B$$. Then $$x$$ belongs to both sets, so in particular
+  $$x\in A$$. Thus $$A\cap B\subseteq A$$.
+- **From right to left:** assume $$x\in A$$. Since $$A\subseteq B$$, we also have $$x\in B$$. Thus
+  $$x$$ belongs to both $$A$$ and $$B$$, so $$x\in A\cap B$$. Hence $$A\subseteq A\cap B$$.
+
+Both subset directions hold, so $$A\cap B=A$$.
+
+**Second identity: prove that $$A\cup B=B$$.**
+
+- **From left to right:** assume $$x\in A\cup B$$. Then $$x\in A$$ or $$x\in B$$. In the first case,
+  $$A\subseteq B$$ gives $$x\in B$$; in the second case we already have $$x\in B$$. Thus
+  $$A\cup B\subseteq B$$.
+- **From right to left:** assume $$x\in B$$. Membership in either set is enough for membership in
+  the union, so $$x\in A\cup B$$. Hence $$B\subseteq A\cup B$$.
+
+Both subset directions hold, so $$A\cup B=B$$.
 
 :::
 
