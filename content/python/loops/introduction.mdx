@@ -1,0 +1,61 @@
+---
+title: Introduction
+description:
+  Repeating code with while and for loops, collecting results, and asking until an answer is usable.
+---
+
+You'll write programs that repeat lines of code: counting, adding up, drawing shapes and asking a
+question until the answer is usable. A loop lets a program of a few lines do the same job hundreds
+of times.
+
+## Guides in this chapter
+
+1. [While loops](./while-loops.mdx): repeat a block for as long as a condition is `True`, and trace
+   a loop step by step
+2. [Stopping a loop](./stopping-a-loop.mdx): make sure a loop ends, stop one that doesn't, and end a
+   loop when the user types a chosen word
+3. [For loops and range](./for-loops-and-range.mdx): run a block once for each number in a range or
+   each character in a string
+4. [Adding things up](./adding-things-up.mdx): collect totals, counts, strings and the largest value
+   as a loop runs
+5. [break, continue and else on loops](./break-continue-and-else.mdx): leave a loop early, skip an
+   iteration, and react when a loop finds nothing
+6. [Loops inside loops](./loops-inside-loops.mdx): put one loop in another to work through rows and
+   columns
+7. [Searching and asking again](./searching-and-asking-again.mdx): find the first match in a
+   sequence, and ask a question until the answer passes every check
+8. [Concept check](./test-yourself.mdx): a quiz on the ideas in this chapter
+9. [Exercises](./exercises.mdx): programs that use the whole chapter
+
+{/* Keep this summary in sync with the pages whenever they change. */}
+
+:::accordion[Summary of definitions and rules]
+
+**Definitions**
+
+| Term                   | Meaning                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------- |
+| :ref{#loop}            | Code that runs a block again and again; each run through it is an iteration     |
+| :ref{#while-loop}      | `while`, a condition and a colon, then an indented body that repeats            |
+| :ref{#infinite-loop}   | A loop whose condition never becomes `False`                                    |
+| :ref{#sentinel}        | A chosen value, such as `done`, that means "stop" instead of being data         |
+| :ref{#for-loop}        | A loop that runs its body once for each item, assigning it to the loop variable |
+| :ref{#accumulator}     | A variable that collects a result as a loop runs; a counter goes up by 1        |
+| :ref{#flag}            | A variable holding `True` or `False` to record whether something has happened   |
+| :ref{#validation-loop} | A loop that asks again for as long as the answer fails a check                  |
+
+**Rules**
+
+| Rule                | Statement                                                                         |
+| ------------------- | --------------------------------------------------------------------------------- |
+| :ref{#while-steps}  | Check the condition; if `True`, run the whole body and check again; if not, leave |
+| :ref{#ctrl-c}       | Ctrl+C stops a running program with `KeyboardInterrupt`                           |
+| :ref{#range}        | `range(start, stop, step)` counts from `start` and stops before `stop`            |
+| :ref{#for-string}   | A `for` loop over a string runs once per character, spaces included               |
+| :ref{#augmented}    | `total += number` does the same as `total = total + number`                       |
+| :ref{#break}        | `break` ends the innermost loop at once                                           |
+| :ref{#continue}     | `continue` skips the rest of the current iteration                                |
+| :ref{#loop-else}    | A loop's `else` block runs when the loop ends without `break`                     |
+| :ref{#nested-loops} | An inner loop runs all its iterations in every iteration of the outer loop        |
+
+:::

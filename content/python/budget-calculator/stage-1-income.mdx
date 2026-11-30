@@ -1,0 +1,72 @@
+---
+title: "Stage 1: Income"
+description:
+  Planning and writing the first stage of the budget calculator, which turns a monthly pay into
+  yearly and weekly amounts.
+---
+
+The first stage asks for the household's monthly take-home pay and shows what it comes to over a
+year and over a week. Take-home pay is what arrives after tax, so it's the money the budget has to
+work with. This stage is short, and it sets up the input and the money format that the other two
+stages reuse.
+
+## The plan
+
+The program has one input and two outputs. Pay can have pence, so every amount is a `float`:
+
+| Value                     | Kind   | Name      | Type    |
+| ------------------------- | ------ | --------- | ------- |
+| The monthly take-home pay | input  | `monthly` | `float` |
+| The pay over a year       | output | `yearly`  | `float` |
+| The pay over a week       | output | `weekly`  | `float` |
+
+A year has 12 months, so the yearly pay is the monthly pay times 12. A year also has 52 weeks, so
+the weekly pay is the yearly pay divided by 52. Dividing the monthly pay by 4 would be wrong, since
+most months are a little over four weeks long. The steps are:
+
+1. Ask for the monthly take-home pay.
+2. Work out the yearly pay: the monthly pay times 12.
+3. Work out the weekly pay: the yearly pay divided by 52.
+4. Print both amounts in pounds, with commas between thousands and two decimal places.
+
+## A worked example
+
+Take a monthly pay of £2,150. The yearly pay is 2,150 × 12 = 25,800. The weekly pay is 25,800 ÷ 52 =
+496.153..., which is £496.15 to the penny. So the whole run should look like this:
+
+```text
+Monthly take-home pay (£): 2150
+Yearly: £25,800.00
+Weekly: £496.15
+```
+
+The prompt puts `(£)` in brackets to show the user which units to use. They type the number without
+the `£` sign, since `float` would reject it.
+
+## Writing the code
+
+The starter file holds the plan as comments. Convert the answer with `float`, since pay can have
+pence. For the output, `,.2f` in an f-string gives both the commas and the two decimal places, as in
+[Formatting output with f-strings](../input-output-and-planning/f-strings.mdx). Run the program with
+`2150` and compare its output with the worked example before you check it.
+
+## Exercise
+
+:::::accordion[Stage 1 exercise, with solution]
+
+::::exercise{#ex-budget-stage1 file="projects/budget-calculator/stage1_income"}
+
+Write stage 1 of the budget calculator. It asks for the monthly take-home pay, then prints the
+yearly and weekly pay, as in the worked example.
+
+:::solution
+
+Each step of the plan becomes a line or two of code under its comment. `monthly * 12` gives the
+yearly pay, and `yearly / 52` the weekly pay. The f-strings show both with `,.2f`, so 25800.0
+appears as `25,800.00`.
+
+:::
+
+::::
+
+:::::

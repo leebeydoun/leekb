@@ -1,0 +1,108 @@
+---
+title: Exercises
+description: Exercises on the whole chapter, with worked solutions.
+---
+
+Combine modules from the standard library in one program, then repair a program whose imports are
+wrong. Try each task before opening its solution.
+
+The code exercises are in `chapters/10-modules-and-packages/exercises`. To check them, `cd` into
+`python-exercises` and run `uv run check.py 10`.
+
+:::::accordion[Exercises on modules and packages, with solutions]
+
+::::exercise{#ex-modules-birthdays file="10-modules-and-packages/ex07_birthday_weekdays"}
+
+Find the day of the week each birthday falls on in 2027, and which day comes up most often. Use
+`datetime` for the days and a `Counter` for the counting.
+
+:::solution
+
+`date.fromisoformat` turns each string into a date, and `strftime("%A")` gives its day of the week.
+The `Counter` starts empty, and `weekdays[weekday] += 1` counts each day as the loop meets it.
+`most_common(1)` gives a list holding one tuple, so `[0]` takes the tuple, and `day, count = ...`
+unpacks it into the day and its count.
+
+:::
+
+::::
+
+::::exercise{#ex-modules-fix-imports file="10-modules-and-packages/ex08_fix_the_imports"}
+
+This program has three mistakes, each in how it imports or uses a module. Fix them one at a time,
+reading the last line of each error message.
+
+:::solution
+
+Python reports the mistakes in this order:
+
+1. `ModuleNotFoundError: No module named 'maths'`. The module is called `math`, so the first line
+   becomes `import math`.
+2. `ImportError: cannot import name 'middle' from 'statistics'`. The function is called `median`.
+   Change the import to `from statistics import median`, and change the call from `middle` to
+   `median` too.
+3. `NameError: name 'Counter' is not defined`. `import collections` defines only `collections`, so
+   `Counter` on its own is unknown. Change the line to `from collections import Counter`. Writing
+   `collections.Counter` in the last line would work as well.
+
+:::
+
+::::
+
+::::exercise{#ex-modules-predict}
+
+Predict what this program prints. Then run it to check.
+
+```python run title="summary.py"
+import statistics as stats
+from collections import Counter
+
+sizes = [8, 10, 10, 12, 14]
+print(stats.median(sizes))
+print(Counter(sizes)[10], Counter(sizes)[9])
+print(statistics.mean(sizes))
+```
+
+:::solution
+
+```text title="Output"
+10
+2 0
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/summary.py", line 7, in <module>
+    print(statistics.mean(sizes))
+          ^^^^^^^^^^
+NameError: name 'statistics' is not defined. Did you forget to import 'statistics'?
+```
+
+The sizes are already sorted, and the middle one of five is 10. The `Counter` counts two 10s and no
+9s, so it prints `2 0`. The module was imported under the name `stats`, so `statistics` isn't
+defined and the last line stops with a `NameError`.
+
+:::
+
+::::
+
+::::exercise{#ex-modules-split}
+
+A 300-line program asks the user for their expenses, works out totals and prints a report. Suggest
+how to split it into modules, and say what each file would hold.
+
+:::solution
+
+One way is three files, each with one job:
+
+- **`money.py`**: the calculations, as functions that take numbers and return totals, with checks
+  under `if __name__ == "__main__":`
+- **`report.py`**: functions that turn the results into lines of text
+- **`main.py`**: the program you run, which asks the questions, imports the other two modules and
+  prints the report
+
+All the input and output then happens in `main.py`. So you can check the calculations in `money.py`
+by running that file, without typing any answers.
+
+:::
+
+::::
+
+:::::

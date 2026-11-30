@@ -1,0 +1,103 @@
+---
+title: Guessing game
+description:
+  Stage 2, a game that picks a secret number at random and gives hints until the user guesses it.
+---
+
+The second stage is a guessing game. The program picks a secret number from 1 to 100, and the user
+guesses until they find it, with a hint after each wrong guess. At the end, it says how many guesses
+they took. To keep the number secret, even from the person who wrote the program, Python has to pick
+it at random.
+
+## Picking a random number
+
+Python comes with a large collection of ready-made code, and the code for random numbers is kept in
+a part of it called `random`. A program has to ask for that part before using it, with the line
+`import random` at the top of the file. Then `random.randint(1, 100)` gives a whole number from 1 to
+100, with both 1 and 100 included:
+
+```python title="dice.py"
+import random
+
+roll = random.randint(1, 6)
+print(f"You rolled a {roll}.")
+```
+
+Save it as `dice.py` and run it a few times. Each run prints a line such as `You rolled a 4.`, with
+a number from 1 to 6, and running it again can give a different number. Because nobody can say in
+advance which number comes out, the output on this page is described instead of shown.
+
+:::remark[Picking a random whole number]{#randint}
+
+After `import random` at the top of a program, `random.randint(a, b)` gives a whole number from `a`
+to `b`, chosen at random. `a` and `b` themselves can come out too.
+
+::see-also{src="https://docs.python.org/3/library/random.html#random.randint"}
+
+:::
+
+The part of Python called `random` is a **module**, and the dot in `random.randint` means "the
+`randint` that belongs to `random`". Chapter 10, Modules and packages, explains `import` and modules
+fully. For this project, the two lines above are all you need.
+
+## The game loop
+
+The game repeats one step: ask for a guess, then give a hint. Nobody knows how many guesses it will
+take, so it's a `while` loop, and it ends when the guess equals the secret. A counter keeps track of
+the guesses.
+
+To try the loop, set the secret by hand for now. Then the same guesses give the same output every
+time:
+
+```python run title="game_loop.py" input="50\n25\n37"
+secret = 37
+guesses = 0
+guess = 0
+while guess != secret:
+    guess = int(input("Your guess: "))
+    guesses += 1
+    if guess < secret:
+        print("Too low.")
+    elif guess > secret:
+        print("Too high.")
+print(f"Correct! The number was {secret}.")
+print(f"Guesses: {guesses}")
+```
+
+```text title="Output"
+Your guess: 50
+Too high.
+Your guess: 25
+Too low.
+Your guess: 37
+Correct! The number was 37.
+Guesses: 3
+```
+
+`guess` starts at 0 because the condition needs a value to check before the first guess, and 0 can
+never be the secret. The `if` and `elif` print nothing for the right guess, so the loop checks its
+condition, finds `guess != secret` is `False`, and ends.
+
+Once the loop works, replace `secret = 37` with `secret = random.randint(1, 100)` and add
+`import random` at the top. The output then depends on the secret, so each game is different.
+
+## Stage 2
+
+::::exercise{#ex-guessing-stage2 file="projects/guessing-game/stage2_guess"}
+
+The starter file already picks the secret number. Finish the game, so that it:
+
+- asks for guesses until the right one
+- prints a hint after each wrong guess
+- prints the secret and the number of guesses at the end
+
+:::solution
+
+This is the loop from [The game loop](#the-game-loop) with the random secret in place of 37. The
+checker can't know the secret either, so it types every guess from 1 to 100 in turn, then from 100
+down to 1. Either way, the game must stop at the secret, and the hints and the count of guesses must
+match where it stopped.
+
+:::
+
+::::

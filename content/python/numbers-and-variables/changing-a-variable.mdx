@@ -1,0 +1,195 @@
+---
+title: Changing a variable
+description:
+  Assigning a variable again, working out a new value from the old one, and the shorter forms such
+  as +=.
+---
+
+A variable can be given a new value at any point in a program. From then on, its name refers to the
+new value. Programs use this to keep a running total or a count, working out each new value from the
+old one.
+
+## Assigning again
+
+Assigning to a name that already has a value replaces the value. Each line that uses the name gets
+whichever value it was given most recently:
+
+```python run title="score.py"
+score = 10
+print("Score:", score)
+score = 25
+print("Score:", score)
+```
+
+```text title="Output"
+Score: 10
+Score: 25
+```
+
+The first `print` call runs while `score` still refers to 10. The third line then makes `score`
+refer to 25, so the second call prints 25.
+
+:::remark[The latest value]{#latest-value}
+
+When a variable is assigned again, its name refers to the new value from then on. Every line that
+runs afterwards gets the new value, and the old value can no longer be reached through that name.
+
+::see-also{src="https://docs.python.org/3/reference/executionmodel.html#naming-and-binding"}
+
+:::
+
+## Working out a new value from the old one
+
+A line such as `savings = savings + 20` uses the variable on both sides of `=`. In maths it would be
+false, but in Python it's an instruction. Python works out the right side first, as
+:ref{#assignment-order} says, using the old value of `savings`. Then it makes `savings` refer to the
+answer:
+
+```python run title="savings.py"
+savings = 50
+savings = savings + 20
+print("Savings:", savings)
+savings = savings - 15
+print("Savings:", savings)
+```
+
+```text title="Output"
+Savings: 70
+Savings: 55
+```
+
+On the second line, the right side is `50 + 20`, so `savings` becomes 70. On the fourth line, the
+right side uses that new value, `70 - 15`, so `savings` becomes 55.
+
+## Shorter forms
+
+Python has a shorter way to write a line that changes a variable using its old value.
+`savings += 20` does the same as `savings = savings + 20`. Each arithmetic operator has a form like
+this:
+
+```python run title="savings.py"
+savings = 50
+savings += 20
+savings -= 15
+print("Savings:", savings)
+savings *= 2
+print("Doubled:", savings)
+```
+
+```text title="Output"
+Savings: 55
+Doubled: 110
+```
+
+:::definition[Augmented assignment]{#augmented-assignment}
+
+An **augmented assignment** combines an operator with `=`. For example, `x += 5` does the same as
+`x = x + 5`. The forms for the arithmetic operators are `+=`, `-=`, `*=`, `/=`, `//=`, `%=` and
+`**=`.
+
+::see-also{src="https://docs.python.org/3/reference/simple_stmts.html#augmented-assignment-statements"}
+
+:::
+
+The operator and the `=` must touch. Put a space between them, as in `x + = 1`, and Python reports
+`SyntaxError: invalid syntax`.
+
+## Copying a value to another variable
+
+The right side of an assignment can be another variable. Then the new name refers to the value the
+other variable has at that moment. Changing one variable afterwards leaves the other alone:
+
+```python run title="balance.py"
+start = 100
+balance = start
+balance = balance - 30
+print("Start:", start)
+print("Balance:", balance)
+```
+
+```text title="Output"
+Start: 100
+Balance: 70
+```
+
+The second line gives `balance` the value 100. The third line works out `100 - 30` and makes
+`balance` refer to 70, but `start` still refers to 100.
+
+:::remark[Assigning one variable to another]{#assign-from-variable}
+
+An assignment such as `balance = start` makes `balance` refer to the value `start` has when the line
+runs. Assigning a new value to either variable later doesn't change the other.
+
+::see-also{src="https://docs.python.org/3/reference/simple_stmts.html#assignment-statements"}
+
+:::
+
+## Exercises
+
+:::::accordion[Exercises on changing a variable, with solutions]
+
+::::exercise{#ex-changing-a-variable-steps file="02-numbers-and-variables/ex05_step_counter"}
+
+A step counter starts at 0 and adds 4200 steps on Monday, 6100 on Tuesday and 5300 on Wednesday.
+Keep the total in `steps`, add each day with `+=`, and print the running total after each day:
+
+```text
+After Monday: 4200
+After Tuesday: 10300
+After Wednesday: 15600
+```
+
+:::solution
+
+Each `steps += ...` line adds one day's steps to the total so far. The `print` call after it shows
+the total at that point, so the three lines show the total growing.
+
+:::
+
+::::
+
+::::exercise{#ex-changing-a-variable-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="predict.py"
+x = 4
+x = x * 3
+x -= 2
+print(x)
+y = x
+x = 0
+print(x, y)
+```
+
+:::solution
+
+```text title="Output"
+10
+0 10
+```
+
+`x` starts at 4, becomes `4 * 3`, which is 12, and then `12 - 2`, which is 10. `y = x` gives `y` the
+value 10. Setting `x` to 0 afterwards doesn't change `y`, so the last line prints `0` and `10`.
+
+:::
+
+::::
+
+::::exercise{#ex-changing-a-variable-explain}
+
+The first line of a program is `count = count + 1`. Explain what happens when it runs, and how to
+fix the program so that `count` ends up as 1.
+
+:::solution
+
+Python works out the right side first, so it needs the value of `count` before the assignment has
+happened. `count` hasn't been assigned yet, so Python stops with a `NameError` saying that `count`
+is not defined. It may suggest `round`, a name spelled a little like `count`, but that isn't the
+fix. Make `count = 0` the first line, so that `count` has a value to add 1 to.
+
+:::
+
+::::
+
+:::::

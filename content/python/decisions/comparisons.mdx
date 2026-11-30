@@ -1,0 +1,292 @@
+---
+title: Comparisons
+description:
+  Asking whether one value is equal to, bigger than or smaller than another, and getting True or
+  False back.
+---
+
+A program makes a decision by checking something whose answer is yes or no, such as whether an age
+is at least 18. In Python, you write that check as a comparison, and its answer is one of the two
+values `True` and `False`. In this guide you'll compare numbers and strings, and see what happens
+when you compare a string with a number.
+
+## Asking a yes-or-no question
+
+A comparison puts an operator between two values, as `+` does in a sum. But instead of a number, it
+gives back a bool: `True` when the comparison holds and `False` when it doesn't. Print a few to see
+the answers:
+
+```python run title="compare.py"
+print(7 > 3)
+print(7 < 3)
+print(5 == 5)
+print(5 != 5)
+```
+
+```text title="Output"
+True
+False
+True
+False
+```
+
+`7 > 3` reads "7 is greater than 3", which holds, so Python prints `True`. `5 != 5` reads "5 is not
+equal to 5", which doesn't hold, so Python prints `False`.
+
+:::definition[Comparison operators]{#comparison-operators}
+
+A **comparison** checks how two values relate and gives `True` or `False`. Python has six comparison
+operators:
+
+| Operator | Reads as                    | Example  | Result  |
+| -------- | --------------------------- | -------- | ------- |
+| `==`     | is equal to                 | `4 == 4` | `True`  |
+| `!=`     | is not equal to             | `4 != 4` | `False` |
+| `<`      | is less than                | `3 < 4`  | `True`  |
+| `>`      | is greater than             | `3 > 4`  | `False` |
+| `<=`     | is less than or equal to    | `4 <= 4` | `True`  |
+| `>=`     | is greater than or equal to | `5 >= 4` | `True`  |
+
+Each two-character operator is written without a space in the middle.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#comparisons"}
+
+:::
+
+The difference between `<` and `<=` matters at the edge. `4 < 4` is `False`, because 4 isn't less
+than itself, but `4 <= 4` is `True`. You'll meet this again in
+[Checking input and boundaries](./checking-input-and-boundaries.mdx).
+
+## Comparing variables
+
+The values in a comparison can come from variables, so the answer depends on what the program has
+stored. Here the program asks for a speed and compares it with the limit:
+
+```python run title="speed.py" input="34"
+speed = int(input("Speed in mph: "))
+limit = 30
+print(f"Over the limit: {speed > limit}")
+```
+
+```text title="Output"
+Speed in mph: 34
+Over the limit: True
+```
+
+Python works out `speed > limit` as `34 > 30`, which is `True`, and the f-string shows that value. A
+comparison's result is an ordinary value, so you can store it in a variable too:
+
+```python run title="speed.py" input="28"
+speed = int(input("Speed in mph: "))
+over = speed > 30
+print(over)
+```
+
+```text title="Output"
+Speed in mph: 28
+False
+```
+
+The variable `over` holds the bool `False`. In the next guide, an `if` statement uses a value like
+this to choose which instructions to run.
+
+## One equals sign or two
+
+A single `=` and a double `==` do different jobs. `=` stores a value in a variable. `==` asks
+whether two values are equal, and changes nothing. This program uses both:
+
+```python run title="equals.py"
+score = 10
+print(score == 10)
+print(score == 12)
+print(score)
+```
+
+```text title="Output"
+True
+False
+10
+```
+
+The comparison `score == 12` gives `False`, and `score` still holds 10 afterwards.
+
+:::remark[Storing and comparing]{#assign-or-compare}
+
+`name = value` stores a value in a variable. `a == b` compares two values and gives `True` or
+`False`, leaving both unchanged.
+
+::see-also{src="https://docs.python.org/3/reference/expressions.html#value-comparisons"}
+
+:::
+
+Mixing the two up in a question is a syntax error. In the next guide, you'll see the message Python
+gives when an `if` line uses `=` where it needs `==`.
+
+## Comparing strings
+
+Strings can be compared too. `==` gives `True` exactly when the two strings have the same characters
+in the same order, so capital letters and spaces count:
+
+```python run title="words.py"
+print("yes" == "yes")
+print("yes" == "Yes")
+print("yes" == "yes ")
+```
+
+```text title="Output"
+True
+False
+False
+```
+
+So a user who types `Yes` with a capital gives a different string from `"yes"`. To compare an answer
+without caring about capitals, convert it with `lower()` first, from
+[String methods](../types-and-text/string-methods.mdx):
+
+```python run title="answer.py" input="YES"
+answer = input("Continue? ")
+print(answer.lower() == "yes")
+```
+
+```text title="Output"
+Continue? YES
+True
+```
+
+`<` and `>` put strings in order one character at a time, like a dictionary does. But every capital
+letter comes before every small letter, so `"Zebra" < "apple"` is `True`. Digits in a string are
+characters too, so `"10" < "9"` is `True`, because the character `1` comes before `9`.
+
+```python run title="order.py"
+print("apple" < "banana")
+print("Zebra" < "apple")
+print("10" < "9")
+print(10 < 9)
+```
+
+```text title="Output"
+True
+True
+True
+False
+```
+
+:::remark[How strings compare]{#comparing-strings}
+
+Two strings are equal exactly when they have the same characters in the same order, with capitals,
+spaces and punctuation all counting. `<` and `>` compare strings character by character from the
+left. Capital letters come before small letters, and digits come before both.
+
+::see-also{src="https://docs.python.org/3/reference/expressions.html#value-comparisons"}
+
+:::
+
+## Comparing different types
+
+Python compares an `int` and a `float` by their values, so `3 == 3.0` is `True`. But a string is
+never equal to a number, even one that looks the same, so `"5" == 5` is `False`:
+
+```python run title="types.py"
+print(3 == 3.0)
+print(2 < 2.5)
+print("5" == 5)
+```
+
+```text title="Output"
+True
+True
+False
+```
+
+This is a reason to convert typed answers with `int` or `float` before comparing them with numbers.
+Asking whether a string is less than a number goes further: Python can't put them in order, so it
+stops with a runtime error.
+
+```python run title="types.py"
+print("5" < 5)
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/types.py", line 1, in <module>
+    print("5" < 5)
+          ^^^^^^^
+TypeError: '<' not supported between instances of 'str' and 'int'
+```
+
+:::remark[Comparing different types]{#comparing-types}
+
+An `int` and a `float` compare by their values. A string and a number are never equal, and comparing
+them with `<`, `>`, `<=` or `>=` stops the program with a `TypeError`.
+
+::see-also{src="https://docs.python.org/3/reference/expressions.html#value-comparisons"}
+
+:::
+
+## Exercises
+
+:::::accordion[Exercises on comparisons, with solutions]
+
+::::exercise{#ex-comparisons-ride-height file="05-decisions/ex01_ride_height"}
+
+A fairground ride is open to anyone at least 120 cm tall. Write a program that asks for a height in
+centimetres and prints `Tall enough: True` or `Tall enough: False`. Print the result of a comparison
+instead of typing `True` or `False` yourself.
+
+:::solution
+
+The rule says "at least 120", so 120 itself is allowed, and the operator is `>=`. With `>`, a child
+exactly 120 cm tall would be turned away. The f-string shows the bool the comparison gives.
+
+:::
+
+::::
+
+::::exercise{#ex-comparisons-predict}
+
+Predict each line this program prints. Then run it to check.
+
+```python run title="predict.py"
+x = 8
+print(x >= 8)
+print(x != 8)
+print("Cat" == "cat")
+print("cat" < "dog")
+print(x == 8.0)
+```
+
+:::solution
+
+```text title="Output"
+True
+False
+False
+True
+True
+```
+
+8 is equal to 8, so `x >= 8` holds, and `x != 8` doesn't. `"Cat"` and `"cat"` differ in their first
+character, so they're not equal. `c` comes before `d`, so `"cat" < "dog"`. An `int` and a `float`
+compare by value, so `8 == 8.0` is `True`.
+
+:::
+
+::::
+
+::::exercise{#ex-comparisons-explain}
+
+A program asks `Pick a number: ` and stores the answer in `guess` without converting it. It then
+checks `guess == 7`. The user types `7`, but the comparison gives `False`. Explain why, and how to
+fix the program.
+
+:::solution
+
+`input` always gives back a string, so `guess` holds `"7"`, not the number 7. A string is never
+equal to a number, so `"7" == 7` is `False`. Convert the answer first, with
+`guess = int(input("Pick a number: "))`, and the comparison becomes `7 == 7`, which is `True`.
+
+:::
+
+::::
+
+:::::

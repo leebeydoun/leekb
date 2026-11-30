@@ -1,0 +1,332 @@
+---
+title: Comprehensions
+description:
+  Building a new list, dictionary or set from an existing collection in one expression, keeping only
+  the items you want.
+---
+
+A loop that builds a new list from an old one has the same three parts every time. It starts with an
+empty list, goes through the old list with `for`, and calls `append` for each item. A
+**comprehension** writes those parts as one expression, and it can leave out the items you don't
+want. You'll write list, dictionary and set comprehensions, and see when a plain loop is still the
+better choice.
+
+## Building a list from another list
+
+Converting every item in a list is a common job. To turn a list of prices in pounds into pence, you
+can start with an empty list and append one result for each price:
+
+```python run title="pence.py"
+prices = [1.5, 0.99, 12.0]
+pence = []
+for price in prices:
+    pence.append(round(price * 100))
+print(pence)
+```
+
+```text title="Output"
+[150, 99, 1200]
+```
+
+A list comprehension does the same job in one line. Inside square brackets, it puts the expression
+for each new item first, then the `for` part:
+
+```python run title="pence.py"
+prices = [1.5, 0.99, 12.0]
+pence = [round(price * 100) for price in prices]
+print(pence)
+```
+
+```text title="Output"
+[150, 99, 1200]
+```
+
+Read it as "`round(price * 100)` for each `price` in `prices`". The square brackets tell you the
+result is a list. The name after `for` works like a loop variable: it takes each item in turn, and
+you can choose any name for it.
+
+:::definition[List comprehension]{#list-comprehension}
+
+A **list comprehension** is an expression written `[expression for name in collection]`. Python sets
+`name` to each item of the collection in turn and works out the expression. The results go into a
+new list, in the same order. The original collection doesn't change.
+
+::see-also{src="https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions"}
+
+:::
+
+The collection can be anything a `for` loop can go through, such as a `range` or a string. Here
+`range(1, 6)` gives the numbers 1 to 5, and the comprehension squares each one:
+
+```python run title="squares.py"
+squares = [n * n for n in range(1, 6)]
+print(squares)
+print([letter.upper() for letter in "hey"])
+```
+
+```text title="Output"
+[1, 4, 9, 16, 25]
+['H', 'E', 'Y']
+```
+
+## Keeping only some items
+
+To keep only some of the items, add `if` and a condition at the end of the comprehension. The new
+list then holds only the items that pass. This comprehension keeps the marks of 50 or more:
+
+```python run title="passes.py"
+marks = [72, 45, 88, 39, 60]
+passes = [mark for mark in marks if mark >= 50]
+print(passes)
+```
+
+```text title="Output"
+[72, 88, 60]
+```
+
+The comprehension does the same as this loop, with the `if` inside it:
+
+```python run title="passes.py"
+marks = [72, 45, 88, 39, 60]
+passes = []
+for mark in marks:
+    if mark >= 50:
+        passes.append(mark)
+print(passes)
+```
+
+```text title="Output"
+[72, 88, 60]
+```
+
+:::remark[How a comprehension with a condition runs]{#comprehension-order}
+
+For each item, Python checks the condition first. If it's true, Python works out the expression and
+adds the result to the new list. If it's false, the item is skipped. So the condition tests the
+original item, not the result of the expression.
+
+::see-also{src="https://docs.python.org/3/reference/expressions.html#displays-for-lists-sets-and-dictionaries"}
+
+:::
+
+You can change the items and filter them in the same comprehension. This one splits a sentence into
+words, keeps the words longer than four letters, and puts each one in capitals:
+
+```python run title="long_words.py"
+sentence = "bring a torch and spare batteries for the tent"
+long_words = [word.upper() for word in sentence.split() if len(word) > 4]
+print(long_words)
+```
+
+```text title="Output"
+['BRING', 'TORCH', 'SPARE', 'BATTERIES']
+```
+
+The condition tests `word`, before `upper` changes it. It can be any condition from
+[Combining conditions](../decisions/combining-conditions.mdx), joined with `and` or `or`.
+
+## Dictionary comprehensions
+
+A dictionary comprehension builds a dictionary in the same way. It uses curly brackets and puts
+`key: value` before the `for`. Here each name becomes a key, and its length becomes the value:
+
+```python run title="name_lengths.py"
+names = ["Ada", "Grace", "Alan"]
+lengths = {name: len(name) for name in names}
+print(lengths)
+```
+
+```text title="Output"
+{'Ada': 3, 'Grace': 5, 'Alan': 4}
+```
+
+To change every value in an existing dictionary, go through its `items()` and unpack each pair into
+a key and a value. This comprehension halves every price, then a second one keeps only the drinks
+that cost less than 4 pounds:
+
+```python run title="sale.py"
+prices = {"tea": 3.0, "coffee": 4.5, "cocoa": 3.5}
+sale = {drink: price / 2 for drink, price in prices.items()}
+print(sale)
+cheap = {drink: price for drink, price in prices.items() if price < 4}
+print(cheap)
+```
+
+```text title="Output"
+{'tea': 1.5, 'coffee': 2.25, 'cocoa': 1.75}
+{'tea': 3.0, 'cocoa': 3.5}
+```
+
+:::definition[Dictionary comprehension]{#dict-comprehension}
+
+A **dictionary comprehension** is an expression written `{key: value for name in collection}`, with
+an optional `if` condition at the end. It builds a new dictionary with one entry for each item that
+passes. If two items give the same key, the later value replaces the earlier one.
+
+::see-also{src="https://docs.python.org/3/tutorial/datastructures.html#dictionaries"}
+
+:::
+
+## Set comprehensions
+
+A set comprehension uses curly brackets with one expression and no colon, so it builds a set. A set
+keeps one copy of each value, so the comprehension collects the different results and drops the
+repeats. This one finds the different initials in a guest list:
+
+```python run title="initials.py"
+guests = ["Sam", "sara", "Tom", "Theo", "ade"]
+initials = {guest[0].upper() for guest in guests}
+print(sorted(initials))
+```
+
+```text title="Output"
+['A', 'S', 'T']
+```
+
+Five guests give three initials, because `S` and `T` each come up twice. A set has no order, so the
+program passes it to `sorted` to print the initials in alphabetical order.
+
+:::definition[Set comprehension]{#set-comprehension}
+
+A **set comprehension** is an expression written `{expression for name in collection}`, with an
+optional `if` condition at the end. It builds a new set of the results, so each different result
+appears once.
+
+::see-also{src="https://docs.python.org/3/tutorial/datastructures.html#sets"}
+
+:::
+
+## The loop name stays inside
+
+The name after `for` in a comprehension exists only inside the comprehension. After a `for` loop,
+the loop variable keeps its last value. After a comprehension, Python doesn't know the name at all,
+so printing it gives an error:
+
+```python run title="doubled.py"
+scores = [3, 8, 5]
+doubled = [score * 2 for score in scores]
+print(doubled)
+print(score)
+```
+
+```text title="Output"
+[6, 16, 10]
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/doubled.py", line 4, in <module>
+    print(score)
+          ^^^^^
+NameError: name 'score' is not defined. Did you mean: 'scores'?
+```
+
+:::remark[The loop name belongs to the comprehension]{#comprehension-scope}
+
+The name a comprehension sets with `for` exists only while the comprehension runs. It can't be used
+after the comprehension, and it doesn't change a variable of the same name outside it.
+
+::see-also{src="https://docs.python.org/3/reference/expressions.html#displays-for-lists-sets-and-dictionaries"}
+
+:::
+
+So you can reuse a short name such as `n` in several comprehensions without one changing another.
+
+## Choosing between a comprehension and a loop
+
+A comprehension has one job: building a collection from another one. Use it when each new item comes
+from one expression, with at most a condition to leave items out. It's shorter than the loop, and
+the reader sees at once that a new list is being made.
+
+Use a `for` loop when each step does more than produce one item. For example, a loop is the right
+choice when you print something on every step, ask the user a question, or stop early with `break`.
+A loop is also clearer when a comprehension would need more than one line to fit.
+
+## Exercises
+
+:::::accordion[Exercises on comprehensions, with solutions]
+
+::::exercise{#ex-comprehensions-temperatures file="08-working-with-data/ex01_temperatures"}
+
+A list holds a week of temperatures in degrees Celsius. Use one list comprehension to convert them
+all to Fahrenheit, and another to keep only the temperatures of 20 or more.
+
+:::solution
+
+The first comprehension has no condition, so it gives one result for every temperature. The second
+has a condition and keeps each temperature as it is, so its expression is the loop name `c` on its
+own.
+
+:::
+
+::::
+
+::::exercise{#ex-comprehensions-word-lengths file="08-working-with-data/ex02_word_lengths"}
+
+Ask for a sentence. Build a dictionary of word lengths with a dictionary comprehension, leaving out
+the short words, then use a set comprehension to find the different lengths.
+
+:::solution
+
+`sentence.split()` gives the words. The condition `len(word) >= 3` drops `to` and `a` before any key
+is made. The words are lowercased, so `The` and `the` give the same key. The later one replaces the
+earlier, but the length is the same, so nothing changes.
+
+The set comprehension goes through `lengths.values()`. Six words of three letters give one length,
+so the set holds only `3`.
+
+:::
+
+::::
+
+::::exercise{#ex-comprehensions-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="predict.py"
+numbers = [4, 7, 10, 13]
+halves = [n // 2 for n in numbers if n % 2 == 0]
+print(halves)
+print({n % 3 for n in numbers})
+```
+
+:::solution
+
+```text title="Output"
+[2, 5]
+{1}
+```
+
+Only 4 and 10 are even, so only they pass the condition, and halving them gives 2 and 5. Every
+number in the list leaves a remainder of 1 when divided by 3. The set keeps one copy of that 1.
+
+:::
+
+::::
+
+::::exercise{#ex-comprehensions-explain}
+
+This program prints `4`:
+
+```python run title="loop_name.py"
+squares = []
+for n in range(5):
+    squares.append(n * n)
+print(n)
+```
+
+```text title="Output"
+4
+```
+
+Explain why the same `print(n)` after `squares = [n * n for n in range(5)]` stops with a `NameError`
+instead.
+
+:::solution
+
+A `for` loop's variable stays after the loop, holding the last value it took, which is 4. The `n` in
+a comprehension belongs to the comprehension (:ref{#comprehension-scope}). Once the list is built,
+the name is gone, so `print(n)` asks for a name Python doesn't know.
+
+:::
+
+::::
+
+:::::

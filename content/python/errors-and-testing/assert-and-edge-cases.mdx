@@ -1,0 +1,220 @@
+---
+title: "`assert` and edge cases"
+description:
+  Making Python check a function's results with assert, and choosing the unusual inputs where bugs
+  tend to be.
+---
+
+In [Designing with functions](../functions/designing-with-functions.mdx) you checked a function by
+calling it, printing the result and comparing it with the answer you expected. An `assert` statement
+makes Python do the comparing: it says nothing when the result is right, and stops with an error
+when it's wrong. You'll write these checks, and choose the inputs most likely to show a bug.
+
+## Checking a result with `assert`
+
+A check by eye depends on you reading every printed line and remembering the right answers. With
+`assert`, the right answer is written in the code, so Python can check it every time you run the
+file. This file checks a function that works out the area of a rectangle:
+
+```python run title="area.py"
+def area(width, height):
+    return width * height
+
+
+assert area(3, 4) == 12
+assert area(5, 1) == 5
+print("All checks passed.")
+```
+
+```text title="Output"
+All checks passed.
+```
+
+Each `assert` line is followed by a condition, the same kind you'd write after `if`. Both conditions
+are `True`, so the `assert` lines do nothing and the last line runs. Now change `*` to `+` in
+`area`, a one-character slip, and run the file again:
+
+```python run title="area.py"
+def area(width, height):
+    return width + height
+
+
+assert area(3, 4) == 12
+assert area(5, 1) == 5
+print("All checks passed.")
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/area.py", line 5, in <module>
+    assert area(3, 4) == 12
+           ^^^^^^^^^^^^^^^^
+AssertionError
+```
+
+`area(3, 4)` now gives 7, so the first condition is `False` and Python raises `AssertionError`. The
+traceback points at the check that failed.
+
+:::definition[`assert` statement]{#assert-statement}
+
+An **`assert` statement** is `assert` followed by a condition. If the condition is `True`, nothing
+happens. If it's `False`, Python raises `AssertionError`. A comma and a message after the condition,
+as in `assert total > 0, "no total"`, give the exception that message.
+
+::see-also{src="https://docs.python.org/3/reference/simple_stmts.html#the-assert-statement"}
+
+:::
+
+A message helps when the condition alone doesn't say enough, such as which value was wrong. An
+f-string can put the actual result into it:
+
+```python run title="area.py"
+def area(width, height):
+    return width + height
+
+
+result = area(3, 4)
+assert result == 12, f"area(3, 4) should be 12, not {result}"
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/area.py", line 6, in <module>
+    assert result == 12, f"area(3, 4) should be 12, not {result}"
+           ^^^^^^^^^^^^
+AssertionError: area(3, 4) should be 12, not 7
+```
+
+## Edge cases
+
+A function that works for ordinary values can still fail on unusual ones. Bugs gather at the edges
+of what a function accepts. Those edges include an empty list, a zero, a single item, or a mark
+exactly equal to the pass mark. This function counts the marks that reach the pass mark, and checks
+it at the edges as well as in the middle:
+
+```python run title="passes.py"
+def count_passes(marks, pass_mark):
+    passes = 0
+    for mark in marks:
+        if mark > pass_mark:
+            passes = passes + 1
+    return passes
+
+
+assert count_passes([72, 38, 91], 50) == 2
+assert count_passes([], 50) == 0
+assert count_passes([38], 50) == 0
+assert count_passes([50], 50) == 1, "a mark equal to the pass mark should pass"
+print("All checks passed.")
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/passes.py", line 12, in <module>
+    assert count_passes([50], 50) == 1, "a mark equal to the pass mark should pass"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: a mark equal to the pass mark should pass
+```
+
+The first three checks pass, including the empty list and a single failing mark. Only the boundary
+check fails, because `>` leaves out a mark equal to the pass mark. Changing it to `>=` makes all
+four checks pass. Without the boundary check, the bug would have gone unnoticed.
+
+:::remark[Typical edge cases]{#edge-case}
+
+An :ref[edge case]{#input-output-and-planning/edge-case} is an input at the limit of what a function
+is meant to handle. Typical edge cases are an empty list or string, a single item, zero, a negative
+number, and a value exactly on a boundary in the code.
+
+:::
+
+## Choosing what to check
+
+Checks that differ from each other catch more bugs than checks that repeat the same kind of value.
+`area(2, 2) == 4` would have passed with the `+` bug, because 2 + 2 and 2 × 2 are both 4. For each
+function, check:
+
+- an ordinary value or two, worked out by hand
+- each boundary in the code, and the values either side of it
+- empty, zero and single-item inputs, where they make sense
+- what should happen with an input the function should refuse
+
+Checking that a function raises an exception needs a `try` statement around the call. The next
+guide, [Automated tests with pytest](./pytest.mdx), shows a shorter way to write that check.
+
+## `assert` is for your own mistakes
+
+An `assert` statement checks something that must be true if your code is correct. It isn't for
+checking what the user types or what a file contains. Python can be told to skip every `assert`
+statement, and then those checks wouldn't happen at all.
+
+:::remark[`assert` can be switched off]{#assert-off}
+
+When Python runs with the `-O` option, as in `python -O program.py`, it skips every `assert`
+statement. So check user input with `if` and `raise`, which always run, and keep `assert` for
+checking your own code.
+
+::see-also{src="https://docs.python.org/3/using/cmdline.html#cmdoption-O"}
+
+:::
+
+## Exercises
+
+:::::accordion[Exercises on assert and edge cases, with solutions]
+
+::::exercise{#ex-assert-average file="12-errors-and-testing/ex09_empty_average"}
+
+The `average` function in this exercise passes its first checks but stops with an error on an edge
+case. Fix the function, not the checks, so that every `assert` passes and the program prints
+`All checks passed.`
+
+:::solution
+
+`average([])` divides by `len([])`, which is 0, so it raises `ZeroDivisionError`. The check says an
+empty list should give 0, so the function returns 0 before it divides. The other checks still pass,
+because the new `if` only applies to an empty list.
+
+:::
+
+::::
+
+::::exercise{#ex-assert-grade file="12-errors-and-testing/ex10_grade_checks"}
+
+The `grade` function gives `"fail"` below 50, `"pass"` from 50 up to 69, and `"distinction"` from 70
+upwards. Write `assert` lines in the `check_grade` function that would catch a bug at either
+boundary. The checker first runs your checks against a correct `grade`, which must pass them all.
+Then it runs them against versions with boundary bugs, which must each fail at least one.
+
+:::solution
+
+Each boundary needs a check on both sides: 49 and 50 for the pass mark, 69 and 70 for a distinction.
+A version that writes `mark > 50` gives `"fail"` for 50, so `grade(50) == "pass"` catches it. A
+check at 30 or 85 alone would pass for every version.
+
+:::
+
+::::
+
+::::exercise{#ex-assert-edges}
+
+A function `first_word(text)` returns the first word of a sentence, so `first_word("Good morning")`
+gives `"Good"`. List four edge cases worth checking, and say what you'd expect for each.
+
+:::solution
+
+Possible answers:
+
+1. One word with no spaces, `"Hello"`: the whole string.
+2. An empty string `""`: perhaps `""`, or perhaps a `ValueError`. The function's writer has to
+   decide, and the check records the decision.
+3. A string starting with a space, `" Good morning"`: `"Good"`, if leading spaces should be ignored.
+4. A word followed by punctuation, `"Hello, world"`: `"Hello,"` or `"Hello"`, again a decision to
+   make and check.
+
+Here, listing the edge cases shows that the function's job wasn't fully decided yet.
+
+:::
+
+::::
+
+:::::

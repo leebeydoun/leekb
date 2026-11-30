@@ -1,0 +1,123 @@
+---
+title: Exercises
+description: Exercises on the whole chapter, with worked solutions.
+---
+
+Handle the errors in a file of test scores, fix a function by reading its failing tests, and work
+out where an exception goes. Try each task before opening its solution.
+
+Exercise 12 reads a file beside it, so run both code exercises from inside their folder:
+`cd chapters/12-errors-and-testing/exercises`. Then run exercise 12 with
+`uv run ex12_score_file.py`, and the tests in exercise 13 with
+`uv run pytest ex13_ticket_prices.py`.
+
+:::::accordion[Exercises on errors, debugging and testing, with solutions]
+
+::::exercise{#ex-errors-and-testing-scores file="12-errors-and-testing/ex12_score_file"}
+
+`scores.txt` holds one test score per line, and some lines are wrong. Write a function
+`parse_score(text)` that returns a whole number from 0 to 100 and raises `ValueError` for anything
+else. Then read the file, print a line for each score that `parse_score` refuses, and print the
+average of the rest. With the `scores.txt` in the folder, the program prints:
+
+```text
+Skipped line 3: invalid literal for int() with base 10: 'abc'
+Skipped line 5: 130 is not between 0 and 100
+Average of 4 scores: 71.5
+```
+
+If no line holds a valid score, it prints `No valid scores.` instead of the average. If `scores.txt`
+doesn't exist, it prints `scores.txt not found.`
+
+:::solution
+
+`parse_score` lets `int` raise its own `ValueError` for text that isn't a whole number, and raises
+one with its own message for a number out of range. The loop catches both with one except clause and
+prints the message, so it doesn't need to know which check failed.
+
+The try block around `open` holds only the reading, and the rest goes under `else`, so a
+`FileNotFoundError` can only come from a missing file. An empty list of scores is an edge case:
+dividing by its length would raise `ZeroDivisionError`, so the program checks for it first.
+
+:::
+
+::::
+
+::::exercise{#ex-errors-and-testing-tickets file="12-errors-and-testing/ex13_ticket_prices"}
+
+The file for this exercise holds a `ticket_price` function and tests for it, and some of the tests
+fail. Run them with pytest, read each failure, and fix the function so every test passes. Don't
+change the tests.
+
+:::solution
+
+Two tests fail. `test_seventeen_pays_child_price` shows `assert 10 == 6`: the function used
+`age < 17`, which gives a 17-year-old the adult price. Changing it to `age < 18` fixes that.
+
+`test_negative_age_is_refused` fails with `DID NOT RAISE`, because the function returned 0 for an
+age of -1. A check at the start of the function raises `ValueError` for a negative age, before any
+price is chosen.
+
+:::
+
+::::
+
+::::exercise{#ex-errors-and-testing-predict}
+
+Predict every line this program prints. Then run it to check.
+
+```python run title="totals.py"
+def parse(text):
+    return int(text)
+
+
+def total(items):
+    result = 0
+    for item in items:
+        result = result + parse(item)
+    return result
+
+
+try:
+    print(total(["4", "5"]))
+    print(total(["4", "five"]))
+    print(total(["1"]))
+except ValueError as error:
+    print(f"Bad item: {error}")
+finally:
+    print("Finished.")
+```
+
+:::solution
+
+```text title="Output"
+9
+Bad item: invalid literal for int() with base 10: 'five'
+Finished.
+```
+
+The first call to `total` returns 9. In the second, `parse("five")` raises `ValueError`. Neither
+`parse` nor `total` catches it, so it passes back through both calls to the try block. The rest of
+the try block is skipped, so `total(["1"])` never runs. The except clause prints the message, and
+the finally block prints `Finished.`
+
+:::
+
+::::
+
+::::exercise{#ex-errors-and-testing-explain}
+
+A test you wrote fails. Explain the two places the mistake could be, and how you'd decide which.
+
+:::solution
+
+The mistake is either in the function, which gives the wrong result, or in the test, which expects
+the wrong result. Work out the right answer by hand from what the function is meant to do. If the
+test expects that answer, the function has the bug. If it doesn't, fix the test. Either way, read
+the failure first: the values after `E` show what the function gave and what the test expected.
+
+:::
+
+::::
+
+:::::

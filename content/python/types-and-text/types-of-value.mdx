@@ -1,0 +1,230 @@
+---
+title: Types of value
+description:
+  The four basic types of value, asking Python for a value's type, and why the type decides what an
+  operation does.
+---
+
+Every value in Python has a type, which says what kind of value it is. `42` is a whole number, `4.2`
+is a number with a decimal point and `"42"` is text. You'll ask Python for the type of a value, and
+see why `3 + 4` and `"3" + "4"` give different answers.
+
+## Four types
+
+So far you've met whole numbers, decimal numbers and strings. Python keeps track of which kind each
+value is, because each kind has its own rules. A fourth kind holds the answer to a yes-or-no
+question.
+
+:::definition[Type]{#type}
+
+The **type** of a value is the kind of value it is. Four basic types are:
+
+- **`int`**: a whole number, such as `42` or `-7`. The name is short for integer.
+- **`float`**: a number written with a decimal point, such as `4.2` or `3.0`. The name comes from
+  "floating point", the way the computer stores it.
+- **`str`**: a string, such as `"42"` or `"Hello"`. The name is short for string.
+- **`bool`**: one of the two values `True` and `False`.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#built-in-types"}
+
+:::
+
+The quotation marks decide the type. `42` and `42.0` are numbers, but `"42"` is a string of two
+characters, a `4` and a `2`. The decimal point decides between the two number types: `3.0` is a
+`float`, even though its value is a whole number.
+
+## Asking for a value's type
+
+The function `type` tells you the type of the value you give it. Print its answer to see it:
+
+```python run title="types.py"
+print(type(42))
+print(type(4.2))
+print(type("42"))
+print(type(True))
+```
+
+```text title="Output"
+<class 'int'>
+<class 'float'>
+<class 'str'>
+<class 'bool'>
+```
+
+Read `<class 'int'>` as "the type `int`". Class is another word Python uses for a type. The type
+names `int`, `float`, `str` and `bool` appear between the single quotation marks.
+
+:::remark[What type reports]{#type-function}
+
+`type(value)` gives the type of the value. Printing it shows the type's name, as in `<class 'int'>`.
+
+::see-also{src="https://docs.python.org/3/library/functions.html#type"}
+
+:::
+
+You can give `type` a calculation, or a variable. Python works out the value first, then reports
+that value's type:
+
+```python run title="results.py"
+print(type(7 / 7))
+print(type(7 // 7))
+print(type(3 + 2.0))
+price = 2.5
+print(type(price))
+price = "free"
+print(type(price))
+```
+
+```text title="Output"
+<class 'float'>
+<class 'int'>
+<class 'float'>
+<class 'float'>
+<class 'str'>
+```
+
+`7 / 7` is `1.0`, because `/` always gives a `float`. `3 + 2.0` mixes an `int` and a `float`, so the
+result is a `float`. The type belongs to the value, not to the variable. After `price = "free"`, the
+same variable holds a string, so `type(price)` changes.
+
+## Values that look alike
+
+A number and a string can print the same. `print(42)` and `print("42")` both show `42`, because
+`print` leaves out the quotation marks:
+
+```python run title="alike.py"
+print(42)
+print("42")
+```
+
+```text title="Output"
+42
+42
+```
+
+The output can't tell you which was which, but `type` can. The difference matters as soon as you do
+something with the values, because the type decides what an operation does. With two numbers, `+`
+adds. With two strings, `+` joins the text, and `*` repeats it:
+
+```python run title="operations.py"
+print(3 + 4)
+print("3" + "4")
+print(3 * 4)
+print("3" * 4)
+```
+
+```text title="Output"
+7
+34
+12
+3333
+```
+
+`"3" + "4"` puts the two characters side by side, giving the string `"34"`. `"3" * 4` writes the
+string `"3"` four times. You'll use both of these on purpose in
+[Joining and measuring strings](./joining-and-measuring-strings.mdx).
+
+Some operations make no sense for a pair of types. Python can't add a string to a number, so it
+stops with a runtime error. To see it, change the second line of `operations.py` to
+`print("3" + 4)`, leaving out the quotation marks around the 4:
+
+```python run title="operations.py"
+print(3 + 4)
+print("3" + 4)
+```
+
+```text title="Output"
+7
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/operations.py", line 2, in <module>
+    print("3" + 4)
+          ~~~~^~~
+TypeError: can only concatenate str (not "int") to str
+```
+
+A `TypeError` means a value has the wrong type for what you asked. "Concatenate" means join, so the
+last line says that `+` can only join a string to another string, not to an `int`. The `^` points at
+the `+` that failed. [Converting between types](./converting-between-types.mdx) shows how to turn
+the string `"3"` into the number `3`, or the number into a string.
+
+:::remark[The type decides the operation]{#type-decides}
+
+What an operation does depends on the types of its values. `+` adds two numbers but joins two
+strings. If an operation doesn't work for those types, Python stops with a `TypeError`.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#common-sequence-operations"}
+
+:::
+
+## True and False
+
+The `bool` type has two values, `True` and `False`. They answer yes-or-no questions, such as whether
+one number is bigger than another or whether some text ends in `.pdf`. You'll meet them again in
+[String methods](./string-methods.mdx), and you'll use them to make decisions in chapter 5.
+
+Write them with a capital first letter and no quotation marks. `True` is a value of type `bool`, but
+`"True"` is a string of four characters. Written with a small t, `true` is a name Python doesn't
+know, so it gives the same `NameError` as `print(two)` in
+[Reading error messages](../getting-started/error-messages.mdx).
+
+## Exercises
+
+:::::accordion[Exercises on types of value, with solutions]
+
+::::exercise{#ex-types-of-value-report file="03-types-and-text/ex01_type_report"}
+
+Print the type of each of these four values, one per line, in this order: `2026`, `20.26`, `"2026"`
+and `False`.
+
+:::solution
+
+Call `type` on each value and print what it gives. The quotation marks make `"2026"` a string, and
+the decimal point makes `20.26` a `float`.
+
+:::
+
+::::
+
+::::exercise{#ex-types-of-value-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="predict.py"
+print(type(10 / 2))
+print(type("10"))
+print("10" * 2)
+print(10 * 2)
+```
+
+:::solution
+
+```text title="Output"
+<class 'float'>
+<class 'str'>
+1010
+20
+```
+
+`/` always gives a `float`, even when the answer is a whole number. The quotation marks make `"10"`
+a string, so `"10" * 2` writes the string twice. `10 * 2` multiplies two numbers.
+
+:::
+
+::::
+
+::::exercise{#ex-types-of-value-explain}
+
+`print(5)` and `print("5")` print the same thing. Explain how they differ, and how you could show
+the difference in a program.
+
+:::solution
+
+`5` is an `int` and `"5"` is a `str`. `print` leaves out the quotation marks, so both show `5`.
+`print(type(5))` prints `<class 'int'>` and `print(type("5"))` prints `<class 'str'>`. You can see
+the difference in an operation too: `5 + 5` is `10`, but `"5" + "5"` is `"55"`.
+
+:::
+
+::::
+
+:::::

@@ -1,0 +1,294 @@
+---
+title: Numbers and arithmetic
+description:
+  Writing numbers in a program, calculating with Python's arithmetic operators and printing answers
+  with labels.
+---
+
+Python can do arithmetic. Put a calculation inside a `print` call, and Python works out the answer
+and prints it. You'll add, subtract, multiply, divide and raise to powers, and print each answer
+next to a label that says what it is.
+
+## Numbers in a program
+
+To use a number in a program, write its digits without quotation marks. Python then treats it as a
+number it can calculate with, not as text. Here's the difference, with the same characters given to
+`print` twice:
+
+```python run title="sums.py"
+print("2 + 3")
+print(2 + 3)
+```
+
+```text title="Output"
+2 + 3
+5
+```
+
+The first call is given a string, so it prints the characters between the quotation marks. The
+second call is given a calculation, so Python works out `2 + 3` and prints the answer.
+
+Write a number's digits with nothing between them, so a thousand is `1000`. A decimal uses a full
+stop for the point, as in `2.5`. A negative number starts with a minus sign, as in `-4`.
+
+:::definition[Integers and floats]{#int-float}
+
+An **integer** is a whole number, such as `7`, `0` or `-12`. Python calls it an `int`.
+
+A **floating-point number**, or **float**, is a number written with a decimal point, such as `2.5`
+or `-0.75`. Python prints a float with its point even when it's a whole number, as in `2.0`.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex"}
+
+:::
+
+Integers and floats are two kinds of value. Chapter 3 looks at kinds of value in general, and at how
+to turn one kind into another.
+
+## Arithmetic operators
+
+Python writes arithmetic with symbols, much as you would on paper. Adding and subtracting use `+`
+and `-`. Multiplying uses `*`, because keyboards have no `×` key, and a power such as 7 squared uses
+`**`:
+
+```python run title="arithmetic.py"
+print(7 + 5)
+print(7 - 5)
+print(7 * 5)
+print(7 ** 2)
+```
+
+```text title="Output"
+12
+2
+35
+49
+```
+
+Each calculation inside the brackets is worked out before `print` shows it. Each one is an
+:ref[expression]{#getting-started/expression}, as at the Python prompt, and the symbols in it are
+called operators.
+
+:::definition[Evaluating and operators]{#expression}
+
+Working out an expression's value, such as `35` for `7 * 5`, is called **evaluating** the
+expression. A number on its own, such as `7`, is an expression too.
+
+An **operator** is a symbol that combines values, such as `+` or `*`.
+
+::see-also{src="https://docs.python.org/3/reference/expressions.html#binary-arithmetic-operations"}
+
+:::
+
+Spaces around an operator don't change the answer, so `7*5` and `7 * 5` both give `35`. Python
+programmers put one space on each side to make the code easier to read.
+
+An expression on a line of its own is evaluated, but its value goes nowhere. So a program file
+holding only the line `7 * 5` prints nothing. The Python prompt from chapter 1 is different: it
+shows the value of each expression you type. That makes it a handy place to try one out.
+
+## Three ways to divide
+
+Dividing 7 by 2 can mean two different things. As a decimal the answer is 3.5. As whole things
+shared out, 7 sweets between 2 people is 3 sweets each with 1 left over. Python has an operator for
+each of these answers:
+
+```python run title="division.py"
+print(7 / 2)
+print(7 // 2)
+print(7 % 2)
+print(8 / 4)
+```
+
+```text title="Output"
+3.5
+3
+1
+2.0
+```
+
+`/` divides and gives a float, even when the answer is a whole number, which is why `8 / 4` printed
+`2.0`. `//` gives the whole number of times 2 fits into 7, and `%` gives what's left over. In maths
+these two answers are the quotient and the remainder, as in
+[Division with remainder](../../maths/numbers/divisibility.mdx#division-with-remainder).
+
+:::remark[Division operators]{#division}
+
+Python has three operators for dividing `a` by `b`:
+
+- **`a / b`**: divides, and always gives a float
+- **`a // b`**: divides and rounds down to a whole number, called **floor division**
+- **`a % b`**: gives the **remainder** left over after `a // b`
+
+Dividing by zero with any of the three stops the program with a `ZeroDivisionError`.
+
+::see-also{src="https://docs.python.org/3/reference/expressions.html#binary-arithmetic-operations"}
+
+:::
+
+Rounding down means moving to the smaller whole number, so `-7 // 2` gives `-4`, not `-3`.
+
+Change the `2` in `print(7 / 2)` to `0`, and Python reports the error from the remark:
+
+```python run title="division.py"
+print(7 / 0)
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/division.py", line 1, in <module>
+    print(7 / 0)
+          ~~^~~
+ZeroDivisionError: division by zero
+```
+
+`//` and `%` work well together whenever something is counted in two sizes of unit. A film of 135
+minutes lasts 2 hours and 15 minutes, because 60 fits into 135 twice with 15 left over:
+
+```python run title="film.py"
+print(135 // 60)
+print(135 % 60)
+```
+
+```text title="Output"
+2
+15
+```
+
+## Mixing integers and floats
+
+When a calculation uses both an integer and a float, Python gives the answer as a float. It does
+this even when the answer is a whole number:
+
+```python run title="mixed.py"
+print(3 + 2)
+print(3 + 2.0)
+print(4 * 0.5)
+```
+
+```text title="Output"
+5
+5.0
+2.0
+```
+
+`3 + 2` uses two integers, so the answer is the integer `5`. In `3 + 2.0` one value is a float, so
+the answer is the float `5.0`.
+
+:::remark[Mixing integers and floats]{#mixed-arithmetic}
+
+When `+`, `-`, `*`, `//` or `%` combines two integers, the answer is an integer. If either value is
+a float, the answer is a float. `/` always gives a float.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex"}
+
+:::
+
+## Printing a label with a number
+
+A number printed on its own doesn't say what it means. To print a label next to it, give `print` the
+label and the number, with a comma between them:
+
+```python run title="film.py"
+print("Hours:", 135 // 60)
+print("Minutes:", 135 % 60)
+```
+
+```text title="Output"
+Hours: 2
+Minutes: 15
+```
+
+`print` shows the string, then a space, then the value of the expression. The comma separates the
+two values, so it isn't printed.
+
+:::remark[Printing several values]{#print-several}
+
+`print` can take several values, separated by commas. It prints them on one line, in order, with a
+space between each one and the next.
+
+::see-also{src="https://docs.python.org/3/library/functions.html#print"}
+
+:::
+
+This is why a number can't contain a comma. Write a thousand as `1,000`, as you might on paper, and
+Python reads two values, `1` and `000`:
+
+```python run title="thousand.py"
+print(1,000)
+```
+
+```text title="Output"
+1 0
+```
+
+## Exercises
+
+:::::accordion[Exercises on numbers and arithmetic, with solutions]
+
+::::exercise{#ex-numbers-and-arithmetic-pizza file="02-numbers-and-variables/ex01_pizza_party"}
+
+Three pizzas are cut into 8 slices each, and 5 friends share the slices equally. Write a program
+that prints these lines, letting Python work out each number:
+
+```text
+Slices: 24
+Each friend gets: 4
+Left over: 4
+```
+
+:::solution
+
+The number of slices is `3 * 8`, which is 24. Floor division, `24 // 5`, gives the whole number of
+slices each friend gets, and `24 % 5` gives the slices left over. Each `print` call has a label, a
+comma and a calculation.
+
+:::
+
+::::
+
+::::exercise{#ex-numbers-and-arithmetic-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="predict.py"
+print(10 / 5)
+print(10 // 4)
+print(10 % 4)
+print(2 * 3.0)
+print("2 * 3")
+```
+
+:::solution
+
+```text title="Output"
+2.0
+2
+2
+6.0
+2 * 3
+```
+
+`/` always gives a float, so `10 / 5` is `2.0`. Four fits into 10 twice with 2 left over, so
+`10 // 4` and `10 % 4` both give `2`. `2 * 3.0` mixes an integer with a float, so the answer is a
+float. The last call is given a string, so it prints the characters without working anything out.
+
+:::
+
+::::
+
+::::exercise{#ex-numbers-and-arithmetic-even}
+
+A whole number is even when 2 divides it with nothing left over. Explain how to use one of Python's
+operators to tell whether a whole number is even.
+
+:::solution
+
+Use `%` to find the remainder after dividing by 2. For an even number, such as `8 % 2`, the answer
+is `0`. For an odd number, such as `9 % 2`, the answer is `1`.
+
+:::
+
+::::
+
+:::::

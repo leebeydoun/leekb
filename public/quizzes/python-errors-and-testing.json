@@ -1,0 +1,262 @@
+{
+  "title": "Review: Errors, debugging and testing",
+  "description": "Each new attempt shuffles the questions. More stars mean a harder question.",
+  "questions": [
+    {
+      "id": "exception-parts",
+      "stars": 1,
+      "topic": "Kinds of error and full tracebacks",
+      "question": "In `KeyError: 'Tea'`, what does `KeyError` tell you?",
+      "options": [
+        "The kind of mistake: a dictionary has no item with that key",
+        "The name of the variable that caused the error",
+        "That the program has a syntax error, so nothing ran",
+        "Which key on the keyboard was pressed"
+      ],
+      "answer": 0,
+      "explanation": "The last line gives an :ref{#exception}'s type, then its message. `KeyError` means a dictionary lookup used a key the dictionary doesn't have (:ref{#common-exceptions})."
+    },
+    {
+      "id": "type-or-value",
+      "stars": 2,
+      "topic": "Kinds of error and full tracebacks",
+      "question": "Which line raises `ValueError` rather than `TypeError`?",
+      "options": [
+        "`\"Age: \" + 36`",
+        "`len(5)`",
+        "`int(\"thirty-six\")`",
+        "`\"36\" * \"2\"`"
+      ],
+      "answer": 2,
+      "explanation": "`int` accepts a string, so the type is right, but `\"thirty-six\"` isn't a whole number written in digits. The other three use a value of the wrong type for the operation (:ref{#common-exceptions})."
+    },
+    {
+      "id": "traceback-order",
+      "stars": 2,
+      "topic": "Kinds of error and full tracebacks",
+      "question": "A traceback has three entries. Which entry shows the line that raised the exception?",
+      "options": [
+        "The first entry, at the top",
+        "The middle entry",
+        "The last entry, directly above the line with the exception's type",
+        "None of them: the line number is in the exception's message"
+      ],
+      "answer": 2,
+      "explanation": "A :ref{#traceback} lists the calls oldest first, so the newest call, where the exception was raised, is at the bottom. The top entry is the line at the top level of the file."
+    },
+    {
+      "id": "mistake-higher-up",
+      "stars": 3,
+      "topic": "Kinds of error and full tracebacks",
+      "question": "A traceback's bottom entry is `return total / people` inside `share`, with `ZeroDivisionError`. The function is correct. Where should you look next?",
+      "options": [
+        "Nowhere: the bottom entry is always the line to change",
+        "At the entries above it, to find where the zero came from",
+        "At the first line of the file",
+        "At the `import` lines"
+      ],
+      "answer": 1,
+      "explanation": "Each entry above the bottom one is a call that passed values down. If the bottom line is correct, move up to find where the bad value came from (:ref{#read-traceback})."
+    },
+    {
+      "id": "try-skips-rest",
+      "stars": 2,
+      "topic": "try and except",
+      "question": "A try block has three lines, and the first one raises `ValueError`, which an except clause catches. What happens to the other two lines of the try block?",
+      "options": [
+        "They run after the except block",
+        "They run before the except block",
+        "They're skipped",
+        "Python runs them again from the start"
+      ],
+      "answer": 2,
+      "explanation": "When an exception is raised, the rest of the try block is skipped and the matching except block runs. Python then carries on after the whole :ref[`try` statement]{#try-statement} (:ref{#how-try-runs})."
+    },
+    {
+      "id": "uncaught-type",
+      "stars": 3,
+      "topic": "try and except",
+      "question": "A try block raises `NameError`, but its only except clause names `ValueError`. What happens?",
+      "options": [
+        "The except clause runs anyway, because it catches every error",
+        "Python ignores the error and carries on with the next line",
+        "The `NameError` isn't caught, so the program stops with a traceback",
+        "Python turns the `NameError` into a `ValueError`"
+      ],
+      "answer": 2,
+      "explanation": "An except clause catches only the type it names. If no clause matches, the exception carries on as if the `try` weren't there (:ref{#how-try-runs})."
+    },
+    {
+      "id": "else-when",
+      "stars": 2,
+      "topic": "else, finally and raising errors",
+      "question": "When does the block under `else` in a `try` statement run?",
+      "options": [
+        "When the try block raised an exception that was caught",
+        "When the try block finished without raising an exception",
+        "Always, after the except clauses",
+        "Only when no except clause exists"
+      ],
+      "answer": 1,
+      "explanation": ":ref[The `else` clause]{#else-clause} runs exactly when the try block raised no exception, so it's the place for lines that use the try block's result."
+    },
+    {
+      "id": "finally-uncaught",
+      "stars": 3,
+      "topic": "else, finally and raising errors",
+      "question": "A try block raises an exception that no except clause catches. What does the `finally` block do?",
+      "options": [
+        "It doesn't run, because the program stops at once",
+        "It runs, and then the exception carries on and stops the program",
+        "It runs and catches the exception",
+        "It runs when there's an `else` clause too, and not otherwise"
+      ],
+      "answer": 1,
+      "explanation": ":ref[The `finally` clause]{#finally-clause} runs in every case. An uncaught exception waits until the finally block has run, then carries on."
+    },
+    {
+      "id": "raise-why",
+      "stars": 2,
+      "topic": "else, finally and raising errors",
+      "question": "A function receives a value it can't work with. Why raise `ValueError` instead of returning `0`?",
+      "options": [
+        "Returning `0` is a syntax error",
+        "The caller can't tell a returned `0` from a real answer, but an exception can't go unnoticed",
+        "Raising an exception makes the function run faster",
+        "`raise` fixes the value for you"
+      ],
+      "answer": 1,
+      "explanation": "A :ref[`raise` statement]{#raise-statement} stops the function and reports the problem with a message. A made-up `0` would carry on through the program as if it were correct."
+    },
+    {
+      "id": "caught-by-caller",
+      "stars": 3,
+      "topic": "else, finally and raising errors",
+      "question": "A function raises `ValueError` and doesn't catch it. The line that calls the function is inside a try block with `except ValueError:`. What happens?",
+      "options": [
+        "The program stops, because the exception was raised inside a function",
+        "The function's remaining lines run, then the except block",
+        "The function stops, and the except block around the call catches the exception",
+        "The function returns `None` and nothing is caught"
+      ],
+      "answer": 2,
+      "explanation": "An uncaught exception ends the function and is raised again at the line that called it, where the try block catches it (:ref{#exception-passes-up})."
+    },
+    {
+      "id": "bug-no-error",
+      "stars": 1,
+      "topic": "Debugging",
+      "question": "A program finishes without any error message but prints the wrong total. Is that a bug?",
+      "options": [
+        "No: a bug always raises an exception",
+        "Yes: it behaves differently from what its writer intended",
+        "No: Python would have reported it if it were",
+        "No: a bug has to be a syntax error"
+      ],
+      "answer": 1,
+      "explanation": "A :ref[bug]{#bug} is any mistake that makes a program behave differently from what was intended. Python can't report a mistake in what the code means, only one that stops it running."
+    },
+    {
+      "id": "debug-equals",
+      "stars": 2,
+      "topic": "Debugging",
+      "question": "If `total` is `4.0`, what does `print(f\"{total=}\")` print?",
+      "options": ["`total=4.0`", "`4.0`", "`True`", "`{total=}`"],
+      "answer": 0,
+      "explanation": "An `=` after a name in an f-string prints the name, an equals sign and the value (:ref{#debug-fstring})."
+    },
+    {
+      "id": "pdb-step",
+      "stars": 3,
+      "topic": "Debugging",
+      "question": "The debugger has paused on `result = tidy(name)`. Which command pauses on the first line inside `tidy`?",
+      "options": ["`n`", "`s`", "`c`", "`p tidy`"],
+      "answer": 1,
+      "explanation": "`s` steps into a function the line calls. `n` would run the whole call and pause on the next line, and `c` runs on to the next `breakpoint()` (:ref{#pdb-commands})."
+    },
+    {
+      "id": "assert-true",
+      "stars": 1,
+      "topic": "assert and edge cases",
+      "question": "What does `assert area(3, 4) == 12` do when `area(3, 4)` gives `12`?",
+      "options": [
+        "Prints `True`",
+        "Nothing",
+        "Raises `AssertionError`",
+        "Prints `12`"
+      ],
+      "answer": 1,
+      "explanation": "An :ref[`assert` statement]{#assert-statement} does nothing when its condition is `True`. It raises `AssertionError` only when the condition is `False`."
+    },
+    {
+      "id": "boundary-check",
+      "stars": 2,
+      "topic": "assert and edge cases",
+      "question": "A function counts marks of 50 or more. Which check is most likely to catch a bug in it?",
+      "options": [
+        "A mark of 90",
+        "A mark of 10",
+        "A mark of exactly 50",
+        "A mark of 75"
+      ],
+      "answer": 2,
+      "explanation": "50 is a boundary in the code, which makes it an :ref[edge case]{#edge-case}. Writing `>` instead of `>=` gives the wrong answer only there."
+    },
+    {
+      "id": "assert-input",
+      "stars": 3,
+      "topic": "assert and edge cases",
+      "question": "Why shouldn't you use `assert` to check what the user typed?",
+      "options": [
+        "`assert` only works inside functions",
+        "Python can be told to skip every `assert`, and then the check wouldn't happen",
+        "`assert` can't compare strings",
+        "An `AssertionError` can't be caught"
+      ],
+      "answer": 1,
+      "explanation": "Running Python with `-O` skips every `assert` statement (:ref{#assert-off}). Check user input with `if` and `raise`, which always run."
+    },
+    {
+      "id": "test-pass",
+      "stars": 1,
+      "topic": "Automated tests with pytest",
+      "question": "When does pytest count a test function as passed?",
+      "options": [
+        "When it prints `True`",
+        "When it returns a value",
+        "When it finishes without raising an exception",
+        "When it contains at least one `assert`"
+      ],
+      "answer": 2,
+      "explanation": "An :ref[automated test]{#automated-test} passes if it finishes without an exception. A failing `assert` raises `AssertionError`, which makes it fail."
+    },
+    {
+      "id": "pytest-raises-wrong-type",
+      "stars": 3,
+      "topic": "Automated tests with pytest",
+      "question": "A test has `with pytest.raises(ValueError):` around a call that raises `ZeroDivisionError`. What happens?",
+      "options": [
+        "The test passes, because an exception was raised",
+        "The test fails, because the exception isn't a `ValueError`",
+        "pytest turns the `ZeroDivisionError` into a `ValueError`",
+        "pytest skips the test"
+      ],
+      "answer": 1,
+      "explanation": ":ref[`pytest.raises`]{#pytest-raises} passes only for the type it names. Any other exception, or none at all, fails the test."
+    },
+    {
+      "id": "pytest-file-names",
+      "stars": 2,
+      "topic": "Automated tests with pytest",
+      "question": "You run `uv run pytest ex11_shipping_tests.py`. Does pytest run the test functions in it, even though its name doesn't start with `test_`?",
+      "options": [
+        "Yes: pytest uses any file you name, and runs its functions whose names start with `test`",
+        "No: pytest only reads files named `test_*.py`",
+        "No: the functions must be called at the bottom of the file",
+        "Not unless the file is in a `tests` folder"
+      ],
+      "answer": 0,
+      "explanation": "The `test_` file names matter only when pytest searches a folder for test files. A file you name is always used (:ref{#pytest-finds-tests})."
+    }
+  ]
+}

@@ -86,6 +86,11 @@ sentence on one reading, and see how it follows from the one before.
   with one plain sentence about what the guide does ("In this guide we'll get a feel for both, and
   then describe them exactly"). Don't list the sections or say how the guide "ends with" something.
   See [How an opening should sound](#how-an-opening-should-sound).
+  **Python guides are the exception:** they open with the point, stated plainly in two to four
+  sentences: what the reader is about to do and why it matters. No "Imagine..." scenes and no
+  analogies standing in for the point (the user found them artificial, 2026-11-29). Write "Most
+  programs have more than one instruction, and Python carries them out in the order they're
+  written", not "Imagine following a recipe...".
 - **S3. Every section opens with an intuition paragraph** in plain English: the picture, why it
   should be true and what it's for, readable without symbols.
 - **S4. Headings in sentence case**, and descriptive (not one generic word like "Overview").
@@ -111,6 +116,29 @@ sentence on one reading, and see how it follows from the one before.
   calculation before publishing.
 - **P6. Quiz questions test ideas, not arithmetic.** Wrong options are real misconceptions, and
   every explanation links back to the statement it is about.
+
+## Code (the Python guide)
+
+- **K1. Every example that runs shows its output.** Write it as a ```` ```python run ```` block
+  followed by a ```` ```text title="Output" ```` block. The build runs the code and fails if the
+  output differs. Add `title="hello.py"` to name the file, which also heads the block. For a
+  program that calls `input()`, add `input="Ada\n36"` after the title: the build types those
+  answers, and the Output block shows each one after its question, as a terminal does. Code whose
+  output can't be predicted (random numbers, the time) is a plain ```` ```python ```` block, with
+  the output described in words.
+- **K2. Label broken code before it appears.** A deliberately wrong example says in the sentence
+  before it what was changed ("delete its closing quotation mark"), so no reader copies it.
+- **K3. No unexplained syntax.** Every piece of syntax in an example, a starter file or a solution,
+  including comments and the task text at the top of exercise files, is taught on that page or an
+  earlier one.
+- **K4. Exercise code lives in the exercises folder.** Code exercises go in
+  `exercises/python/chapters/<chapter>/` as a starter, a solution and a test, and the page links them
+  with `::::exercise{#id file="<chapter>/<name>"}`. The page shows the solution file itself, so
+  never copy code onto the page by hand. Debugging starters say "(debugging exercise)" in their
+  first line. A project's stages live in `exercises/python/projects/<project>/` and are linked with
+  `file="projects/<project>/<name>"`.
+- **K5. Claims about Python cite its documentation**, with a `::see-also` link to docs.python.org
+  inside the statement, as P2 does for proofs.
 
 ## Captions, readouts and figures
 

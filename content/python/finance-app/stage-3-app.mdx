@@ -1,0 +1,119 @@
+---
+title: "Stage 3: The app"
+description:
+  Writing the program the user runs, which asks for transactions and prints a report using the two
+  modules from earlier stages.
+---
+
+The last stage is the program a person runs. It asks for transactions until the user presses Enter
+on an empty date, then prints the report. The calculations already live in the two modules, so this
+file handles the questions and the printing, and leaves the sums to `stage2_ledger`.
+
+## The plan
+
+The program has two jobs, so it has two functions, plus a `main` function that runs them in order:
+
+1. `ask_transactions()` asks for a date, a category and an amount, again and again. It stops when
+   the date is empty, and returns the list of transactions.
+2. `print_report(transactions)` prints the totals, the spending by category and by month, and the
+   average amount spent.
+3. `main()` calls `ask_transactions`, then passes its result to `print_report`.
+
+At the bottom, `if __name__ == "__main__":` calls `main()`. This is the shape `uv init` gives a new
+project's `main.py`, as in
+[Packages and environments](../modules-and-packages/packages-and-environments.mdx#starting-a-project-of-your-own).
+
+The report has four parts, separated by empty lines:
+
+- **Totals**: the number of transactions, the money in, the money out and the balance, which is the
+  money in minus the money out
+- **Spending by category**: each category and its total, biggest first. `most_common()` with no
+  argument gives every item of a `Counter` in that order.
+- **Spending by month**: each month and its total, in date order. `sorted` on the `Counter` gives
+  its keys in order, and keys like `"2026-03"` sort by date.
+- **Average spend**: the mean of the amounts spent, from `statistics.mean`, rounded to the nearest
+  penny. With no spending, the list is empty and `statistics.mean` would stop the program, so print
+  `Average spend: nothing spent` instead.
+
+## A worked example
+
+With the five transactions from [stage 2](./stage-2-ledger.mdx#a-worked-example), the whole run
+looks like this:
+
+```text
+Date (YYYY-MM-DD), or Enter to finish: 2026-03-01
+Category: salary
+Amount (£, minus for spending): 1500
+Date (YYYY-MM-DD), or Enter to finish: 2026-03-03
+Category: rent
+Amount (£, minus for spending): -650
+Date (YYYY-MM-DD), or Enter to finish: 2026-03-10
+Category: food
+Amount (£, minus for spending): -42.80
+Date (YYYY-MM-DD), or Enter to finish: 2026-03-24
+Category: food
+Amount (£, minus for spending): -38.15
+Date (YYYY-MM-DD), or Enter to finish: 2026-04-02
+Category: transport
+Amount (£, minus for spending): -24.50
+Date (YYYY-MM-DD), or Enter to finish:
+
+Transactions: 5
+Money in: £1,500.00
+Money out: £755.45
+Balance: £744.55
+
+Spending by category:
+  rent: £650.00
+  food: £80.95
+  transport: £24.50
+
+Spending by month:
+  2026-03: £730.95
+  2026-04: £24.50
+
+Average spend: £188.86
+```
+
+The balance is 150000 − 75545 = 74455 pence, or £744.55. The four amounts spent have a mean of 75545
+÷ 4 = 18886.25 pence, which rounds to 18886, or £188.86.
+
+## Writing the code
+
+The starter imports both modules under short names, `money` and `ledger`, and imports `statistics`.
+`ask_transactions` is a `while True` loop that breaks on an empty date, as in
+[Stopping a loop](../loops/stopping-a-loop.mdx). Each time round, it passes the three answers to
+`ledger.make_transaction` and appends the result to a list.
+
+`print_report` calls the ledger's functions and shows each amount with `money.format_money`. The
+balance can be negative when more goes out than comes in, and `format_money` already shows that as
+`-£315.99`. The amounts spent for the average are the negative amounts with their signs turned, the
+same values `ledger.money_out` adds up.
+
+Run the program and type the worked example's transactions. Compare the report line by line before
+you check it.
+
+## Exercise
+
+:::::accordion[Stage 3 exercise, with solution]
+
+::::exercise{#ex-finance-stage3 file="projects/finance-app/stage3_app"}
+
+Write the finance app: ask for transactions until the date is empty, then print the report, as in
+the worked example.
+
+:::solution
+
+`ask_transactions` loops until the date is empty, and each transaction comes from
+`ledger.make_transaction`. `print_report` gets every number from the ledger module and formats it
+with the money module. The categories come from `most_common()`, biggest first, and the months from
+`sorted`.
+
+The average is the only sum this file works out itself. It uses `round(statistics.mean(spends))`,
+after checking that `spends` isn't empty.
+
+:::
+
+::::
+
+:::::

@@ -1,0 +1,93 @@
+---
+title: "Stage 2: Spending"
+description:
+  Adding four monthly costs, working out what's left over, and printing them as a budget table.
+---
+
+The second stage asks for the household's four main monthly costs as well as the pay. It adds up the
+costs, works out what's left over from the pay, and prints everything as a table. Lining up the
+amounts in a column makes the budget readable at a glance.
+
+## The plan
+
+Stage 2 asks for the monthly pay again, as stage 1 did, then for rent, bills, food and transport.
+Every answer is an amount of money, so every one is a `float`:
+
+| Value                     | Kind   | Name        | Type    |
+| ------------------------- | ------ | ----------- | ------- |
+| The monthly take-home pay | input  | `income`    | `float` |
+| The rent                  | input  | `rent`      | `float` |
+| The bills                 | input  | `bills`     | `float` |
+| The food                  | input  | `food`      | `float` |
+| The transport             | input  | `transport` | `float` |
+| The total spending        | output | `spending`  | `float` |
+| What's left over          | output | `left_over` | `float` |
+
+The steps are:
+
+1. Ask for the monthly pay and the four costs.
+2. Add up the four costs to get the total spending.
+3. Take the total spending away from the pay to get what's left over.
+4. Print an empty line, a heading, then one row for each cost, the total spending and what's left
+   over.
+
+Each row of the table has a label on the left and an amount on the right. Putting each label in 16
+characters with `<16`, and each amount in 10 with `>10,.2f`, lines up the decimal points.
+`Total spending` is the longest label at 14 characters, so 16 leaves a gap of at least two spaces
+before the amounts.
+
+## A worked example
+
+Take a pay of £2,150, rent of £850, bills of £210.50, food of £320 and transport of £95. The total
+spending is 850 + 210.50 + 320 + 95 = 1,475.50. What's left over is 2,150 − 1,475.50 = 674.50. So
+the whole run should look like this:
+
+```text
+Monthly take-home pay (£): 2150
+Rent (£): 850
+Bills (£): 210.50
+Food (£): 320
+Transport (£): 95
+
+Monthly budget (£)
+Rent                850.00
+Bills               210.50
+Food                320.00
+Transport            95.00
+Total spending    1,475.50
+Left over           674.50
+```
+
+The heading says the amounts are in pounds, so the rows can leave out the `£` sign. That keeps the
+decimal points in a straight line.
+
+## Writing the code
+
+Start with the input line from your stage 1 program, and rename its variable `income`. The labels
+are strings inside the braces of an f-string, so write them in single quotation marks, as in
+`{'Rent':<16}`. Print one row at a time, run the program, and check that row against the worked
+example before writing the next.
+
+If the costs add up to more than the pay, `left_over` is negative and the table shows it with a
+minus sign. The program can't warn about that yet. Chapter 5 adds `if`, which can.
+
+## Exercise
+
+:::::accordion[Stage 2 exercise, with solution]
+
+::::exercise{#ex-budget-stage2 file="projects/budget-calculator/stage2_spending"}
+
+Write stage 2 of the budget calculator. It asks for the pay and four costs, then prints the budget
+table from the worked example.
+
+:::solution
+
+The four costs are added in one line, and the spending is taken from the pay in the next. Every row
+of the table uses the same widths, `<16` for the label and `>10,.2f` for the amount, so the decimal
+points line up. `print()` makes the empty line before the heading.
+
+:::
+
+::::
+
+:::::

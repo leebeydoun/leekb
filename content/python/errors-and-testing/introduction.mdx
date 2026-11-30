@@ -1,0 +1,62 @@
+---
+title: Introduction
+description:
+  Reading exceptions and full tracebacks, handling errors with try and except, debugging, and
+  checking code with assert and pytest.
+---
+
+Your programs will go wrong in two ways: some stop with an exception, and some finish with the wrong
+answer. You'll learn to read what Python reports, handle the errors a user can cause, track down
+bugs, and write tests that check your functions every time you change them.
+
+## Guides in this chapter
+
+1. [Kinds of error and full tracebacks](./kinds-of-error.mdx): the common types of exception, and
+   tracebacks that run through several function calls
+2. [`try` and `except`](./try-and-except.mdx): catch an exception, choose which kinds to catch, and
+   ask again after a bad answer
+3. [`else`, `finally` and raising errors](./else-finally-and-raising.mdx): run code only on success
+   or whatever happens, and raise exceptions from your own functions
+4. [Debugging](./debugging.mdx): find bugs with tracebacks, printed values, explaining the code
+   aloud, and Python's debugger
+5. [`assert` and edge cases](./assert-and-edge-cases.mdx): make Python check results, and choose the
+   inputs most likely to show a bug
+6. [Automated tests with pytest](./pytest.mdx): write test functions, run them, read failures, and
+   check that exceptions are raised
+7. [Concept check](./test-yourself.mdx): a quiz on the ideas in this chapter
+8. [Exercises](./exercises.mdx): programs to fix, protect and test, using the whole chapter
+
+{/* Keep this summary in sync with the pages whenever they change. */}
+
+:::accordion[Summary of definitions and rules]
+
+**Definitions**
+
+| Term                                        | Meaning                                                                         |
+| ------------------------------------------- | ------------------------------------------------------------------------------- |
+| :ref{#exception}                            | Python's record of a runtime error, with a type and a message                   |
+| :ref{#traceback}                            | The list of calls running when an exception was raised, oldest first            |
+| :ref[`try` statement]{#try-statement}       | A try block followed by except clauses that catch the types they name           |
+| :ref[`raise` statement]{#raise-statement}   | Creates an exception, such as `ValueError("message")`, and raises it            |
+| :ref[Bug and debugging]{#bug}               | A mistake that makes a program behave wrongly, and finding and fixing it        |
+| :ref[`assert` statement]{#assert-statement} | Raises `AssertionError` if its condition is `False`, and does nothing otherwise |
+| :ref{#automated-test}                       | A function named `test...` that checks code with `assert`, run by pytest        |
+
+**Rules**
+
+| Rule                                            | Statement                                                                              |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------- |
+| :ref{#common-exceptions}                        | Each common exception type stands for one kind of mistake                              |
+| :ref{#read-traceback}                           | Read the last line, then the entry above it, then move up to find the bad value        |
+| :ref{#how-try-runs}                             | An exception skips the rest of the try block and runs the first matching except clause |
+| :ref[The `else` clause]{#else-clause}           | Runs exactly when the try block raised no exception                                    |
+| :ref[The `finally` clause]{#finally-clause}     | Runs last in every case, even when an exception goes uncaught                          |
+| :ref{#exception-passes-up}                      | An uncaught exception passes back through each call until a `try` catches it           |
+| :ref{#debug-fstring}                            | `{total=}` in an f-string gives the name, an equals sign and the value                 |
+| :ref{#pdb-commands}                             | `breakpoint()` pauses the program; `p`, `n`, `s`, `c`, `l` and `q` work the debugger   |
+| :ref{#edge-case}                                | Test an empty list or string, one item, zero, a negative number and each boundary      |
+| :ref[`assert` can be switched off]{#assert-off} | `python -O` skips every `assert`, so check user input with `if` and `raise`            |
+| :ref[`pytest.raises`]{#pytest-raises}           | Passes exactly when the code inside raises the named exception                         |
+| :ref{#pytest-finds-tests}                       | pytest runs `test` functions in `test_*.py` files, or in any file you name             |
+
+:::

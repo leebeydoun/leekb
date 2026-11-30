@@ -135,7 +135,8 @@ function readFolder(dir: string) {
         throw new Error(`Duplicate statement id "${id}" in ${dir}`);
       targets.set(id, {
         number: `${kind} ${number}`,
-        label: linkLabel(`${kind} ${number}`, match[2]),
+        // the page reads a title as plain text, so `assert` statement is labelled assert statement
+        label: linkLabel(`${kind} ${number}`, match[2]?.replaceAll("`", "")),
         href: `${pagePath(path)}#${id}`,
       });
     }

@@ -1,0 +1,241 @@
+---
+title: Variables
+description:
+  Giving a value a name with an assignment, using the name in calculations, and the error Python
+  reports for a name with no value.
+---
+
+A variable is a name for a value. You give a value a name once, then use the name wherever the
+program needs the value. Names make a program easier to read, because `width * length` says what is
+being multiplied where `4 * 5` doesn't.
+
+## Giving a value a name
+
+To give a value a name, write the name, an equals sign and the value. This program names the width
+and length of a room, then prints its area:
+
+```python run title="room.py"
+width = 4
+length = 5
+print("Area:", width * length)
+```
+
+```text title="Output"
+Area: 20
+```
+
+The first line makes the name `width` stand for the value 4, and the second makes `length` stand
+for 5. Neither line prints anything. When Python reaches `width * length` on the third line, it
+looks up the value of each name and multiplies 4 by 5.
+
+:::definition[Variable and assignment]{#variable}
+
+A **variable** is a name that refers to a value. An **assignment**, such as `width = 4`, makes the
+name on the left of `=` refer to the value on the right. An assignment doesn't print anything.
+
+::see-also{src="https://docs.python.org/3/reference/simple_stmts.html#assignment-statements"}
+
+:::
+
+To use a variable, write its name without quotation marks. With quotation marks, it becomes a
+string, and `print` shows the characters of the name instead of the value:
+
+```python run title="room.py"
+width = 4
+print(width)
+print("width")
+```
+
+```text title="Output"
+4
+width
+```
+
+## The right-hand side comes first
+
+In maths, `=` says that two things are equal. In Python it's an instruction: work out the right
+side, then give the answer the name on the left. So the right side can be any expression, and the
+variable stores its answer, not the calculation:
+
+```python run title="bill.py"
+total = 18 + 25 + 7
+print("Total:", total)
+each = total / 2
+print("Each:", each)
+```
+
+```text title="Output"
+Total: 50
+Each: 25.0
+```
+
+The first line works out `18 + 25 + 7` and makes `total` refer to 50. The third line uses `total`
+inside a new calculation, and stores the answer as `each`.
+
+:::remark[How an assignment runs]{#assignment-order}
+
+To run an assignment, Python first evaluates the expression on the right of `=`. Then it makes the
+name on the left refer to the result. The name always goes on the left.
+
+::see-also{src="https://docs.python.org/3/reference/simple_stmts.html#assignment-statements"}
+
+:::
+
+Writing an assignment the other way round, with the value on the left, is a syntax error. Here
+`5 = x` puts a number where the name belongs:
+
+```python run title="backwards.py"
+5 = x
+```
+
+```text title="Output"
+  File "/Users/sam/python-exercises/backwards.py", line 1
+    5 = x
+    ^
+SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
+```
+
+A number or string written out in the code is called a **literal**, like the string literal in
+[Reading error messages](../getting-started/error-messages.mdx). Python can't give a new value to
+the number 5. Ignore the suggestion about `==`, which compares two values and comes in chapter 5.
+The fix is `x = 5`.
+
+## Using a name before it has a value
+
+Python runs a program from top to bottom, so a variable only exists once its assignment has run.
+Move the `print` call above the assignment, and the name has no value yet when `print` needs it:
+
+```python run title="score.py"
+print(score)
+score = 3
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/score.py", line 1, in <module>
+    print(score)
+          ^^^^^
+NameError: name 'score' is not defined
+```
+
+This is the same `NameError` that `print(two)` gave in chapter 1. Python treats a word without
+quotation marks as a name, and here the name hasn't been assigned yet.
+
+:::remark[Assign before use]{#assign-before-use}
+
+A variable must be assigned before a line uses it. If Python reaches a name that hasn't been
+assigned, the program stops with a `NameError`.
+
+::see-also{src="https://docs.python.org/3/reference/executionmodel.html#naming-and-binding"}
+
+:::
+
+A spelling mistake gives the same error, because a misspelled name is a different name that has
+never been assigned. Python suggests the name you probably meant:
+
+```python run title="price.py"
+price = 12
+print(prise)
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/price.py", line 2, in <module>
+    print(prise)
+          ^^^^^
+NameError: name 'prise' is not defined. Did you mean: 'price'?
+```
+
+## Strings in variables
+
+A variable can refer to a string as well as a number. Print it with a label in the same way:
+
+```python run title="badge.py"
+name = "Ada"
+print("Hello,", name)
+```
+
+```text title="Output"
+Hello, Ada
+```
+
+Variables also make a program easier to change. If the room in `room.py` grows to 6 metres wide, you
+change `width = 4` to `width = 6`. Every calculation that uses `width` then picks up the new value.
+
+## Exercises
+
+:::::accordion[Exercises on variables, with solutions]
+
+::::exercise{#ex-variables-rectangle file="02-numbers-and-variables/ex04_rectangle"}
+
+The starter file assigns the width and height of a rectangle. Print its area and its perimeter, the
+distance all the way round it, using the two variables:
+
+```text
+Area: 21
+Perimeter: 20
+```
+
+:::solution
+
+The area is `width * height`. The perimeter is two widths and two heights, so it's
+`2 * (width + height)`, with brackets so that Python adds before doubling. The test also changes
+`width` to 10 and checks that the answers change. So the calculations must use the names, not the
+numbers 7 and 3.
+
+:::
+
+::::
+
+::::exercise{#ex-variables-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="predict.py"
+price = 4
+count = 3
+print("price")
+print(price * count)
+print("Total:", price * count)
+```
+
+:::solution
+
+```text title="Output"
+price
+12
+Total: 12
+```
+
+The first `print` call is given a string, so it prints the word `price`. The other two use the
+variables, so Python looks up 4 and 3 and multiplies them.
+
+:::
+
+::::
+
+::::exercise{#ex-variables-explain}
+
+This program prints `3`, not `4`. Explain why the second line doesn't change anything.
+
+```python run title="nothing.py"
+x = 3
+x + 1
+print(x)
+```
+
+```text title="Output"
+3
+```
+
+:::solution
+
+The second line is an expression on a line of its own. Python works out `x + 1`, which is 4, but
+there's no assignment, so the answer isn't stored anywhere and `x` still refers to 3. To change `x`,
+assign the answer back to it, as [Changing a variable](./changing-a-variable.mdx) shows.
+
+:::
+
+::::
+
+:::::

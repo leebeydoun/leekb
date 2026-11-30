@@ -1,0 +1,240 @@
+---
+title: Numbers from the keyboard
+description:
+  Converting the answers from input into int and float values, so a program can calculate with them.
+---
+
+`input` gives back a string, even when the user types a number. To calculate with the answer, you
+convert it to an `int` or a `float` first. Wrapping the call to `input` inside `int(...)` or
+`float(...)` does both jobs in one line.
+
+## Adding two answers
+
+A program that adds two typed numbers shows why the conversion matters. This version forgets to
+convert the answers, so it works with two strings:
+
+```python run title="add.py" input="3\n4"
+first = input("First number: ")
+second = input("Second number: ")
+print(first + second)
+```
+
+```text title="Output"
+First number: 3
+Second number: 4
+34
+```
+
+`first` holds `"3"` and `second` holds `"4"`, and `+` joins two strings, so the program prints `34`.
+Python doesn't report an error, because joining strings is a perfectly good thing to do. Changing
+`+` to `-` gives an error instead, since there's no way to take one string away from another:
+
+```python run title="add.py" input="3\n4"
+first = input("First number: ")
+second = input("Second number: ")
+print(first - second)
+```
+
+```text title="Output"
+First number: 3
+Second number: 4
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/add.py", line 3, in <module>
+    print(first - second)
+          ~~~~~~^~~~~~~~
+TypeError: unsupported operand type(s) for -: 'str' and 'str'
+```
+
+The last line names the problem: `-` can't work with two values of type `str`.
+
+## Converting the answer
+
+Converting each answer with `int` turns the string `"3"` into the number 3. You can convert on a
+separate line, but it's shorter to put the call to `input` inside the brackets of `int`:
+
+```python run title="add.py" input="3\n4"
+first = int(input("First number: "))
+second = int(input("Second number: "))
+print(first + second)
+```
+
+```text title="Output"
+First number: 3
+Second number: 4
+7
+```
+
+Read `int(input("First number: "))` from the inside out. Python first runs `input`, which asks the
+question and gives back `"3"`. Then it runs `int` on that string, which gives back 3, and that
+number is stored in `first`. The line ends with two closing brackets, one for each call.
+
+:::remark[Calls inside calls]{#inside-out}
+
+When a call is written inside another call's brackets, Python runs the inner call first. Its value
+is then given to the outer call.
+
+::see-also{src="https://docs.python.org/3/reference/expressions.html#calls"}
+
+:::
+
+The one-line form does the same as these two lines, which keep the typed text in its own variable:
+
+```python
+text = input("First number: ")
+first = int(text)
+```
+
+Use the two-line form when you need the text as well as the number, for instance to tidy it before
+converting. [Spotting bad input](./spotting-bad-input.mdx) does exactly that.
+
+## Choosing int or float
+
+The two conversions accept different answers. `int` needs a whole number, so it suits answers you
+count, such as tickets, people or years. `float` also accepts a decimal point, so it suits answers
+you measure, such as prices, weights and distances.
+
+:::remark[Converting typed numbers]{#convert-typed}
+
+`int(text)` turns a string that spells a whole number, such as `"36"` or `"-5"`, into an `int`.
+`float(text)` turns a string that spells a number with or without a decimal point, such as `"2.5"`
+or `"7"`, into a `float`. Both ignore spaces at either end of the string.
+
+::see-also{src="https://docs.python.org/3/library/functions.html#float"}
+
+:::
+
+This program works out the cost of some fruit. The weight and the price can both have a decimal
+point, so both answers use `float`:
+
+```python run title="fruit.py" input="1.5\n2.40"
+weight = float(input("Weight in kg: "))
+price = float(input("Price per kg: "))
+print("Cost:", round(weight * price, 2))
+```
+
+```text title="Output"
+Weight in kg: 1.5
+Price per kg: 2.40
+Cost: 3.6
+```
+
+The cost is £3.60, but the output shows `3.6`: rounding to two places doesn't add the final zero.
+[Formatting output with f-strings](./f-strings.mdx) shows how to print an amount of money with both
+digits.
+
+If you use `int` for an answer that has a decimal point, the program stops with an error. Typing `7`
+where `float` expects a number works fine, though: `float("7")` gives `7.0`.
+
+## Using a number in a message
+
+Once the answer is a number, the message needs it as text again. `print` with commas does this for
+you, as :ref{#print-values} says. Joining with `+` needs `str` around each number.
+
+```python run title="tickets.py" input="3"
+tickets = int(input("How many tickets? "))
+cost = tickets * 12.5
+print(tickets, "tickets cost", cost, "pounds")
+print("Your " + str(tickets) + " seats are together.")
+```
+
+```text title="Output"
+How many tickets? 3
+3 tickets cost 37.5 pounds
+Your 3 seats are together.
+```
+
+Without `str`, the last line would try to join a string to an `int` with `+`, and Python would stop
+with a `TypeError`.
+
+## Exercises
+
+:::::accordion[Exercises on numbers from the keyboard, with solutions]
+
+::::exercise{#ex-keyboard-rectangle file="04-input-output-and-planning/ex03_rectangle"}
+
+Write a program that asks for the width and the height of a rectangle in metres, then prints its
+area. The lengths may have a decimal point.
+
+:::solution
+
+A length can have a decimal point, so both answers are converted with `float`. `print` with commas
+puts the label, the area and the units on one line, with spaces between them.
+
+:::
+
+::::
+
+::::exercise{#ex-keyboard-doubling file="04-input-output-and-planning/ex04_fix_doubling"}
+
+This program should double a whole number, but when the user types `21` it prints
+`Twice that is 2121`. Find out why, and fix it.
+
+:::solution
+
+`input` gives back the string `"21"`, and a string times 2 is two copies of it. Converting the
+answer with `int` makes it the number 21, which doubles to 42.
+
+:::
+
+::::
+
+::::exercise{#ex-keyboard-predict}
+
+Predict exactly what this program prints if the user types `5`. Then run it and check.
+
+```python run title="convert.py" input="5"
+answer = input("Number: ")
+print(answer * 2)
+print(int(answer) * 2)
+print(float(answer) * 2)
+```
+
+:::solution
+
+```text title="Output"
+Number: 5
+55
+10
+10.0
+```
+
+`answer` is the string `"5"`, so `answer * 2` repeats it. `int(answer)` is the number 5, which
+doubles to 10. `float(answer)` is 5.0, and doubling a `float` gives another `float`, 10.0.
+
+:::
+
+::::
+
+::::exercise{#ex-keyboard-order}
+
+In the line `people = int(input("How many people? "))`, which call runs first? What value does it
+give to the other one, if the user types `4`?
+
+:::solution
+
+`input` runs first, because it's inside the brackets of `int`. It prints the prompt, waits, and
+gives back the string `"4"`. Then `int("4")` gives the number 4, which is stored in `people`.
+
+:::
+
+::::
+
+::::exercise{#ex-keyboard-choose}
+
+For each answer a program asks for, say whether you'd convert it with `int` or `float`, and why:
+
+1. the number of people at a party
+2. a runner's time for 100 metres, in seconds
+3. the price of a book
+
+:::solution
+
+1. `int`: you count people, so the answer is a whole number.
+2. `float`: a time like 12.8 seconds has a decimal point.
+3. `float`: a price like 8.99 has pence after the decimal point.
+
+:::
+
+::::
+
+:::::

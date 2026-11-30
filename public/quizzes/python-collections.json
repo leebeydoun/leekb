@@ -1,0 +1,357 @@
+{
+  "title": "Review: Collections",
+  "description": "Each new attempt shuffles the questions. More stars mean a harder question.",
+  "questions": [
+    {
+      "id": "why-a-list",
+      "stars": 1,
+      "topic": "Why collections",
+      "question": "A program stores a week of temperatures in a list instead of seven variables. What does that make possible?",
+      "options": [
+        "A `for` loop can visit every temperature in turn",
+        "The temperatures are stored more accurately",
+        "Python sorts the temperatures automatically",
+        "The program can no longer give a wrong average"
+      ],
+      "answer": 0,
+      "explanation": "A list is a :ref[collection]{#collection}: one value holding all the items. A `for` loop over it runs once for each item, in order (:ref{#loop-over-items}). Nothing sorts the items unless you ask."
+    },
+    {
+      "id": "print-a-list",
+      "stars": 1,
+      "topic": "Lists",
+      "question": "What does `print([\"cat\", 3])` show?",
+      "options": ["`cat 3`", "`['cat', 3]`", "`[\"cat\", 3]`", "`cat, 3`"],
+      "answer": 1,
+      "explanation": "Printing a :ref[list]{#list} shows its brackets and commas, with single quotation marks around each string so you can tell strings from numbers."
+    },
+    {
+      "id": "remove-first",
+      "stars": 2,
+      "topic": "Lists",
+      "question": "`queue = [\"Ada\", \"Ben\", \"Ada\"]`. What is `queue` after `queue.remove(\"Ada\")`?",
+      "options": [
+        "`['Ben']`",
+        "`['Ben', 'Ada']`",
+        "`['Ada', 'Ben']`",
+        "The program stops, because `\"Ada\"` appears twice"
+      ],
+      "answer": 1,
+      "explanation": "`remove` takes out the first item equal to the value and leaves any later ones (:ref{#append-remove})."
+    },
+    {
+      "id": "append-result",
+      "stars": 2,
+      "topic": "Lists",
+      "question": "After `items = [1, 2]` and `items = items.append(3)`, what is `items`?",
+      "options": ["`[1, 2, 3]`", "`[3, 1, 2]`", "`None`", "`3`"],
+      "answer": 2,
+      "explanation": "`append` changes the list itself and gives back `None` (:ref{#append-remove}). Assigning that result to `items` replaces the list with `None`."
+    },
+    {
+      "id": "membership-exact",
+      "stars": 2,
+      "topic": "Lists",
+      "question": "`guests = [\"Ada\", \"Ben\"]`. What is `\"ada\" in guests`?",
+      "options": [
+        "`True`, because `in` ignores capitals",
+        "`False`, because no item equals `\"ada\"` exactly",
+        "`0`, the index of Ada",
+        "An error, because `\"ada\"` isn't in the list"
+      ],
+      "answer": 1,
+      "explanation": "`in` is `True` exactly when an item equals the value (:ref{#membership}), and `\"ada\"` doesn't equal `\"Ada\"`. A missing value gives `False`, not an error."
+    },
+    {
+      "id": "shared-list",
+      "stars": 3,
+      "topic": "Lists",
+      "question": "After `a = [1]`, `b = a` and `b.append(2)`, what does `print(a)` show?",
+      "options": [
+        "`[1]`, because `b` is a copy",
+        "`[1, 2]`, because `a` and `b` are two names for one list",
+        "`[2]`",
+        "An error, because `a` has changed"
+      ],
+      "answer": 1,
+      "explanation": "Assigning a list to a second name doesn't copy it (:ref{#shared-list}). `append` changes the one list both names refer to."
+    },
+    {
+      "id": "index-from-zero",
+      "stars": 1,
+      "topic": "Indexing and slicing",
+      "question": "`podium = [\"Ada\", \"Ben\", \"Cleo\"]`. What is `podium[1]`?",
+      "options": ["`'Ada'`", "`'Ben'`", "`'Cleo'`", "An `IndexError`"],
+      "answer": 1,
+      "explanation": "An :ref[index]{#index} counts from 0, so index 1 is the second item."
+    },
+    {
+      "id": "last-index",
+      "stars": 2,
+      "topic": "Indexing and slicing",
+      "question": "`days` has 7 items. Which of these stops the program with an `IndexError`?",
+      "options": ["`days[0]`", "`days[-1]`", "`days[6]`", "`days[7]`"],
+      "answer": 3,
+      "explanation": "A list of length 7 has indexes 0 to 6 (:ref{#valid-indexes}). `days[-1]` is the last item, the same as `days[6]` (:ref{#negative-index})."
+    },
+    {
+      "id": "change-by-index",
+      "stars": 2,
+      "topic": "Indexing and slicing",
+      "question": "`names = [\"Ada\", \"Ben\"]`. What is `names` after `names.insert(0, \"Cleo\")`?",
+      "options": [
+        "`['Cleo', 'Ben']`",
+        "`['Cleo', 'Ada', 'Ben']`",
+        "`['Ada', 'Cleo', 'Ben']`",
+        "`['Ada', 'Ben', 'Cleo']`"
+      ],
+      "answer": 1,
+      "explanation": "`insert` puts the new item at the index and moves later items along by one (:ref{#change-by-index}). Assigning `names[0] = \"Cleo\"` would replace Ada instead."
+    },
+    {
+      "id": "string-immutable",
+      "stars": 2,
+      "topic": "Indexing and slicing",
+      "question": "`word = \"cat\"`. What happens when `word[0] = \"b\"` runs?",
+      "options": [
+        "`word` becomes `\"bat\"`",
+        "`word` becomes `\"b\"`",
+        "The program stops with a `TypeError`",
+        "Nothing changes, and no error appears"
+      ],
+      "answer": 2,
+      "explanation": "Strings are :ref[immutable]{#mutable}: you can read a character by its index but not replace it. Build a new string instead, such as `\"b\" + word[1:]`."
+    },
+    {
+      "id": "slice-stop",
+      "stars": 2,
+      "topic": "Indexing and slicing",
+      "question": "`letters = [\"a\", \"b\", \"c\", \"d\"]`. What is `letters[1:3]`?",
+      "options": [
+        "`['a', 'b', 'c']`",
+        "`['b', 'c', 'd']`",
+        "`['b', 'c']`",
+        "`['a', 'b']`"
+      ],
+      "answer": 2,
+      "explanation": "A :ref[slice]{#slice} starts at its first index and stops before its second, so it takes indexes 1 and 2."
+    },
+    {
+      "id": "slice-past-end",
+      "stars": 3,
+      "topic": "Indexing and slicing",
+      "question": "`letters = [\"a\", \"b\", \"c\"]`. What is `letters[2:10]`?",
+      "options": [
+        "An `IndexError`, because there's no index 10",
+        "`['c']`",
+        "`[]`",
+        "`['c', None, None]`"
+      ],
+      "answer": 1,
+      "explanation": "A slice that runs past the end takes the items that exist, with no error (:ref{#slice-past-end}). Only index 2 exists in that range."
+    },
+    {
+      "id": "sorted-vs-sort",
+      "stars": 3,
+      "topic": "Processing lists",
+      "question": "`values = [3, 1, 2]`. Which line leaves `values` as `[3, 1, 2]`?",
+      "options": [
+        "`values.sort()`",
+        "`ordered = sorted(values)`",
+        "`values = sorted(values)`",
+        "`values.sort(reverse=True)`"
+      ],
+      "answer": 1,
+      "explanation": "`sorted` gives back a new list and leaves the original alone, while `sort` changes the list itself (:ref{#sorted-and-sort}). Assigning `sorted(values)` back to `values` replaces it with the sorted list."
+    },
+    {
+      "id": "max-empty",
+      "stars": 2,
+      "topic": "Processing lists",
+      "question": "What happens when a program calls `max([])`?",
+      "options": [
+        "It gives `0`",
+        "It gives `None`",
+        "It stops with a `ValueError`",
+        "It gives `[]`"
+      ],
+      "answer": 2,
+      "explanation": "An empty list has no largest item, so `max` stops with a `ValueError` (:ref{#sum-min-max}). `sum([])`, by contrast, is `0`."
+    },
+    {
+      "id": "split-strings",
+      "stars": 2,
+      "topic": "Processing lists",
+      "question": "What is `\"4 5 6\".split()`?",
+      "options": ["`[4, 5, 6]`", "`['4', '5', '6']`", "`['4 5 6']`", "`15`"],
+      "answer": 1,
+      "explanation": "`split` breaks a string at the spaces and gives a list of strings (:ref{#split}). To add them up, convert each one with `int` first."
+    },
+    {
+      "id": "join-numbers",
+      "stars": 3,
+      "topic": "Processing lists",
+      "question": "Why does `\", \".join([1, 2, 3])` stop with a `TypeError`?",
+      "options": [
+        "`join` must be called on the list, not on `\", \"`",
+        "`join` only joins strings, and the items are numbers",
+        "The separator can only be one character",
+        "`join` needs at least four items"
+      ],
+      "answer": 1,
+      "explanation": "`sep.join(items)` needs every item to be a string (:ref{#join}). It is called on the separator, so `\", \".join(...)` is written correctly."
+    },
+    {
+      "id": "enumerate-start",
+      "stars": 2,
+      "topic": "Processing lists",
+      "question": "What is the first line printed by `for i, name in enumerate([\"Ada\", \"Ben\"]): print(f\"{i} {name}\")`?",
+      "options": ["`1 Ada`", "`0 Ada`", "`Ada 0`", "`(0, 'Ada')`"],
+      "answer": 1,
+      "explanation": "`enumerate` gives each index with its item, starting at 0 unless you pass `start=1` (:ref{#enumerate}). The loop unpacks the pair into `i` and `name`."
+    },
+    {
+      "id": "one-item-tuple",
+      "stars": 3,
+      "topic": "Tuples",
+      "question": "Which of these is a tuple holding one item?",
+      "options": ["`(\"Ada\")`", "`(\"Ada\",)`", "`[\"Ada\"]`", "`{\"Ada\"}`"],
+      "answer": 1,
+      "explanation": "The comma makes a :ref[tuple]{#tuple}, so one item needs a trailing comma. `(\"Ada\")` is the string `\"Ada\"` in brackets, `[\"Ada\"]` is a list and `{\"Ada\"}` is a set."
+    },
+    {
+      "id": "unpack-count",
+      "stars": 2,
+      "topic": "Tuples",
+      "question": "What happens when `x, y = (1, 2, 3)` runs?",
+      "options": [
+        "`x` is 1 and `y` is 2, and the 3 is dropped",
+        "`x` is 1 and `y` is `(2, 3)`",
+        "The program stops with a `ValueError`",
+        "`x` and `y` both become `(1, 2, 3)`"
+      ],
+      "answer": 2,
+      "explanation": ":ref[Unpacking]{#unpacking} needs exactly one name per item, so three items into two names gives `too many values to unpack`. The same holds for each tuple in `for a, b in pairs:` (:ref{#unpack-in-loop})."
+    },
+    {
+      "id": "dict-missing-key",
+      "stars": 1,
+      "topic": "Dictionaries",
+      "question": "`ages = {\"Ada\": 36}`. What does `ages[\"Ben\"]` do?",
+      "options": [
+        "Gives `0`",
+        "Gives `None`",
+        "Stops the program with a `KeyError`",
+        "Adds `\"Ben\"` with no value"
+      ],
+      "answer": 2,
+      "explanation": "Looking up a key that isn't in a :ref[dictionary]{#dictionary} stops the program with a `KeyError`. Use `in` or `get` to avoid it (:ref{#in-and-get})."
+    },
+    {
+      "id": "dict-assign",
+      "stars": 2,
+      "topic": "Dictionaries",
+      "question": "`ages = {\"Ada\": 36}`. What is `ages` after `ages[\"Ada\"] = 37`?",
+      "options": [
+        "`{'Ada': 36, 'Ada': 37}`",
+        "`{'Ada': 37}`",
+        "`{'Ada': [36, 37]}`",
+        "A `KeyError`, because `\"Ada\"` is already a key"
+      ],
+      "answer": 1,
+      "explanation": "Each key appears once (:ref{#dict-keys}), so assigning to an existing key replaces its value (:ref{#dict-assign})."
+    },
+    {
+      "id": "dict-in-values",
+      "stars": 3,
+      "topic": "Dictionaries",
+      "question": "`ages = {\"Ada\": 36}`. What is `36 in ages`?",
+      "options": [
+        "`True`, because 36 is in the dictionary",
+        "`False`, because `in` checks the keys",
+        "`'Ada'`, the key that holds 36",
+        "An error, because 36 isn't a string"
+      ],
+      "answer": 1,
+      "explanation": "`in` checks a dictionary's keys, not its values (:ref{#in-and-get}). `36 in ages.values()` would check the values."
+    },
+    {
+      "id": "dict-loop-order",
+      "stars": 2,
+      "topic": "Dictionaries",
+      "question": "`for key in {\"b\": 1, \"a\": 2}: print(key)` prints what?",
+      "options": [
+        "`b`, then `a`",
+        "`a`, then `b`",
+        "`1`, then `2`",
+        "`('b', 1)`, then `('a', 2)`"
+      ],
+      "answer": 0,
+      "explanation": "A loop over a dictionary visits its keys in the order they were added (:ref{#dict-loop}). Use `sorted` for alphabetical order, or `items()` for keys with values."
+    },
+    {
+      "id": "list-as-key",
+      "stars": 4,
+      "topic": "Dictionaries",
+      "question": "Which of these can be a dictionary key?",
+      "options": ["`[0, 0]`", "`(0, 0)`", "`{0, 1}`", "`{\"x\": 0}`"],
+      "answer": 1,
+      "explanation": "Keys must be immutable (:ref{#dict-keys}). A tuple is immutable (:ref{#mutable}), while lists, sets and dictionaries can all be changed."
+    },
+    {
+      "id": "empty-set",
+      "stars": 2,
+      "topic": "Sets",
+      "question": "How do you make an empty set?",
+      "options": ["`{}`", "`set()`", "`[]`", "`()`"],
+      "answer": 1,
+      "explanation": "`{}` is an empty dictionary, so an empty :ref[set]{#set} is written `set()`. `[]` is an empty list and `()` an empty tuple."
+    },
+    {
+      "id": "set-no-index",
+      "stars": 3,
+      "topic": "Sets",
+      "question": "`colours = {\"red\", \"blue\"}`. Why does `colours[0]` stop the program?",
+      "options": [
+        "Sets count from 1",
+        "A set has no order, so it has no indexes",
+        "The set needs at least three items",
+        "`colours` is empty"
+      ],
+      "answer": 1,
+      "explanation": "A set keeps no order, so there's no first item and no index (:ref{#set-order}). Use `sorted(colours)` to get a list in order."
+    },
+    {
+      "id": "set-operations",
+      "stars": 3,
+      "topic": "Sets",
+      "question": "`a = {1, 2, 3}` and `b = {2, 3, 4}`. What is `a - b`?",
+      "options": ["`{1}`", "`{4}`", "`{1, 4}`", "`{2, 3}`"],
+      "answer": 0,
+      "explanation": "`a - b` holds the items in `a` that aren't in `b` (:ref{#set-operations}). `{2, 3}` is `a & b`, and `b - a` would be `{4}`."
+    },
+    {
+      "id": "nested-index",
+      "stars": 3,
+      "topic": "Nested data",
+      "question": "`grid = [[1, 2], [3, 4]]`. What is `grid[1][0]`?",
+      "options": ["`2`", "`3`", "`[3, 4]`", "`1`"],
+      "answer": 1,
+      "explanation": "This is :ref[nested data]{#nested-data}. `grid[1]` is the second row, `[3, 4]`, and `[0]` then gives its first item (:ref{#chained-indexing})."
+    },
+    {
+      "id": "nested-record",
+      "stars": 4,
+      "topic": "Nested data",
+      "question": "`books = [{\"title\": \"Emma\"}]`. Which expression gives `'Emma'`?",
+      "options": [
+        "`books[\"title\"][0]`",
+        "`books[0][\"title\"]`",
+        "`books[\"title\"]`",
+        "`books[1][\"title\"]`"
+      ],
+      "answer": 1,
+      "explanation": "Index from the outside in (:ref{#chained-indexing}). `books` is a list, so it takes an index first, and `books[0]` is a dictionary, which then takes the key `\"title\"`."
+    }
+  ]
+}

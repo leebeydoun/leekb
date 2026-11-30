@@ -1,0 +1,218 @@
+---
+title: Rounding and its limits
+description:
+  Rounding answers with round, how Python rounds halves, and why some decimal answers come out
+  slightly wrong.
+---
+
+Dividing gives answers with long tails of digits, such as `3.3333333333333335`. Python's `round`
+function cuts an answer down to the number of decimal places you need. You'll also see why some
+decimal answers come out a tiny amount wrong, and how to keep that from mattering.
+
+## Rounding with round
+
+`round` is a function, like `print`. Give it a number and it gives back the nearest whole number.
+Give it a number, a comma and a count of decimal places, and it rounds to that many places instead:
+
+```python run title="rounding.py"
+print(10 / 3)
+print(round(10 / 3))
+print(round(10 / 3, 2))
+print(round(2.71828, 3))
+```
+
+```text title="Output"
+3.3333333333333335
+3
+3.33
+2.718
+```
+
+In `print(round(10 / 3, 2))`, one call sits inside another. Python works out the inside first:
+`10 / 3`, then `round`, and it hands the rounded value to `print` to show.
+
+:::remark[Rounding with round]{#round}
+
+`round(x)` gives `x` rounded to the nearest whole number, as an integer. `round(x, n)` gives `x`
+rounded to `n` decimal places.
+
+::see-also{src="https://docs.python.org/3/library/functions.html#round"}
+
+:::
+
+`round` gives back a number, not a way of showing one, so it doesn't add zeros at the end.
+`round(2.5004, 2)` gives `2.5`, not `2.50`. Chapter 4 shows how to print a fixed number of decimal
+places, as prices need.
+
+## Rounding a half
+
+A number exactly halfway between two whole numbers, such as 2.5, could round either way. Python
+rounds it to whichever neighbour is even:
+
+```python run title="halves.py"
+print(round(2.5))
+print(round(3.5))
+print(round(0.5))
+```
+
+```text title="Output"
+2
+4
+0
+```
+
+`2.5` rounds down to 2 but `3.5` rounds up to 4, because 2 and 4 are even. Rounding every half up
+would push a long list of rounded numbers upwards on average. Rounding halves to the even side sends
+about as many down as up, so the errors cancel out.
+
+:::remark[Rounding a half]{#round-half-even}
+
+When a number is exactly halfway between the two whole numbers next to it, `round` chooses the even
+one. So `round(2.5)` is `2` and `round(3.5)` is `4`.
+
+::see-also{src="https://docs.python.org/3/library/functions.html#round"}
+
+:::
+
+## Why some decimals come out wrong
+
+Some sums of decimals print an answer that is slightly off:
+
+```python run title="tenths.py"
+print(0.1 + 0.2)
+print(0.1 + 0.7)
+print(0.5 + 0.25)
+```
+
+```text title="Output"
+0.30000000000000004
+0.7999999999999999
+0.75
+```
+
+This happens because Python stores a float in binary, using only the digits 0 and 1. In decimal, one
+third has no exact form: `0.333` is close, but the 3s would have to go on forever. In binary, one
+tenth has the same problem, so Python stores the nearest value it can hold. That value is a tiny
+amount more than 0.1, and adding such values can show the difference in the last digit.
+
+Halves and quarters are exact in binary, which is why `0.5 + 0.25` gives exactly `0.75`. For other
+decimals, the stored value is an approximation, like `0.333` for one third. The maths behind this is
+in [Decimals as approximations](../../maths/real-numbers/real-line.mdx#decimals-as-approximations).
+
+:::remark[Floats are approximate]{#float-approximation}
+
+Python stores each float as the nearest value it can hold in binary, which is sometimes slightly
+different from the decimal written in the program. So arithmetic with floats can be off by a tiny
+amount. Arithmetic on integers with `+`, `-`, `*`, `//` and `%` is always exact.
+
+::see-also{src="https://docs.python.org/3/tutorial/floatingpoint.html"}
+
+:::
+
+The same thing affects `round`. The decimal `2.675` is stored as a value a tiny amount below it, so
+rounding to two places goes down:
+
+```python run title="halfway.py"
+print(round(2.675, 2))
+```
+
+```text title="Output"
+2.67
+```
+
+## Keeping the errors small
+
+An error in the seventeenth digit disappears when the answer is rounded to a few places, as long as
+it doesn't grow. Two habits keep it small.
+
+Round only the final answer, not the numbers along the way. Each rounding throws a little away, so
+rounding early can change the result:
+
+```python run title="thirds.py"
+print(round(10 / 3, 2) * 3)
+print(round(10 / 3 * 3, 2))
+```
+
+```text title="Output"
+9.99
+10.0
+```
+
+The first line rounds `10 / 3` to `3.33` and then multiplies, so the answer is a hundredth short.
+The second keeps every digit until the end, so it gets `10.0`.
+
+For money, count in pence with integers. Adding integers is exact, so `110 + 220` is always `330`,
+while `1.10 + 2.20` gives `3.3000000000000003`. To show pounds and pence, split the total with `//`
+and `%`, as you split minutes into hours in
+[Numbers and arithmetic](./numbers-and-arithmetic.mdx#three-ways-to-divide).
+
+## Exercises
+
+:::::accordion[Exercises on rounding and its limits, with solutions]
+
+::::exercise{#ex-rounding-split file="02-numbers-and-variables/ex03_split_the_bill"}
+
+A bill of 47.50 is split equally between 3 friends. Write a program that prints each share to the
+nearest penny and to the nearest pound:
+
+```text
+Each pays: 15.83
+To the nearest pound: 16
+```
+
+:::solution
+
+`47.50 / 3` is `15.833333333333334`. Rounding it to 2 decimal places gives `15.83`, and rounding it
+to a whole number gives `16`. Both lines divide the full bill and round only at the end.
+
+:::
+
+::::
+
+::::exercise{#ex-rounding-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="predict.py"
+print(round(7.5))
+print(round(8.5))
+print(round(8.46, 1))
+print(round(3.7))
+```
+
+:::solution
+
+```text title="Output"
+8
+8
+8.5
+4
+```
+
+`7.5` and `8.5` are both halfway cases, so each rounds to the even neighbour, which is 8 both times.
+`8.46` to one decimal place is `8.5`, because the second decimal, 6, rounds the first one up. `3.7`
+isn't a halfway case, so it rounds to the nearest whole number, 4.
+
+:::
+
+::::
+
+::::exercise{#ex-rounding-explain}
+
+A classmate's program prints `0.30000000000000004` for `0.1 + 0.2`, and they think Python has a bug.
+Explain what happened, and why a program that handles money might store amounts in pence.
+
+:::solution
+
+Python stores floats in binary, and one tenth has no exact binary form, so Python stores the nearest
+value it can. The stored values of `0.1` and `0.2` are each a tiny amount off, and their sum shows
+the difference in the last digit. That's how floats are designed to work, not a bug.
+
+Adding and subtracting integers is exact, so a program that counts money in whole pence never
+collects these errors.
+
+:::
+
+::::
+
+:::::

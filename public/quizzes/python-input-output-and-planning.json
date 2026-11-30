@@ -1,0 +1,234 @@
+{
+  "title": "Review: Input, output and planning",
+  "description": "Each new attempt shuffles the questions. More stars mean a harder question.",
+  "questions": [
+    {
+      "id": "input-waits",
+      "stars": 1,
+      "topic": "Asking the user a question",
+      "question": "A program reaches the line `name = input(\"Name: \")`. What happens?",
+      "options": [
+        "It prints `Name: ` and waits for the user to type an answer and press Enter",
+        "It stores the text `Name: ` in `name`",
+        "It prints `Name: ` and carries straight on to the next line",
+        "It reads a name from a file called Name"
+      ],
+      "answer": 0,
+      "explanation": "`input` prints its prompt, then waits until the user types a line and presses Enter. The call gives back what they typed, which is stored in `name` (:ref{#input})."
+    },
+    {
+      "id": "prompt-space",
+      "stars": 1,
+      "topic": "Asking the user a question",
+      "question": "Why end a prompt with a space, as in `input(\"Age: \")`?",
+      "options": [
+        "Without it, Python reports a syntax error",
+        "The space is added to the answer the user types",
+        "`input` prints the prompt exactly, so without it the answer would touch the question",
+        "The space tells `input` to expect a number"
+      ],
+      "answer": 2,
+      "explanation": "`input` prints the :ref[prompt]{#input} exactly as written and waits right after it. A space at the end keeps the typed answer apart from the question."
+    },
+    {
+      "id": "input-string",
+      "stars": 2,
+      "topic": "Asking the user a question",
+      "question": "The user types `12` in answer to `x = input(\"Number: \")`. What is `x + x`?",
+      "options": ["`24`", "`\"1212\"`", "A `TypeError`", "`12`"],
+      "answer": 1,
+      "explanation": "`input` always gives back a string (:ref{#input-gives-string}), so `x` holds `\"12\"`. Adding two strings joins them, giving `\"1212\"`."
+    },
+    {
+      "id": "print-commas",
+      "stars": 2,
+      "topic": "Asking the user a question",
+      "question": "What does `print(\"Total:\", 30, \"pounds\")` print?",
+      "options": [
+        "`Total:30pounds`",
+        "`Total: 30 pounds`",
+        "A `TypeError`, because 30 isn't a string",
+        "`Total:, 30, pounds`"
+      ],
+      "answer": 1,
+      "explanation": "Given several values separated by commas, `print` shows them in order with one space between each pair, and numbers don't need converting first (:ref{#print-values})."
+    },
+    {
+      "id": "inner-call-first",
+      "stars": 2,
+      "topic": "Numbers from the keyboard",
+      "question": "In `age = int(input(\"Age: \"))`, which happens first?",
+      "options": [
+        "`int` converts the prompt `\"Age: \"` to a number",
+        "`int` runs, then `input` asks the question",
+        "`input` asks the question and gives back the answer, which `int` then converts",
+        "Both calls run at the same time"
+      ],
+      "answer": 2,
+      "explanation": "When a call sits inside another call's brackets, the inner one runs first and its value goes to the outer one (:ref{#inside-out}). So `input` asks first, and `int` converts its answer."
+    },
+    {
+      "id": "int-or-float",
+      "stars": 2,
+      "topic": "Numbers from the keyboard",
+      "question": "A program asks for the price of a sandwich. Which conversion suits the answer?",
+      "options": [
+        "`int`, because prices are numbers",
+        "`float`, because a price can have pence after a decimal point",
+        "`str`, because `input` gives back a string",
+        "No conversion, because `input` gives back a number"
+      ],
+      "answer": 1,
+      "explanation": "`int` only accepts whole numbers, while `float` also accepts a decimal point (:ref{#convert-typed}). An answer like `3.75` needs `float`."
+    },
+    {
+      "id": "f-string-missing-f",
+      "stars": 2,
+      "topic": "Formatting output with f-strings",
+      "question": "With `total = 5`, what does `print(\"Total: {total}\")` print?",
+      "options": [
+        "`Total: 5`",
+        "`Total: {total}`",
+        "A `NameError`",
+        "`Total: total`"
+      ],
+      "answer": 1,
+      "explanation": "Without the `f` before the opening quotation mark, it isn't an :ref{#f-string}. The braces are ordinary characters, so they're printed with the name inside them."
+    },
+    {
+      "id": "two-places",
+      "stars": 3,
+      "topic": "Formatting output with f-strings",
+      "question": "With `cost = 3.5999999999999996`, what does `print(f\"£{cost:.2f}\")` print, and what does `cost` hold afterwards?",
+      "options": [
+        "`£3.60`, and `cost` now holds 3.6",
+        "`£3.59`, and `cost` is unchanged",
+        "`£3.60`, and `cost` is unchanged",
+        "`£3.6`, and `cost` now holds 3.6"
+      ],
+      "answer": 2,
+      "explanation": "`.2f` shows the value rounded to exactly two decimal places, keeping the final zero (:ref{#format-spec}). It only changes how the value is shown, not the value in the variable."
+    },
+    {
+      "id": "column-width",
+      "stars": 3,
+      "topic": "Formatting output with f-strings",
+      "question": "Why print the prices in a table with something like `{price:>8.2f}`?",
+      "options": [
+        "It rounds each price to 8 decimal places",
+        "It puts each price on the right of 8 characters with two places, so the decimal points line up",
+        "It adds 8 spaces after each price",
+        "It stops any price from being longer than 8 digits"
+      ],
+      "answer": 1,
+      "explanation": "In a format specification, `>` puts the value on the right, `8` is the width it fills and `.2f` gives two decimal places (:ref{#format-spec}). With the same width and places, the points line up."
+    },
+    {
+      "id": "value-error-meaning",
+      "stars": 2,
+      "topic": "Spotting bad input",
+      "question": "The user types `ten`, and `int(input(\"Tickets: \"))` stops with `ValueError: invalid literal for int() with base 10: 'ten'`. What does the message mean?",
+      "options": [
+        "`int` was given a string, but `int` only accepts numbers",
+        "The string `'ten'` doesn't spell a whole number in digits",
+        "The program has a syntax error on that line",
+        "`input` can't read words"
+      ],
+      "answer": 1,
+      "explanation": "`int` expects a string, so the type is right, but this string doesn't spell a whole number. That's what a :ref{#value-error} reports."
+    },
+    {
+      "id": "what-int-rejects",
+      "stars": 3,
+      "topic": "Spotting bad input",
+      "question": "Which answer does `int` convert without an error?",
+      "options": [
+        "`12.0`",
+        "`1,200`",
+        "` 12 `, with spaces around it",
+        "`£12`"
+      ],
+      "answer": 2,
+      "explanation": "Spaces at either end are ignored. A decimal point, a comma or a currency sign stops `int` with a `ValueError` (:ref{#what-converts})."
+    },
+    {
+      "id": "wrong-but-runs",
+      "stars": 3,
+      "topic": "Spotting bad input",
+      "question": "A user types `-3` for the number of tickets, and the program prints `-3 tickets cost £-37.50.` Why didn't Python report an error?",
+      "options": [
+        "`int` ignores minus signs",
+        "`-3` spells a whole number, and Python doesn't know the number is meant to count tickets",
+        "Python only checks answers for errors when they contain letters",
+        "The f-string hid the error"
+      ],
+      "answer": 1,
+      "explanation": "`int` accepts a minus sign (:ref{#convert-typed}), so the conversion works. Python can't tell that a negative count makes no sense, so a wrong answer like this runs without any :ref[ValueError]{#value-error}."
+    },
+    {
+      "id": "edge-case",
+      "stars": 2,
+      "topic": "Spotting bad input",
+      "question": "A program divides a bill by the number of people typed. Which answer is an edge case worth testing?",
+      "options": ["`4`", "`0`", "`3`", "`5`"],
+      "answer": 1,
+      "explanation": "An :ref[edge case]{#edge-case} sits at the limit of what the program should handle. Zero people is one: the division stops the program with a `ZeroDivisionError`."
+    },
+    {
+      "id": "inputs-outputs",
+      "stars": 1,
+      "topic": "Planning a program",
+      "question": "A program asks for a distance in kilometres and prints it in miles. Which is an output?",
+      "options": [
+        "The distance in kilometres",
+        "The distance in miles",
+        "Multiplying by 0.621",
+        "The prompt the program shows"
+      ],
+      "answer": 1,
+      "explanation": "The distance in kilometres is an input and the conversion is the processing. The distance in miles is what the program shows, so it's the output (:ref{#ipo})."
+    },
+    {
+      "id": "algorithm-steps",
+      "stars": 3,
+      "topic": "Planning a program",
+      "question": "Which step belongs in an algorithm for splitting a bill?",
+      "options": [
+        "Work out the share somehow",
+        "Divide the total, including the tip, by the number of people",
+        "Make the share fair",
+        "Do the maths"
+      ],
+      "answer": 1,
+      "explanation": "Each step of an :ref{#algorithm} must be precise enough to carry out without guessing. Only one of these says exactly what to divide by what."
+    },
+    {
+      "id": "worked-example",
+      "stars": 3,
+      "topic": "Planning a program",
+      "question": "Why work an example by hand before writing the program?",
+      "options": [
+        "Python needs the answer before it can run",
+        "It gives a test case: inputs with the exact output the program should print",
+        "It makes the program run faster",
+        "It replaces the need to run the program"
+      ],
+      "answer": 1,
+      "explanation": "A worked example is a :ref[test case]{#test-case}. Once the program is written, you run it with the same inputs and compare its output with yours."
+    },
+    {
+      "id": "temporary-print",
+      "stars": 4,
+      "topic": "From plan to Python",
+      "question": "You write a program one step at a time, running it after each step. After step 4 the temporary `print` shows a value that doesn't match the worked example, though steps 1 to 3 matched. Where is the mistake most likely to be?",
+      "options": [
+        "In step 1, because the inputs might have changed",
+        "In step 4, the code written since the last check that matched",
+        "In the worked example, because the program is right",
+        "Anywhere in the program"
+      ],
+      "answer": 1,
+      "explanation": "With :ref{#incremental}, every earlier step was checked and matched. So the mistake is in the piece written since then."
+    }
+  ]
+}

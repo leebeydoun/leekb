@@ -1,0 +1,331 @@
+---
+title: Defining and calling functions
+description:
+  Writing a def statement, when its body runs, functions that call other functions, pass and
+  docstrings.
+---
+
+A function definition gives a name to a block of code, and calling the function by that name runs
+the block. You'll write definitions, call them and follow the order in which Python runs the lines.
+You'll also leave a function's body empty for now with `pass`, and describe what a function does in
+a docstring.
+
+## The parts of a definition
+
+A definition starts with the word `def`, which is short for define. The lines that belong to the
+function sit indented beneath it, as the lines of an `if` block or a loop do. Here's a function that
+prints a two-line greeting:
+
+```python run title="greeting.py"
+def say_hello():
+    print("Hello!")
+    print("Nice to meet you.")
+
+
+say_hello()
+```
+
+```text title="Output"
+Hello!
+Nice to meet you.
+```
+
+The definition has five parts:
+
+- **`def`**: the word that starts every definition
+- **`say_hello`**: the function's name, which follows the same rules as a variable name
+- **`(` and `)`**: brackets, empty here, which
+  [Parameters and arguments](./parameters-and-arguments.mdx) fills
+- **`:`**: a colon, which says an indented block comes next
+- **The body**: the indented lines under the first line, four spaces in
+
+The body ends at the first line that isn't indented. Here that's `say_hello()`, which calls the
+function. The examples in this chapter leave two empty lines after each definition, which makes the
+end easier to see.
+
+:::definition[Function definition]{#function-definition}
+
+A **function definition** starts with `def`, the function's name, brackets and a colon. The indented
+lines below are the function's **body**. Running the definition stores the function under its name,
+ready to be called.
+
+::see-also{src="https://docs.python.org/3/reference/compound_stmts.html#function-definitions"}
+
+:::
+
+Choose a name that says what the function does, such as `say_hello` or `print_receipt`. Use small
+letters, with underscores between the words, as you do for variables.
+
+## When the body runs
+
+Python reads a file from top to bottom, but it doesn't run a function's body when it meets the
+definition. It stores the body and runs it each time the function is called. This program prints a
+line before and after each step, so you can follow the order:
+
+```python run title="order.py"
+print("Start")
+
+
+def cheer():
+    print("Hip hip hooray!")
+
+
+print("Defined cheer")
+cheer()
+cheer()
+print("End")
+```
+
+```text title="Output"
+Start
+Defined cheer
+Hip hip hooray!
+Hip hip hooray!
+End
+```
+
+`Hip hip hooray!` doesn't appear when Python passes the definition. It appears twice, once for each
+call. After each call, Python carries on from the line below that call.
+
+:::remark[Calling a function runs its body]{#calling-runs-body}
+
+Running a definition doesn't run the body. Each call runs the whole body from the top, then Python
+carries on after the call. A function has to be defined before the line that calls it runs.
+
+::see-also{src="https://docs.python.org/3/tutorial/controlflow.html#defining-functions"}
+
+:::
+
+The last sentence matters when you put a call above the definition. Python hasn't stored the
+function yet when it runs that call. To see this, put the call to `cheer` above its definition and
+save the file as `early.py`:
+
+```python run title="early.py"
+cheer()
+
+
+def cheer():
+    print("Hip hip hooray!")
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/early.py", line 1, in <module>
+    cheer()
+    ^^^^^
+NameError: name 'cheer' is not defined
+```
+
+This is the same `NameError` you get for a misspelled variable. The fix is to put definitions at the
+top of the file and the code that calls them underneath.
+
+## Functions that call other functions
+
+A function's body can call any function, including ones you've written. This lets you build a bigger
+step out of smaller ones. Here `receipt` calls `rule` twice to draw lines above and below a total:
+
+```python run title="receipt.py"
+def rule():
+    print("--------------")
+
+
+def receipt():
+    rule()
+    print("Total   £4.20")
+    rule()
+
+
+receipt()
+print("Thank you!")
+```
+
+```text title="Output"
+--------------
+Total   £4.20
+--------------
+Thank you!
+```
+
+When `receipt` calls `rule`, Python runs the body of `rule`, then comes back to the next line of
+`receipt`. Once `receipt` finishes, Python comes back to the line after `receipt()` and prints
+`Thank you!`.
+
+`rule` is defined above `receipt` here, but it would work the other way round too. Python looks up
+`rule` when the body of `receipt` runs, at the `receipt()` call, and both definitions have run by
+then.
+
+## Leaving a body empty with pass
+
+When you plan a program, you might name its functions before you write their bodies. A body can't be
+empty, though. Leave out the body of `plan_trip`, and Python stops at the next line:
+
+```python run title="later.py"
+def plan_trip():
+
+print("Done")
+```
+
+```text title="Output"
+  File "/Users/sam/python-exercises/later.py", line 3
+    print("Done")
+    ^^^^^
+IndentationError: expected an indented block after function definition on line 1
+```
+
+The `pass` statement fills the gap. It does nothing, so calling the function does nothing, but the
+file runs:
+
+```python run title="later.py"
+def plan_trip():
+    pass
+
+
+plan_trip()
+print("Done")
+```
+
+```text title="Output"
+Done
+```
+
+:::remark[The pass statement]{#pass-statement}
+
+`pass` is a statement that does nothing. It fills a body that Python requires, such as a function's,
+when there's nothing to put there yet.
+
+::see-also{src="https://docs.python.org/3/reference/simple_stmts.html#the-pass-statement"}
+
+:::
+
+Several exercise files in this chapter give you functions whose body is `pass`. You replace `pass`
+with the body that does the job.
+
+## Describing a function with a docstring
+
+A comment helps someone reading the code. A function's first line can hold a string that does the
+same job in a standard place, saying what the function does:
+
+```python run title="receipt.py"
+def rule():
+    """Print a line of dashes."""
+    print("--------------")
+
+
+rule()
+```
+
+```text title="Output"
+--------------
+```
+
+The string isn't printed, because it isn't inside a `print` call. Python keeps it as the function's
+description, which editors show when you hover over a call to the function.
+
+:::definition[Docstring]{#docstring}
+
+A **docstring** is a string written as the first line of a function's body, describing what the
+function does. It's written with three double quotation marks at each end, so it can span several
+lines.
+
+::see-also{src="https://docs.python.org/3/glossary.html#term-docstring"}
+
+:::
+
+Start the docstring with a verb that says what the function does, such as "Print" or "Return". Keep
+it to one line when you can. The task at the top of each exercise file is a docstring too. A string
+on the first line of a file describes the whole file, as a docstring describes a function.
+
+## Exercises
+
+:::::accordion[Exercises on defining and calling functions, with solutions]
+
+::::exercise{#ex-defining-and-calling-welcome file="09-functions/ex02_fix_welcome"}
+
+The program in this exercise should print a two-line welcome twice, but it has three mistakes. Run
+it, read the error message, fix the line it points to, and repeat until it works.
+
+:::solution
+
+Python reports the mistakes in this order:
+
+1. The `def` line has no colon at the end. This is a syntax error, so nothing runs.
+2. The first line of the body isn't indented, so Python reports an `IndentationError`. That's a
+   syntax error too.
+3. With both fixed, the file starts running, and the first `welcome()` call comes before the
+   definition. Python reports `NameError: name 'welcome' is not defined`. Move that call below the
+   definition.
+
+:::
+
+::::
+
+::::exercise{#ex-defining-and-calling-menu file="09-functions/ex03_cafe_menu"}
+
+Fill in the two functions in this exercise so the program prints a cafe menu. `rule()` prints a line
+of equals signs, and `menu()` calls `rule()` for each such line in the menu. Give each function a
+docstring.
+
+:::solution
+
+`rule` holds one `print` call. `menu` calls `rule()` three times: above and below the heading, and
+after the last item. So the line of equals signs is written out once in the file. Each docstring
+starts with a verb and says what the function prints.
+
+:::
+
+::::
+
+::::exercise{#ex-defining-and-calling-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="steps.py"
+def first():
+    print("one")
+    second()
+    print("three")
+
+
+def second():
+    print("two")
+
+
+print("start")
+first()
+second()
+```
+
+:::solution
+
+```text title="Output"
+start
+one
+two
+three
+two
+```
+
+The definitions print nothing. `start` comes first. The `first()` call prints `one`, calls `second`,
+which prints `two`, then comes back and prints `three`. Finally the `second()` call on the last line
+prints `two` again.
+
+:::
+
+::::
+
+::::exercise{#ex-defining-and-calling-explain}
+
+A file holds three function definitions and nothing else. Running it prints nothing and gives no
+error. Explain why.
+
+:::solution
+
+Running a definition stores the function but doesn't run its body. The file never calls any of the
+three functions, so none of their bodies runs and nothing is printed. Calls to the functions, below
+the definitions, would run them.
+
+:::
+
+::::
+
+:::::

@@ -1,0 +1,64 @@
+---
+title: Introduction
+description:
+  Calculating with Python's arithmetic operators, rounding answers, and storing values in variables.
+---
+
+You'll use Python as a calculator, then give values names so that a program can store an answer and
+use it again. By the end of the chapter, your programs work out totals, shares and running counts,
+and print each answer with a label.
+
+## Guides in this chapter
+
+1. [Numbers and arithmetic](./numbers-and-arithmetic.mdx): write whole numbers and decimals,
+   calculate with Python's operators, divide three ways and print answers with labels
+2. [Order of operations](./order-of-operations.mdx): the order in which Python applies operators,
+   and brackets to change it
+3. [Rounding and its limits](./rounding-and-its-limits.mdx): round answers with `round`, and see why
+   some decimal answers come out a tiny amount wrong
+4. [Variables](./variables.mdx): give a value a name, use the name in calculations and read the
+   error for a name with no value
+5. [Changing a variable](./changing-a-variable.mdx): give a variable a new value, work it out from
+   the old one and use shorter forms such as `+=`
+6. [Naming and tracing variables](./naming-and-tracing-variables.mdx): the rules for names, choosing
+   good ones and following a program with a trace table
+7. [Concept check](./test-yourself.mdx): a quiz on the ideas in this chapter
+8. [Exercises](./exercises.mdx): small programs that calculate, using the whole chapter
+
+{/* Keep this summary in sync with the pages whenever they change. */}
+
+:::accordion[Summary of definitions and rules]
+
+**Definitions**
+
+| Term                          | Meaning                                                               |
+| ----------------------------- | --------------------------------------------------------------------- |
+| :ref[Integer]{#int-float}     | A whole number, such as `7` or `-12`, called an `int`                 |
+| :ref[Float]{#int-float}       | A number written with a decimal point, such as `2.5` or `2.0`         |
+| :ref[Evaluating]{#expression} | Working out an expression's value, such as `35` for `7 * 5`           |
+| :ref[Operator]{#expression}   | A symbol that combines values, such as `+` or `*`                     |
+| :ref{#precedence}             | How early Python applies an operator in an expression                 |
+| :ref[Variable]{#variable}     | A name that refers to a value                                         |
+| :ref[Assignment]{#variable}   | A line such as `width = 4` that makes a name refer to a value         |
+| :ref{#augmented-assignment}   | An operator combined with `=`, such as `x += 5` for `x = x + 5`       |
+| :ref{#keyword}                | A word with a fixed meaning in Python, which can't be a variable name |
+| :ref{#trace-table}            | A table of each variable's value after each line of a program         |
+
+**Rules**
+
+| Rule                        | Statement                                                                                |
+| --------------------------- | ---------------------------------------------------------------------------------------- |
+| :ref{#division}             | `/` gives a float, `//` divides and rounds down, `%` gives the remainder                 |
+| :ref{#mixed-arithmetic}     | An integer combined with a float gives a float                                           |
+| :ref{#print-several}        | `print` shows values separated by commas on one line, with spaces between                |
+| :ref{#precedence-rules}     | Brackets, then `**`, then a leading minus, then `* / // %`, then `+ -`                   |
+| :ref{#round}                | `round(x)` rounds to a whole number, `round(x, n)` to `n` decimal places                 |
+| :ref{#round-half-even}      | A number exactly halfway rounds to the even neighbour                                    |
+| :ref{#float-approximation}  | Floats are stored approximately, while `+ - * // %` on integers are exact                |
+| :ref{#assignment-order}     | Python evaluates the right of `=` first, then gives the result the name on the left      |
+| :ref{#assign-before-use}    | Using a name before it's assigned stops the program with a `NameError`                   |
+| :ref{#latest-value}         | After a new assignment, the name refers to the new value                                 |
+| :ref{#assign-from-variable} | `b = a` copies `a`'s current value, and later changes to one don't affect the other      |
+| :ref{#name-rules}           | Names use letters, digits and underscores, don't start with a digit, and aren't keywords |
+
+:::

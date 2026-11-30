@@ -1,0 +1,397 @@
+---
+title: Filtering and grouping records
+description:
+  Keeping a list of dictionaries, picking out the ones that match a condition, looking them up by a
+  field and sorting them into groups.
+---
+
+Data about several things of the same kind, such as books, orders or players, fits a list of
+dictionaries, with one dictionary for each thing. With data like this, two jobs come up again and
+again. You pick out the dictionaries that match a condition, and you sort them into groups that
+share a value. You'll do both with the comprehensions from [Comprehensions](./comprehensions.mdx)
+and the dictionaries from chapter 7.
+
+## Records in a list
+
+[Nested data](../collections/nested-data.mdx) kept a table of books as a list of dictionaries. The
+list below works the same way: each dictionary describes one book, with the same three keys. Keeping
+the books in one list lets one loop handle all of them:
+
+```python run title="books.py"
+books = [
+    {"title": "Dune", "genre": "sci-fi", "pages": 412},
+    {"title": "Emma", "genre": "classic", "pages": 474},
+    {"title": "Neuromancer", "genre": "sci-fi", "pages": 271},
+    {"title": "Persuasion", "genre": "classic", "pages": 249},
+    {"title": "The Hobbit", "genre": "fantasy", "pages": 310},
+]
+for book in books:
+    print(f"{book['title']}: {book['pages']} pages")
+```
+
+```text title="Output"
+Dune: 412 pages
+Emma: 474 pages
+Neuromancer: 271 pages
+Persuasion: 249 pages
+The Hobbit: 310 pages
+```
+
+Inside the f-string, the keys use single quotation marks. The f-string itself uses double ones, so
+the single ones can't end it early.
+
+:::definition[Record]{#record}
+
+A **record** is a group of values that describe one thing, such as one book. In this guide a record
+is a dictionary, and its keys are the record's **fields**. A list of records holds one dictionary
+for each thing, all with the same keys.
+
+::see-also{src="https://docs.python.org/3/tutorial/datastructures.html#dictionaries"}
+
+:::
+
+The examples on the rest of this page use the same `books` list. Each program starts with it, so you
+can run any of them on its own.
+
+## Filtering records
+
+To pick out the records that match a condition, use a list comprehension with an `if`. The condition
+looks at a field of each record, and the expression before `for` chooses what to keep. Here the
+expression is `book["title"]`, so the new list holds only the titles of the short books:
+
+```python run title="short_books.py"
+books = [
+    {"title": "Dune", "genre": "sci-fi", "pages": 412},
+    {"title": "Emma", "genre": "classic", "pages": 474},
+    {"title": "Neuromancer", "genre": "sci-fi", "pages": 271},
+    {"title": "Persuasion", "genre": "classic", "pages": 249},
+    {"title": "The Hobbit", "genre": "fantasy", "pages": 310},
+]
+short = [book["title"] for book in books if book["pages"] < 300]
+print(short)
+long_sci_fi = [
+    book["title"] for book in books if book["genre"] == "sci-fi" and book["pages"] > 300
+]
+print(long_sci_fi)
+```
+
+```text title="Output"
+['Neuromancer', 'Persuasion']
+['Dune']
+```
+
+The second comprehension is too long for one line, so it's split inside its square brackets. Python
+reads everything up to the closing bracket as one expression.
+
+:::definition[Filtering]{#filter}
+
+To **filter** a collection is to make a new collection holding only the items that pass a test. A
+comprehension with an `if` condition filters, and the original collection stays as it was.
+
+::see-also{src="https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions"}
+
+:::
+
+The value to test against can come from the user. This program asks for a genre, then prints the
+matching titles, or a message if there are none:
+
+```python run title="by_genre.py" input="Classic"
+books = [
+    {"title": "Dune", "genre": "sci-fi", "pages": 412},
+    {"title": "Emma", "genre": "classic", "pages": 474},
+    {"title": "Neuromancer", "genre": "sci-fi", "pages": 271},
+    {"title": "Persuasion", "genre": "classic", "pages": 249},
+    {"title": "The Hobbit", "genre": "fantasy", "pages": 310},
+]
+genre = input("Genre: ").strip().lower()
+matches = [book["title"] for book in books if book["genre"] == genre]
+if len(matches) == 0:
+    print("No books in that genre.")
+else:
+    print(", ".join(matches))
+```
+
+```text title="Output"
+Genre: Classic
+Emma, Persuasion
+```
+
+## Removing records safely
+
+To remove the records you don't want, build a new list of the ones to keep. Removing items from a
+list while a `for` loop goes through it skips some of them. This loop is meant to remove every
+number under 100, but one survives:
+
+```python run title="remove_short.py"
+pages = [120, 90, 80, 400, 300]
+for count in pages:
+    if count < 100:
+        pages.remove(count)
+print(pages)
+```
+
+```text title="Output"
+[120, 80, 400, 300]
+```
+
+The loop goes through the list by position. At position 1 it finds 90 and removes it, so every later
+item moves one place to the left and 80 lands in position 1. The loop then moves on to position 2,
+which now holds 400, so it never looks at 80. A comprehension doesn't have this problem, because it
+reads one list and builds another:
+
+```python run title="remove_short.py"
+pages = [120, 90, 80, 400, 300]
+pages = [count for count in pages if count >= 100]
+print(pages)
+```
+
+```text title="Output"
+[120, 400, 300]
+```
+
+:::remark[Build a new list instead of removing]{#new-list-not-remove}
+
+Don't add or remove items in a list while a `for` loop is going through it. The loop can then skip
+items or reach the same item twice. Build a new list with the items to keep, and assign it to the
+old name if you no longer need the original.
+
+::see-also{src="https://docs.python.org/3/tutorial/controlflow.html#for-statements"}
+
+:::
+
+## Looking records up by a field
+
+To find one record, you could loop through the list until a field matches. When a program looks up
+records by the same field more than once, a dictionary from that field straight to the record is
+clearer. A dictionary comprehension builds it in one line, with the title as the key and the whole
+record as the value:
+
+```python run title="lookup.py"
+books = [
+    {"title": "Dune", "genre": "sci-fi", "pages": 412},
+    {"title": "Emma", "genre": "classic", "pages": 474},
+    {"title": "Neuromancer", "genre": "sci-fi", "pages": 271},
+    {"title": "Persuasion", "genre": "classic", "pages": 249},
+    {"title": "The Hobbit", "genre": "fantasy", "pages": 310},
+]
+by_title = {book["title"]: book for book in books}
+print(by_title["Emma"]["pages"])
+print("Ulysses" in by_title)
+```
+
+```text title="Output"
+474
+False
+```
+
+`by_title["Emma"]` is Emma's record, so `["pages"]` after it gives that record's page count. The
+`in` test checks for a title before you look it up, which avoids a `KeyError`.
+
+This works because no two books share a title. A dictionary holds each key once, so a field with
+repeats loses records. Keyed by genre, the five books shrink to three entries:
+
+```python run title="lookup.py"
+books = [
+    {"title": "Dune", "genre": "sci-fi", "pages": 412},
+    {"title": "Emma", "genre": "classic", "pages": 474},
+    {"title": "Neuromancer", "genre": "sci-fi", "pages": 271},
+    {"title": "Persuasion", "genre": "classic", "pages": 249},
+    {"title": "The Hobbit", "genre": "fantasy", "pages": 310},
+]
+by_genre = {book["genre"]: book["title"] for book in books}
+print(by_genre)
+```
+
+```text title="Output"
+{'sci-fi': 'Neuromancer', 'classic': 'Persuasion', 'fantasy': 'The Hobbit'}
+```
+
+:::remark[A key holds one value]{#one-value-per-key}
+
+Storing a value under a key that's already in a dictionary replaces the old value. So to look
+records up by a field, choose a field whose values are all different.
+
+::see-also{src="https://docs.python.org/3/tutorial/datastructures.html#dictionaries"}
+
+:::
+
+`Dune` and `Emma` were replaced by the later books in their genres. To keep every book in a genre,
+each key needs a list of books as its value, which is what grouping does.
+
+## Grouping records
+
+Grouping sorts records into piles that share a value, such as one pile per genre. The result is a
+dictionary with one key for each value of the field. Each key's value is a list of the records, or
+parts of records, that have it. The loop below builds one list of titles per genre:
+
+```python run title="groups.py"
+books = [
+    {"title": "Dune", "genre": "sci-fi", "pages": 412},
+    {"title": "Emma", "genre": "classic", "pages": 474},
+    {"title": "Neuromancer", "genre": "sci-fi", "pages": 271},
+    {"title": "Persuasion", "genre": "classic", "pages": 249},
+    {"title": "The Hobbit", "genre": "fantasy", "pages": 310},
+]
+groups = {}
+for book in books:
+    genre = book["genre"]
+    if genre not in groups:
+        groups[genre] = []
+    groups[genre].append(book["title"])
+print(groups)
+```
+
+```text title="Output"
+{'sci-fi': ['Dune', 'Neuromancer'], 'classic': ['Emma', 'Persuasion'], 'fantasy': ['The Hobbit']}
+```
+
+The `if` gives each genre an empty list the first time it appears. Every book then appends its title
+to its genre's list. Without that `if`, the first `append` fails, because `groups` has no list for
+`sci-fi` yet. To see this, delete the two lines of the `if` and run the program again:
+
+```python run title="groups.py"
+books = [
+    {"title": "Dune", "genre": "sci-fi", "pages": 412},
+    {"title": "Emma", "genre": "classic", "pages": 474},
+]
+groups = {}
+for book in books:
+    genre = book["genre"]
+    groups[genre].append(book["title"])
+print(groups)
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/groups.py", line 8, in <module>
+    groups[genre].append(book["title"])
+    ~~~~~~^^^^^^^
+KeyError: 'sci-fi'
+```
+
+:::definition[Grouping]{#grouping}
+
+To **group** records by a field is to build a dictionary whose keys are the field's values. Each
+key's value is a list of the records, or parts of them, that have that value.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#typesmapping"}
+
+:::
+
+## Working with each group
+
+Once the records are grouped, a loop over the dictionary handles one group at a time. Looping over
+`sorted(groups)` gives the genres in alphabetical order. For each one, `len` counts its books and
+`join` lists their titles:
+
+```python run title="groups.py"
+books = [
+    {"title": "Dune", "genre": "sci-fi", "pages": 412},
+    {"title": "Emma", "genre": "classic", "pages": 474},
+    {"title": "Neuromancer", "genre": "sci-fi", "pages": 271},
+    {"title": "Persuasion", "genre": "classic", "pages": 249},
+    {"title": "The Hobbit", "genre": "fantasy", "pages": 310},
+]
+groups = {}
+for book in books:
+    genre = book["genre"]
+    if genre not in groups:
+        groups[genre] = []
+    groups[genre].append(book["title"])
+
+for genre in sorted(groups):
+    titles = groups[genre]
+    print(f"{genre} ({len(titles)}): {', '.join(titles)}")
+```
+
+```text title="Output"
+classic (2): Emma, Persuasion
+fantasy (1): The Hobbit
+sci-fi (2): Dune, Neuromancer
+```
+
+To work with more than one field of each book, append the whole record instead of its title. Each
+group is then a list of records, which you can filter or summarise like the full list.
+[Counting, sorting and summarising](./counting-sorting-and-summarising.mdx) adds up numbers within
+each group.
+
+## Exercises
+
+:::::accordion[Exercises on filtering and grouping records, with solutions]
+
+::::exercise{#ex-filtering-grouping-budget file="08-working-with-data/ex03_cheap_products"}
+
+A shop's products are a list of records. Ask for the most the user will spend, then print the names
+of the products that cost that much or less.
+
+:::solution
+
+The comprehension's condition compares each product's price with the budget. Because it uses `<=`,
+it keeps a product that costs exactly the budget, such as the ruler at 2.5. The expression
+`product["name"]` keeps only the names. If the list is empty, the program prints the message, and
+the `for` loop prints nothing because it has no names to go through.
+
+:::
+
+::::
+
+::::exercise{#ex-filtering-grouping-teams file="08-working-with-data/ex04_teams"}
+
+Group a tournament's players by team, then print each team with its number of players and their
+names.
+
+:::solution
+
+The grouping loop gives each team an empty list the first time it appears, then appends each
+player's name to their team's list. Looping over `sorted(teams)` prints the teams in alphabetical
+order. The names stay in the order they were appended, which is the order of the original list.
+
+:::
+
+::::
+
+::::exercise{#ex-filtering-grouping-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="predict.py"
+words = ["apple", "avocado", "banana", "blueberry", "cherry"]
+groups = {}
+for word in words:
+    letter = word[0]
+    if letter not in groups:
+        groups[letter] = []
+    groups[letter].append(len(word))
+print(groups)
+```
+
+:::solution
+
+```text title="Output"
+{'a': [5, 7], 'b': [6, 9], 'c': [6]}
+```
+
+The words are grouped by their first letter, and each group holds the lengths of its words, not the
+words themselves. The keys come out in the order they were first added.
+
+:::
+
+::::
+
+::::exercise{#ex-filtering-grouping-explain}
+
+A classmate wants to look books up by author, so they write
+`by_author = {book["author"]: book for book in books}`. Their list has three books by the same
+author, but `by_author` holds only one of them. Explain why, and what to build instead.
+
+:::solution
+
+A dictionary holds each key once (:ref{#one-value-per-key}). All three books give the same author as
+the key, so each one replaces the one before, and only the last is left. To keep all three, group
+the books by author instead: each author's value is then a list of their books (:ref{#grouping}).
+
+:::
+
+::::
+
+:::::

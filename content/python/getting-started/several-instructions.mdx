@@ -1,0 +1,191 @@
+---
+title: Several instructions
+description:
+  Running instructions from top to bottom, printing empty lines and leaving notes for readers.
+---
+
+In these examples, Python runs the `print` calls from top to bottom. Rearrange the calls to print
+the messages in a different order. You'll also print empty lines and leave notes for people reading
+your code.
+
+## Top to bottom
+
+Create `steps.py` in `python-exercises`. Write the calls below in that file. Save it and run
+`uv run steps.py`:
+
+```python run title="steps.py"
+print("Crack the eggs.")
+print("Whisk them.")
+print("Pour into the pan.")
+```
+
+```text title="Output"
+Crack the eggs.
+Whisk them.
+Pour into the pan.
+```
+
+The three lines of output come in the same order as the three `print` calls. Each call ends the line
+after showing its text, so the next message appears on a new line.
+
+:::remark[Top to bottom]{#top-to-bottom}
+
+Python runs `print` calls written one below the other from top to bottom. Later chapters show
+instructions that change this order.
+
+::see-also{src="https://docs.python.org/3/reference/toplevel_components.html#complete-python-programs"}
+
+:::
+
+So to change the order of the output, you change the order of the instructions. Move the last line
+to the top:
+
+```python run title="steps.py"
+print("Pour into the pan.")
+print("Crack the eggs.")
+print("Whisk them.")
+```
+
+```text title="Output"
+Pour into the pan.
+Crack the eggs.
+Whisk them.
+```
+
+`Pour into the pan.` appears first because its `print` call is first.
+
+Start each `print` call at the left edge. A space before the call stops Python with an error, as
+you'll see in [Reading error messages](./error-messages.mdx). Spaces inside the quotation marks are
+different: they're part of the string, so they're printed.
+
+## Empty lines
+
+Some output needs a gap, such as a heading with a blank line beneath it. Calling `print` with
+nothing between the brackets prints an empty line:
+
+```python run title="notice.py"
+print("SWIMMING POOL")
+print()
+print("Closed for cleaning on Monday.")
+```
+
+```text title="Output"
+SWIMMING POOL
+
+Closed for cleaning on Monday.
+```
+
+The brackets are still needed. They're what makes `print` a call, so writing `print` on its own,
+without them, prints nothing at all.
+
+Empty lines in the file itself are different: Python skips them. You can leave blank lines between
+instructions to make a program easier to read, and the output doesn't change.
+
+## Notes for people reading the program
+
+Use `#` outside a string to leave a note for someone reading your code. Python skips everything from
+that `#` to the end of the line:
+
+```python run title="notice.py"
+# a sign for the door of the swimming pool
+print("SWIMMING POOL")
+print()  # an empty line under the heading
+print("Closed for cleaning on Monday.")
+```
+
+```text title="Output"
+SWIMMING POOL
+
+Closed for cleaning on Monday.
+```
+
+Python skips both notes, so the output matches the version without them. The first note fills a
+whole line. The second comes after a `print` call on the same line. A `#` inside quotation marks is
+part of the string, so it's printed.
+
+:::definition[Comment]{#comment}
+
+A **comment** starts with a `#` outside a string and ends at the end of the line. Python skips it.
+
+::see-also{src="https://docs.python.org/3/reference/lexical_analysis.html#comments"}
+
+:::
+
+Like a comment, the task at the top of each exercise file never shows up in the output. It's a
+string with three double quotation marks at each end, which lets it span several lines, and it isn't
+inside a `print` call.
+
+## Exercises
+
+:::::accordion[Exercises on several instructions, with solutions]
+
+::::exercise{#ex-several-instructions-countdown file="01-getting-started/ex02_countdown"}
+
+Rearrange the four calls to produce this countdown. Keep the text inside each call as it is:
+
+```text
+3
+2
+1
+Lift off!
+```
+
+:::solution
+
+Put the call that prints `3` first. Then put the other calls in the order their messages appear in
+the countdown.
+
+:::
+
+::::
+
+::::exercise{#ex-several-instructions-badge file="01-getting-started/ex04_name_badge"}
+
+Write a program that prints this badge. Every space counts: the stars on the right must line up.
+
+```text
+****************
+* HELLO        *
+* my name is   *
+* Ada          *
+****************
+```
+
+:::solution
+
+Each line is 16 characters wide, the same as the row of stars. On the Ada line, `* Ada` is five
+characters, so ten spaces come next and the star is the 16th. Count the other lines the same way.
+
+:::
+
+::::
+
+::::exercise{#ex-several-instructions-predict}
+
+Predict exactly what this program prints, including any empty lines. Then run it to check.
+
+```python run title="lines.py"
+print("Line one")
+
+print()
+# print("Line two")
+print("Line three")  # the last line
+```
+
+:::solution
+
+```text title="Output"
+Line one
+
+Line three
+```
+
+The empty line in the file is skipped, but `print()` prints an empty line. The line starting with
+`#` is a comment, so `Line two` is never printed. The note after the last instruction is a comment
+too, so that line prints `Line three` and nothing more.
+
+:::
+
+::::
+
+:::::

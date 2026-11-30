@@ -1,0 +1,104 @@
+---
+title: Exercises
+description: Exercises on the whole chapter, with worked solutions.
+---
+
+These exercises combine the chapter's loops. Two are programs to write, one is a program to trace,
+and one asks you to choose the right loop for a task. Try each task before opening its solution.
+
+For the code exercises, open the file named in each one in `chapters/06-loops/exercises`. To check
+them, `cd` into `python-exercises` and run `uv run check.py 06`.
+
+:::::accordion[Exercises on loops, with solutions]
+
+::::exercise{#ex-loops-pin file="06-loops/ex13_pin"}
+
+Write a program that gives the user three tries to type the PIN 4321. It welcomes them when they get
+it right, and locks the card after three wrong tries.
+
+:::solution
+
+`range(3)` gives the three tries, so the loop can't ask a fourth time. The right PIN reaches
+`break`. The loop's `else` block runs only when all three tries pass without a `break`, which is
+exactly when the card should lock.
+
+:::
+
+::::
+
+::::exercise{#ex-loops-number-stats file="06-loops/ex14_number_stats"}
+
+Write a program that reads whole numbers until the user presses Enter on an empty line, skipping any
+answer that isn't a whole number. It then prints how many numbers were typed, their total and the
+largest.
+
+:::solution
+
+`while True:` fits because the loop must read an answer before it can tell whether to stop. A blank
+answer is the sentinel and reaches `break`. An answer that fails `isdigit` gets a message and
+`continue`, so it's never counted. Three accumulators collect the count, the total and the largest.
+
+`largest` can start at 0 here, unlike in
+[Adding things up](./adding-things-up.mdx#keeping-the-largest), because `isdigit` lets through only
+whole numbers of 0 or more. The count decides which message to print at the end, so `largest` is
+never shown when nothing was typed.
+
+:::
+
+::::
+
+::::exercise{#ex-loops-trace}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="trace.py"
+total = 0
+count = 0
+number = 1
+while total < 20:
+    number += 2
+    if number == 7:
+        continue
+    total += number
+    count += 1
+print(f"{count} numbers, total {total}, last {number}")
+```
+
+:::solution
+
+```text title="Output"
+4 numbers, total 28, last 11
+```
+
+`number` goes 3, 5, 7, 9, 11. At 7, `continue` skips the two accumulator lines, so 7 isn't added or
+counted, and the loop checks `total < 20` again. The total goes 3, 8, 17 and then 28, so 3, 5, 9 and
+11 are counted. The loop stops at the check after 28.
+
+:::
+
+::::
+
+::::exercise{#ex-loops-choose}
+
+For each task, say which loop you'd write (`for` over a range, `for` over a string, `while` with a
+condition, or `while True:` with `break`) and why.
+
+1. Print a row of 40 dashes.
+2. Count the capital letters in a sentence.
+3. Ask for a score until the answer is a number from 0 to 10.
+4. Halve a number until it's less than 1, counting the halvings.
+
+:::solution
+
+1. `for` over `range(40)`, building the row with `+=`: the number of iterations is known.
+2. `for` over the string, with a counter: the loop goes through each character in turn.
+3. `while True:` with `break`, as in `rating.py`: two checks run in order, and the loop can only
+   decide to stop after asking.
+4. `while` with the condition `number >= 1`: nobody knows how many halvings it takes, but the
+   condition says when to stop.
+
+:::
+
+::::
+
+:::::

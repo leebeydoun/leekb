@@ -1,0 +1,363 @@
+---
+title: JSON files and checking loaded data
+description:
+  Saving lists and dictionaries as JSON, loading them back, and checking the loaded data before
+  using it.
+---
+
+A CSV file holds one flat table, but a program's data can be nested, such as a dictionary that holds
+a list. JSON stores data like that as text, and Python's `json` module turns lists and dictionaries
+into JSON and back. You'll save data as JSON and load it again. Then you'll check that the loaded
+data has the keys and types your program expects.
+
+## What JSON looks like
+
+JSON (JavaScript Object Notation) began in web pages and is now the usual way programs exchange
+data. It looks almost like Python's own lists and dictionaries, so you can read a saved settings
+file at a glance:
+
+```json title="settings.json"
+{
+  "name": "Ada",
+  "volume": 7,
+  "dark_mode": true,
+  "last_file": null,
+  "recent": ["notes.txt", "plan.txt"]
+}
+```
+
+A few details differ from Python. Strings must use double quotation marks. `true`, `false` and
+`null` are written in small letters, and Python reads `null` as `None`. JSON calls a dictionary an
+**object** and a list an **array**.
+
+:::definition[JSON]{#json}
+
+**JSON** is a text format for data built from objects, arrays, strings, numbers, `true`, `false` and
+`null`, nested in any combination. When Python loads JSON:
+
+- **an object**: becomes a dictionary whose keys are strings
+- **an array**: becomes a list
+- **a string or number**: becomes a `str`, an `int` or a `float`
+- **`true`, `false` and `null`**: become `True`, `False` and `None`
+
+::see-also{src="https://docs.python.org/3/library/json.html#json-to-py-table"}
+
+:::
+
+## Converting to and from a string
+
+`json.dumps` turns a Python value into a JSON string, and `json.loads` turns a JSON string back into
+a Python value. The `s` at the end of each name stands for string. Pass `indent=2` to `dumps` to
+spread the result over several lines, two spaces in for each level:
+
+```python run title="convert.py"
+import json
+
+settings = {"name": "Ada", "volume": 7, "dark_mode": True, "recent": ["notes.txt"]}
+text = json.dumps(settings)
+print(text)
+print(json.dumps(settings, indent=2))
+
+loaded = json.loads(text)
+print(loaded == settings)
+```
+
+```text title="Output"
+{"name": "Ada", "volume": 7, "dark_mode": true, "recent": ["notes.txt"]}
+{
+  "name": "Ada",
+  "volume": 7,
+  "dark_mode": true,
+  "recent": [
+    "notes.txt"
+  ]
+}
+True
+```
+
+`True` became `true` in the text and came back as `True`, so the loaded dictionary equals the
+original.
+
+:::remark[Converting with dumps and loads]{#json-strings}
+
+`json.dumps(value)` gives `value` as a JSON string, and `json.dumps(value, indent=2)` spreads it
+over several lines. `json.loads(text)` gives the Python value that the JSON string `text` describes.
+
+::see-also{src="https://docs.python.org/3/library/json.html#json.dumps"}
+
+:::
+
+## Saving and loading a file
+
+To save to a file, `json.dump` writes the JSON straight into an open file, and `json.load` reads a
+whole open file back. These are the same as `dumps` and `loads`, without the `s`, because they work
+on a file instead of a string:
+
+```python run title="save_settings.py"
+import json
+
+settings = {"name": "Ada", "volume": 7, "recent": ["notes.txt", "plan.txt"]}
+with open("settings.json", "w", encoding="utf-8") as file:
+    json.dump(settings, file, indent=2)
+
+with open("settings.json", encoding="utf-8") as file:
+    loaded = json.load(file)
+
+loaded["volume"] = 8
+print(loaded["recent"][1])
+print(loaded)
+```
+
+```text title="Output"
+plan.txt
+{'name': 'Ada', 'volume': 8, 'recent': ['notes.txt', 'plan.txt']}
+```
+
+`loaded` is an ordinary dictionary, so you can index it and change it. Saving the change means
+calling `json.dump` again.
+
+:::remark[Saving and loading with dump and load]{#json-files}
+
+`json.dump(value, file, indent=2)` writes `value` as JSON into `file`, which must be open for
+writing. `json.load(file)` reads the whole of `file`, which must be open for reading, and gives the
+Python value it holds.
+
+::see-also{src="https://docs.python.org/3/library/json.html#json.load"}
+
+:::
+
+## What JSON can't keep
+
+JSON has fewer kinds of value than Python, so a few things change on the way through. Object keys in
+JSON are always strings, so a dictionary with number keys comes back with string keys. JSON has no
+tuples, so a tuple comes back as a list:
+
+```python run title="changes.py"
+import json
+
+scores = {1: "gold", 2: "silver"}
+point = (3, 4)
+print(json.loads(json.dumps(scores)))
+print(json.loads(json.dumps(point)))
+```
+
+```text title="Output"
+{'1': 'gold', '2': 'silver'}
+[3, 4]
+```
+
+:::remark[What JSON changes]{#json-changes}
+
+Saving to JSON and loading back turns dictionary keys into strings and tuples into lists. Values
+JSON has no form for, such as sets, stop `json.dumps` with a `TypeError`.
+
+::see-also{src="https://docs.python.org/3/library/json.html#py-to-json-table"}
+
+:::
+
+So if a program saved `scores` and loaded it back, `scores[1]` would stop with a `KeyError`. The
+loaded dictionary needs `scores["1"]` instead.
+
+## Checking loaded data
+
+A JSON file can hold anything JSON allows. Someone may have edited it by hand, or another program
+may have written it. So a key your program needs can be missing, or its value can have the wrong
+type. Check before you use a value, and decide what to do when it isn't right, such as falling back
+to a default.
+
+`in` checks for a key, as with any dictionary. To check a type, `isinstance(value, kind)` gives
+`True` when `value` is of type `kind`, such as `str`, `int`, `list` or `dict`:
+
+```python run title="types.py"
+print(isinstance(7, int))
+print(isinstance("7", int))
+print(isinstance(["a"], list))
+print(isinstance({"a": 1}, dict))
+```
+
+```text title="Output"
+True
+False
+True
+True
+```
+
+:::remark[Checking a type with isinstance]{#isinstance}
+
+`isinstance(value, kind)` gives `True` if `value` is of the type `kind`, such as `int`, `float`,
+`str`, `list` or `dict`, and `False` otherwise.
+
+::see-also{src="https://docs.python.org/3/library/functions.html#isinstance"}
+
+:::
+
+This program loads settings where the volume has been saved as the word `"loud"`. It checks the
+whole value is a dictionary, then that it has a `volume` key, then that the volume is a whole
+number, and only then uses it:
+
+```python run title="volume.py"
+import json
+from pathlib import Path
+
+Path("settings.json").write_text('{"name": "Ada", "volume": "loud"}', encoding="utf-8")
+
+with open("settings.json", encoding="utf-8") as file:
+    settings = json.load(file)
+
+volume = 5
+if isinstance(settings, dict) and "volume" in settings and isinstance(settings["volume"], int):
+    volume = settings["volume"]
+else:
+    print("No usable volume in settings.json, so using 5.")
+print(f"Volume: {volume}")
+```
+
+```text title="Output"
+No usable volume in settings.json, so using 5.
+Volume: 5
+```
+
+The order of the checks matters. `and` looks at its right side only when its left side is `True`. So
+the program reads `settings["volume"]` only after it knows `settings` is a dictionary with that key.
+With the checks the other way round, a file without `volume` would stop the program with a
+`KeyError`. [Combining conditions](../decisions/combining-conditions.mdx) explains this rule for
+`and`.
+
+:::remark[Check loaded data before using it]{#check-loaded}
+
+Before using a value loaded from a file, check its type with `isinstance`. Check that each key you
+need is present with `in`. Check the outer value before anything inside it.
+
+::see-also{src="https://docs.python.org/3/library/json.html#json.load"}
+
+:::
+
+These checks only work once the file has loaded. If the text isn't valid JSON, `json.load` and
+`json.loads` stop the program instead. Here a comma after the last value breaks the text:
+
+```python run title="broken.py"
+import json
+
+text = '{"name": "Ada", "volume": 7,}'
+settings = json.loads(text)
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/broken.py", line 4, in <module>
+    settings = json.loads(text)
+  File "/Users/sam/.local/share/uv/python/cpython-3.15/lib/python3.15/json/__init__.py", line 371, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/sam/.local/share/uv/python/cpython-3.15/lib/python3.15/json/decoder.py", line 358, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sam/.local/share/uv/python/cpython-3.15/lib/python3.15/json/decoder.py", line 374, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Illegal trailing comma before end of object: line 1 column 28 (char 27)
+```
+
+The middle of the traceback comes from inside the `json` module. The first entry shows your own
+line. The last line says what went wrong: an extra comma at column 28 of line 1 of the text.
+
+:::remark[Invalid JSON]{#json-invalid}
+
+If the text isn't valid JSON, `json.load` and `json.loads` stop the program with a
+`JSONDecodeError`. Its message gives the line and column where the text went wrong.
+
+::see-also{src="https://docs.python.org/3/library/json.html#json.JSONDecodeError"}
+
+:::
+
+Chapter 12 shows how a program can catch that error with `try` and carry on, for example by using
+default settings.
+
+## Exercises
+
+:::::accordion[Exercises on JSON files, with solutions]
+
+::::exercise{#ex-json-settings file="11-files/ex07_settings"}
+
+The file `settings.json` holds a program's settings. Load it, add 1 to the number of runs and ask
+the user for a theme, storing the answer if it's `light` or `dark`. Save the settings back to the
+file and print a summary. Run it from `chapters/11-files/exercises`.
+
+:::solution
+
+`json.load` gives a dictionary, so the runs and theme are ordinary dictionary values to read and
+change. Saving means opening the file again in mode `"w"` and calling `json.dump`, which replaces
+the old contents with the changed dictionary.
+
+:::
+
+::::
+
+::::exercise{#ex-json-contacts file="11-files/ex08_check_contacts"}
+
+The file `contacts.json` should hold a list of contacts, each an object with a `name` and a `phone`,
+both strings. Some entries break those rules. Print each good contact, report each bad one by its
+position, and finish with a count of each.
+
+:::solution
+
+Check the outer value first: if it isn't a list, there's nothing to loop over. Then, for each entry,
+check that it's a dictionary before looking for keys in it, and that both keys are present before
+checking their types. Joining the checks with `and` in that order means each one runs only when the
+ones before it passed.
+
+:::
+
+::::
+
+::::exercise{#ex-json-predict}
+
+Predict what this program prints. Then run it to check.
+
+```python run title="round_trip.py"
+import json
+
+data = {"size": (2, 3), 10: "ten", "ok": None}
+text = json.dumps(data)
+print(text)
+back = json.loads(text)
+print(back == data)
+print(back["10"])
+```
+
+:::solution
+
+```text title="Output"
+{"size": [2, 3], "10": "ten", "ok": null}
+False
+ten
+```
+
+The tuple becomes a JSON array and the key `10` becomes the string `"10"` (:ref{#json-changes}).
+`None` is written as `null`. So the loaded dictionary has a list and a string key where the original
+had a tuple and a number, and the two aren't equal.
+
+:::
+
+::::
+
+::::exercise{#ex-json-explain}
+
+A program loads `scores.json` and runs `print(scores["Ada"] + 1)`. On one computer it works. On
+another, the file holds `["Ada", 3]`, and Python stops with a `TypeError`. Explain what went wrong,
+and what the program should check first.
+
+:::solution
+
+The program assumes the file holds an object, which loads as a dictionary. This file holds an array,
+which loads as a list, and a list can't be indexed with a string such as `"Ada"`.
+
+Before indexing, check `isinstance(scores, dict)`, then `"Ada" in scores`, then
+`isinstance(scores["Ada"], int)`, in that order (:ref{#check-loaded}). If any check fails, report
+the problem or use a default instead of the score.
+
+:::
+
+::::
+
+:::::

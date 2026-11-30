@@ -1,0 +1,419 @@
+---
+title: Reading and writing text files
+description:
+  Opening a file in a with block, writing lines, reading them back, adding to the end, and the error
+  a missing file gives.
+---
+
+To work through a file line by line, or to add to the end of it, you open it with Python's `open`
+function. You'll write a file, read it back one line at a time and add more lines to it. You'll also
+see the error Python gives when the file you ask for isn't there.
+
+## Text files and encodings
+
+A text file holds characters, arranged in lines. Your editor shows the lines one below the other. In
+the file itself, the characters run on, with a newline character wherever a line ends. Python writes
+that character as `\n`.
+
+:::definition[Text file]{#text-file}
+
+A **text file** holds characters arranged in lines. Each line ends with a newline character, `"\n"`,
+except perhaps the last.
+
+::see-also{src="https://docs.python.org/3/glossary.html#term-text-file"}
+
+:::
+
+A computer stores every file as numbers called bytes, so it needs a rule for turning characters into
+bytes and back. That rule is the file's encoding. Most text files today use UTF-8, which can store
+any character, from `é` to `€`. Different computers assume different encodings when you don't say,
+so this guide always names UTF-8.
+
+:::definition[Encoding]{#encoding}
+
+An **encoding** is a rule for storing characters as bytes. Write `encoding="utf-8"` whenever you
+open, read or write a text file, so the file reads back the same on every computer.
+
+::see-also{src="https://docs.python.org/3/glossary.html#term-text-encoding"}
+
+:::
+
+## Opening a file with `with`
+
+To use a file, you open it, read or write, then close it. Closing finishes the job: Python may hold
+back written text until then, and an open file ties up the computer's resources. A `with` block
+closes the file for you when the block ends, so you can't forget:
+
+```python run title="save.py"
+with open("shopping.txt", "w", encoding="utf-8") as file:
+    file.write("eggs\n")
+    file.write("flour\n")
+
+print(file.closed)
+```
+
+```text title="Output"
+True
+```
+
+Here's what each part of the `with` line does:
+
+- **`open("shopping.txt", "w", encoding="utf-8")`**: opens `shopping.txt`, in the current folder,
+  for writing
+- **`as file`**: gives the open file the name `file`, as an assignment would
+- **the colon and the indented lines**: the block, which uses `file`
+
+After the block, `file.closed` is `True`, because the `with` block closed the file when the indented
+lines ended. The program prints nothing else, but it leaves `shopping.txt` in the current folder,
+holding two lines. Open it in your editor to see them.
+
+:::remark[A with block closes the file]{#with-closes}
+
+`with open(...) as file:` opens a file and names it `file` for the indented block below. When the
+block ends, Python closes the file. Chapter 18 explains how `with` works in general.
+
+::see-also{src="https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files"}
+
+:::
+
+The second argument to `open` is the **mode**, which says what you'll do with the file. Leave it out
+to read.
+
+:::remark[File modes]{#open-modes}
+
+`open(path, mode, encoding="utf-8")` opens the file at `path`, which can be a string or a `Path`.
+The mode is one of:
+
+- **`"r"`**: read. This is the mode if you leave it out. The file must exist.
+- **`"w"`**: write. Creates the file, or empties it first if it exists.
+- **`"a"`**: append. Creates the file if needed, and adds whatever you write to the end.
+
+::see-also{src="https://docs.python.org/3/library/functions.html#open"}
+
+:::
+
+Be careful with `"w"`: it empties the file the moment it opens it, before you write anything.
+
+## Writing lines
+
+`file.write` puts a string into the file exactly as given. Unlike `print`, it doesn't end the line,
+so a string without `"\n"` runs straight into the next one. This program forgets the newline after
+`flour`, then reads the file back with `file.read()`, which gives the whole contents as one string:
+
+```python run title="save.py"
+with open("shopping.txt", "w", encoding="utf-8") as file:
+    file.write("eggs\n")
+    file.write("flour")
+    file.write("milk\n")
+
+with open("shopping.txt", encoding="utf-8") as file:
+    print(file.read())
+```
+
+```text title="Output"
+eggs
+flourmilk
+```
+
+:::remark[write doesn't end the line]{#write-no-newline}
+
+`file.write(text)` adds `text` to the file and nothing else. To end a line, put `"\n"` at the end of
+`text`. `write` takes one string, so convert a number with `str` or an f-string first.
+
+::see-also{src="https://docs.python.org/3/tutorial/inputoutput.html#methods-of-file-objects"}
+
+:::
+
+To write a list of items, loop over it and write each one with `"\n"` after it:
+
+```python run title="save.py"
+items = ["eggs", "flour", "milk"]
+with open("shopping.txt", "w", encoding="utf-8") as file:
+    for item in items:
+        file.write(f"{item}\n")
+
+with open("shopping.txt", encoding="utf-8") as file:
+    print(file.read())
+```
+
+```text title="Output"
+eggs
+flour
+milk
+```
+
+## Reading line by line
+
+A `for` loop over an open file gives its lines one at a time, from top to bottom. That suits long
+files and files where each line is a separate record. Each line keeps the `"\n"` at its end, and
+`print` adds one of its own:
+
+```python run title="read.py"
+with open("shopping.txt", "w", encoding="utf-8") as file:
+    file.write("eggs\nflour\nmilk\n")
+
+with open("shopping.txt", encoding="utf-8") as file:
+    for line in file:
+        print(line)
+```
+
+```text title="Output"
+eggs
+
+flour
+
+milk
+```
+
+The two newlines give the empty line after each item. To remove the file's newline, call `.strip()`
+on each line, which also removes spaces at either end. A line that's empty after stripping was blank
+in the file, so you can skip it:
+
+```python run title="read.py"
+with open("shopping.txt", "w", encoding="utf-8") as file:
+    file.write("eggs\n\nflour\nmilk\n")
+
+count = 0
+with open("shopping.txt", encoding="utf-8") as file:
+    for line in file:
+        item = line.strip()
+        if item == "":
+            continue
+        count += 1
+        print(f"{count}. {item}")
+```
+
+```text title="Output"
+1. eggs
+2. flour
+3. milk
+```
+
+:::remark[Lines keep their newline]{#lines-keep-newline}
+
+Looping over an open file gives each line as a string, newline included, from top to bottom.
+`line.strip()` removes it. `file.read()` gives the whole file as one string instead.
+
+::see-also{src="https://docs.python.org/3/tutorial/inputoutput.html#methods-of-file-objects"}
+
+:::
+
+## Adding to the end of a file
+
+Mode `"a"` keeps what the file already holds and writes after it. That suits a log or a diary, which
+grows by one entry each time the program runs. Here the program appends twice, as two runs would:
+
+```python run title="diary.py"
+with open("diary.txt", "a", encoding="utf-8") as file:
+    file.write("Monday: rain\n")
+
+with open("diary.txt", "a", encoding="utf-8") as file:
+    file.write("Tuesday: sun\n")
+
+with open("diary.txt", encoding="utf-8") as file:
+    print(file.read())
+```
+
+```text title="Output"
+Monday: rain
+Tuesday: sun
+```
+
+With `"w"` in place of `"a"`, the second `with` block would empty the file first, and only
+`Tuesday: sun` would be left.
+
+## The whole file at once with `Path`
+
+When you want all of a file's text in one go, the `Path` methods from [Paths](./paths.mdx) are
+shorter than a `with` block. They open the file, read or write, and close it, all in one call:
+
+```python run title="whole.py"
+from pathlib import Path
+
+path = Path("shopping.txt")
+path.write_text("eggs\nflour\nmilk\n", encoding="utf-8")
+text = path.read_text(encoding="utf-8")
+print(text.splitlines())
+```
+
+```text title="Output"
+['eggs', 'flour', 'milk']
+```
+
+`text.splitlines()` splits a string into a list of its lines, without the newlines.
+
+:::remark[Reading and writing a whole file]{#read-write-text}
+
+`path.read_text(encoding="utf-8")` gives the whole contents of the file at `path` as a string.
+`path.write_text(text, encoding="utf-8")` replaces the contents with `text`, creating the file if
+needed. Both close the file before they finish.
+
+::see-also{src="https://docs.python.org/3/library/pathlib.html#pathlib.Path.read_text"}
+
+:::
+
+Use `read_text` and `write_text` when you handle the whole text at once. Use `open` in a `with`
+block to work line by line, to append, or to write in several steps.
+
+## When the file isn't there
+
+Reading needs a file to read. If nothing is at the path, Python stops with a runtime error, and the
+last line of the message names the file it couldn't find. This program asks for a file the current
+folder doesn't hold:
+
+```python run title="menu.py"
+with open("menu.txt", encoding="utf-8") as file:
+    print(file.read())
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/menu.py", line 1, in <module>
+    with open("menu.txt", encoding="utf-8") as file:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'menu.txt'
+```
+
+The `~` and `^` marks point at the `open` call, the part of the line that failed. The usual causes
+are a misspelt name and running the program from the wrong folder (:ref{#relative-from-current}).
+
+:::remark[Opening a missing file]{#missing-file}
+
+Opening a file that doesn't exist in mode `"r"` stops the program with `FileNotFoundError`. Modes
+`"w"` and `"a"` create the file instead.
+
+::see-also{src="https://docs.python.org/3/library/exceptions.html#FileNotFoundError"}
+
+:::
+
+For now, check with `.exists()` before reading when the file might be missing, and do something
+sensible if it isn't there:
+
+```python run title="menu.py"
+from pathlib import Path
+
+path = Path("menu.txt")
+if path.exists():
+    print(path.read_text(encoding="utf-8"))
+else:
+    print("No menu yet.")
+```
+
+```text title="Output"
+No menu yet.
+```
+
+Chapter 12 shows `try` and `except`, which let a program carry on after an error such as
+`FileNotFoundError`.
+
+## Exercises
+
+:::::accordion[Exercises on reading and writing text files, with solutions]
+
+::::exercise{#ex-text-files-shopping file="11-files/ex02_shopping_list"}
+
+The file `shopping.txt` beside the exercise holds one item per line, with some blank lines. Print
+the items as a numbered list, skipping the blank lines, then the number of items. Run it from
+`chapters/11-files/exercises`.
+
+:::solution
+
+Loop over the open file, strip each line and skip the empty ones with `continue`. Count as you go,
+so the number in front of each item is the count so far, and print the final count after the loop.
+
+:::
+
+::::
+
+::::exercise{#ex-text-files-diary file="11-files/ex03_diary"}
+
+Ask the user for a diary entry and add it to the end of `diary.txt` as a new line. Then print every
+line of the diary, numbered. Run it from `chapters/11-files/exercises`, twice, to see the diary
+grow.
+
+:::solution
+
+Mode `"a"` adds the entry after what's already there, and `"\n"` ends its line. Reading happens in a
+second `with` block, after the first has closed the file and saved the entry.
+
+:::
+
+::::
+
+::::exercise{#ex-text-files-fix file="11-files/ex04_fix_scores"}
+
+This program should save three scores to `scores.txt`, one per line, then read them back and print
+their total. It has three mistakes. Run it from `chapters/11-files/exercises`, read each error
+message, and fix the line it points to.
+
+:::solution
+
+The three fixes:
+
+1. `file.write` takes a string and doesn't end the line, so write `f"{score}\n"` instead of the
+   number on its own.
+2. The second `open` uses mode `"w"`, which empties the file. Reading needs `"r"`, or no mode.
+3. Each line read from the file is a string such as `"12\n"`. Strip it and convert it with `int`
+   before adding it to the total.
+
+:::
+
+::::
+
+::::exercise{#ex-text-files-predict}
+
+Predict what this program prints. Then run it to check.
+
+```python run title="log.py"
+with open("log.txt", "w", encoding="utf-8") as file:
+    file.write("start\n")
+
+with open("log.txt", "a", encoding="utf-8") as file:
+    file.write("middle")
+    file.write("end\n")
+
+with open("log.txt", "w", encoding="utf-8") as file:
+    file.write("restart\n")
+
+with open("log.txt", "a", encoding="utf-8") as file:
+    file.write("done\n")
+
+with open("log.txt", encoding="utf-8") as file:
+    print(file.read())
+```
+
+:::solution
+
+```text title="Output"
+restart
+done
+```
+
+The third `with` block opens the file in mode `"w"`, which empties it, so `start`, `middle` and
+`end` are lost. The fourth appends `done` after `restart`.
+
+:::
+
+::::
+
+::::exercise{#ex-text-files-explain}
+
+A program writes `Path("notes.txt").write_text("hello", encoding="utf-8")`, and another reads the
+same file with `open("notes.txt")` and no encoding. It reads `hello` back correctly, but a classmate
+says it's still worth writing the encoding in both. Explain why.
+
+:::solution
+
+Without an encoding, `open` uses whatever the computer assumes, which differs between computers
+(:ref{#encoding}). `hello` has only plain English letters, which most encodings store the same way,
+so it reads back correctly.
+
+Suppose the reading computer assumes a different encoding from UTF-8. Then a word like `café` can
+come back garbled, or stop the program with an error. Naming UTF-8 both times makes the result the
+same everywhere.
+
+:::
+
+::::
+
+:::::

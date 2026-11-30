@@ -1,0 +1,312 @@
+---
+title: Returning values
+description:
+  Giving an answer back with return, the difference from printing, None, stopping early and
+  returning several values.
+---
+
+Most useful functions work something out and give the answer back to the code that called them, as
+`len` and `max` do. A `return` statement does this in your own functions. The caller can then store
+the answer, print it or use it in a further calculation.
+
+## The return statement
+
+The functions in the last two guides printed their results. A function that returns its result hands
+the value back instead. The call then stands for that value, as :ref{#call-result} describes for
+built-in functions. Here `square` returns a number:
+
+```python run title="square.py"
+def square(number):
+    return number * number
+
+
+area = square(4)
+print(area)
+print(square(3) + square(4))
+```
+
+```text title="Output"
+16
+25
+```
+
+`square(4)` works out `4 * 4` and gives back `16`, which is stored in `area`. On the last line, the
+two calls give back `9` and `16`, and Python adds them before printing.
+
+:::definition[Return statement]{#return-statement}
+
+A **return statement** is the word `return` followed by an expression. It ends the function, and the
+value of the expression becomes the result of the call. This value is the function's **return
+value**.
+
+::see-also{src="https://docs.python.org/3/reference/simple_stmts.html#the-return-statement"}
+
+:::
+
+## Returning instead of printing
+
+Printing and returning look alike when you try a function on its own, because both put the answer on
+the screen. The difference shows when the answer is needed in further code. `print` shows a value to
+the person running the program, but the code that called the function gets nothing to work with.
+This function prints its answer instead of returning it:
+
+```python run title="double.py"
+def double(number):
+    print(number * 2)
+
+
+result = double(5)
+print(result)
+```
+
+```text title="Output"
+10
+None
+```
+
+The first line comes from the `print` inside `double`. The second line shows what the call gave
+back, which is `None`.
+
+:::definition[None]{#none}
+
+`None` is a value that stands for no value at all. A variable that holds `None` has been set, but
+holds no number, string or other data.
+
+::see-also{src="https://docs.python.org/3/library/constants.html#None"}
+
+:::
+
+:::remark[A function without a return gives None]{#no-return}
+
+A function whose body finishes without reaching a `return` statement returns `None`. So does a
+`return` with nothing after it.
+
+::see-also{src="https://docs.python.org/3/reference/simple_stmts.html#the-return-statement"}
+
+:::
+
+`None` can't take part in arithmetic. Try to add `1` to the result of the printing `double`, and the
+program stops:
+
+```python run title="double.py"
+def double(number):
+    print(number * 2)
+
+
+total = double(5) + 1
+```
+
+```text title="Output"
+10
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/double.py", line 5, in <module>
+    total = double(5) + 1
+            ~~~~~~~~~~^~~
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'
+```
+
+`NoneType` is the type of `None`. Replace the `print` with `return number * 2`, and `total` becomes
+`11`. As a rule, a function that works out an answer should return it, and the code that calls the
+function decides whether to print it.
+
+## Return ends the function
+
+As soon as Python reaches a `return`, the function stops and the call gives back its value. Any
+lines after it in the body don't run on that call. This lets a function with several cases return as
+soon as it knows the answer:
+
+```python run title="describe.py"
+def describe(number):
+    if number < 0:
+        return "negative"
+    if number == 0:
+        return "zero"
+    return "positive"
+
+
+print(describe(-3))
+print(describe(0))
+print(describe(8))
+```
+
+```text title="Output"
+negative
+zero
+positive
+```
+
+For `-3`, the first test is true, so the function returns `"negative"` and the other lines never
+run. The last line, `return "positive"`, is reached only when both tests are false, so it needs no
+`if` or `else` of its own.
+
+:::remark[Return ends the function]{#return-ends}
+
+A `return` statement ends the function immediately, even inside a loop. The rest of the body is
+skipped, and Python carries on from where the function was called.
+
+::see-also{src="https://docs.python.org/3/reference/simple_stmts.html#the-return-statement"}
+
+:::
+
+Inside a loop, a `return` stops the search as soon as the answer is found. This function looks for
+the first negative number in a list:
+
+```python run title="first_negative.py"
+def first_negative(numbers):
+    for number in numbers:
+        if number < 0:
+            return number
+    return None
+
+
+print(first_negative([4, -2, 7, -9]))
+print(first_negative([1, 2, 3]))
+```
+
+```text title="Output"
+-2
+None
+```
+
+The first call returns `-2` and never looks at `7` or `-9`. In the second call the loop finishes
+without finding a negative number, so the function reaches `return None`. Leaving that line out
+would give the same result, but writing it says that `None` is a deliberate answer.
+
+## Returning several values
+
+A function can give back more than one value. Separate the values with commas after `return`, and
+the function returns them together as a tuple. The caller can unpack the tuple into separate
+variables, as you've done with other tuples:
+
+```python run title="lowest_highest.py"
+def lowest_and_highest(numbers):
+    return min(numbers), max(numbers)
+
+
+low, high = lowest_and_highest([12, 4, 30, 8])
+print(f"From {low} to {high}")
+print(lowest_and_highest([5, 1]))
+```
+
+```text title="Output"
+From 4 to 30
+(1, 5)
+```
+
+The first call gives back the tuple `(4, 30)`, which is unpacked into `low` and `high`. The second
+call's result is printed without unpacking, so it appears as a tuple in brackets.
+
+:::remark[Returning several values]{#return-several}
+
+`return a, b` returns the tuple `(a, b)`. The caller can unpack it with `x, y = function()`, giving
+one variable for each value.
+
+::see-also{src="https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences"}
+
+:::
+
+## Exercises
+
+:::::accordion[Exercises on returning values, with solutions]
+
+::::exercise{#ex-returning-carpet file="09-functions/ex06_carpet"}
+
+Fill in `area` and `carpet_cost` in this exercise so they return their answers. `carpet_cost` has a
+default price of £12 a square metre, and should call `area` instead of multiplying the width by the
+length itself.
+
+:::solution
+
+`area` returns `width * length`. `carpet_cost` calls `area(width, length)` and multiplies the result
+by `price`, so the formula for the area is written in one place. Neither function prints, so the
+f-strings at the bottom decide how each answer is shown.
+
+:::
+
+::::
+
+::::exercise{#ex-returning-grades file="09-functions/ex07_fix_grades"}
+
+The `grade` function in this exercise prints each grade, so the list it fills is full of `None`. Run
+the program to see this, then change `grade` so it returns each grade instead.
+
+:::solution
+
+The program first prints the four grades, one per line, from the `print` calls inside `grade`. Then
+it prints `[None, None, None, None]`, because each call returned `None`, and that's what `append`
+added to the list.
+
+Replacing each `print("A")` with `return "A"` fixes this, and the same goes for the other grades.
+Because each `return` ends the function, the solution can use plain `if` statements in place of
+`elif`. A final `return "U"` covers every mark below 50.
+
+:::
+
+::::
+
+::::exercise{#ex-returning-split-name file="09-functions/ex08_split_name"}
+
+Fill in `split_name(full_name)` in this exercise so it returns two values: the first word of the
+name and the last.
+
+:::solution
+
+`full_name.split()` breaks the name into a list of words. The first word is at index `0` and the
+last at index `-1`, so `return words[0], words[-1]` gives back both as a tuple. The loop unpacks
+them into `first` and `last`.
+
+:::
+
+::::
+
+::::exercise{#ex-returning-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="halves.py"
+def half(number):
+    return number / 2
+    print("halved")
+
+
+def show_half(number):
+    print(number / 2)
+
+
+a = half(10)
+b = show_half(10)
+print(a, b)
+```
+
+:::solution
+
+```text title="Output"
+5.0
+5.0 None
+```
+
+`half` returns `5.0`, and the `print("halved")` after the `return` never runs. `show_half` prints
+`5.0` itself and returns `None`. So the first line of output comes from inside `show_half`, and the
+last line shows `a` and `b`, which are `5.0` and `None`.
+
+:::
+
+::::
+
+::::exercise{#ex-returning-explain}
+
+A classmate's function prints the total of a shopping list, and it looks right when they run it. But
+`total(prices) > 20` stops the program with a `TypeError`. Explain what's wrong and how to fix it.
+
+:::solution
+
+Because the function prints the total instead of returning it, the call `total(prices)` gives back
+`None`. Comparing `None` with `20` isn't possible, so Python reports a `TypeError`. Replace the
+`print` in the function with `return`, and print the result where it's needed, as in
+`print(total(prices))`.
+
+:::
+
+::::
+
+:::::

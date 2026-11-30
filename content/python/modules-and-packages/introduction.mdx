@@ -1,0 +1,56 @@
+---
+title: Introduction
+description:
+  Importing modules, writing your own, using the standard library, and installing packages into a uv
+  project.
+---
+
+You'll use code that's already written: Python's own modules, modules you write yourself, and
+packages other programmers publish. By the end of the chapter, you'll split a program across several
+files and know where Python finds each one.
+
+## Guides in this chapter
+
+1. [Importing modules](./importing-modules.mdx): load a module with `import`, import names directly
+   with `from`, rename with `as`, and read the errors a wrong import gives
+2. [Writing your own modules](./writing-your-own-modules.mdx): import a file of your own, see when a
+   module's code runs, and keep checks out of imports with `if __name__ == "__main__":`
+3. [The standard library](./the-standard-library.mdx): use `math`, `random`, `datetime`,
+   `statistics` and `Counter`, and find other modules in the documentation
+4. [Packages and environments](./packages-and-environments.mdx): group modules into a package, and
+   install packages from PyPI into a uv project's own environment
+5. [Concept check](./test-yourself.mdx): a quiz on the ideas in this chapter
+6. [Exercises](./exercises.mdx): programs that combine modules from the whole chapter
+
+{/* Keep this summary in sync with the pages whenever they change. */}
+
+:::accordion[Summary of definitions and rules]
+
+**Definitions**
+
+| Term                       | Meaning                                                                              |
+| -------------------------- | ------------------------------------------------------------------------------------ |
+| :ref{#module}              | A file of Python code whose functions and variables other programs can use           |
+| :ref{#attribute}           | A name that belongs to a value, written after a dot, as in `math.sqrt`               |
+| :ref{#dunder-name}         | A variable that is `"__main__"` in the file you run, and the module's name otherwise |
+| :ref{#standard-library}    | The modules that come with Python                                                    |
+| :ref{#date}                | A value of the type `date` from `datetime`, holding a year, a month and a day        |
+| :ref{#counter}             | A dictionary from `collections` that maps items to counts, with `0` for missing keys |
+| :ref{#package}             | A folder of modules that Python can import, such as `shop` holding `shop.prices`     |
+| :ref{#virtual-environment} | A folder holding the packages installed for one project                              |
+
+**Rules**
+
+| Rule                    | Statement                                                                                 |
+| ----------------------- | ----------------------------------------------------------------------------------------- |
+| :ref{#import-statement} | `import math` runs the module the first time, then makes `math` refer to it               |
+| :ref{#from-import}      | `from math import sqrt` defines `sqrt` but not `math`                                     |
+| :ref{#import-as}        | `import statistics as stats` defines `stats` but not `statistics`                         |
+| :ref{#module-search}    | Python looks for a module in the program's folder, then the standard library and packages |
+| :ref{#module-runs-once} | A module's code runs on its first import; later imports reuse it                          |
+| :ref{#main-check}       | Code under `if __name__ == "__main__":` runs when the file is run, not when it's imported |
+| :ref{#random-seed}      | After `random.seed(n)`, the same `n` gives the same sequence of results                   |
+| :ref{#date-arithmetic}  | Subtracting dates gives a `timedelta`; adding a `timedelta` to a date gives a new date    |
+| :ref{#uv-add}           | `uv add name` installs a package into the project and lists it in `pyproject.toml`        |
+
+:::

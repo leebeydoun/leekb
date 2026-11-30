@@ -1,0 +1,109 @@
+---
+title: Exercises
+description: Exercises on the whole chapter, with worked solutions.
+---
+
+These exercises combine the chapter's guides: finding files with paths, reading text, and turning
+tables into CSV and JSON. Try each task before opening its solution.
+
+The code exercises read files that sit beside them, so run them from their own folder. In the
+terminal, `cd` into `chapters/11-files/exercises` inside `python-exercises`, then run a file with
+`uv run`, such as `uv run ex09_books_to_json.py`. To check all of this chapter's exercises, go back
+to `python-exercises` and run `uv run check.py 11`.
+
+:::::accordion[Exercises on files and data formats, with solutions]
+
+::::exercise{#ex-files-books file="11-files/ex09_books_to_json"}
+
+The file `books.csv` lists books with the columns `title`, `author` and `pages`. Save the same books
+to `books.json` as a list of objects, with the page counts stored as numbers. Then print how many
+books there are and their total number of pages.
+
+:::solution
+
+A `DictReader` already gives each row as a dictionary with the right keys, but every value in it is
+a string. Build a new dictionary for each book with `int(row["pages"])` in place of the page string,
+and append it to a list. `json.dump` then saves the whole list in one call.
+
+:::
+
+::::
+
+::::exercise{#ex-files-logs file="11-files/ex10_log_summary"}
+
+The `logs` folder holds one `.txt` file per day and a `readme.md`. Count the lines that aren't blank
+in each `.txt` file, print each count and the total, and save the counts to `summary.csv`.
+
+:::solution
+
+`Path("logs").glob("*.txt")` finds the day files and skips `readme.md`, and `sorted` puts them in
+order. For each one, open it and count the lines that aren't empty after `.strip()`. Open
+`summary.csv` before the loop, so the writer can add one row per file as you go. The `with` block
+closes it once every row is written.
+
+:::
+
+::::
+
+::::exercise{#ex-files-predict}
+
+Predict what this program prints. Then run it to check.
+
+```python run title="tags.py"
+import csv
+import json
+from pathlib import Path
+
+people = [{"name": "Ada", "tags": "maths, engines"}]
+with open("people.csv", "w", newline="", encoding="utf-8") as file:
+    writer = csv.DictWriter(file, fieldnames=["name", "tags"])
+    writer.writeheader()
+    for person in people:
+        writer.writerow(person)
+
+lines = Path("people.csv").read_text(encoding="utf-8").splitlines()
+print(len(lines))
+print(lines[1])
+print(json.dumps(people))
+```
+
+:::solution
+
+```text title="Output"
+2
+Ada,"maths, engines"
+[{"name": "Ada", "tags": "maths, engines"}]
+```
+
+The file has a header line and one row. The tags contain a comma, so the CSV writer puts them in
+quotation marks. JSON writes every string in quotation marks anyway, so the comma needs nothing
+extra there.
+
+:::
+
+::::
+
+::::exercise{#ex-files-choose}
+
+For each kind of data, say whether you'd save it as a plain text file, a CSV file or a JSON file,
+and why:
+
+1. A to-do list, one task per line
+2. A year of bank transactions, each with a date, a description and an amount, to open in a
+   spreadsheet
+3. A game's save: the player's name, their score, and a list of items they carry
+
+:::solution
+
+1. A plain text file. Each task is one line, so writing a line per task and reading the lines back
+   is all the program needs.
+2. A CSV file. Every transaction has the same three columns, which is a table, and spreadsheet
+   programs open CSV files.
+3. A JSON file. The save is a dictionary holding a list, and JSON keeps that nesting, which a single
+   table can't. Remember to check the loaded data, since a save file can be edited by hand.
+
+:::
+
+::::
+
+:::::

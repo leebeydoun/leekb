@@ -1,0 +1,262 @@
+---
+title: From plan to Python
+description:
+  Turning a plan's steps into comments, writing the code one step at a time, and testing it against
+  the worked example.
+---
+
+A plan turns into a program one step at a time. Each step becomes a comment, and the Python for that
+step goes underneath it. You run the program after each step and compare it with the worked example.
+So when something goes wrong, you know which step to look at.
+
+## Steps become comments
+
+Start the file by copying the plan's steps in as comments. A file of comments is a program that runs
+and prints nothing, and it gives the code an outline to fill in. Here are the steps from
+[Planning a program](./planning-a-program.mdx) as the start of `split_bill.py`:
+
+```python title="split_bill.py"
+# 1. Ask for the bill, the tip percentage and the number of people
+
+# 2. Work out the tip
+
+# 3. Add the tip to the bill
+
+# 4. Share the total between the people
+
+# 5. Print the results to the penny
+```
+
+The comments stay in the finished program. Anyone reading it later sees what each group of lines is
+for, in the same words as the plan.
+
+## Filling in one step at a time
+
+Write the code for step 1 only, and check it before going further. A temporary `print` call at the
+end shows the values the program has so far:
+
+```python run title="split_bill.py" input="84.50\n10\n4"
+# 1. Ask for the bill, the tip percentage and the number of people
+bill = float(input("Bill (£): "))
+tip_percent = int(input("Tip (%): "))
+people = int(input("Number of people: "))
+print(bill, tip_percent, people)
+
+# 2. Work out the tip
+
+# 3. Add the tip to the bill
+
+# 4. Share the total between the people
+
+# 5. Print the results to the penny
+```
+
+```text title="Output"
+Bill (£): 84.50
+Tip (%): 10
+Number of people: 4
+84.5 10 4
+```
+
+Typing the worked example's answers gives back the three values, with the right types: `84.5` has a
+decimal point, and `10` and `4` don't. So step 1 works. Steps 2, 3 and 4 are one calculation each,
+and the names come from the plan's table. Replace the temporary `print` with one that shows the
+three new values:
+
+```python run title="split_bill.py" input="84.50\n10\n4"
+# 1. Ask for the bill, the tip percentage and the number of people
+bill = float(input("Bill (£): "))
+tip_percent = int(input("Tip (%): "))
+people = int(input("Number of people: "))
+
+# 2. Work out the tip
+tip = bill * tip_percent / 100
+
+# 3. Add the tip to the bill
+total = bill + tip
+
+# 4. Share the total between the people
+share = total / people
+print(tip, total, share)
+
+# 5. Print the results to the penny
+```
+
+```text title="Output"
+Bill (£): 84.50
+Tip (%): 10
+Number of people: 4
+8.45 92.95 23.2375
+```
+
+These are the numbers from the worked example: 8.45, 92.95 and 23.2375. Only step 5 is left. It
+replaces the temporary `print` with the three lines the plan asked for:
+
+```python run title="split_bill.py" input="84.50\n10\n4"
+# 1. Ask for the bill, the tip percentage and the number of people
+bill = float(input("Bill (£): "))
+tip_percent = int(input("Tip (%): "))
+people = int(input("Number of people: "))
+
+# 2. Work out the tip
+tip = bill * tip_percent / 100
+
+# 3. Add the tip to the bill
+total = bill + tip
+
+# 4. Share the total between the people
+share = total / people
+
+# 5. Print the results to the penny
+print(f"Tip: £{tip:.2f}")
+print(f"Total: £{total:.2f}")
+print(f"Each person pays: £{share:.2f}")
+```
+
+```text title="Output"
+Bill (£): 84.50
+Tip (%): 10
+Number of people: 4
+Tip: £8.45
+Total: £92.95
+Each person pays: £23.24
+```
+
+The last three lines match the worked example exactly, so the program passes its first test case.
+
+:::definition[Incremental development]{#incremental}
+
+**Incremental development** means writing a program a small piece at a time, and running and
+checking it after each piece. When a check fails, the mistake is in the piece you wrote last.
+
+::see-also{src="https://en.wikipedia.org/wiki/Iterative_and_incremental_development"}
+
+:::
+
+## When the output doesn't match
+
+A mismatch with the worked example tells you there's a mistake, and the plan helps you find it. In
+this version, steps 3 and 4 have been combined into one line, `share = bill + tip / people`. Run it
+with the same answers:
+
+```python run title="split_bill.py" input="84.50\n10\n4"
+# 1. Ask for the bill, the tip percentage and the number of people
+bill = float(input("Bill (£): "))
+tip_percent = int(input("Tip (%): "))
+people = int(input("Number of people: "))
+
+# 2. Work out the tip
+tip = bill * tip_percent / 100
+
+# 3 and 4. Add the tip and share the total
+share = bill + tip / people
+
+# 5. Print the results to the penny
+print(f"Tip: £{tip:.2f}")
+print(f"Each person pays: £{share:.2f}")
+```
+
+```text title="Output"
+Bill (£): 84.50
+Tip (%): 10
+Number of people: 4
+Tip: £8.45
+Each person pays: £86.61
+```
+
+The tip matches the worked example, so steps 1 and 2 are fine. The share doesn't, so the mistake is
+in the line that works it out. Python divides before it adds, so that line shares out only the tip:
+84.50 + 8.45 ÷ 4 = 86.6125. Going back to separate lines for steps 3 and 4, as the plan says, fixes
+it.
+
+## Testing the other cases
+
+One passing test case shows the program works for one set of answers. Run it again with the other
+test cases from your plan. With no tip and one person, the share should equal the bill:
+
+```python run title="split_bill.py" input="20\n0\n1"
+# 1. Ask for the bill, the tip percentage and the number of people
+bill = float(input("Bill (£): "))
+tip_percent = int(input("Tip (%): "))
+people = int(input("Number of people: "))
+
+# 2. Work out the tip
+tip = bill * tip_percent / 100
+
+# 3. Add the tip to the bill
+total = bill + tip
+
+# 4. Share the total between the people
+share = total / people
+
+# 5. Print the results to the penny
+print(f"Tip: £{tip:.2f}")
+print(f"Total: £{total:.2f}")
+print(f"Each person pays: £{share:.2f}")
+```
+
+```text title="Output"
+Bill (£): 20
+Tip (%): 0
+Number of people: 1
+Tip: £0.00
+Total: £20.00
+Each person pays: £20.00
+```
+
+The edge cases from [Spotting bad input](./spotting-bad-input.mdx) still apply. With 0 people, step
+4 divides by zero, and a tip of `12.5` stops `int` with a `ValueError`. Write down what each one
+does, so you know what to handle once `if` arrives in chapter 5.
+
+## Exercises
+
+:::::accordion[Exercises on turning a plan into Python, with solutions]
+
+::::exercise{#ex-from-plan-to-python-paint file="04-input-output-and-planning/ex09_paint"}
+
+The starter file holds the plan for the paint program from
+[Planning a program](./planning-a-program.mdx), with each step as a comment. Write the Python for
+each step under its comment. Test it with the worked example: a wall 4.5 m by 2.4 m with 2 coats.
+
+:::solution
+
+The width and height can have decimal points, so they use `float`. The coats are counted, so they
+use `int`. Each calculation goes under the step that describes it. Your hand calculation gave 10.80
+and 1.80, so that's what the program should print.
+
+:::
+
+::::
+
+::::exercise{#ex-from-plan-to-python-average file="04-input-output-and-planning/ex10_fix_average"}
+
+This program should work out the average of three test marks, but it prints the wrong average for
+the worked example in its starter file. Compare it with the plan, and fix the step that's wrong.
+
+:::solution
+
+Step 2 says to add the marks and then divide the total by 3. Python divides before it adds, so
+`first + second + third / 3` only divides the third mark. Brackets around the sum make Python add
+first.
+
+:::
+
+::::
+
+::::exercise{#ex-from-plan-to-python-why}
+
+A friend writes the whole bill program in one go, runs it, and gets the wrong share. Explain how
+writing it one step at a time, with temporary `print` calls, would have helped them find the
+mistake.
+
+:::solution
+
+After each step, a temporary `print` shows the values so far, and you compare them with the worked
+example. The first value that differs points to the step that went wrong, because every earlier step
+was already checked. Written in one go, the mistake could be on any line.
+
+:::
+
+::::
+
+:::::

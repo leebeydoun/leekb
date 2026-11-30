@@ -1,0 +1,216 @@
+{
+  "title": "Review: Capstone project",
+  "description": "Each new attempt shuffles the questions. More stars mean a harder question.",
+  "questions": [
+    {
+      "id": "checkable-requirement",
+      "stars": 1,
+      "topic": "Requirements and planning",
+      "question": "Which of these is a requirement you could check by trying the program?",
+      "options": [
+        "The program should be easy to use",
+        "Ratings should be sensible",
+        "A rating is a whole number from 1 to 5, and any other rating is refused with a message",
+        "The report should look good"
+      ],
+      "answer": 2,
+      "explanation": "A :ref[requirement]{#requirement} says what the user gives and what the program does in reply, so you can type a rating of 7 and see whether it's refused. The other three are wishes that two people could judge differently."
+    },
+    {
+      "id": "sample-data-first",
+      "stars": 1,
+      "topic": "Requirements and planning",
+      "question": "Why write sample books before writing the functions that use them?",
+      "options": [
+        "Python needs a data file before it can run a function",
+        "They fix the format every function must agree on, and give each function something to be tried on",
+        "Sample data makes the program run faster",
+        "The program can't create books.json without them"
+      ],
+      "answer": 1,
+      "explanation": ":ref[Sample data]{#sample-data} pins down what a book looks like, so every module uses the same keys, and the tests can use it to check each function."
+    },
+    {
+      "id": "one-module-prints",
+      "stars": 2,
+      "topic": "Requirements and planning",
+      "question": "The plan lets only the menu module call `input()` and `print`. What does that make possible?",
+      "options": [
+        "The program runs without a terminal",
+        "Every other function can be tested by calling it and comparing what it returns",
+        "The other modules can't raise errors",
+        "Python can only run one module that prints"
+      ],
+      "answer": 1,
+      "explanation": "A function that takes values and returns a result needs nobody to type answers, so a test can call it directly. That's how the tests for each stage, and the :ref[planted bug]{#planted-bug} checks, work."
+    },
+    {
+      "id": "build-order",
+      "stars": 2,
+      "topic": "Requirements and planning",
+      "question": "Why is the books module built and tested before the storage module?",
+      "options": [
+        "Modules must be built in alphabetical order",
+        "Storage uses check_book from books, so a failing storage test then points to storage itself",
+        "Python imports modules in the order they were written",
+        "The books module is the shortest"
+      ],
+      "answer": 1,
+      "explanation": "Storage imports from books. Once books passes its tests, a failure in a storage test is a bug in storage, not in the module underneath it. Python finds the imported file in the same folder (:ref{#import-from-folder})."
+    },
+    {
+      "id": "error-message",
+      "stars": 1,
+      "topic": "Building it in stages",
+      "question": "`finish_book` raises `ValueError(\"the rating must be from 1 to 5\")`. The menu catches it with `except ValueError as error:` and runs `print(f\"Not changed: {error}.\")`. What appears?",
+      "options": [
+        "`Not changed: ValueError.`",
+        "`Not changed: {error}.`",
+        "`Not changed: the rating must be from 1 to 5.`",
+        "A traceback, because the error was raised"
+      ],
+      "answer": 2,
+      "explanation": "Putting a caught error in an f-string gives the message that was passed to `ValueError` (:ref{#error-message-text}). The error was caught, so there's no traceback."
+    },
+    {
+      "id": "who-prints",
+      "stars": 2,
+      "topic": "Building it in stages",
+      "question": "In the reading log, `add_book` finds that a title is already in the log. What does it do?",
+      "options": [
+        "Prints a message and returns",
+        "Raises `ValueError` with a message, so the caller decides what to show",
+        "Asks the user for a different title",
+        "Adds the book anyway and prints a warning"
+      ],
+      "answer": 1,
+      "explanation": "Functions outside the menu don't ask or print. Raising lets the menu print \"Not added\" and the import add the message to its list of problems (:ref{#error-message-text})."
+    },
+    {
+      "id": "main-guard",
+      "stars": 2,
+      "topic": "Building it in stages",
+      "question": "`ex02_books.py` ends with lines under `if __name__ == \"__main__\":` that print a test book. What happens when `ex03_storage.py` imports it?",
+      "options": [
+        "The test book is printed every time",
+        "Those lines are skipped, because `__name__` is `\"ex02_books\"` in the imported file",
+        "Python raises an error, because a module can't contain `if`",
+        "Only the functions are imported, and nothing in the file runs"
+      ],
+      "answer": 1,
+      "explanation": "In an imported file, `__name__` is the module's name, so the check is false (:ref{#main-guard}). The rest of the file does run: that's how the functions get defined."
+    },
+    {
+      "id": "same-folder",
+      "stars": 2,
+      "topic": "Building it in stages",
+      "question": "You run `uv run ex03_storage.py`, which starts with `from ex02_books import check_book`. Where does Python look for `ex02_books.py` first?",
+      "options": [
+        "In the folder of the file you ran",
+        "In the standard library",
+        "In the `tests` folder",
+        "In your home folder"
+      ],
+      "answer": 0,
+      "explanation": "Python looks for an imported module in the folder of the file you ran before anywhere else (:ref{#import-from-folder})."
+    },
+    {
+      "id": "bad-json",
+      "stars": 3,
+      "topic": "Building it in stages",
+      "question": "`load_books` catches only `FileNotFoundError`. A damaged `books.json` makes `json.load` raise an error. Which `except` in the menu catches it?",
+      "options": [
+        "None: a JSON error can't be caught",
+        "`except FileNotFoundError`",
+        "`except ValueError`, because `json.JSONDecodeError` is a kind of `ValueError`",
+        "`except TypeError`"
+      ],
+      "answer": 2,
+      "explanation": "Bad JSON raises `json.JSONDecodeError`, which is a kind of `ValueError` (:ref{#json-value-error}). So the menu's one `except ValueError` handles both bad JSON and a book that breaks a rule."
+    },
+    {
+      "id": "tuple-sort",
+      "stars": 3,
+      "topic": "Building it in stages",
+      "question": "What does `sorted([(-4, \"Persuasion\"), (-5, \"Beloved\"), (-4, \"Emma\")])` give?",
+      "options": [
+        "`[(-4, 'Persuasion'), (-4, 'Emma'), (-5, 'Beloved')]`",
+        "`[(-5, 'Beloved'), (-4, 'Persuasion'), (-4, 'Emma')]`",
+        "`[(-5, 'Beloved'), (-4, 'Emma'), (-4, 'Persuasion')]`",
+        "An error, because tuples can't be compared"
+      ],
+      "answer": 2,
+      "explanation": "Tuples compare item by item (:ref{#tuple-order}). -5 is the smallest first item, so Beloved comes first. Emma and Persuasion tie on -4, so their titles decide the order."
+    },
+    {
+      "id": "test-file-name",
+      "stars": 2,
+      "topic": "Testing and documenting it",
+      "question": "Your tests are in `ex08_test_report.py`. What does `uv run pytest ex08_test_report.py` do?",
+      "options": [
+        "Runs the tests in the file, because you named it",
+        "Nothing, because the name doesn't start with `test_`",
+        "Runs the file as a program, without its tests",
+        "Runs every test in the chapter"
+      ],
+      "answer": 0,
+      "explanation": "Pytest runs any file you name. Only when it searches a folder does it look for names like `test_*.py` (:ref{#pytest-collects})."
+    },
+    {
+      "id": "planted-bug-passes",
+      "stars": 3,
+      "topic": "Testing and documenting it",
+      "question": "You make `pages_by_author` keep only the last book by each author, and every test still passes. What does that tell you?",
+      "options": [
+        "The bug doesn't matter",
+        "The tests have a gap: no test has two finished books by the same author",
+        "pytest is broken",
+        "The function was already wrong before the change"
+      ],
+      "answer": 1,
+      "explanation": "A :ref[planted bug]{#planted-bug} that no test notices shows a gap in the tests. With one book per author, keeping the last book gives the same total as adding them all up."
+    },
+    {
+      "id": "docstring-or-comment",
+      "stars": 2,
+      "topic": "Testing and documenting it",
+      "question": "A function's body starts with `# add up the finished pages`, with no string. What does `help` show for it?",
+      "options": [
+        "The comment, as its description",
+        "Only the function's name and parameters",
+        "An error, because the function has no docstring",
+        "The whole function's code"
+      ],
+      "answer": 1,
+      "explanation": "Python skips comments, so only a string at the start of the body is a :ref[docstring]{#docstring}. With none, `help` shows only the name and parameters (:ref{#help-shows-docstring})."
+    },
+    {
+      "id": "docstring-first-line",
+      "stars": 1,
+      "topic": "Testing and documenting it",
+      "question": "Which is the most useful first line for the docstring of `average_rating(books)`?",
+      "options": [
+        "This function is about ratings.",
+        "Loops over the books and adds up ratings.",
+        "Return the average rating of the finished books, to 1 decimal place.",
+        "Written by Sam."
+      ],
+      "answer": 2,
+      "explanation": "A :ref[docstring]{#docstring} tells a caller what the function does or returns. How the code works belongs in comments, for someone changing it."
+    },
+    {
+      "id": "readme-content",
+      "stars": 1,
+      "topic": "Testing and documenting it",
+      "question": "What belongs in the reading log's README?",
+      "options": [
+        "A copy of every docstring",
+        "What the program does, the command to run it, how to run its tests and which files it uses",
+        "The full code of each module",
+        "Nothing: the docstrings are enough"
+      ],
+      "answer": 1,
+      "explanation": "A :ref[README]{#readme} tells someone who has never seen the program how to start using it. Docstrings describe single functions and can't say which command to type."
+    }
+  ]
+}

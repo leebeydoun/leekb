@@ -1,0 +1,257 @@
+---
+title: Simplifying conditions
+description:
+  Writing range checks as chained comparisons, storing a condition's result directly, and dropping
+  comparisons with True.
+---
+
+A condition that works can still be longer than it needs to be. Shorter conditions are easier to
+read and to check, and they leave fewer places for a mistake to hide. In this guide you'll rewrite
+conditions in four standard ways, each of which keeps the program's behaviour the same.
+
+## Chained comparisons
+
+A range check asks whether a value lies between two others, such as a month from 1 to 12. With
+`and`, the value is written twice. Python also lets you chain the comparisons, the way the range is
+written in maths:
+
+```python run title="chain.py"
+month = 7
+print(1 <= month and month <= 12)
+print(1 <= month <= 12)
+```
+
+```text title="Output"
+True
+True
+```
+
+Both lines check the same thing. The chained version reads as "month lies from 1 to 12".
+
+:::remark[Chained comparisons]{#chained-comparisons}
+
+`a < b < c` means `a < b and b < c`, with `b` worked out once. Any comparison operators can be
+chained this way, so `a == b == c` is `True` exactly when all three values are equal.
+
+::see-also{src="https://docs.python.org/3/reference/expressions.html#comparisons"}
+
+:::
+
+With a chain, the month check from
+[Checking input and boundaries](./checking-input-and-boundaries.mdx) turns round: instead of
+rejecting `month < 1 or month > 12`, it accepts `1 <= month <= 12`.
+
+```python run title="month.py" input="12"
+month = int(input("Month (1 to 12): "))
+if 1 <= month <= 12:
+    print(f"Month number {month}")
+else:
+    print("There are only 12 months.")
+```
+
+```text title="Output"
+Month (1 to 12): 12
+Month number 12
+```
+
+## Storing a condition directly
+
+A comparison already gives `True` or `False`, so it can be stored in a variable directly. An `if`
+statement that does nothing but choose between storing `True` and storing `False` can go:
+
+```python run title="adult.py" input="20"
+age = int(input("Age: "))
+if age >= 18:
+    adult = True
+else:
+    adult = False
+print(adult)
+```
+
+```text title="Output"
+Age: 20
+True
+```
+
+```python run title="adult.py" input="20"
+age = int(input("Age: "))
+adult = age >= 18
+print(adult)
+```
+
+```text title="Output"
+Age: 20
+True
+```
+
+In the second program, Python works out `age >= 18` and stores the bool it gives. When the
+comparison is `True`, `adult` is `True`; when it's `False`, `adult` is `False`. That's what the
+four-line `if` statement did.
+
+:::remark[A condition is already a bool]{#store-condition}
+
+A comparison, or a combination of comparisons with `and`, `or` and `not`, gives `True` or `False`.
+Store it with `name = condition` instead of an `if` statement that stores `True` or `False`.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#bltin-boolean-values"}
+
+:::
+
+A well-named variable also makes the `if` statement that uses it read like English, as in
+`if adult:`. Names that start with `is_` or `has_`, such as `is_open` or `has_ticket`, make clear
+that the variable holds a bool.
+
+## No need for `== True`
+
+An `if` statement runs its block when its condition is `True`. So when the condition is a bool,
+comparing it with `True` adds nothing: `adult == True` is `True` exactly when `adult` is.
+
+```python run title="adult.py" input="20"
+age = int(input("Age: "))
+adult = age >= 18
+if adult:
+    print("Welcome.")
+if not adult:
+    print("Ask an adult to sign up for you.")
+```
+
+```text title="Output"
+Age: 20
+Welcome.
+```
+
+Write `if adult:` instead of `if adult == True:`, and `if not adult:` instead of
+`if adult == False:`.
+
+:::remark[Don't compare a bool with True]{#no-equals-true}
+
+When `x` is a bool, `if x:` behaves the same as `if x == True:`, and `if not x:` behaves the same as
+`if x == False:`. Write the shorter forms.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#truth-value-testing"}
+
+:::
+
+The longer form can also give the wrong answer, because `==` chains like any other comparison. This
+program means to ask whether `5 > 3` is `True`, and prints `no`:
+
+```python run title="chained.py"
+if 5 > 3 == True:
+    print("yes")
+else:
+    print("no")
+```
+
+```text title="Output"
+no
+```
+
+Python reads `5 > 3 == True` as the chain `5 > 3 and 3 == True`. The number 3 isn't equal to `True`,
+so the condition is `False`. Writing `if 5 > 3:` avoids the trap.
+
+## Leaving out checks that can't fail
+
+In an `elif`, every condition above it has already been `False`. A check that repeats that knowledge
+can go. In this program, the `elif` checks `score < 80`, but it's only reached when `score >= 80`
+was `False`:
+
+```python run title="grade.py" input="65"
+score = int(input("Score: "))
+if score >= 80:
+    print("Distinction")
+elif score >= 60 and score < 80:
+    print("Merit")
+else:
+    print("Not yet")
+```
+
+```text title="Output"
+Score: 65
+Merit
+```
+
+By :ref{#first-true-wins}, Python never reaches the `elif` with a score of 80 or more. So
+`score < 80` is always `True` there, and `elif score >= 60:` does the same job.
+
+## Exercises
+
+:::::accordion[Exercises on simplifying conditions, with solutions]
+
+::::exercise{#ex-simplifying-conditions-tidy file="05-decisions/ex09_tidy_conditions"}
+
+The program in this exercise works, but it takes eleven lines to decide whether a temperature is
+comfortable. Rewrite it with a chained comparison stored in a variable, one `if` with an `else`, and
+no comparisons with `True` or `False`. The test checks the output and the shape of the code.
+
+:::solution
+
+The nested `if` statements store `True` exactly when the temperature is at least 18 and at most 24,
+which is the chain `18 <= temperature <= 24`. Store that directly in `comfortable`. Then
+`if comfortable:` replaces `comfortable == True`, and the `else` covers every case where it's
+`False`, so the second `if` isn't needed.
+
+:::
+
+::::
+
+::::exercise{#ex-simplifying-conditions-predict}
+
+Predict each line this program prints. Then run it to check.
+
+```python run title="predict.py"
+x = 5
+print(0 < x < 10)
+print(0 < x > 3)
+print(1 == 1 == 2)
+ready = x > 4
+print(ready)
+print(not ready)
+```
+
+:::solution
+
+```text title="Output"
+True
+True
+False
+True
+False
+```
+
+`0 < x > 3` means `0 < 5 and 5 > 3`, which is `True`, even though it reads oddly. `1 == 1 == 2`
+means `1 == 1 and 1 == 2`, and the second part is `False`. `ready` stores the bool from `5 > 4`, so
+it's `True`, and `not ready` is `False`.
+
+:::
+
+::::
+
+::::exercise{#ex-simplifying-conditions-rewrite}
+
+Rewrite this program in two lines, so it prints the same thing for every value of `stock`:
+
+```python
+if stock > 0:
+    available = True
+else:
+    available = False
+if available == False:
+    print("Sold out")
+```
+
+:::solution
+
+```python
+if stock <= 0:
+    print("Sold out")
+```
+
+`available` is `False` exactly when `stock > 0` is `False`, which is `stock <= 0`. So the variable
+and the comparison with `False` can both go. If the program needs `available` later, keep it as
+`available = stock > 0` and write `if not available:`.
+
+:::
+
+::::
+
+:::::

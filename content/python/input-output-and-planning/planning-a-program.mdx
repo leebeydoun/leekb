@@ -1,0 +1,192 @@
+---
+title: Planning a program
+description:
+  Writing down a program's inputs, outputs and steps, and working one example by hand, before
+  writing any code.
+---
+
+Before you write a program, write down what goes in, what comes out, and the steps in between. Then
+work one example through by hand. The plan shows up gaps while they take a minute to fix instead of
+an hour. The worked example tells you exactly what the finished program should print.
+
+## Inputs, processing and outputs
+
+Every program in this chapter does three things: it asks for some values, calculates with them, and
+prints the results. Writing those three parts down first is the start of a plan. We'll plan a
+program that splits a restaurant bill between friends, with a tip added on top.
+
+:::definition[Inputs, processing and outputs]{#ipo}
+
+The **inputs** of a program are the values it takes in, such as the answers a user types. The
+**outputs** are what it shows, such as the lines it prints. The **processing** is the work that
+turns the inputs into the outputs.
+
+::see-also{src="https://en.wikipedia.org/wiki/IPO_model"}
+
+:::
+
+For the bill, a table lists the inputs and outputs. Giving each value a name and a type now means
+the names are ready when you write the code:
+
+| Value                    | Kind   | Name          | Type    |
+| ------------------------ | ------ | ------------- | ------- |
+| The bill, in pounds      | input  | `bill`        | `float` |
+| The tip, as a percentage | input  | `tip_percent` | `int`   |
+| The number of people     | input  | `people`      | `int`   |
+| The tip, in pounds       | output | `tip`         | `float` |
+| The bill plus the tip    | output | `total`       | `float` |
+| What each person pays    | output | `share`       | `float` |
+
+The types follow from
+[Choosing int or float](./numbers-from-the-keyboard.mdx#choosing-int-or-float). The bill has pence,
+so it's a `float`. People are counted, so `people` is an `int`. The tip is a whole percentage here,
+such as 10 or 15, so `tip_percent` is an `int` too.
+
+## Steps in plain words
+
+The processing becomes a numbered list of steps, written in ordinary words. Each step should be
+small enough to turn into one or two lines of Python. It should also say exactly what to do, so
+nobody has to guess. A list of steps like this is called an algorithm.
+
+:::definition[Algorithm]{#algorithm}
+
+An **algorithm** is a list of steps that solves a problem. Each step is precise enough to carry out
+without guessing, and the steps are carried out in order.
+
+::see-also{src="https://en.wikipedia.org/wiki/Algorithm"}
+
+:::
+
+Here's an algorithm for the bill:
+
+1. Ask for the bill, the tip percentage and the number of people.
+2. Work out the tip: the bill times the tip percentage, divided by 100.
+3. Add the tip to the bill to get the total.
+4. Divide the total by the number of people to get each share.
+5. Print the tip, the total and each share, in pounds to two decimal places.
+
+Writing the steps out forces decisions you might otherwise skip. Step 2 says how to turn a
+percentage into pounds. Step 3 says the tip is added once, to the whole bill, before it's shared.
+Step 5 says the amounts are shown to the penny.
+
+## Working an example by hand
+
+Now follow the steps yourself, with numbers you choose, and write down exactly what the program
+should print. Pick numbers that make the arithmetic manageable: a bill of £84.50, a 10% tip and 4
+people.
+
+1. The inputs are `84.50`, `10` and `4`.
+2. The tip is 84.50 × 10 ÷ 100 = 8.45.
+3. The total is 84.50 + 8.45 = 92.95.
+4. Each share is 92.95 ÷ 4 = 23.2375.
+5. To the penny, that's £8.45, £92.95 and £23.24.
+
+So the program should end by printing these lines:
+
+```text
+Tip: £8.45
+Total: £92.95
+Each person pays: £23.24
+```
+
+The example has already taught us something. Four shares of £23.24 come to £92.96, a penny more than
+the total, because each share was rounded up. For splitting a bill that's fine, but it's a decision
+worth making now rather than discovering later.
+
+A worked example like this, with its inputs and the output you expect, is a **test case**. When the
+program is written, you'll run it with the same inputs and compare. Plan a few test cases, including
+the edge cases from
+[Testing with awkward answers](./spotting-bad-input.mdx#testing-with-awkward-answers), such as a tip
+of 0 or a single person paying.
+
+:::definition[Test case]{#test-case}
+
+A **test case** is a set of inputs for a program together with the output you expect it to give.
+Running the program with those inputs and comparing the output is a **test**.
+
+::see-also{src="https://en.wikipedia.org/wiki/Test_case_(software)"}
+
+:::
+
+## Exercises
+
+:::::accordion[Exercises on planning a program, with solutions]
+
+::::exercise{#ex-planning-a-program-recipe}
+
+A recipe for 4 people needs 300 g of flour and 2 eggs. Plan a program that asks how many people
+you're cooking for and prints how much of each ingredient to use. Write:
+
+1. a table of the inputs and outputs, with a name and a type for each
+2. the steps in plain words
+3. one test case, worked by hand
+
+:::solution
+
+Any clear plan works. Here's one.
+
+| Value                | Kind   | Name     | Type    |
+| -------------------- | ------ | -------- | ------- |
+| The number of people | input  | `people` | `int`   |
+| The grams of flour   | output | `flour`  | `float` |
+| The number of eggs   | output | `eggs`   | `float` |
+
+1. Ask how many people.
+2. Work out the scale: the number of people divided by 4.
+3. Work out the flour: 300 times the scale.
+4. Work out the eggs: 2 times the scale.
+5. Print the flour and the eggs.
+
+For 6 people, the scale is 6 ÷ 4 = 1.5. The flour is 300 × 1.5 = 450 g, and the eggs are 2 × 1.5
+= 3. The worked example raises a question the plan has to answer: for 5 people, the eggs come to
+2.5. The plan should say whether to print 2.5 or round to a whole egg.
+
+:::
+
+::::
+
+::::exercise{#ex-planning-a-program-paint}
+
+A program works out how much paint a wall needs. Its plan is:
+
+1. Ask for the width and the height of the wall in metres, and the number of coats.
+2. Work out the area: the width times the height.
+3. Work out the litres of paint: the area times the coats, divided by 12, since a litre covers 12
+   square metres.
+4. Print the area and the litres, each to two decimal places.
+
+Work out by hand what it should print for a wall 4.5 m wide and 2.4 m high, with 2 coats.
+
+:::solution
+
+The area is 4.5 × 2.4 = 10.8 square metres. The paint is 10.8 × 2 ÷ 12 = 21.6 ÷ 12 = 1.8 litres. To
+two decimal places, the program should print an area of `10.80` and `1.80` litres. You'll write this
+program in [From plan to Python](./from-plan-to-python.mdx).
+
+:::
+
+::::
+
+::::exercise{#ex-planning-a-program-order}
+
+A plan for the bill program has its steps in this order:
+
+1. Ask for the bill, the tip percentage and the number of people.
+2. Divide the bill by the number of people to get each share.
+3. Work out the tip: the bill times the tip percentage, divided by 100.
+4. Add the tip to the bill to get the total.
+5. Print the tip, the total and each share.
+
+Use the worked example from this guide to find what's wrong with it.
+
+:::solution
+
+Each share is worked out in step 2, before the tip exists, so the shares leave the tip out. For a
+bill of £84.50 between 4 people, each share would be 84.50 ÷ 4 = 21.125 pounds instead of 23.2375.
+Moving the division after step 4, and dividing the total, fixes it.
+
+:::
+
+::::
+
+:::::

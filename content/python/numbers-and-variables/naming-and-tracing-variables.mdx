@@ -1,0 +1,274 @@
+---
+title: Naming and tracing variables
+description:
+  The rules for variable names, how to choose names that explain a program, and following a
+  program's variables line by line with a trace table.
+---
+
+You choose the names of your variables, within a few rules that Python enforces. A good name says
+what its value means, so someone reading the program can follow it. When a program changes its
+variables several times, a trace table follows every value line by line. Then you can predict what
+the program prints.
+
+## Rules for names
+
+Python only accepts names built from certain characters. A name that breaks a rule is a syntax
+error, so Python stops before running anything.
+
+:::remark[Rules for variable names]{#name-rules}
+
+A variable name:
+
+- is made of letters, digits and underscores, `_`, with no spaces
+- doesn't start with a digit
+- isn't one of Python's keywords
+
+Capital and small letters count as different, so `total` and `Total` are two different names.
+
+::see-also{src="https://docs.python.org/3/reference/lexical_analysis.html#identifiers"}
+
+:::
+
+:::definition[Keyword]{#keyword}
+
+A **keyword** is a word with a fixed meaning in the Python language, such as `if`, `for`, `class` or
+`True`. A keyword can't be used as a variable name.
+
+::see-also{src="https://docs.python.org/3/reference/lexical_analysis.html#keywords"}
+
+:::
+
+Each of the next three programs breaks one rule on purpose, so don't copy them. The first puts a
+space in a name:
+
+```python run title="names.py"
+my score = 5
+```
+
+```text title="Output"
+  File "/Users/sam/python-exercises/names.py", line 1
+    my score = 5
+       ^^^^^
+SyntaxError: invalid syntax
+```
+
+Python reads `my` and `score` as two separate names side by side, which isn't valid code. Join the
+words with an underscore instead: `my_score = 5`.
+
+This one starts a name with a digit:
+
+```python run title="names.py"
+2nd_place = 5
+```
+
+```text title="Output"
+  File "/Users/sam/python-exercises/names.py", line 1
+    2nd_place = 5
+    ^
+SyntaxError: invalid decimal literal
+```
+
+Python sees a digit and starts reading a number, so it expects the rest of `2nd_place` to be digits
+too. Move the digit, as in `place_2`, or write the number as a word, as in `second_place`.
+
+The last one uses a keyword as a name:
+
+```python run title="names.py"
+class = 5
+```
+
+```text title="Output"
+  File "/Users/sam/python-exercises/names.py", line 1
+    class = 5
+          ^
+SyntaxError: invalid syntax
+```
+
+`class` starts a part of Python taught in a later volume, so it can't be a variable name. A name
+such as `class_size` is fine, because a keyword inside a longer name doesn't count.
+
+## Names that are allowed but cause trouble
+
+The names of Python's functions, such as `print` and `round`, aren't keywords. So Python lets you
+assign to them, but then the name no longer refers to the function. Here `print` is assigned the
+number 5 on purpose, and the next line fails:
+
+```python run title="trouble.py"
+print = 5
+print("hi")
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/trouble.py", line 2, in <module>
+    print("hi")
+    ~~~~~^^^^^^
+TypeError: 'int' object is not callable
+```
+
+After the first line, `print` refers to the integer 5. "Not callable" means a value can't be called
+like a function, so `print("hi")` fails. Choose names that aren't already in use, such as `total` or
+`message`.
+
+## Choosing good names
+
+A name that passes the rules can still be hard to understand. These two programs print the same
+answer, but only the second says what it works out:
+
+```python run title="cost.py"
+a = 3
+b = 1.25
+c = a * b
+print(c)
+```
+
+```text title="Output"
+3.75
+```
+
+```python run title="cost.py"
+apples = 3
+price_per_apple = 1.25
+total_cost = apples * price_per_apple
+print(total_cost)
+```
+
+```text title="Output"
+3.75
+```
+
+Python programmers write variable names in small letters, with an underscore between words, as in
+`price_per_apple`. This isn't a rule Python enforces, but most Python code follows it, so your code
+reads like everyone else's. The style guide that sets it out is
+[PEP 8](https://peps.python.org/pep-0008/#naming-conventions).
+
+Make each name say what its value means, such as `total_cost` rather than `c`. A name can be too
+long as well as too short: `the_total_cost_of_all_the_apples` makes every line that uses it harder
+to read.
+
+## Tracing a program
+
+When a program changes its variables, it can be hard to see what each one holds by reading the code.
+A trace table follows the program one line at a time and records each variable's value as it
+changes. Here's a program that swaps the values of `a` and `b` using only arithmetic:
+
+```python run title="swap.py"
+a = 3
+b = 8
+a = a + b
+b = a - b
+a = a - b
+print(a, b)
+```
+
+```text title="Output"
+8 3
+```
+
+:::definition[Trace table]{#trace-table}
+
+A **trace table** records the value of each variable after each line of a program runs. It has one
+column for the line number, one for each variable, and one for anything the line prints.
+
+:::
+
+To fill one in, go through the program in order. For each line, work out the right side using the
+values in the row above, and write the new value in the variable's column. An empty cell means the
+variable hasn't been assigned yet:
+
+| Line | `a` | `b` | Output |
+| ---- | --- | --- | ------ |
+| 1    | 3   |     |        |
+| 2    | 3   | 8   |        |
+| 3    | 11  | 8   |        |
+| 4    | 11  | 3   |        |
+| 5    | 8   | 3   |        |
+| 6    | 8   | 3   | `8 3`  |
+
+Line 3 adds the two values, so `a` becomes 11. Line 4 takes away `b`, which is 8, leaving the old
+value of `a`, 3, in `b`. Line 5 takes that 3 away from 11, leaving the old value of `b`, 8, in `a`.
+The table shows each step, so you can check where a program goes wrong as well as what it prints.
+
+## Exercises
+
+:::::accordion[Exercises on naming and tracing variables, with solutions]
+
+::::exercise{#ex-naming-and-tracing-fix file="02-numbers-and-variables/ex06_fix_the_names"}
+
+This program should print `Cost of 3 tickets: 36`, but each of its three lines breaks a rule for
+names. Use the error messages to fix it one line at a time. Call the second variable
+`three_tickets`.
+
+:::solution
+
+Python reports the mistakes in this order:
+
+1. Line 13 starts a name with a digit, `3tickets`. Python spots this first, because it notices a
+   number with letters stuck to it while reading the characters, before it checks how the words on
+   each line fit together. Rename it `three_tickets`.
+2. Line 12 has a space in `ticket price`. Join the words: `ticket_price`.
+3. Line 14 uses `three_Tickets`, but capital and small letters count as different, so that name was
+   never assigned. Python reports a `NameError` and suggests `three_tickets`.
+
+:::
+
+::::
+
+::::exercise{#ex-naming-and-tracing-trace}
+
+Make a trace table for this program, then use it to predict what the program prints. Run it to
+check.
+
+```python run title="trace.py"
+x = 2
+y = x * 5
+x = y - x
+y = y // x
+print(x, y)
+```
+
+:::solution
+
+```text title="Output"
+8 1
+```
+
+| Line | `x` | `y` | Output |
+| ---- | --- | --- | ------ |
+| 1    | 2   |     |        |
+| 2    | 2   | 10  |        |
+| 3    | 8   | 10  |        |
+| 4    | 8   | 1   |        |
+| 5    | 8   | 1   | `8 1`  |
+
+Line 3 uses the new value of `y`, so `x` becomes `10 - 2`, which is 8. Line 4 uses the new value of
+`x`, so `y` becomes `10 // 8`, which is 1.
+
+:::
+
+::::
+
+::::exercise{#ex-naming-and-tracing-valid}
+
+Say which of these are allowed as variable names. For each one that isn't, give the rule it breaks.
+
+1. `total_2`
+2. `2total`
+3. `total-2`
+4. `Total`
+5. `for`
+
+:::solution
+
+1. Allowed: letters, an underscore and a digit, not at the start.
+2. Not allowed: it starts with a digit.
+3. Not allowed: `-` isn't a letter, digit or underscore. Python reads it as `total` minus `2`.
+4. Allowed, but it's a different name from `total`. Python programmers would write it in small
+   letters.
+5. Not allowed: `for` is a keyword.
+
+:::
+
+::::
+
+:::::

@@ -1,6 +1,7 @@
 import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 import { AreaModel } from "./area-model";
 import { DiagonalSquare } from "./diagonal-square";
+import { Download } from "./download";
 import { Graph } from "./graph";
 import { NumberLine } from "./number-line";
 import { PlaneFigure } from "./plane-figure";
@@ -354,6 +355,7 @@ export const mdxComponents = {
   Accordions,
   AreaModel,
   DiagonalSquare,
+  Download,
   Graph,
   NumberLine,
   PlaneFigure,

@@ -1,0 +1,18 @@
+[project]
+name = "python-exercises"
+version = "0.1.0"
+description = "Exercises, solutions and tests for the Python guide"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+# this folder is a set of exercises, not a package to install
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["chapters", "projects"]
+addopts = "-p no:cacheprovider --import-mode=importlib"

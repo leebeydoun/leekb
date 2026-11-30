@@ -1,0 +1,317 @@
+---
+title: "`else`, `finally` and raising errors"
+description:
+  Running code only when a try block succeeds, running code whatever happens, and raising exceptions
+  from your own functions.
+---
+
+A `try` statement can have two more clauses: `else`, for code that should run only when nothing went
+wrong, and `finally`, for code that should run whatever happens. Your own functions can raise
+exceptions too, when they're given a value they can't work with. You'll use both clauses, then raise
+exceptions and catch them where the function is called.
+
+## Code that runs only on success
+
+A try block should hold only the lines that can raise the exceptions you're catching. The lines that
+use the result belong somewhere that runs only when the try block succeeded. That's the `else`
+clause, which comes after the except clauses:
+
+```python run title="tickets.py" input="3"
+answer = input("How many tickets? ")
+try:
+    tickets = int(answer)
+except ValueError:
+    print("Please type a whole number, such as 3.")
+else:
+    print(f"That's £{tickets * 8}, please.")
+```
+
+```text title="Output"
+How many tickets? 3
+That's £24, please.
+```
+
+Now the try block holds only `int(answer)`, the line that can raise `ValueError`. The price line
+runs only when `int` succeeded. If the price line had a mistake that raised `ValueError`, the except
+clause wouldn't hide it, because the except clauses only catch exceptions from the try block.
+
+:::remark[The `else` clause]{#else-clause}
+
+The block under `else` runs after the try block, exactly when the try block raised no exception. An
+exception raised inside the else block isn't caught by the except clauses of the same `try`
+statement.
+
+::see-also{src="https://docs.python.org/3/reference/compound_stmts.html#else-clause"}
+
+:::
+
+## Code that always runs
+
+Some steps must happen whether the try block worked or not, such as telling the user the program has
+finished. The `finally` clause comes last, and its block runs in every case, even when an exception
+goes uncaught. This calculator catches `ValueError` but not `ZeroDivisionError`. Type `0`:
+
+```python run title="divide.py" input="0"
+answer = input("Divide 100 by: ")
+try:
+    print(100 / int(answer))
+except ValueError:
+    print("That isn't a whole number.")
+finally:
+    print("Calculator closed.")
+```
+
+```text title="Output"
+Divide 100 by: 0
+Calculator closed.
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/divide.py", line 3, in <module>
+    print(100 / int(answer))
+          ~~~~^~~~~~~~~~~~~
+ZeroDivisionError: division by zero
+```
+
+`Calculator closed.` prints before the traceback. Python ran the finally block on its way out, then
+let the uncaught exception stop the program. With the answer `4`, the program prints `25.0` and then
+`Calculator closed.`, and with `four` it prints the message and then `Calculator closed.`
+
+:::remark[The `finally` clause]{#finally-clause}
+
+The block under `finally` runs as the last step of the `try` statement, whether or not an exception
+was raised and whether or not it was caught. If an exception wasn't caught, Python runs the finally
+block first and then lets the exception carry on.
+
+::see-also{src="https://docs.python.org/3/tutorial/errors.html#defining-clean-up-actions"}
+
+:::
+
+A `with` block closes its file in the same way, whatever happens inside it. That's why
+[Reading and writing text files](../files/reading-and-writing-text-files.mdx) used `with` instead of
+a `finally` clause to close files.
+
+## Raising your own exceptions
+
+A function can receive a value it can't work with, such as a test marked out of zero. Returning some
+made-up number would let the mistake travel on unnoticed. Instead, the function can raise an
+exception with a message that says what was wrong:
+
+```python run title="marks.py"
+def percentage(marks, out_of):
+    if out_of <= 0:
+        raise ValueError(f"out_of must be more than 0, not {out_of}")
+    return marks / out_of * 100
+
+
+print(percentage(18, 20))
+print(percentage(18, 0))
+```
+
+```text title="Output"
+90.0
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/marks.py", line 8, in <module>
+    print(percentage(18, 0))
+          ~~~~~~~~~~^^^^^^^
+  File "/Users/sam/python-exercises/marks.py", line 3, in percentage
+    raise ValueError(f"out_of must be more than 0, not {out_of}")
+ValueError: out_of must be more than 0, not 0
+```
+
+The traceback's bottom entry is the `raise` line, and the last line shows the type and message the
+function chose. The entry above it, line 8, is the call that passed the zero.
+
+:::definition[`raise` statement]{#raise-statement}
+
+A **`raise` statement** raises an exception. `raise ValueError("message")` creates a `ValueError`
+with that message and raises it, so the lines after it don't run.
+
+::see-also{src="https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement"}
+
+:::
+
+Choose the type that matches the problem, using the table in :ref[Common exception
+types]{#common-exceptions}. A value of the right type that can't be used, like a zero here, calls
+for `ValueError`. A value of the wrong type, like a string where a number belongs, calls for
+`TypeError`.
+
+## Catching an exception from a function
+
+The function that finds a problem isn't always the right place to deal with it. `percentage` knows
+that zero is wrong, but it doesn't know whether the program should ask again, skip the result, or
+stop. So the function raises the exception, and the code that called it catches it:
+
+```python run title="results.py"
+def percentage(marks, out_of):
+    if out_of <= 0:
+        raise ValueError(f"out_of must be more than 0, not {out_of}")
+    return marks / out_of * 100
+
+
+tests = [[18, 20], [7, 0], [30, 40]]
+for test in tests:
+    try:
+        score = percentage(test[0], test[1])
+    except ValueError as error:
+        print(f"Skipped a test: {error}")
+    else:
+        print(f"Scored {score}%")
+```
+
+```text title="Output"
+Scored 90.0%
+Skipped a test: out_of must be more than 0, not 0
+Scored 75.0%
+```
+
+The `raise` inside `percentage` ends the function at once, and the exception arrives at the line
+that called it. That line is inside a try block, so the except clause catches it, and the loop moves
+on to the next test.
+
+:::remark[Exceptions pass back through calls]{#exception-passes-up}
+
+If an exception isn't caught inside a function, the function stops and the exception is raised again
+at the line that called it. This repeats, one call at a time, until a `try` statement catches the
+exception. If none does, it reaches the top level of the program and stops it with a traceback.
+
+::see-also{src="https://docs.python.org/3/reference/executionmodel.html#exceptions"}
+
+:::
+
+## Replacing an exception with a clearer one
+
+An except clause can raise a new exception in place of the one it caught. This turns Python's
+general message into one that says what the value was for. Here `whole_number` catches the
+`ValueError` from `int` and raises its own:
+
+```python run title="import_rows.py"
+def whole_number(text, what):
+    try:
+        return int(text)
+    except ValueError:
+        raise ValueError(f"{what} must be a whole number, not '{text}'")
+
+
+for row in [["Dune", "412"], ["Emma", "lots"]]:
+    try:
+        pages = whole_number(row[1], "pages")
+    except ValueError as error:
+        print(f"Skipped {row[0]}: {error}")
+    else:
+        print(f"{row[0]}: {pages} pages")
+```
+
+```text title="Output"
+Dune: 412 pages
+Skipped Emma: pages must be a whole number, not 'lots'
+```
+
+The caller sees only the new message. If nothing caught the new exception, the traceback would show
+both: first the `ValueError` from `int`, then the line "During handling of the above exception,
+another exception occurred:", then the new one.
+
+These are the same steps a traceback lists, in reverse. A traceback shows the calls from the top
+level down to the line that raised the exception. The exception then passes back up through those
+same calls, looking for a `try` statement that catches it.
+
+## Exercises
+
+:::::accordion[Exercises on else, finally and raising, with solutions]
+
+::::exercise{#ex-else-finally-tip file="12-errors-and-testing/ex05_tip"}
+
+Write a program that asks `Bill in pounds: ` and prints a 10% tip to two decimal places. Use a try
+block that holds only the conversion, an `else` clause for the tip, and a `finally` clause that
+prints `Thank you for visiting.` whatever happens:
+
+```text
+Bill in pounds: 45
+A 10% tip is £4.50.
+Thank you for visiting.
+```
+
+If the answer isn't a number, the program prints `That isn't an amount of money.` and then the
+thank-you line.
+
+:::solution
+
+`float(answer)` is the only line that can raise `ValueError`, so it's the only line in the try
+block. The tip line goes under `else`, so it runs only when `bill` has a value. The thank-you line
+goes under `finally`, so it prints after both kinds of answer.
+
+:::
+
+::::
+
+::::exercise{#ex-else-finally-percentage file="12-errors-and-testing/ex06_percentage"}
+
+The `percentage` function in this exercise gives nonsense for some arguments: a negative mark, a
+mark above `out_of`, or an `out_of` of zero or less. Make it raise `ValueError` with a message for
+each of these, and return the percentage for any other arguments.
+
+:::solution
+
+Each check comes before the division, so a bad argument never reaches it. The messages include the
+values that were wrong, which makes a traceback easier to act on. `percentage(20, 20)` and
+`percentage(0, 20)` are allowed: full marks and no marks are both possible results.
+
+:::
+
+::::
+
+::::exercise{#ex-else-finally-predict}
+
+Predict the lines this program prints. Then run it to check.
+
+```python run title="order.py"
+def check(quantity):
+    if quantity < 1:
+        raise ValueError("order at least 1")
+    print("checked")
+
+
+for quantity in [2, 0]:
+    try:
+        check(quantity)
+    except ValueError as error:
+        print(f"error: {error}")
+    else:
+        print("ordered")
+    finally:
+        print("next")
+```
+
+:::solution
+
+```text title="Output"
+checked
+ordered
+next
+error: order at least 1
+next
+```
+
+With `2`, `check` prints `checked` and returns, so the else block prints `ordered`. With `0`, the
+`raise` line ends `check` before its `print`, and the except clause prints the message. The finally
+block prints `next` both times.
+
+:::
+
+::::
+
+::::exercise{#ex-else-finally-explain}
+
+A function that converts a temperature returns `-1` when it's given a temperature below absolute
+zero, instead of raising `ValueError`. Explain the problem with this choice.
+
+:::solution
+
+`-1` is a real temperature, so the code that called the function can't tell it apart from a correct
+answer. Unless every caller remembers to check for `-1`, the wrong result carries on through the
+program with no message. A `ValueError` stops the program at the call unless the caller catches it
+on purpose, and its message says what was wrong.
+
+:::
+
+::::
+
+:::::

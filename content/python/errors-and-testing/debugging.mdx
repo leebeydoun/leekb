@@ -1,0 +1,243 @@
+---
+title: Debugging
+description:
+  Finding the mistake behind wrong output or an error, with tracebacks, printed values, explaining
+  the code aloud and Python's debugger.
+---
+
+Some mistakes stop a program with a traceback, and others let it finish with the wrong answer.
+Either way, the work is the same: find out what the program actually does, compare it with what you
+meant, and find the first place they differ. You'll do that with tracebacks, extra `print` calls,
+and Python's debugger, which pauses a program so you can look inside it.
+
+## Bugs
+
+A program can run to the end without a single error message and still be wrong. This one should add
+up a shopping basket and print `Total: £7.75`:
+
+```python run title="basket.py"
+prices = [2.5, 4.0, 1.25]
+total = 0
+for price in prices:
+    total = price
+print(f"Total: £{total}")
+```
+
+```text title="Output"
+Total: £1.25
+```
+
+Python did exactly what the code says, so there's nothing for it to report. The mistake is in what
+the code says. Mistakes like this, and the ones that raise exceptions, are called bugs.
+
+:::definition[Bug and debugging]{#bug}
+
+A **bug** is a mistake in a program that makes it behave differently from what its writer intended.
+It may raise an exception, or the program may finish with the wrong result. **Debugging** is finding
+a bug and fixing it.
+
+::see-also{src="https://docs.python.org/3/library/debug.html"}
+
+:::
+
+## Start from what you know
+
+When there's a traceback, it gives you a starting point: the type of exception, and the line that
+raised it. Read it as in :ref[Reading a full traceback]{#read-traceback}: check the line in the
+bottom entry, then move up the entries to see where its values came from.
+
+When there's no traceback, the starting point is the wrong output. Write down what you expected and
+what you got, here `£7.75` and `£1.25`. Then look for the line that produces the value you got.
+`£1.25` is the last price in the list, so look at the line that sets `total`.
+
+## Printing values
+
+The most direct way to see what a program does is to print the values it works with, at the moment
+it works with them. Put a `print` call inside the loop, and the output shows every step instead of
+only the end. In an f-string, writing `=` after a name prints the name as well as its value:
+
+```python run title="basket.py"
+prices = [2.5, 4.0, 1.25]
+total = 0
+for price in prices:
+    total = price
+    print(f"{price=} {total=}")
+print(f"Total: £{total}")
+```
+
+```text title="Output"
+price=2.5 total=2.5
+price=4.0 total=4.0
+price=1.25 total=1.25
+Total: £1.25
+```
+
+The first line is right: after 2.5, the total is 2.5. But on the second line `total` is `4.0`, the
+price alone, when it should be `6.5`. So `total = price` replaces the total instead of adding to it.
+The fix is `total = total + price`. Once the program prints `Total: £7.75`, delete the extra `print`
+call.
+
+:::remark[Printing a name and its value]{#debug-fstring}
+
+In an f-string, a name followed by `=` inside the curly brackets, such as `{total=}`, gives the
+name, an equals sign, and the value. Any expression works in place of the name: `{len(prices)=}`
+gives `len(prices)=3`.
+
+::see-also{src="https://docs.python.org/3/reference/lexical_analysis.html#f-strings"}
+
+:::
+
+## Explaining the code aloud
+
+Reading your own code, you tend to see what you meant to write. Explaining it line by line, aloud,
+to another person or even to an object on your desk, makes you say what each line actually does.
+Programmers call this **rubber duck debugging**, after a programmer who explained code to a rubber
+duck. For `basket.py`, saying "for each price, set the total to the price" is enough to hear the
+bug.
+
+## Pausing the program with the debugger
+
+Printing values means guessing in advance which values to print. Python's debugger, called **pdb**,
+lets you pause the program and ask for any value you like. Put the call `breakpoint()` on the line
+where you want the program to pause. This function should count the marks of 50 or more, so the
+answer should be `3`:
+
+```python title="passes.py"
+def count_passes(marks):
+    passes = 0
+    for mark in marks:
+        breakpoint()
+        if mark > 50:
+            passes = passes + 1
+    return passes
+
+
+marks = [72, 50, 38, 91]
+print(count_passes(marks))
+```
+
+When you run `uv run passes.py`, the program stops at `breakpoint()` the first time round the loop.
+The debugger shows the file, the line number and the function, then the line itself after `->`. Its
+prompt is `(Pdb)`, where you type commands. Here's a real session, with each command typed after the
+prompt:
+
+```text title="Terminal"
+> /Users/sam/python-exercises/passes.py(4)count_passes()
+-> breakpoint()
+(Pdb) p mark, passes
+(72, 0)
+(Pdb) n
+> /Users/sam/python-exercises/passes.py(5)count_passes()
+-> if mark > 50:
+(Pdb) n
+> /Users/sam/python-exercises/passes.py(6)count_passes()
+-> passes = passes + 1
+(Pdb) c
+> /Users/sam/python-exercises/passes.py(4)count_passes()
+-> breakpoint()
+(Pdb) p mark, passes
+(50, 1)
+(Pdb) n
+> /Users/sam/python-exercises/passes.py(5)count_passes()
+-> if mark > 50:
+(Pdb) p mark > 50
+False
+(Pdb) n
+> /Users/sam/python-exercises/passes.py(3)count_passes()
+-> for mark in marks:
+(Pdb) q
+Quitting pdb will kill the process. Quit anyway? [y/n] y
+```
+
+The first time round, `mark` is 72, and `n` shows the program reaching line 6 to count it. `c` runs
+on to the next pause, where `mark` is 50. This time `n` goes from the `if` line straight back to
+`for`, skipping line 6. `p mark > 50` shows why: the condition is `False` for a mark of exactly 50.
+The fix is `mark >= 50`. Remove the `breakpoint()` call once the bug is fixed.
+
+:::remark[Basic debugger commands]{#pdb-commands}
+
+`breakpoint()` pauses the program and starts the debugger at that line. At the `(Pdb)` prompt:
+
+| Command        | What it does                                                 |
+| -------------- | ------------------------------------------------------------ |
+| `p expression` | prints the value of the expression, such as `p total`        |
+| `n`            | runs the current line and pauses at the next one             |
+| `s`            | like `n`, but if the line calls a function, pauses inside it |
+| `c`            | carries on running until the next `breakpoint()` or the end  |
+| `l`            | lists the lines around the current one                       |
+| `q`            | quits the debugger and stops the program                     |
+
+The line shown after `->` hasn't run yet: it's the next one to run.
+
+::see-also{src="https://docs.python.org/3/library/pdb.html#debugger-commands"}
+
+:::
+
+The debugger and printed values answer the same question: what values does the program have at this
+line? Printing suits following one value over a whole run. The debugger suits a closer look at one
+moment, when you don't yet know which values matter.
+
+## Exercises
+
+:::::accordion[Exercises on debugging, with solutions]
+
+::::exercise{#ex-debugging-average file="12-errors-and-testing/ex07_average_bug"}
+
+This program should print the average of four scores, `Average: 7.5`, but it prints a different
+number and no error. Use printed values to find the bug, then fix it.
+
+:::solution
+
+Printing `{i=} {total=}` inside the loop shows `i` starting at 1, so the score at position 0 is
+never added. `range(len(scores))` starts at 0 and visits every position. Looping with
+`for score in scores` would avoid positions altogether.
+
+:::
+
+::::
+
+::::exercise{#ex-debugging-stock file="12-errors-and-testing/ex08_stock_check"}
+
+This stock report stops with a `KeyError` partway through. Read the full traceback, find the line
+that needs to change, and fix it. Don't change the `in_stock` function. The program should print:
+
+```text
+apples: in stock
+pears: sold out
+plums: in stock
+```
+
+:::solution
+
+The bottom entry of the traceback is the dictionary lookup inside `in_stock`, and the message is
+`KeyError: 'Pears'`. The lookup is correct: the dictionary's key is `"pears"`. Moving up the
+traceback, the value came from the list in the call to `report` at the bottom of the file, which
+spells it `"Pears"` with a capital P.
+
+:::
+
+::::
+
+::::exercise{#ex-debugging-commands}
+
+You've put `breakpoint()` at the start of a loop, and the debugger has paused. Say which command
+you'd type for each of these:
+
+1. See the value of `count`.
+2. Run the current line and pause again at the next one.
+3. Go on to the next time round the loop, where the program reaches `breakpoint()` again.
+4. Follow the line `result = tidy(name)` into the function `tidy`.
+
+:::solution
+
+1. `p count`
+2. `n`
+3. `c`, which runs until the next `breakpoint()`
+4. `s`, which pauses on the first line inside `tidy`. `n` would run the whole call and pause on the
+   next line instead.
+
+:::
+
+::::
+
+:::::

@@ -1,0 +1,241 @@
+---
+title: Formatting output with f-strings
+description:
+  Putting values straight into text with f-strings, and choosing decimal places, separators and
+  column widths.
+---
+
+An f-string is a string with values written straight into it, in braces. It replaces long chains of
+`+` and `str`. It also controls how each value looks, such as its decimal places and the width of
+the column it fills. The programs from here on print their results with f-strings.
+
+## Putting values into a string
+
+Joining text and numbers with `+` means converting each number with `str` and keeping track of every
+space. An f-string lets you write the sentence as it will appear, with each value in braces where it
+belongs. Both lines in this program print the same sentence:
+
+```python run title="order.py"
+item = "hat"
+price = 18.5
+quantity = 2
+print("You ordered " + str(quantity) + " " + item + "s for " + str(price * quantity) + " pounds.")
+print(f"You ordered {quantity} {item}s for {price * quantity} pounds.")
+```
+
+```text title="Output"
+You ordered 2 hats for 37.0 pounds.
+You ordered 2 hats for 37.0 pounds.
+```
+
+The `f` before the opening quotation mark makes the second string an f-string. Python works out
+`quantity`, `item` and `price * quantity`, turns each value into text, and puts it where its braces
+were. You don't need `str`, and the spaces are the ones you can see in the string.
+
+:::definition[f-string]{#f-string}
+
+An **f-string** is a string with the letter `f` before its opening quotation mark. Each pair of
+braces `{}` inside it holds an expression: a variable, a calculation or a call. Python works out
+each expression, turns its value into text, and puts that text in place of the braces.
+
+::see-also{src="https://docs.python.org/3/reference/lexical_analysis.html#f-strings"}
+
+:::
+
+Any expression that gives a value works inside the braces, including a method call such as
+`{name.upper()}`. If you forget the `f`, the braces are ordinary characters. This line leaves the
+`f` out:
+
+```python run title="total.py"
+total = 37.0
+print("Total: {total}")
+print(f"Total: {total}")
+```
+
+```text title="Output"
+Total: {total}
+Total: 37.0
+```
+
+Python reports no error for the first line. It prints the braces and the name inside them, so if you
+see a variable's name in your output, check for a missing `f`.
+
+## Choosing the decimal places
+
+A price of 18.5 pounds should be shown as `18.50`, and a cost like 3.5999999999999996 as `3.60`.
+Inside the braces, a colon after the value starts a **format specification**, which says how to show
+it. `.2f` means "as a decimal with exactly 2 digits after the point".
+
+```python run title="fruit.py" input="1.5\n2.40"
+weight = float(input("Weight in kg: "))
+price = float(input("Price per kg: "))
+cost = weight * price
+print(f"Raw cost: {cost}")
+print(f"Cost: £{cost:.2f}")
+```
+
+```text title="Output"
+Weight in kg: 1.5
+Price per kg: 2.40
+Raw cost: 3.5999999999999996
+Cost: £3.60
+```
+
+The `£` is part of the text, outside the braces. `.2f` rounds the value to two places and keeps the
+final zero, which `round` drops. It only changes how the value is shown: `cost` itself still holds
+3.5999999999999996.
+
+Any number of places works the same way. `.1f` gives one place, and `.0f` gives a whole number with
+no point. Putting a comma before the point, as in `,.2f`, also puts commas between the thousands:
+
+```python run title="house.py"
+price = 1234567.891
+print(f"{price:.1f}")
+print(f"{price:.0f}")
+print(f"£{price:,.2f}")
+```
+
+```text title="Output"
+1234567.9
+1234568
+£1,234,567.89
+```
+
+## Lining up columns
+
+A table is easier to read when its columns line up. A number after the colon sets a **width**: the
+value is padded with spaces until it fills the width. The sign before the width says which side the
+value sits on: `<` for the left, `>` for the right and `^` for the centre.
+
+```python run title="widths.py"
+name = "Ada"
+print(f"[{name:<8}]")
+print(f"[{name:>8}]")
+print(f"[{name:^8}]")
+```
+
+```text title="Output"
+[Ada     ]
+[     Ada]
+[  Ada   ]
+```
+
+Each value fills eight characters between the square brackets. In a table, put text on the left and
+numbers on the right, so that the decimal points line up. A width can be combined with decimal
+places, as in `>6.2f`: a number six characters wide, with two places after the point.
+
+```python run title="receipt.py"
+bread = 1.35
+cheese = 4.2
+total = bread + cheese
+print(f"{'Bread':<8}{bread:>6.2f}")
+print(f"{'Cheese':<8}{cheese:>6.2f}")
+print(f"{'Total':<8}{total:>6.2f}")
+```
+
+```text title="Output"
+Bread     1.35
+Cheese    4.20
+Total     5.55
+```
+
+The labels here are strings written inside the braces, so they can be given a width too. They use
+single quotation marks, because the f-string itself is between double ones. Since Python 3.12,
+double quotation marks inside the braces work too, but single ones are easier to read.
+
+:::remark[Format specifications]{#format-spec}
+
+In an f-string, a colon after the expression in braces starts a format specification. These parts
+can be combined, in this order:
+
+- **`<`, `>` or `^`**: put the value on the left, on the right or in the centre of its width
+- **a whole number**: the width, the least number of characters the value fills
+- **`,`**: put commas between the thousands
+- **`.2f`**: show a number as a decimal with exactly 2 places, or any other number of places
+
+::see-also{src="https://docs.python.org/3/library/string.html#format-specification-mini-language"}
+
+:::
+
+So `{price:>10,.2f}` shows `price` on the right of ten characters, with commas and two decimal
+places.
+
+## Exercises
+
+:::::accordion[Exercises on f-strings, with solutions]
+
+::::exercise{#ex-f-strings-receipt-line file="04-input-output-and-planning/ex05_receipt_line"}
+
+Write a program that asks for an item, its price and how many were bought. Then print one line of a
+receipt, such as `3 x Pen at £1.20 = £3.60`.
+
+:::solution
+
+The price has a decimal point, so it's converted with `float`. The quantity is a count, so it uses
+`int`. In the f-string, `.2f` shows both amounts of money with two decimal places.
+
+:::
+
+::::
+
+::::exercise{#ex-f-strings-price-table file="04-input-output-and-planning/ex06_price_table"}
+
+Print a price list from three variables, as a table with a total. The names are left-aligned in 10
+characters, and the prices right-aligned in 6 with two decimal places.
+
+:::solution
+
+`<10` pads each name on the right until it fills ten characters. `>6.2f` puts each price on the
+right of six characters, so the decimal points line up. The labels are strings inside the braces, in
+single quotation marks.
+
+:::
+
+::::
+
+::::exercise{#ex-f-strings-predict}
+
+Predict exactly what this program prints. Count the spaces. Then run it to check.
+
+```python run title="format.py"
+score = 7
+average = 6.4567
+print(f"[{score:>4}]")
+print(f"[{average:.2f}]")
+print(f"[{average:.0f}]")
+print(f"[{'go':^6}]")
+```
+
+:::solution
+
+```text title="Output"
+[   7]
+[6.46]
+[6]
+[  go  ]
+```
+
+`>4` puts 7 on the right of four characters, after three spaces. `.2f` rounds 6.4567 to `6.46`, and
+`.0f` rounds it to the whole number `6`. `^6` centres `go` in six characters, with two spaces on
+each side.
+
+:::
+
+::::
+
+::::exercise{#ex-f-strings-missing-f}
+
+A program has the line `print("Hello, {name}!")` and prints `Hello, {name}!` instead of a name.
+Explain what's wrong and how to fix it.
+
+:::solution
+
+The string has no `f` before its opening quotation mark, so it's an ordinary string. The braces and
+the word `name` inside them are printed as they are. Writing `print(f"Hello, {name}!")` makes it an
+f-string, so Python puts the value of `name` in place of the braces.
+
+:::
+
+::::
+
+:::::

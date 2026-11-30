@@ -1,0 +1,98 @@
+---
+title: Exercises
+description: Exercises on the whole chapter, with worked solutions.
+---
+
+Practise combining types, conversions and string methods. Then work out what one program prints and
+why another gives the wrong answer. Try each task before opening its solution.
+
+For the code exercises, open the files in `chapters/03-types-and-text/exercises`. To check them,
+`cd` into `python-exercises` and run `uv run check.py 03`.
+
+:::::accordion[Exercises on types and text, with solutions]
+
+::::exercise{#ex-types-and-text-banner file="03-types-and-text/ex12_banner"}
+
+Print the word stored in `word` in capital letters, inside a box like this one:
+
+```text
++-------+
+| HELLO |
++-------+
+```
+
+Use `len` to work out the length of the top and bottom lines, so that the box still fits if someone
+changes the word.
+
+:::solution
+
+The middle line is `"| "`, the word in capitals and `" |"`, so it's 4 characters longer than the
+word. The top and bottom lines have a `+` at each end, so they need `len(word) + 2` dashes between.
+The brackets make Python add the 2 before `*` repeats the dash. Store the border in a variable,
+because it's printed twice.
+
+:::
+
+::::
+
+::::exercise{#ex-types-and-text-order file="03-types-and-text/ex13_order_line"}
+
+A café's till stores an order as three strings: the item `"  TEA "`, the quantity `"3"` and the
+price `"2.50"`. Print the line `3 x tea = 7.5`, working out the cost from the three variables.
+
+:::solution
+
+Convert the quantity with `int` and the price with `float`, then multiply them to get the cost,
+`7.5`. Tidy the item with `strip()` and `lower()`. Printing the pieces with commas puts a space
+between each pair and accepts the number without `str`.
+
+:::
+
+::::
+
+::::exercise{#ex-types-and-text-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="codes.py"
+code = " ab-12 "
+tidy = code.strip().upper()
+print(tidy, len(tidy))
+print(tidy.replace("-", "") + str(len(code)))
+print(int(tidy.replace("AB-", "")) * 2)
+print(type(tidy.find("-")))
+```
+
+:::solution
+
+```text title="Output"
+AB-12 5
+AB127
+24
+<class 'int'>
+```
+
+`tidy` is `"AB-12"`, which has 5 characters. `code` still has its two spaces, so `len(code)` is 7,
+and `str` turns it into a string that `+` can join. Removing `AB-` leaves the string `"12"`, which
+`int` turns into a number to double. `find` gives a number of characters, so its type is `int`.
+
+:::
+
+::::
+
+::::exercise{#ex-types-and-text-explain}
+
+A program stores a price typed by a customer in `typed`, then prints `typed * 2` to show the cost of
+two. When the customer types `4`, it prints `44`. Explain why, and how to fix it.
+
+:::solution
+
+Typed text is a string, so `typed` holds `"4"`, not the number `4`. For a string, `*` repeats the
+text, giving `"44"`. Convert it first: `float(typed) * 2` gives `8.0`. Use `float` rather than
+`int`, so that prices such as `4.50` convert too.
+
+:::
+
+::::
+
+:::::

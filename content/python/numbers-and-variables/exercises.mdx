@@ -1,0 +1,123 @@
+---
+title: Exercises
+description: Exercises on the whole chapter, with worked solutions.
+---
+
+Store values in variables, calculate with them and split answers with `//` and `%`. Then trace a
+program that changes a variable and rounds the result. Try each task before opening its solution.
+
+For the code exercises, open the files in `chapters/02-numbers-and-variables/exercises`. To check
+them, `cd` into `python-exercises` and run `uv run check.py 02`.
+
+:::::accordion[Exercises on numbers and variables, with solutions]
+
+::::exercise{#ex-numbers-and-variables-cooking file="02-numbers-and-variables/ex07_cooking_time"}
+
+A chicken roasts for 45 minutes per kilogram, plus 20 minutes. Its weight in grams is in the
+variable `weight_grams`, which starts at 2400. Work out the total cooking time, then split it into
+hours and minutes:
+
+```text
+Total minutes: 128
+That is 2 hours and 8 minutes
+```
+
+Keep every number whole: multiply the weight by 45 before dividing by 1000, and divide with `//`.
+
+:::solution
+
+`weight_grams * 45 // 1000` works from left to right, so it multiplies first, giving 108000, then
+floor-divides by 1000, giving 108. Adding 20 gives 128 minutes. Then `128 // 60` is 2 hours, and
+`128 % 60` is the 8 minutes left over. Dividing with `/` instead would give floats, and the output
+would show `128.0`.
+
+The test also changes `weight_grams` to 3000, so every calculation must use the variable.
+
+:::
+
+::::
+
+::::exercise{#ex-numbers-and-variables-change file="02-numbers-and-variables/ex08_change_machine"}
+
+A machine pays out change in 50p, 20p and 10p coins. It uses as many of the biggest coin as it can
+before moving to the next. The amount in pence is in `amount`, which starts at 180. Print how many
+of each coin the machine pays out:
+
+```text
+50p coins: 3
+20p coins: 1
+10p coins: 1
+```
+
+:::solution
+
+`amount // 50` is the number of 50p coins, 3. Then `amount %= 50` keeps only the remainder, 30
+pence, in `amount`. Doing the same with 20 gives one 20p coin and leaves 10 pence, which is one 10p
+coin.
+
+The test also runs the program with other amounts, such as 90, which should give one 50p coin and
+two 20p coins.
+
+:::
+
+::::
+
+::::exercise{#ex-numbers-and-variables-predict}
+
+Trace this program, then predict exactly what it prints. Run it to check.
+
+```python run title="predict.py"
+total = 0
+total += 7 * 2
+total = total / 4 + 1
+print("Total:", total)
+print("Rounded:", round(total))
+```
+
+:::solution
+
+```text title="Output"
+Total: 4.5
+Rounded: 4
+```
+
+`total` starts at 0. The second line multiplies before adding, so `total` becomes 14. The third line
+divides before adding: `14 / 4` is `3.5`, plus 1 is `4.5`.
+
+`/` always gives a float, so `total` is now a float. `4.5` is exactly halfway between 4 and 5, so
+`round` chooses the even one, 4.
+
+:::
+
+::::
+
+::::exercise{#ex-numbers-and-variables-explain}
+
+This program should print the area of a square, but it stops with an error. Explain the error
+message, and fix the program.
+
+```python run title="square.py"
+Side = 6
+print("Area:", side ** 2)
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/square.py", line 2, in <module>
+    print("Area:", side ** 2)
+                   ^^^^
+NameError: name 'side' is not defined. Did you mean: 'Side'?
+```
+
+:::solution
+
+Capital and small letters count as different in names, so `Side` and `side` are two names. The first
+line assigns `Side`, and the second uses `side`, which has never been assigned. Rename the variable
+on the first line to `side`, in small letters as Python programmers write names. The program then
+prints `Area: 36`.
+
+:::
+
+::::
+
+:::::

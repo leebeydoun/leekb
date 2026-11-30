@@ -1,0 +1,101 @@
+---
+title: Exercises
+description: Exercises on the whole chapter, with worked solutions.
+---
+
+Practise writing `print` calls. Then work out what one program prints, why another stops with an
+error, and which prompt a command belongs at. Try each task before opening its solution.
+
+For the recipe card, open `ex05_recipe_card.py` in `chapters/01-getting-started/exercises`. To check
+it, `cd` into `python-exercises` and run `uv run check.py 01`.
+
+:::::accordion[Exercises on getting started, with solutions]
+
+::::exercise{#ex-getting-started-recipe file="01-getting-started/ex05_recipe_card"}
+
+Write a program that prints this recipe card, exactly as shown, including the empty lines:
+
+```text
+Pancakes
+
+You need:
+- 2 eggs
+- 100 g flour
+- 300 ml milk
+
+Whisk everything together, then fry in a hot pan.
+```
+
+:::solution
+
+Use one `print` call with a string for each line of text. Put `print()` after the title and after
+the last ingredient to make the two empty lines. Python skips blank lines in the file itself.
+
+:::
+
+::::
+
+::::exercise{#ex-getting-started-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="letters.py"
+print("A")
+print("B")  # print("C")
+print()
+print("D")
+```
+
+:::solution
+
+```text title="Output"
+A
+B
+
+D
+```
+
+`print("C")` comes after a `#` on its line, so it's part of a comment and never runs. The empty line
+between `B` and `D` comes from `print()`.
+
+:::
+
+::::
+
+::::exercise{#ex-getting-started-explain}
+
+A classmate writes `print(Hello)` and gets `NameError: name 'Hello' is not defined`. They say Python
+can't print the word Hello. Explain what went wrong, and how to fix it.
+
+:::solution
+
+Without quotation marks, Python reads `Hello` as a name. The program hasn't defined that name, so
+Python reports `NameError`. Write `print("Hello")` to print the word `Hello`.
+
+:::
+
+::::
+
+::::exercise{#ex-getting-started-two-prompts}
+
+Two people type a line at the wrong prompt:
+
+1. Ada sees the terminal's prompt and types `print("Hi")`.
+2. Sam sees `>>>` and types `uv run hello.py`.
+
+Explain why neither line works, and what each person should do instead.
+
+:::solution
+
+1. The terminal's prompt takes commands for the computer, not Python, so the terminal reports an
+   error of its own. Ada can put the line in a file and run it with `uv run`, or start Python with
+   `uv run python` and type it at `>>>`.
+2. `>>>` is the Python prompt, so Python reads `uv run hello.py` as Python and reports
+   `SyntaxError: invalid syntax`. Sam should leave Python with `exit()`, then type the command at
+   the terminal's prompt.
+
+:::
+
+::::
+
+:::::

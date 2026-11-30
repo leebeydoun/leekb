@@ -1,0 +1,243 @@
+---
+title: Writing strings
+description:
+  Single, double and triple quotation marks, strings over several lines, the empty string, and the
+  difference between a string and a name.
+---
+
+So far every string has been written between double quotation marks. Python also accepts single
+quotation marks, and three quotation marks at each end for text that runs over several lines. You'll
+choose the right kind, so that a string can contain quotation marks and line breaks of its own.
+
+## Single or double quotation marks
+
+A string can start and end with single quotation marks instead of double ones. Both kinds make the
+same string, and `print` shows neither:
+
+```python run title="quotes.py"
+print('Hello')
+print("Hello")
+print(type('Hello'))
+```
+
+```text title="Output"
+Hello
+Hello
+<class 'str'>
+```
+
+:::definition[String literal]{#string-literal}
+
+A **string literal** is a string written out in a program, between quotation marks. The quotation
+marks show where the string starts and ends. They aren't part of the string.
+
+::see-also{src="https://docs.python.org/3/reference/lexical_analysis.html#string-and-bytes-literals"}
+
+:::
+
+Having two kinds lets a string contain the other kind. Python ends the string at the next quotation
+mark of the same kind it started with. So an apostrophe is safe inside double quotation marks, and
+double quotation marks are safe inside single ones:
+
+```python run title="quotes.py"
+print("It's raining.")
+print('She said "hi" to me.')
+```
+
+```text title="Output"
+It's raining.
+She said "hi" to me.
+```
+
+The next program uses the wrong kind: it puts the apostrophe of `It's` inside single quotation
+marks. Python ends the string at that apostrophe, after `It`. The second single quotation mark, at
+the end, then starts a new string that never ends:
+
+```python run title="quotes.py"
+print('It's raining.')
+```
+
+```text title="Output"
+  File "/Users/sam/python-exercises/quotes.py", line 1
+    print('It's raining.')
+                        ^
+SyntaxError: unterminated string literal (detected at line 1)
+```
+
+:::remark[Choosing quotation marks]{#quote-kinds}
+
+Single and double quotation marks make the same kind of string. A string ends at the next quotation
+mark of the kind it started with, so it can contain the other kind freely.
+
+::see-also{src="https://docs.python.org/3/reference/lexical_analysis.html#strings"}
+
+:::
+
+## Strings over several lines
+
+A string in single or double quotation marks must end on the line where it starts. For text that
+runs over several lines, put three quotation marks at each end: `"""` or `'''`. Every line break
+between them becomes part of the string:
+
+```python run title="poem.py"
+poem = """Roses are red,
+Violets are blue,
+Python is "fun",
+And so are you."""
+print(poem)
+```
+
+```text title="Output"
+Roses are red,
+Violets are blue,
+Python is "fun",
+And so are you.
+```
+
+One `print` call shows all four lines, because the string itself contains three line breaks. The
+string also contains double quotation marks around `fun`. A single `"` can't end it, because only
+three in a row end a string that started with three.
+
+You've seen strings like this already. The task at the top of each exercise file is a string with
+three double quotation marks at each end. It isn't printed, so it never shows in the output.
+
+:::remark[Triple-quoted strings]{#triple-quotes}
+
+A string that starts with three quotation marks ends at the next three of the same kind. It can run
+over several lines, and each line break is part of the string. It can contain a single `'` or `"`
+anywhere inside.
+
+::see-also{src="https://docs.python.org/3/reference/lexical_analysis.html#triple-quoted-strings"}
+
+:::
+
+## The empty string
+
+Two quotation marks with nothing between them make the **empty string**, a string with no characters
+at all. Printing it shows an empty line, the same as `print()`:
+
+```python run title="empty.py"
+print("Start")
+print("")
+print("End")
+```
+
+```text title="Output"
+Start
+
+End
+```
+
+The empty string is still a `str`. It's the text equivalent of the number `0`, and it's where you
+start when you build up a string piece by piece, as
+[Joining and measuring strings](./joining-and-measuring-strings.mdx) does.
+
+## Names and strings
+
+Quotation marks decide whether Python reads a word as text or as a name. Without them, `greeting` is
+the name of a variable, and Python uses the value stored in it. With them, `"greeting"` is a string
+of eight letters:
+
+```python run title="names.py"
+greeting = "Good morning"
+print(greeting)
+print("greeting")
+```
+
+```text title="Output"
+Good morning
+greeting
+```
+
+So `print(greeting)` prints the value of the variable, and `print("greeting")` prints the word
+itself. If you leave the quotation marks off a word that isn't a variable, Python reports a
+`NameError`, as `print(two)` did in [Reading error messages](../getting-started/error-messages.mdx).
+
+## Exercises
+
+:::::accordion[Exercises on writing strings, with solutions]
+
+::::exercise{#ex-writing-strings-quotes file="03-types-and-text/ex04_quotes"}
+
+Print these three lines, exactly as shown, without using any backslashes:
+
+```text
+Don't panic.
+The sign said "Exit".
+It's called "Python".
+```
+
+:::solution
+
+The first line contains an apostrophe, so put it in double quotation marks. The second contains
+double quotation marks, so put it in single ones. The third contains both kinds, so neither works on
+its own. Three double quotation marks at each end do, because a single `"` or `'` can't end that
+string.
+
+:::
+
+::::
+
+::::exercise{#ex-writing-strings-label file="03-types-and-text/ex05_address_label"}
+
+Store a three-line address in a variable called `label`, as one string. Then print the label twice,
+with an empty line between the two copies.
+
+:::solution
+
+Three quotation marks at each end let the string run over three lines. The apostrophe in
+`St James's` is safe inside them. Then `print(label)`, `print()` and `print(label)` print the two
+copies with an empty line between them.
+
+:::
+
+::::
+
+::::exercise{#ex-writing-strings-predict}
+
+Predict exactly what this program prints, including any empty lines. Then run it to check.
+
+```python run title="predict.py"
+city = "Paris"
+print(city)
+print("city")
+print('')
+print("""one
+two""")
+```
+
+:::solution
+
+```text title="Output"
+Paris
+city
+
+one
+two
+```
+
+Without quotation marks, `city` is a variable, so the first call prints its value. With them,
+`"city"` is the word itself. `''` is the empty string, so it prints an empty line. The last string
+contains a line break, so it prints on two lines.
+
+:::
+
+::::
+
+::::exercise{#ex-writing-strings-explain}
+
+`print('Don't stop')` stops with a `SyntaxError`. Explain why, and give two ways to write the line
+so that it works.
+
+:::solution
+
+The string starts with a single quotation mark, so Python ends it at the next one, the apostrophe in
+`Don't`. The quotation mark after `stop` then starts a second string, which never ends. Use double
+quotation marks, `print("Don't stop")`, or three of either kind at each end,
+`print("""Don't stop""")`.
+
+:::
+
+::::
+
+:::::

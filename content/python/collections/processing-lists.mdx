@@ -1,0 +1,341 @@
+---
+title: Processing lists
+description:
+  Totals, smallest and largest, sorting, building new lists with a loop, numbering items, and
+  turning text into a list and back.
+---
+
+Most work on a list follows a few patterns. You sum it up, put it in order, pick out some of its
+items, or convert between a list and a line of text. Python has built-in functions for the common
+cases, and a loop with `append` handles the rest.
+
+## Totals, smallest and largest
+
+The total pattern from [Adding things up](../loops/adding-things-up.mdx) works on a list, but three
+built-in functions do the common jobs in one call. `sum` adds the numbers in a list, and `min` and
+`max` find the smallest and largest items:
+
+```python run title="scores.py"
+scores = [12, 7, 19, 4]
+print(sum(scores))
+print(min(scores))
+print(max(scores))
+print(sum(scores) / len(scores))
+```
+
+```text title="Output"
+42
+4
+19
+10.5
+```
+
+The last line divides the total by the count to give the average. `min` and `max` also work on a
+list of strings, where they compare alphabetically, so `min(["pear", "fig"])` is `'fig'`. They need
+at least one item, though. On an empty list there's no smallest item, so they stop with
+`ValueError: max() iterable argument is empty`.
+
+:::remark[Sum, min and max]{#sum-min-max}
+
+`sum(items)` adds the numbers in a list. `min(items)` and `max(items)` give its smallest and largest
+items, and stop with a `ValueError` on an empty list. `sum([])` is `0`.
+
+::see-also{src="https://docs.python.org/3/library/functions.html#sum"}
+
+:::
+
+## Putting a list in order
+
+There are two ways to sort a list. The built-in function `sorted` gives back a new sorted list and
+leaves the original alone. The method `sort` sorts the list itself. Each takes `reverse=True` inside
+its brackets to sort from largest to smallest:
+
+```python run title="sorting.py"
+scores = [12, 7, 19, 4]
+print(sorted(scores))
+print(sorted(scores, reverse=True))
+print(scores)
+scores.sort()
+print(scores)
+```
+
+```text title="Output"
+[4, 7, 12, 19]
+[19, 12, 7, 4]
+[12, 7, 19, 4]
+[4, 7, 12, 19]
+```
+
+The third line shows that `sorted` didn't change `scores`. `sort`, like `append`, changes the list
+and gives back `None`, so `scores = scores.sort()` would replace the list with `None`. Use `sorted`
+when you want to keep the original order, and `sort` when you don't.
+
+Strings sort alphabetically, but every capital letter comes before every small letter. So
+`sorted(["pear", "apple", "Banana"])` gives `['Banana', 'apple', 'pear']`. To sort without that
+effect, make the capitals consistent first, for example with `lower`.
+
+:::remark[sorted and sort]{#sorted-and-sort}
+
+`sorted(items)` gives back a new list with the items in order, and leaves `items` unchanged.
+`items.sort()` puts the list itself in order and gives back `None`. Both take `reverse=True` to sort
+from largest to smallest.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#list.sort"}
+
+:::
+
+## Building a new list with a loop
+
+To pick out some items, start with an empty list and loop over the old one. Inside the loop, an `if`
+decides which items to `append`. To change every item, append a changed version of each one:
+
+```python run title="passes.py"
+scores = [62, 45, 78, 50, 39]
+passed = []
+doubled = []
+for score in scores:
+    if score >= 50:
+        passed.append(score)
+    doubled.append(score * 2)
+print(passed)
+print(doubled)
+```
+
+```text title="Output"
+[62, 78, 50]
+[124, 90, 156, 100, 78]
+```
+
+`scores` itself is unchanged, and the new lists keep the items in their original order. Chapter 8
+shows a shorter way to write loops like these, in _Comprehensions_.
+
+Two methods answer questions about the items. `count` gives how many items equal a value, and
+`index` gives the index of the first one. `index` stops with a `ValueError` if the value isn't
+there, as `remove` does:
+
+```python run title="passes.py"
+scores = [62, 45, 78, 50, 45]
+print(scores.count(45))
+print(scores.index(45))
+```
+
+```text title="Output"
+2
+1
+```
+
+## Numbering items with enumerate
+
+[Looping with positions](./indexing-and-slicing.mdx#looping-with-positions) used `range(len(items))`
+to get each index. The built-in function `enumerate` gives each index and item together. Write two
+names after `for`, separated by a comma. The first receives the number and the second the item:
+
+```python run title="ranking.py"
+podium = ["Ada", "Ben", "Cleo"]
+for place, name in enumerate(podium, start=1):
+    print(f"{place}. {name}")
+```
+
+```text title="Output"
+1. Ada
+2. Ben
+3. Cleo
+```
+
+Without `start=1`, the numbering begins at 0, like the indexes. [Tuples](./tuples.mdx) explains how
+one loop fills two names.
+
+:::remark[enumerate]{#enumerate}
+
+`for i, item in enumerate(items):` runs once for each item, with `i` set to its index and `item` to
+the item. With `enumerate(items, start=1)`, the numbers begin at 1 instead.
+
+::see-also{src="https://docs.python.org/3/library/functions.html#enumerate"}
+
+:::
+
+## Splitting text into a list
+
+The string method `split` breaks a string into a list of strings. With nothing in its brackets, it
+splits wherever there are spaces, and ignores spaces at either end. Give it a string, such as `","`,
+and it splits at each copy of that string instead:
+
+```python run title="split.py"
+print("red  green blue ".split())
+print("eggs,flour,,milk".split(","))
+print("12 7 19".split())
+```
+
+```text title="Output"
+['red', 'green', 'blue']
+['eggs', 'flour', '', 'milk']
+['12', '7', '19']
+```
+
+With a separator, two commas in a row give an empty string between them. The last line shows that
+split numbers are still strings, so `sum` can't add them yet. To get numbers, convert each piece
+with `int` inside a loop:
+
+```python run title="total.py" input="12 7 19"
+answer = input("Numbers: ")
+numbers = []
+for piece in answer.split():
+    numbers.append(int(piece))
+print(f"Total: {sum(numbers)}")
+```
+
+```text title="Output"
+Numbers: 12 7 19
+Total: 38
+```
+
+:::remark[split]{#split}
+
+`text.split()` gives a list of the words in `text`, split wherever there are spaces, with no empty
+strings. `text.split(sep)` splits at each copy of the string `sep`, and gives an empty string
+wherever two copies are next to each other.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#str.split"}
+
+:::
+
+## Joining a list into text
+
+`join` goes the other way: it combines a list of strings into one string. You call it on the string
+to put between the items, which looks back to front at first. `", ".join(names)` puts a comma and a
+space between each pair of names:
+
+```python run title="join.py"
+names = ["Ada", "Ben", "Cleo"]
+print(", ".join(names))
+print("".join(names))
+print(" -> ".join(["home", "school", "park"]))
+```
+
+```text title="Output"
+Ada, Ben, Cleo
+AdaBenCleo
+home -> school -> park
+```
+
+Every item must be a string. Joining a list of numbers stops the program. Swap the names in
+`join.py` for numbers:
+
+```python run title="join.py"
+numbers = [3, 1, 4]
+print(", ".join(numbers))
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/join.py", line 2, in <module>
+    print(", ".join(numbers))
+          ~~~~~~~~~^^^^^^^^^
+TypeError: sequence item 0: expected str instance, int found
+```
+
+"Sequence item 0" means the item at index 0, the `3`. To join numbers, first build a list of strings
+by converting each one with `str` in a loop.
+
+:::remark[join]{#join}
+
+`sep.join(items)` gives one string made of the strings in `items`, with `sep` between each pair. If
+an item isn't a string, it stops with a `TypeError`.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#str.join"}
+
+:::
+
+## Exercises
+
+:::::accordion[Exercises on processing lists, with solutions]
+
+::::exercise{#ex-processing-scores file="07-collections/ex07_score_summary"}
+
+Write a program that asks `Scores: ` and reads whole numbers typed on one line with spaces between
+them. Print the highest score, the lowest, and the average rounded to 1 decimal place:
+
+```text
+Scores: 12 7 19 4
+Highest: 19
+Lowest: 4
+Average: 10.5
+```
+
+:::solution
+
+Split the answer, then convert each piece with `int` and append it to a new list, as in `total.py`.
+`max` and `min` give the highest and lowest. `sum` divided by `len` gives the average, and `round`
+with a second argument of `1` rounds it.
+
+:::
+
+::::
+
+::::exercise{#ex-processing-names file="07-collections/ex08_tidy_names"}
+
+Write a program that asks `Names: ` and reads names separated by commas, with untidy spaces and
+capitals. Print them tidied, in alphabetical order, with a comma and a space between them:
+
+```text
+Names:   zoe, ADA,ben  , Kofi
+Ada, Ben, Kofi, Zoe
+```
+
+:::solution
+
+`split(",")` breaks the answer at the commas but keeps the spaces around each name. In a loop,
+`strip` removes those spaces and `title` fixes the capitals, and each tidy name is appended to a new
+list. `sorted` puts the list in order, and `", ".join` makes the line to print.
+
+:::
+
+::::
+
+::::exercise{#ex-processing-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="order.py"
+values = [3, 1, 2]
+ordered = sorted(values)
+values.append(0)
+print(ordered)
+print(values)
+print(values.sort())
+print(values)
+```
+
+:::solution
+
+```text title="Output"
+[1, 2, 3]
+[3, 1, 2, 0]
+None
+[0, 1, 2, 3]
+```
+
+`sorted` made a new list before the `append`, so `ordered` has no `0`. `values.sort()` gives back
+`None`, which is what the third `print` shows, and it has sorted `values` by the time of the last
+line.
+
+:::
+
+::::
+
+::::exercise{#ex-processing-explain}
+
+A program has `ages = [12, 15, 11]` and tries `print("Ages: " + ", ".join(ages))`. Explain the error
+it gets, and describe a fix.
+
+:::solution
+
+`join` works only on strings, and `ages` holds numbers, so Python stops with
+`TypeError: sequence item 0: expected str instance, int found`. Build a list of strings first: loop
+over `ages` and append `str(age)` for each one, then join that list.
+
+:::
+
+::::
+
+:::::

@@ -1,0 +1,318 @@
+---
+title: if, else and elif
+description:
+  Running instructions only when a condition is True, choosing between two paths, and choosing
+  between several.
+---
+
+So far, Python has run every line of a program from top to bottom. An `if` statement lets a program
+skip some lines, running them only when a comparison gives `True`. With `else` and `elif`, the
+program chooses one path out of two or more. This is the first time indentation matters in your
+programs.
+
+## Running lines only sometimes
+
+An `if` statement runs a group of lines when a condition is `True`, and skips them when it's
+`False`. In this guide the condition is a comparison. After it comes a colon, and the lines to run
+go underneath, each indented by four spaces:
+
+```python run title="umbrella.py" input="80"
+chance = int(input("Chance of rain (%): "))
+if chance >= 50:
+    print("Take an umbrella.")
+    print("And a coat.")
+print("Have a good day.")
+```
+
+```text title="Output"
+Chance of rain (%): 80
+Take an umbrella.
+And a coat.
+Have a good day.
+```
+
+`80 >= 50` is `True`, so Python runs both indented lines. The last line isn't indented, so it isn't
+part of the `if` statement: it runs whatever the answer. Run the program again and type 20:
+
+```python run title="umbrella.py" input="20"
+chance = int(input("Chance of rain (%): "))
+if chance >= 50:
+    print("Take an umbrella.")
+    print("And a coat.")
+print("Have a good day.")
+```
+
+```text title="Output"
+Chance of rain (%): 20
+Have a good day.
+```
+
+This time `20 >= 50` is `False`, so Python skips both indented lines and carries on from the first
+line after them.
+
+:::definition[if statement and block]{#if-statement}
+
+An **`if` statement** is the word `if`, a condition and a colon, followed by a block. A **block** is
+a group of lines indented by the same amount under the line that ends in the colon.
+
+When the condition is `True`, Python runs the block. When it's `False`, Python skips the block.
+Either way, it then carries on from the first line after the block.
+
+::see-also{src="https://docs.python.org/3/reference/compound_stmts.html#the-if-statement"}
+
+:::
+
+A **condition** is anything Python can treat as `True` or `False`. In this chapter, conditions are
+comparisons, bools stored in variables, and the combinations you'll build from them in
+[Combining conditions](./combining-conditions.mdx).
+
+## Indentation marks the block
+
+In [Reading error messages](../getting-started/error-messages.mdx), a space at the start of a line
+gave an `IndentationError: unexpected indent`. Indentation was a mistake there, because no line had
+asked for a block. After a line ending in a colon, indentation is required: it's how Python knows
+which lines belong to the block.
+
+Python accepts any number of spaces, as long as a block is consistent, but four is the standard.
+Visual Studio Code with the Python extension inserts four spaces when you press Tab in a `.py` file.
+
+:::remark[Rules for indentation]{#indentation-rules}
+
+- A line ending in a colon must be followed by at least one indented line.
+- Every line in a block is indented by the same amount.
+- The block ends at the first line that goes back to the indentation of the line with the colon.
+
+These are taken as given.
+
+::see-also{src="https://docs.python.org/3/reference/lexical_analysis.html#indentation"}
+
+:::
+
+Each rule has its own error message. To see the first, delete the spaces before the indented line in
+this program:
+
+```python run title="adult.py"
+age = 20
+if age >= 18:
+print("Adult")
+```
+
+```text title="Output"
+  File "/Users/sam/python-exercises/adult.py", line 3
+    print("Adult")
+    ^^^^^
+IndentationError: expected an indented block after 'if' statement on line 2
+```
+
+The message names the `if` on line 2, which has no block. Now restore the four spaces, and put a
+second line in the block with only two:
+
+```python run title="adult.py"
+age = 20
+if age >= 18:
+    print("Adult")
+  print("Welcome")
+```
+
+```text title="Output"
+  File "/Users/sam/python-exercises/adult.py", line 4
+    print("Welcome")
+                    ^
+IndentationError: unindent does not match any outer indentation level
+```
+
+Two spaces is too few to stay in the block and too many to leave it, so Python can't tell where the
+line belongs.
+
+Two more mistakes give a `SyntaxError`. Leaving out the colon gives `expected ':'`. Writing `=`
+instead of `==` in the condition gives this:
+
+```python run title="adult.py"
+age = 20
+if age = 18:
+    print("Exactly 18")
+```
+
+```text title="Output"
+  File "/Users/sam/python-exercises/adult.py", line 2
+    if age = 18:
+       ^^^^^^^^
+SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?
+```
+
+The suggestion `==` is the fix. The other suggestion, `:=`, is a kind of assignment this guide
+doesn't use.
+
+All four errors are syntax errors, so Python finds them before running anything and none of the
+program runs.
+
+## Two paths with else
+
+An `if` statement on its own either runs its block or does nothing. Add `else` to give the program
+something to do when the condition is `False`. The `else` line lines up with its `if`, ends in a
+colon and has its own block:
+
+```python run title="vote.py" input="16"
+age = int(input("Age: "))
+if age >= 18:
+    print("You can vote.")
+else:
+    print(f"You can vote in {18 - age} years.")
+```
+
+```text title="Output"
+Age: 16
+You can vote in 2 years.
+```
+
+Exactly one of the two blocks runs every time. When `age >= 18` is `True`, Python runs the first
+block and skips the `else` block. When it's `False`, Python skips the first and runs the second.
+
+## Several paths with elif
+
+Some decisions have more than two outcomes. `elif`, short for "else if", adds another condition to
+check when the ones above it were `False`. You can add as many `elif` parts as you need, and an
+`else` at the end catches every case left over:
+
+```python run title="weather.py" input="12"
+temperature = int(input("Temperature: "))
+if temperature >= 25:
+    print("Hot")
+elif temperature >= 15:
+    print("Warm")
+elif temperature >= 5:
+    print("Cool")
+else:
+    print("Cold")
+```
+
+```text title="Output"
+Temperature: 12
+Cool
+```
+
+Python checks the conditions from the top. `12 >= 25` and `12 >= 15` are both `False`, so it moves
+on. `12 >= 5` is `True`, so it prints `Cool` and skips the rest, including the `else`.
+
+:::remark[The first True condition wins]{#first-true-wins}
+
+In an `if` statement with `elif` and `else` parts, Python checks the conditions from top to bottom.
+It runs the block of the first condition that's `True` and skips every part after it. If none is
+`True`, it runs the `else` block, or nothing when there's no `else`.
+
+::see-also{src="https://docs.python.org/3/reference/compound_stmts.html#the-if-statement"}
+
+:::
+
+So the order of the conditions matters. In the program below, the first two conditions have been
+swapped. Now 30 degrees is reported as warm, because `30 >= 15` is `True` and Python never reaches
+`temperature >= 25`:
+
+```python run title="weather.py" input="30"
+temperature = int(input("Temperature: "))
+if temperature >= 15:
+    print("Warm")
+elif temperature >= 25:
+    print("Hot")
+elif temperature >= 5:
+    print("Cool")
+else:
+    print("Cold")
+```
+
+```text title="Output"
+Temperature: 30
+Warm
+```
+
+When conditions overlap like this, check the narrowest range first: here, the highest temperatures.
+
+## Exercises
+
+:::::accordion[Exercises on if, else and elif, with solutions]
+
+::::exercise{#ex-if-else-elif-ticket file="05-decisions/ex02_ticket_price"}
+
+A museum charges £5 for children under 12, £9 for adults from 12 to 64, and £6 for anyone 65 or
+over. Write a program that asks for an age and prints the right ticket.
+
+:::solution
+
+Check the youngest group first. Once `age < 12` is `False`, the age is at least 12, so the `elif`
+only has to check the upper end with `age < 65`. Whatever is left is 65 or over, which the `else`
+catches.
+
+:::
+
+::::
+
+::::exercise{#ex-if-else-elif-thermostat file="05-decisions/ex03_fix_the_thermostat"}
+
+The thermostat program should switch the heating on below 19 degrees and print `Done.` every time.
+It has three mistakes. Python reports two of them, and the third shows up in the output.
+
+:::solution
+
+Python reports the missing colon after `if temperature < 19` first. Next, it reports that `else` has
+no block, because the line under it isn't indented.
+
+Once both are fixed, the program runs, but typing 17 prints `Heating on.` and no `Done.`. That's
+because `print("Done.")` is indented, so it belongs to the `else` block. Move it back to the left
+edge, and it runs every time.
+
+:::
+
+::::
+
+::::exercise{#ex-if-else-elif-predict}
+
+Predict what this program prints when the user types 50. Then run it to check.
+
+```python run title="score.py" input="50"
+score = int(input("Score: "))
+if score > 50:
+    print("Pass")
+elif score == 50:
+    print("Just passed")
+if score >= 50:
+    print("Well done")
+else:
+    print("Try again")
+print("End")
+```
+
+:::solution
+
+```text title="Output"
+Score: 50
+Just passed
+Well done
+End
+```
+
+The program has two separate `if` statements, because the second `if` starts a new one. In the
+first, `50 > 50` is `False` and `50 == 50` is `True`, so it prints `Just passed`. In the second,
+`50 >= 50` is `True`, so it prints `Well done` and skips the `else`. `print("End")` isn't in any
+block, so it always runs.
+
+:::
+
+::::
+
+::::exercise{#ex-if-else-elif-explain}
+
+A classmate's program prints `Grade: C` for a mark of 85. The conditions are, in order, `mark >= 50`
+for C, `mark >= 70` for B and `mark >= 80` for A, joined with `elif`. Explain what went wrong and
+how to fix it.
+
+:::solution
+
+Python runs the first condition that's `True`. For 85, that's `mark >= 50`, so the program prints
+`Grade: C` and never checks the other two. Put the conditions in the opposite order, starting with
+`mark >= 80`, so the highest grade is checked first.
+
+:::
+
+::::
+
+:::::

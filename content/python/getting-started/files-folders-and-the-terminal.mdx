@@ -1,0 +1,197 @@
+---
+title: Files, folders and the terminal
+description:
+  How files and folders are arranged, writing a path, and opening a terminal to see and change the
+  folder it works in.
+---
+
+Your programs are files kept in folders, and you'll run them by typing commands in a terminal. A
+command finds a file by looking in the folder the terminal is working in. So you'll learn how
+folders are arranged, then how to open a terminal and move it to the folder you want.
+
+## Files and folders
+
+Everything your computer stores, from a photo to a program, is kept in a **file**. Each file has a
+name. The end of the name says what kind of file it is, such as `.jpg` for a photo or `.py` for a
+Python program.
+
+Files are grouped in **folders**, and a folder can hold other folders as well as files. Your file
+browser, such as Finder on a Mac or File Explorer on Windows, shows them as icons you can open. Each
+person who uses the computer has a **home folder**, named after their account, which holds folders
+such as Documents and Downloads.
+
+## Paths
+
+Folders sit inside other folders. So you can give any file's location by naming the folders that
+lead to it, outermost first. Sam keeps `hello.py` in a folder called `python-exercises`, inside
+Documents, inside Sam's home folder. On a Mac, that location is written:
+
+```text
+/Users/sam/Documents/python-exercises/hello.py
+```
+
+The `/` at the start stands for the top of the disk, and each later `/` separates a folder from what
+it contains. `/Users/sam` is Sam's home folder. On Linux, home folders are in `/home` instead of
+`/Users`. Windows starts from a drive letter and separates the parts with `\`:
+
+```text
+C:\Users\sam\Documents\python-exercises\hello.py
+```
+
+:::definition[Path]{#path}
+
+A **path** is the location of a file or folder, written as the folders that lead to it. On macOS and
+Linux the parts are separated by `/`, and on Windows by `\`.
+
+:::
+
+You'll see paths in Python's error messages, which name the file that went wrong.
+
+## Opening a terminal
+
+A terminal is a window where you type commands for the computer instead of clicking on icons. Every
+operating system has one, under a slightly different name:
+
+- **macOS**: open Spotlight with Command and Space, type `Terminal` and press Enter
+- **Windows**: open the Start menu, type `PowerShell` and press Enter
+- **Linux**: press Control, Alt and T together, or find "Terminal" in your applications
+
+The window shows a line ending in a symbol such as `$`, `%` or `>`, followed by a cursor. That line
+is the prompt. It means the terminal is waiting for a command.
+
+:::definition[Terminal and prompt]{#terminal}
+
+A **terminal** is a window where you type commands for the computer. The **prompt** is the line it
+shows when it's waiting for the next command.
+
+:::
+
+From here on, each command to type appears in a box. Type or paste it at your prompt, then press
+Enter.
+
+## The current folder
+
+The terminal is always working inside one folder, called the current folder. A new terminal starts
+in your home folder. To see which folder it's in, type `pwd`, short for "print working directory"
+(directory is another word for folder):
+
+```sh
+pwd
+```
+
+The terminal replies with the path of the current folder. On Sam's Mac the reply is:
+
+```text
+/Users/sam
+```
+
+PowerShell on Windows shows the path under the heading `Path`, as `C:\Users\sam`. To see what's in
+the current folder, type `ls`, short for "list". The terminal shows the names of the files and
+folders there, such as Documents and Downloads.
+
+:::definition[Current folder]{#current-folder}
+
+The **current folder** is the folder the terminal is working in. When a command names a file or
+folder without a full path, the terminal looks for it in the current folder.
+
+:::
+
+This is why you'll run each program from the folder that holds it. A command that names `hello.py`
+finds it only when the current folder contains `hello.py`.
+
+## Changing folder with cd
+
+To work in another folder, move the terminal there with `cd`, short for "change directory". Type
+`cd`, a space and the name of a folder inside the current one:
+
+```sh
+cd Documents
+```
+
+When it works, `cd` prints nothing and the prompt comes back. Type `pwd` again, and Sam's terminal
+replies `/Users/sam/Documents`. If no folder of that name is in the current folder, the terminal
+reports that it can't find it and stays where it was.
+
+:::remark[Changing the current folder]{#cd}
+
+`cd` followed by a folder's name or path makes that folder the current folder. Two dots, `..`, name
+the folder that holds the current one, so `cd ..` moves up one level.
+
+:::
+
+From `/Users/sam/Documents`, `cd ..` moves back up to `/Users/sam`. A path moves several levels in
+one command: from `/Users/sam`, `cd Documents/python-exercises` moves straight into
+`python-exercises`. PowerShell accepts `/` in paths too. If a folder's name contains a space, put
+quotation marks around it, as in `cd "Python work"`.
+
+Typing a long path takes time, so let the file browser fill it in. Type `cd` followed by a space,
+then drag the folder from your file browser onto the terminal window. The folder's path appears
+after `cd`. Press Enter.
+
+## Exercises
+
+:::::accordion[Exercises on files, folders and the terminal, with solutions]
+
+::::exercise{#ex-files-folders-and-the-terminal-moving}
+
+Open a terminal and type these commands in turn, pressing Enter after each one. Before each `pwd`,
+predict the path it will show.
+
+```sh
+pwd
+cd Documents
+pwd
+cd ..
+pwd
+```
+
+:::solution
+
+The first `pwd` shows your home folder, such as `/Users/sam`. After `cd Documents`, the second shows
+the Documents folder inside it, `/Users/sam/Documents`. `cd ..` moves up one level, so the third
+`pwd` shows your home folder again.
+
+:::
+
+::::
+
+::::exercise{#ex-files-folders-and-the-terminal-path}
+
+Ada has a file with this path:
+
+```text
+/Users/ada/Documents/school/notes.txt
+```
+
+1. Which folder holds `notes.txt`?
+2. What is the path of Ada's home folder?
+3. The terminal's current folder is `/Users/ada/Documents/school`. Where is it after `cd ..`?
+
+:::solution
+
+1. The `school` folder holds it, because `school` comes straight before `notes.txt` in the path.
+2. `/Users/ada`, the folder named after Ada's account.
+3. `/Users/ada/Documents`. Two dots name the folder that holds the current one.
+
+:::
+
+::::
+
+::::exercise{#ex-files-folders-and-the-terminal-not-found}
+
+Sam's terminal is in `/Users/sam`. Sam types `cd python-exercises`, and the terminal reports that it
+can't find the folder, even though `/Users/sam/Documents/python-exercises` exists. Explain why, and
+give a command that works.
+
+:::solution
+
+`cd python-exercises` looks for `python-exercises` in the current folder, `/Users/sam`. The folder
+is inside Documents, not directly inside the home folder, so the terminal doesn't find it.
+`cd Documents/python-exercises` names the path from the current folder, so it works. So does
+`cd Documents` followed by `cd python-exercises`.
+
+:::
+
+::::
+
+:::::

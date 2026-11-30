@@ -1,0 +1,315 @@
+---
+title: Dictionaries
+description:
+  Storing values under keys, looking them up, adding and changing entries, looping over a dictionary
+  and counting with one.
+---
+
+A dictionary stores each value under a key, so you find a value by its key instead of its position.
+Use one when every value has a label, such as a phone number for each name or a count for each word.
+Looking up a key gives its value in one step, however many entries the dictionary holds.
+
+## Keys and values
+
+You write a dictionary with curly brackets around it. Inside, each entry is a key, a colon and a
+value, with commas between the entries. To look up a value, put its key in square brackets after the
+dictionary, where a list would take an index:
+
+```python run title="ages.py"
+ages = {"Ada": 36, "Ben": 29, "Cleo": 41}
+print(ages["Ben"])
+print(ages)
+print(len(ages))
+```
+
+```text title="Output"
+29
+{'Ada': 36, 'Ben': 29, 'Cleo': 41}
+3
+```
+
+`len` counts the entries, one for each key. Looking up a key that isn't there stops the program.
+Change the second line of `ages.py` to look up `"Dev"`:
+
+```python run title="ages.py"
+ages = {"Ada": 36, "Ben": 29, "Cleo": 41}
+print(ages["Dev"])
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/ages.py", line 2, in <module>
+    print(ages["Dev"])
+          ~~~~^^^^^^^
+KeyError: 'Dev'
+```
+
+The last line names the missing key. A `KeyError` is the dictionary's version of the `IndexError` a
+list gives for a missing index.
+
+:::definition[Dictionary]{#dictionary}
+
+A **dictionary** is a collection of entries, each a **key** with a **value** stored under it. Write
+one as `{key: value, key: value}`, and look up a value with `d[key]`. Looking up a key that isn't
+there stops the program with a `KeyError`.
+
+::see-also{src="https://docs.python.org/3/tutorial/datastructures.html#dictionaries"}
+
+:::
+
+## Adding and changing entries
+
+Assigning to a key adds an entry if the key is new. If the key is already there, the assignment
+replaces its value, because a dictionary holds each key once. `del` followed by `ages["Ben"]`
+removes an entry:
+
+```python run title="ages.py"
+ages = {"Ada": 36, "Ben": 29}
+ages["Cleo"] = 41
+ages["Ada"] = 37
+del ages["Ben"]
+print(ages)
+```
+
+```text title="Output"
+{'Ada': 37, 'Cleo': 41}
+```
+
+The dictionary is mutable, like a list, so each line changes it in place. `{}` is an empty
+dictionary, ready to fill in the same way.
+
+:::remark[Changing a dictionary]{#dict-assign}
+
+`d[key] = value` adds an entry if `key` is new, and replaces the value if `key` is already there.
+`del d[key]` removes the entry, and gives a `KeyError` if there isn't one.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#dict"}
+
+:::
+
+## Checking for a key
+
+`in` asks whether a dictionary has a key. It checks the keys only, not the values. Checking first
+avoids a `KeyError`. The `get` method does both in one step: it gives the value if the key is there,
+and a default you choose if it isn't:
+
+```python run title="lookup.py" input="Dev"
+ages = {"Ada": 36, "Ben": 29}
+name = input("Name: ")
+if name in ages:
+    print(f"{name} is {ages[name]}")
+else:
+    print(f"No age for {name}")
+print(36 in ages)
+print(ages.get("Ada", 0))
+print(ages.get(name, 0))
+```
+
+```text title="Output"
+Name: Dev
+No age for Dev
+False
+36
+0
+```
+
+`36 in ages` is `False` even though 36 is one of the values, because `in` looks at the keys.
+
+:::remark[in and get]{#in-and-get}
+
+`key in d` is `True` when `d` has `key` as a key, whatever the values are. `d.get(key, default)`
+gives the value stored under `key`, or `default` if there's no such key.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#dict.get"}
+
+:::
+
+## Looping over a dictionary
+
+A `for` loop over a dictionary visits its keys, in the order they were added. The `values` method
+gives the values instead, and `items` gives each key and value together as a tuple, ready to unpack:
+
+```python run title="prices.py"
+prices = {"tea": 150, "cake": 275, "soup": 420}
+for item in prices:
+    print(item)
+for item, price in prices.items():
+    print(f"{item}: {price}p")
+print(sum(prices.values()))
+print(sorted(prices))
+```
+
+```text title="Output"
+tea
+cake
+soup
+tea: 150p
+cake: 275p
+soup: 420p
+845
+['cake', 'soup', 'tea']
+```
+
+`sum` and `sorted` work on a dictionary's values or keys as they do on a list. `sorted(prices)`
+gives a list of the keys in alphabetical order, so `for item in sorted(prices):` visits them in that
+order.
+
+:::remark[Looping over a dictionary]{#dict-loop}
+
+`for key in d:` visits the keys in the order they were first added. `d.values()` gives the values,
+and `d.items()` gives each entry as a `(key, value)` tuple, so `for key, value in d.items():`
+unpacks both.
+
+::see-also{src="https://docs.python.org/3/tutorial/datastructures.html#looping-techniques"}
+
+:::
+
+## Counting with a dictionary
+
+A dictionary can count the times each value appears. Each value becomes a key, and its count is the
+value stored under it. Seeing a value for the first time adds it with a count of 1, and seeing it
+again adds 1 to its count:
+
+```python run title="votes.py"
+votes = ["tea", "coffee", "tea", "water", "tea", "coffee"]
+counts = {}
+for vote in votes:
+    if vote in counts:
+        counts[vote] = counts[vote] + 1
+    else:
+        counts[vote] = 1
+print(counts)
+```
+
+```text title="Output"
+{'tea': 3, 'coffee': 2, 'water': 1}
+```
+
+The `if` is needed because `counts[vote] + 1` looks up the old count, and a new vote has none.
+Writing `counts[vote] = counts.get(vote, 0) + 1` does the same job in one line, since `get` gives 0
+for a vote not yet seen.
+
+## What can be a key
+
+Keys must be immutable values, such as strings, numbers and tuples. A list can't be a key, because
+Python stores each entry by its key, and a key that changed would be lost. Try to use a list of
+coordinates as a key:
+
+```python run title="grid.py"
+places = {[0, 0]: "home"}
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/grid.py", line 1, in <module>
+    places = {[0, 0]: "home"}
+             ^^^^^^^^^^^^^^^^
+TypeError: cannot use 'list' as a dict key (unhashable type: 'list')
+```
+
+A tuple of coordinates works, so write `{(0, 0): "home"}`. The word "unhashable" refers to how
+Python stores keys. Chapter 14 explains it in _Equality, identity and hashing_. Values have no such
+limit: a value can be anything, including a list.
+
+:::remark[Dictionary keys]{#dict-keys}
+
+Each key appears in a dictionary at most once. Keys must be immutable, such as strings, numbers or
+tuples. Using a list as a key stops the program with a `TypeError`. Values can be of any type.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#typesmapping"}
+
+:::
+
+## Exercises
+
+:::::accordion[Exercises on dictionaries, with solutions]
+
+::::exercise{#ex-dictionaries-phone file="07-collections/ex10_phone_book"}
+
+The starter file has a dictionary of phone numbers. Ask `Name: ` again and again until the user
+presses Enter without typing anything. For each name, print the number, or `No number for Zak` if
+the name isn't in the dictionary.
+
+:::solution
+
+Use the same `while` loop as the shopping list, asking once before the loop and again at the end of
+its body. Inside, `name in numbers` decides whether to look up the number or print the message.
+`numbers.get(name)` with a default would work too.
+
+:::
+
+::::
+
+::::exercise{#ex-dictionaries-words file="07-collections/ex11_word_count"}
+
+Write a program that asks `Sentence: ` and counts how many times each word appears, ignoring
+capitals. Print each word and its count in the order the words first appear:
+
+```text
+Sentence: The cat saw the dog and the cat ran
+the: 3
+cat: 2
+saw: 1
+dog: 1
+and: 1
+ran: 1
+```
+
+:::solution
+
+Make the sentence lowercase and `split` it, then count the words as `votes.py` counts votes. A
+dictionary keeps its keys in the order they were added, so looping over `counts.items()` prints the
+words in the order they first appeared.
+
+:::
+
+::::
+
+::::exercise{#ex-dictionaries-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="stock.py"
+stock = {"apples": 4, "pears": 0}
+stock["pears"] = stock["pears"] + 6
+stock["plums"] = 2
+stock["apples"] = 1
+print(stock)
+print("plums" in stock)
+print(4 in stock)
+print(stock.get("figs", "none"))
+```
+
+:::solution
+
+```text title="Output"
+{'apples': 1, 'pears': 6, 'plums': 2}
+True
+False
+none
+```
+
+`"apples"` keeps its place at the front, because changing a value doesn't move its key. `"plums"` is
+a key, so `in` gives `True`. Nothing has the key `4`, so that gives `False`, even though 4 was once
+a value. `"figs"` isn't a key, so `get` gives the default.
+
+:::
+
+::::
+
+::::exercise{#ex-dictionaries-explain}
+
+A program keeps a register with `present = {"Ada": True, "Ben": False}`. Explain why
+`present["Cleo"]` stops the program but `present["Cleo"] = True` doesn't.
+
+:::solution
+
+Reading `present["Cleo"]` looks up a key, and there's no `"Cleo"` key, so Python gives a `KeyError`.
+Assigning to `present["Cleo"]` doesn't need the key to exist: it adds a new entry with the key
+`"Cleo"` and the value `True`.
+
+:::
+
+::::
+
+:::::

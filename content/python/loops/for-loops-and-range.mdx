@@ -1,0 +1,236 @@
+---
+title: For loops and range
+description:
+  Running a block once for each number in a range, or once for each character of a string.
+---
+
+A `for` loop runs its body once for each item in a sequence, such as the numbers 1 to 10 or the
+letters of a word. Python moves from one item to the next for you, so there's no variable to update
+and no condition to get wrong. You'll write `for` loops over ranges of numbers and over strings.
+
+## One iteration for each item
+
+Counting from 1 to 5 with a `while` loop takes three lines of bookkeeping: set a variable, check it
+and add 1 to it. A `for` loop does all three for you. Here's the count from
+[While loops](./while-loops.mdx) again:
+
+```python run title="count.py"
+for number in range(1, 6):
+    print(number)
+print("Done")
+```
+
+```text title="Output"
+1
+2
+3
+4
+5
+Done
+```
+
+`range(1, 6)` gives the numbers 1, 2, 3, 4 and 5. Before each iteration, Python puts the next of
+them into `number`, and the loop ends after the last one.
+
+:::definition[For loop]{#for-loop}
+
+A **for loop** starts with `for`, a variable name, `in`, a sequence of items and a colon, followed
+by an indented body. It runs the body once for each item, in order. Before each iteration, Python
+assigns the next item to the variable, called the **loop variable**.
+
+::see-also{src="https://docs.python.org/3/reference/compound_stmts.html#the-for-statement"}
+
+:::
+
+The loop variable is an ordinary variable. The body can use it in calculations and f-strings, and it
+keeps its last value after the loop ends.
+
+## Counting with range
+
+`range` gives a sequence of whole numbers for a `for` loop to go through. It takes one, two or three
+numbers, and the one to remember is the stop: the sequence ends before it.
+
+:::remark[What range gives]{#range}
+
+- `range(stop)` gives 0, 1, 2 and so on, up to `stop - 1`.
+- `range(start, stop)` gives `start`, `start + 1` and so on, up to `stop - 1`.
+- `range(start, stop, step)` goes up from `start` in jumps of `step`. A negative `step` counts down,
+  and the sequence still stops before reaching `stop`.
+
+If the sequence is empty, as in `range(5, 1)`, the loop body doesn't run at all.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#ranges"}
+
+:::
+
+Here are the three forms in one program, with a line of dashes between them:
+
+```python run title="ranges.py"
+for n in range(4):
+    print(n)
+print("---")
+for n in range(2, 5):
+    print(n)
+print("---")
+for n in range(10, 0, -3):
+    print(n)
+```
+
+```text title="Output"
+0
+1
+2
+3
+---
+2
+3
+4
+---
+10
+7
+4
+1
+```
+
+`range(4)` starts at 0 and gives four numbers, so `range(n)` is the way to run a loop `n` times. To
+include the last number you want, add 1 to it: `range(1, 11)` gives 1 to 10.
+
+## Looping over a string
+
+A string is a sequence too: a sequence of characters. Put a string after `in`, and the loop goes
+through it one character at a time:
+
+```python run title="spell.py" input="cat"
+word = input("Word: ")
+for letter in word:
+    print(letter.upper())
+```
+
+```text title="Output"
+Word: cat
+C
+A
+T
+```
+
+:::remark[Looping over a string]{#for-string}
+
+A `for` loop over a string runs once for each character, from left to right. Spaces and punctuation
+are characters too, so they get iterations of their own.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#textseq"}
+
+:::
+
+## Choosing between for and while
+
+Both kinds of loop repeat a body. To choose between them, ask what you know before the loop starts:
+
+- **for**: you know what to go through, such as the numbers 1 to 12 or the letters of a word
+- **while**: you repeat until something happens, such as the user typing `done`
+
+A `for` loop over a `range` can't become infinite, because the range has a last number. Prefer it
+whenever you can say in advance how many times the body runs.
+
+## Exercises
+
+:::::accordion[Exercises on for loops and range, with solutions]
+
+::::exercise{#ex-for-loops-times-table file="06-loops/ex04_times_table"}
+
+Write a program that asks which times table to print, then prints it from 1 to 12.
+
+:::solution
+
+`range(1, 13)` gives 1 to 12, because the stop number is left out. The loop variable `number` goes
+into the f-string twice: once as itself and once multiplied by `table`.
+
+:::
+
+::::
+
+::::exercise{#ex-for-loops-predict-ranges}
+
+Predict what each loop prints. Then run the program to check.
+
+```python run title="more_ranges.py"
+for n in range(3, 0, -1):
+    print(n)
+print("---")
+for n in range(0, 10, 4):
+    print(n)
+print("---")
+for n in range(3, 3):
+    print(n)
+print("end")
+```
+
+:::solution
+
+```text title="Output"
+3
+2
+1
+---
+0
+4
+8
+---
+end
+```
+
+The first range counts down and stops before 0. The second jumps by 4 and stops before 10, so 12 is
+never reached. The third starts at its stop number, so it's empty and its body never runs.
+
+:::
+
+::::
+
+::::exercise{#ex-for-loops-predict-string}
+
+Predict what this program prints. Pay attention to the space. Then run it to check.
+
+```python run title="letters.py"
+for character in "hi there":
+    print(f"[{character}]")
+```
+
+:::solution
+
+```text title="Output"
+[h]
+[i]
+[ ]
+[t]
+[h]
+[e]
+[r]
+[e]
+```
+
+The string has eight characters, counting the space, so the body runs eight times. The square
+brackets show the space on its own line.
+
+:::
+
+::::
+
+::::exercise{#ex-for-loops-choose}
+
+Say whether a `for` loop or a `while` loop fits each task better, and why.
+
+1. Print the 9 times table from 9 x 1 to 9 x 12.
+2. Keep asking for a password until the user types the right one.
+3. Print each letter of a name on its own line.
+
+:::solution
+
+1. A `for` loop over `range(1, 13)`: you know there are twelve lines before the loop starts.
+2. A `while` loop: nobody knows in advance how many tries the user needs.
+3. A `for` loop over the name: the loop goes through the characters for you.
+
+:::
+
+::::
+
+:::::

@@ -1,0 +1,55 @@
+---
+title: Introduction
+description:
+  Planning, building, testing and documenting a reading log that uses everything in Volume I.
+---
+
+You'll build one larger program, a reading log, using everything from the earlier chapters. It keeps
+your books in a JSON file, imports an old list from a CSV file and reports on what you've read.
+You'll start from a description of what it should do, plan it, build it in tested stages, and finish
+with tests and documentation.
+
+## Guides in this chapter
+
+1. [Requirements and planning](./requirements-and-planning.mdx): turn a description into
+   requirements, choose the data format, and plan the modules, functions and stages
+2. [Building it in stages](./building-in-stages.mdx): build and test one module at a time, raising
+   errors where problems are found and catching them in the menu
+3. [Testing and documenting it](./testing-and-documenting.mdx): write pytest tests, check them with
+   planted bugs, add docstrings and a README, and run the finished program
+4. [Concept check](./test-yourself.mdx): a quiz on the ideas in this chapter
+5. [Exercises](./exercises.mdx): extend and repair the reading log
+
+The program is built in the chapter's exercises, in `chapters/13-capstone`. Do them in order,
+because each stage imports the ones before it.
+
+After this chapter, Volume II, Intermediate Python, begins. It looks underneath programs like this
+one: how Python handles values, functions and iteration in depth, then classes and objects.
+
+{/* Keep this summary in sync with the pages whenever they change. */}
+
+:::accordion[Summary of definitions and rules]
+
+**Definitions**
+
+| Term               | Meaning                                                                           |
+| ------------------ | --------------------------------------------------------------------------------- |
+| :ref{#requirement} | One thing a program must do, stated precisely enough to check                     |
+| :ref{#sample-data} | A small set of made-up records in a program's format, for trying and testing it   |
+| :ref{#planted-bug} | A mistake put into working code on purpose, to check that the tests notice it     |
+| :ref{#docstring}   | A string at the start of a function's body or a module, kept as its documentation |
+| :ref{#readme}      | A file in a program's folder saying what it does, how to run it and its files     |
+
+**Rules**
+
+| Rule                        | Statement                                                                        |
+| --------------------------- | -------------------------------------------------------------------------------- |
+| :ref{#error-message-text}   | Printing an error caught with `except ... as error` gives its message            |
+| :ref{#import-from-folder}   | Python looks for an imported module in the folder of the file you ran first      |
+| :ref{#main-guard}           | Code under `if __name__ == "__main__":` runs only when you run that file         |
+| :ref{#json-value-error}     | Text that isn't valid JSON raises `json.JSONDecodeError`, a kind of `ValueError` |
+| :ref{#tuple-order}          | Tuples compare item by item, so the first item that differs decides their order  |
+| :ref{#pytest-collects}      | Pytest runs `test_*.py` files in a folder, and any file you name                 |
+| :ref{#help-shows-docstring} | `help` prints a function's name, parameters and docstring                        |
+
+:::

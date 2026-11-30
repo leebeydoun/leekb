@@ -1,0 +1,420 @@
+---
+title: Building it in stages
+description:
+  Building the reading log one module at a time, raising errors where problems are found and
+  catching them in the menu.
+---
+
+You'll build the reading log one module at a time, in the order the plan gives. Each stage is a
+complete file with its own test, and the later stages import the earlier ones. If a test fails, the
+mistake is in the stage you're working on, because the stages it imports already pass.
+
+## Working in the capstone folder
+
+The stages are exercises 2 to 6 in `chapters/13-capstone/exercises`. Each starter file is a
+skeleton: the plan's functions are there with their descriptions, and you fill them in. Some of them
+read `books.json` and `old-list.csv` from the same folder, so run them from inside it:
+
+```sh
+cd chapters/13-capstone/exercises
+uv run ex02_books.py
+```
+
+To check your work, go back up to `python-exercises` and run `uv run check.py 13`. The tests run
+each stage on a fresh copy of the folder, so they never change your `books.json`.
+
+Finish the stages in order. Exercise 3 imports your `ex02_books.py`, so a function you haven't
+written yet in exercise 2 makes exercise 3 fail too.
+
+## Stage 1: book records
+
+Every other module relies on the rules for a book, so `ex02_books.py` comes first. Its functions
+don't ask or print. When one finds a problem, it raises `ValueError` with a message saying what's
+wrong, and leaves the data as it was. Here's `finish_book` from the plan, refusing a rating of 7:
+
+```python run title="rules.py"
+def finish_book(book, rating):
+    if not 1 <= rating <= 5:
+        raise ValueError("the rating must be from 1 to 5")
+    book["finished"] = True
+    book["rating"] = rating
+
+
+book = {"title": "Emma", "finished": False, "rating": 0}
+try:
+    finish_book(book, 7)
+except ValueError as error:
+    print(f"Not changed: {error}.")
+print(book)
+```
+
+```text title="Output"
+Not changed: the rating must be from 1 to 5.
+{'title': 'Emma', 'finished': False, 'rating': 0}
+```
+
+The function that finds the problem raises the error, and the code that called it decides what to
+tell the user. In the finished program, only the menu catches errors and prints them. So the menu
+can say "Not changed", while an import can collect the same message in a list.
+
+:::remark[An error's message]{#error-message-text}
+
+In `except ValueError as error`, the name `error` refers to the error that was raised. Putting it in
+an f-string, or printing it, gives the message that was passed to `ValueError`.
+
+::see-also{src="https://docs.python.org/3/tutorial/errors.html#handling-exceptions"}
+
+:::
+
+`finish_book` changes the dictionary it's given. It returns nothing, because the caller already has
+the book: in the program, it's the same dictionary that's in the log's list.
+
+## Importing your own stages
+
+From stage 2 on, each module imports earlier ones. `ex03_storage.py` starts with
+`from ex02_books import check_book`, and Python finds `ex02_books.py` because it's in the same
+folder as the file you ran.
+
+:::remark[Where Python finds your modules]{#import-from-folder}
+
+When you run a file, Python looks for the modules it imports in that file's folder first, then in
+the standard library.
+
+::see-also{src="https://docs.python.org/3/tutorial/modules.html#the-module-search-path"}
+
+:::
+
+Each stage also ends with a few lines that try its functions. Those lines should run when you run
+the stage, but not when a later stage imports it. Otherwise the menu would start by printing a test
+book.
+
+The check `if __name__ == "__main__":` tells the two apart. Save this as `greet.py` and run it:
+
+```python run title="greet.py"
+def greet(name):
+    return f"Hello, {name}!"
+
+
+print(f"__name__ is {__name__}")
+if __name__ == "__main__":
+    print(greet("Ada"))
+```
+
+```text title="Output"
+__name__ is __main__
+Hello, Ada!
+```
+
+Now save this program as `welcome.py`, beside `greet.py`, and run it:
+
+```python title="welcome.py"
+from greet import greet
+
+print(greet("Grace"))
+```
+
+It prints `__name__ is greet`, then `Hello, Grace!`. The import ran `greet.py`, so its first `print`
+call ran, but `__name__` was the module's name, `greet`, so `Hello, Ada!` didn't print.
+
+:::remark[Running a file or importing it]{#main-guard}
+
+Python sets `__name__` to `"__main__"` in the file you run, and to the module's name in a file that
+is imported. So code under `if __name__ == "__main__":` runs only when you run that file.
+
+::see-also{src="https://docs.python.org/3/library/__main__.html#name-main"}
+
+:::
+
+## Stage 2: saving and loading
+
+`ex03_storage.py` keeps the log in `books.json` between runs. The plan decided two edge cases. A
+missing file means this is the first run, so `load_books` returns an empty list. A damaged file must
+stop the program before it saves over the books, so `load_books` raises `ValueError`.
+
+You don't have to check the JSON yourself, because `json.load` already raises an error for text that
+isn't valid JSON. That error is a kind of `ValueError`, so `except ValueError` catches it. This
+example uses `json.loads`, which reads JSON from a string instead of a file, on the start of a log
+that was cut off:
+
+```python run title="damaged.py"
+import json
+
+try:
+    books = json.loads('[{"title": "Emma", ')
+except ValueError as error:
+    print(f"Can't read the log: {error}.")
+```
+
+```text title="Output"
+Can't read the log: Expecting property name enclosed in double quotes: line 1 column 20 (char 19).
+```
+
+:::remark[Bad JSON raises a ValueError]{#json-value-error}
+
+When `json.load` or `json.loads` is given text that isn't valid JSON, it raises
+`json.JSONDecodeError`, which is a kind of `ValueError`.
+
+::see-also{src="https://docs.python.org/3/library/json.html#json.JSONDecodeError"}
+
+:::
+
+Valid JSON can still break the log's rules, such as a book with 0 pages that someone typed into the
+file by hand. So `load_books` passes each book it loads to `check_book` from stage 1, which raises
+`ValueError` for those too. Then the menu needs to catch only one kind of error.
+
+## Stage 3: importing a CSV file
+
+`ex04_importer.py` reads books from a CSV file. Every value in a CSV row is a string, so the pages
+and the rating must be turned into numbers. `int("lots")` raises a `ValueError` whose message
+mentions `int()` and base 10, which means nothing to the user. So `whole_number` catches that error
+and raises a new one with a clearer message:
+
+```python run title="numbers.py"
+def whole_number(text, what):
+    try:
+        return int(text)
+    except ValueError:
+        raise ValueError(f"{what} must be a whole number, not '{text}'")
+
+
+print(whole_number("249", "pages"))
+try:
+    whole_number("lots", "pages")
+except ValueError as error:
+    print(error)
+```
+
+```text title="Output"
+249
+pages must be a whole number, not 'lots'
+```
+
+One bad row mustn't stop the import, so `read_csv` puts the `try` inside its loop. A row that raises
+`ValueError` is left out, and its line number and message go in a list of problems. Then the loop
+carries on with the next row. The header is line 1 of the file, so the first book is on line 2.
+
+## Stage 4: the report
+
+`ex05_report.py` is the most straightforward stage to test, because it imports nothing and touches
+no files. Each function takes the list of books and returns a number, a dictionary or a list. The
+one edge case is a log with no finished books, where `average_rating` returns `0.0` instead of
+dividing by zero.
+
+`top_books` needs the highest ratings first, and books with the same rating in alphabetical order.
+Sorting a list of tuples does both, if each tuple holds minus the rating, then the title:
+
+```python run title="best_first.py"
+pairs = [(-4, "Persuasion"), (-5, "The Hobbit"), (-4, "Emma")]
+print(sorted(pairs))
+```
+
+```text title="Output"
+[(-5, 'The Hobbit'), (-4, 'Emma'), (-4, 'Persuasion')]
+```
+
+A rating of 5 becomes -5, the smallest number, so it sorts first. Emma and Persuasion have the same
+first item, so their titles decide their order.
+
+:::remark[Sorting tuples]{#tuple-order}
+
+Python compares two tuples item by item, from the left. The first pair of items that differ decides
+which tuple is smaller. So a sorted list of tuples is in order of their first items. Tuples with the
+same first item are in order of their second.
+
+::see-also{src="https://docs.python.org/3/tutorial/datastructures.html#comparing-sequences-and-other-types"}
+
+:::
+
+## Stage 5: the menu
+
+`ex06_reading_log.py` is the only module that asks questions and prints. `main` loads the log, then
+shows the menu until the user types 6. Each command follows the same pattern:
+
+1. Ask its questions with `input()`.
+2. Call functions from the other stages, inside `try`.
+3. If one raises `ValueError`, print its message and go back to the menu without saving.
+4. Otherwise, save the log with `save_books` and say what changed.
+
+Here's a session with the finished program, run on the sample log. It imports `old-list.csv`,
+finishes Emma and shows the report:
+
+```text title="Terminal"
+Reading log: 3 books
+1 list, 2 add, 3 finish, 4 import, 5 report, 6 quit
+Choose 1 to 6: 4
+CSV file: old-list.csv
+Added 2 books.
+  line 5: pages must be a whole number, not 'lots'
+  line 6: the rating must be from 1 to 5
+  skipped: there's already a book called The Hobbit
+
+Reading log: 5 books
+1 list, 2 add, 3 finish, 4 import, 5 report, 6 quit
+Choose 1 to 6: 3
+Title: emma
+Rating from 1 to 5: 5
+Finished Emma.
+
+Reading log: 5 books
+1 list, 2 add, 3 finish, 4 import, 5 report, 6 quit
+Choose 1 to 6: 5
+Books in the log: 5
+Finished: 4
+Pages read: 1563
+Average rating: 4.5 out of 5
+Pages by author:
+  Andrea Levy: 530
+  J. R. R. Tolkien: 310
+  Jane Austen: 723
+Top books:
+  Emma
+  The Hobbit
+  Persuasion
+
+Reading log: 5 books
+1 list, 2 add, 3 finish, 4 import, 5 report, 6 quit
+Choose 1 to 6: 6
+Goodbye.
+```
+
+The problems with the CSV file came from three places: `whole_number`, `finish_book` and `add_book`.
+The menu printed all three the same way, because each one raised `ValueError` with a message.
+
+## Exercises
+
+:::::accordion[Exercises on building in stages, with solutions]
+
+::::exercise{#ex-stages-books file="13-capstone/ex02_books"}
+
+Stage 1. Write `check_book`, `finish_book`, `find_book` and `add_book` in `ex02_books.py`. The task
+at the top of the file gives the message for each `ValueError`.
+
+:::solution
+
+`check_book` first makes sure every key is there, so the later checks can't fail with a `KeyError`.
+Then it checks one rule at a time and raises at the first one that's broken. `finish_book` checks
+the rating before it changes anything, so a refused rating leaves the book as it was. `find_book`
+and `add_book` both compare titles in small letters, so capitals don't matter.
+
+:::
+
+::::
+
+::::exercise{#ex-stages-storage file="13-capstone/ex03_storage"}
+
+Stage 2. Write `load_books` and `save_books` in `ex03_storage.py`. A missing file gives an empty
+list, and a file that isn't valid JSON, or holds a book that breaks a rule, raises `ValueError`.
+
+:::solution
+
+`load_books` catches only `FileNotFoundError`, the error for a missing file. Bad JSON raises
+`json.JSONDecodeError`, a kind of `ValueError`, and `check_book` raises `ValueError` for a book that
+breaks a rule. Neither is caught here, so both reach the menu, which refuses to start.
+
+:::
+
+::::
+
+::::exercise{#ex-stages-importer file="13-capstone/ex04_importer"}
+
+Stage 3. Write `book_from_row` and `read_csv` in `ex04_importer.py`. Running the file prints the
+three good books from `old-list.csv` and the problems on lines 5 and 6.
+
+:::solution
+
+`book_from_row` uses the functions from stage 1, so a CSV row follows the same rules as a book typed
+into the menu. `read_csv` counts lines as it goes, starting at 1 for the header. The `try` is inside
+the loop, so a bad row adds a problem and the loop moves on to the next row.
+
+:::
+
+::::
+
+::::exercise{#ex-stages-report file="13-capstone/ex05_report"}
+
+Stage 4. Write `pages_read`, `average_rating`, `pages_by_author` and `top_books` in
+`ex05_report.py`. Running the file prints the report for two sample books.
+
+:::solution
+
+`finished_books` is used by each of the other functions, so none of them counts an unfinished book
+by mistake. `pages_by_author` adds each book's pages to its author's total, starting from 0 with
+`get`. `top_books` sorts on minus the rating, as in [Stage 4: the report](#stage-4-the-report), and
+slices off the first `count` titles.
+
+:::
+
+::::
+
+::::exercise{#ex-stages-menu file="13-capstone/ex06_reading_log"}
+
+Stage 5. Write `add_command`, `finish_command` and `import_command` in `ex06_reading_log.py`, so
+that the menu works. Then run it, add a book, quit, and run it again to see that the book was saved.
+
+:::solution
+
+Each command keeps its `try` around the calls that can raise `ValueError`. Saving and the message
+that says what changed come after the `try`, so they happen only when nothing went wrong.
+`import_command` catches `FileNotFoundError` for a file name that doesn't exist. Then it adds the
+books one at a time, so one duplicate title doesn't stop the others being added.
+
+:::
+
+::::
+
+::::exercise{#ex-stages-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="ratings.py"
+def finish_book(book, rating):
+    if not 1 <= rating <= 5:
+        raise ValueError("the rating must be from 1 to 5")
+    book["finished"] = True
+    book["rating"] = rating
+
+
+book = {"title": "Emma", "finished": False, "rating": 0}
+for rating in [7, 4, 6]:
+    try:
+        finish_book(book, rating)
+        print(f"Rated {rating}")
+    except ValueError as error:
+        print(f"Not rated {rating}: {error}")
+print(book)
+```
+
+:::solution
+
+```text title="Output"
+Not rated 7: the rating must be from 1 to 5
+Rated 4
+Not rated 6: the rating must be from 1 to 5
+{'title': 'Emma', 'finished': True, 'rating': 4}
+```
+
+The ratings 7 and 6 raise `ValueError` before `finish_book` changes anything, and the `print` after
+the call is skipped. The rating 4 changes the dictionary itself, so the last line shows Emma as
+finished with a rating of 4. The refused 6 came after it and left it as it was.
+
+:::
+
+::::
+
+::::exercise{#ex-stages-damaged}
+
+`load_books` returns an empty list when `books.json` is missing, but raises `ValueError` when it's
+damaged. Explain what would go wrong if it returned an empty list for a damaged file too.
+
+:::solution
+
+The program would start with an empty log, and the first change, such as adding a book, would call
+`save_books`. That would replace the damaged file with a log of one book. Everything in the old file
+would be lost, including books that a small repair could have saved. Raising `ValueError` stops the
+program before it saves, so the file stays as it was.
+
+:::
+
+::::
+
+:::::

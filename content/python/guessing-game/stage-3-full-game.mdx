@@ -1,0 +1,148 @@
+---
+title: Finishing the game
+description:
+  Stage 3, limiting the game to seven guesses, asking again after unusable answers, and offering
+  another round.
+---
+
+The last stage turns the guessing game into one you could hand to a friend. It allows seven guesses,
+asks again when an answer isn't a number from 1 to 100, and offers another round at the end. Each
+change uses a loop pattern from [Loops](../loops/introduction.mdx), and the finished program puts
+three loops inside one another.
+
+## Seven guesses
+
+With a limit, the game knows the most guesses it will ask for, so a `for` loop over `range(1, 8)`
+can count them. A right guess ends the loop early with `break`. If all seven pass without one, the
+loop's `else` block reveals the secret, the way a search reports that it found nothing.
+
+Here the secret is set by hand to 90, so the run is the same every time:
+
+```python run title="seven_guesses.py" input="10\n20\n30\n40\n50\n60\n70"
+secret = 90
+for guess_number in range(1, 8):
+    guess = int(input(f"Guess {guess_number}: "))
+    if guess < secret:
+        print("Too low.")
+    elif guess > secret:
+        print("Too high.")
+    else:
+        print(f"Correct! You got it on guess {guess_number}.")
+        break
+else:
+    print(f"Out of guesses. The number was {secret}.")
+```
+
+```text title="Output"
+Guess 1: 10
+Too low.
+Guess 2: 20
+Too low.
+Guess 3: 30
+Too low.
+Guess 4: 40
+Too low.
+Guess 5: 50
+Too low.
+Guess 6: 60
+Too low.
+Guess 7: 70
+Too low.
+Out of guesses. The number was 90.
+```
+
+Seven guesses are always enough if you use the hints well. Guess the middle of the numbers still
+possible, and each wrong guess rules out at least half of them. The 100 possible numbers drop to at
+most 50, then 25, 12, 6, 3 and 1, so after six wrong guesses the seventh can't miss.
+
+## Asking again for a usable guess
+
+`int(input(...))` stops the program with an error if the user types `ten`, and the game should also
+refuse 0 and 150, which can't be the secret. That's two checks in order, like `rating.py` in
+[Searching and asking again](../loops/searching-and-asking-again.mdx). A `while True:` loop asks
+until an answer passes both:
+
+```python run title="one_guess.py" input="ten\n150\n42"
+guess_number = 1
+while True:
+    answer = input(f"Guess {guess_number}: ")
+    if not answer.isdigit():
+        print("Please type a whole number.")
+    elif int(answer) < 1 or int(answer) > 100:
+        print("Please pick a number from 1 to 100.")
+    else:
+        break
+guess = int(answer)
+print(f"Guess {guess_number} is {guess}.")
+```
+
+```text title="Output"
+Guess 1: ten
+Please type a whole number.
+Guess 1: 150
+Please pick a number from 1 to 100.
+Guess 1: 42
+Guess 1 is 42.
+```
+
+In the game, this loop goes inside the `for` loop, where the `int(input(...))` line was. The `break`
+here leaves only the validation loop, so the `for` loop carries on to give its hint. Bad answers
+don't use up a guess, because `guess_number` changes only when the `for` loop moves on.
+
+## Playing again
+
+To offer another round, put the whole game, from picking the secret to revealing it, inside a
+`while True:` loop. At the end of each round, ask `Play again? (y/n) `, and `break` out of the outer
+loop if the answer is `n`. The question needs its own validation loop, so that `yes` or a stray
+digit asks again instead of ending the game by accident:
+
+```python run title="again.py" input="maybe\nn"
+again = input("Play again? (y/n) ")
+while again != "y" and again != "n":
+    print("Please type y or n.")
+    again = input("Play again? (y/n) ")
+print(f"You chose {again}.")
+```
+
+```text title="Output"
+Play again? (y/n) maybe
+Please type y or n.
+Play again? (y/n) n
+You chose n.
+```
+
+The finished game has three loops, each inside the last:
+
+1. `while True:` plays rounds until the user answers `n`.
+2. `for guess_number in range(1, 8):` allows seven guesses in a round.
+3. `while True:` asks for one guess until it's a number from 1 to 100.
+
+Each `break` ends only the loop it's in, as in
+[Loops inside loops](../loops/loops-inside-loops.mdx), so check which loop each one belongs to by
+its indentation.
+
+## Stage 3
+
+::::exercise{#ex-guessing-stage3 file="projects/guessing-game/stage3_full_game"}
+
+Finish the game, so that it has:
+
+- a new secret number each round
+- seven guesses, with a hint after each wrong one
+- a validation loop for each guess
+- the secret revealed after seven wrong guesses
+- a "Play again?" question that asks until the answer is `y` or `n`
+
+:::solution
+
+The three loops nest as the list in [Playing again](#playing-again) shows. The innermost `break`
+leaves the validation loop with a usable guess. The `break` after `Correct!` leaves the `for` loop,
+which skips its `else` block, so the secret is revealed only after seven wrong guesses. The last
+`break` leaves the outer loop when the answer is `n`, and `Thanks for playing!` comes after it.
+
+The checker types guesses that work whatever the secret is, such as 1 to 7 in turn. If the game ends
+early, the leftover guesses go to `Play again?`, which must keep asking until it gets `y` or `n`.
+
+:::
+
+::::

@@ -1,0 +1,315 @@
+---
+title: Paths
+description:
+  Naming where a file is with a path, building paths with pathlib, and finding the files in a
+  folder.
+---
+
+Everything a program has worked out so far disappears when it stops. To keep data for next time, a
+program saves it in a file. To find that file again, it needs the file's location, called its path.
+In this guide you'll build paths with Python's `pathlib` module, check whether a file exists and
+list the files in a folder.
+
+## What a path is
+
+Every file sits in a folder, and that folder can sit inside other folders. A path lists those
+folders in order, then the file's name, with a `/` between each part. For example, the first
+exercise of chapter 1 has this path inside the exercises folder:
+
+```text
+chapters/01-getting-started/exercises/ex01_greeting.py
+```
+
+Read it from left to right: open `chapters`, then `01-getting-started`, then `exercises`, and the
+file `ex01_greeting.py` is in there.
+
+:::definition[Path]{#path}
+
+A **path** names the location of a file or folder: the folders on the way to it, then its name,
+separated by `/`. Windows writes the separator as `\`, and Python accepts either on Windows.
+
+::see-also{src="https://docs.python.org/3/library/pathlib.html"}
+
+:::
+
+## Relative and absolute paths
+
+A path can start in one of two places. It can start at the top of the computer's storage, so it
+names the same file whichever folder you're in. Or it can start from the folder you're working in,
+which keeps it short.
+
+:::definition[Absolute and relative paths]{#absolute-relative}
+
+An **absolute path** starts at the top of the computer's storage, such as
+`/Users/sam/python-exercises/hello.py` on a Mac or `C:\Users\sam\python-exercises\hello.py` on
+Windows.
+
+A **relative path** starts from the current folder, such as `hello.py` or `notes/monday.txt`. The
+name `..` means the folder one level up, so `../hello.py` is a file in the folder above.
+
+::see-also{src="https://docs.python.org/3/library/pathlib.html#pathlib.PurePath.is_absolute"}
+
+:::
+
+The **current folder** of a program is the terminal's current folder when you run it, the one you
+change with `cd`.
+[Files, folders and the terminal](../getting-started/files-folders-and-the-terminal.mdx) shows how
+to see and change it. A program that opens `notes.txt` looks for it there, not in the folder that
+holds the program.
+
+:::remark[Relative paths start from the current folder]{#relative-from-current}
+
+Python finds a relative path by starting from the current folder. So the same program can find a
+file when run from one folder and miss it when run from another.
+
+::see-also{src="https://docs.python.org/3/library/pathlib.html#pathlib.Path.cwd"}
+
+:::
+
+So the exercises in this chapter ask you to `cd` into the folder that holds them before you run
+them. Their data files sit beside the programs, so the relative paths in the programs only work from
+there.
+
+## Building paths with pathlib
+
+You could write a path as a string, such as `"notes/monday.txt"`, but then joining folder and file
+names means gluing strings with the right separator. The `pathlib` module in the standard library
+does that job. Import its `Path` type as in
+[Importing modules](../modules-and-packages/importing-modules.mdx), then make a path by calling
+`Path` with a string:
+
+```python run title="paths.py"
+from pathlib import Path
+
+notes = Path("notes")
+monday = notes / "monday.txt"
+print(monday)
+print(Path("photos") / "2026" / "beach.jpg")
+```
+
+```text title="Output"
+notes/monday.txt
+photos/2026/beach.jpg
+```
+
+Between two paths, or a path and a string, `/` joins them with the separator your computer uses. On
+Windows, the same program prints `notes\monday.txt`.
+
+:::definition[Path object]{#path-object}
+
+`Path("notes")` makes a **`Path` object**: a value that stores a path and knows how to work with it.
+Writing `/` between a `Path` and a string joins them into a longer path.
+
+::see-also{src="https://docs.python.org/3/library/pathlib.html#operators"}
+
+:::
+
+Functions that take a file name, such as `open` in the next guide, accept a `Path` or a string.
+
+`Path` can also tell you the current folder: call `Path.cwd()`. It gives the folder as an absolute
+path, so what it prints depends on your computer:
+
+```python title="where.py"
+from pathlib import Path
+
+print(Path.cwd())
+```
+
+Run from `python-exercises` on a Mac, this prints something like `/Users/sam/python-exercises`.
+
+## The parts of a path
+
+A `Path` can give you each part of itself, such as the file's name or the folder it sits in. Each
+part is written after a full stop, without brackets:
+
+```python run title="parts.py"
+from pathlib import Path
+
+photo = Path("photos") / "2026" / "beach.jpg"
+print(photo.name)
+print(photo.stem)
+print(photo.suffix)
+print(photo.parent)
+```
+
+```text title="Output"
+beach.jpg
+beach
+.jpg
+photos/2026
+```
+
+:::remark[The parts of a path]{#path-parts}
+
+For a `Path` called `path`:
+
+- **`path.name`**: the last part, such as `beach.jpg`
+- **`path.stem`**: the name without its ending, such as `beach`
+- **`path.suffix`**: the ending, starting with its full stop, such as `.jpg`, or `""` if the name
+  has none
+- **`path.parent`**: the path of the folder it sits in, such as `photos/2026`
+
+::see-also{src="https://docs.python.org/3/library/pathlib.html#pathlib.PurePath.name"}
+
+:::
+
+`.name`, `.stem` and `.suffix` are strings. `.parent` is another `Path`, so `photo.parent.name` is
+`2026`.
+
+## Creating and checking files
+
+A `Path` can also create folders and files, and check whether they exist. `.mkdir()` makes a folder.
+`.write_text(...)` saves a string as the whole contents of a file, and `.read_text(...)` gives back
+that contents as a string. `.exists()` gives `True` when something is at the path and `False` when
+nothing is:
+
+```python run title="create.py"
+from pathlib import Path
+
+notes = Path("notes")
+notes.mkdir(exist_ok=True)
+monday = notes / "monday.txt"
+monday.write_text("Buy milk\n", encoding="utf-8")
+print(monday.exists())
+print((notes / "friday.txt").exists())
+print(monday.read_text(encoding="utf-8"))
+```
+
+```text title="Output"
+True
+False
+Buy milk
+```
+
+Each of these calls has a keyword argument, written as `name=value`:
+
+- **`exist_ok=True`**: tells `.mkdir()` that the folder may already be there. Without it, running
+  the program a second time stops with an error, because `notes` exists by then.
+- **`encoding="utf-8"`**: names the way the file's characters are stored.
+  [Reading and writing text files](./reading-and-writing-text-files.mdx) explains it. Write it every
+  time you read or write text.
+
+`.write_text` replaces whatever the file held before, and creates the file if it's missing. The
+`"\n"` at the end of `"Buy milk\n"` ends the line, as `print` does at the end of everything it
+shows.
+
+:::remark[Checking a path and making a folder]{#path-exists}
+
+`path.exists()` gives `True` if a file or folder is at `path`, and `False` if not. `path.mkdir()`
+creates the folder at `path`, and `path.mkdir(exist_ok=True)` does nothing if the folder is already
+there.
+
+::see-also{src="https://docs.python.org/3/library/pathlib.html#pathlib.Path.exists"}
+
+:::
+
+## Finding files that match a pattern
+
+To work through a folder, a program needs every file of one kind in it, such as every `.txt` file.
+`.glob(...)` finds them. It takes a pattern, where `*` stands for any run of characters, so
+`"*.txt"` matches every name that ends in `.txt`:
+
+```python run title="find.py"
+from pathlib import Path
+
+notes = Path("notes")
+notes.mkdir(exist_ok=True)
+(notes / "monday.txt").write_text("Buy milk\n", encoding="utf-8")
+(notes / "tuesday.txt").write_text("Call Sam\n", encoding="utf-8")
+(notes / "ideas.md").write_text("Paint the shed\n", encoding="utf-8")
+
+for path in sorted(notes.glob("*.txt")):
+    print(path.name)
+```
+
+```text title="Output"
+monday.txt
+tuesday.txt
+```
+
+`ideas.md` doesn't end in `.txt`, so the pattern skips it. The brackets around
+`notes / "monday.txt"` make Python join the path before it calls `.write_text`.
+
+:::remark[Finding files with glob]{#glob}
+
+`folder.glob(pattern)` gives the path of each item in `folder` whose name matches `pattern`. In a
+pattern, `*` matches any run of characters. The paths can come in any order, so pass them to
+`sorted` when the order matters.
+
+::see-also{src="https://docs.python.org/3/library/pathlib.html#pathlib.Path.glob"}
+
+:::
+
+## Exercises
+
+:::::accordion[Exercises on paths, with solutions]
+
+::::exercise{#ex-paths-list-notes file="11-files/ex01_list_notes"}
+
+The exercises folder for this chapter has a `notes` folder holding a few files. Write a program that
+prints the name of each `.txt` file in `notes`, in alphabetical order, then how many there are.
+
+To run it, `cd` into `chapters/11-files/exercises` inside `python-exercises`, then run
+`uv run ex01_list_notes.py`.
+
+:::solution
+
+`notes.glob("*.txt")` finds the text files and skips the others. `sorted` puts the paths in order,
+and `.name` drops the folder from each one. Counting with a variable as you go gives the total.
+
+:::
+
+::::
+
+::::exercise{#ex-paths-predict}
+
+Predict what this program prints. Then run it to check.
+
+```python run title="report.py"
+from pathlib import Path
+
+report = Path("work") / "2026" / "report.final.txt"
+print(report.parent.name)
+print(report.stem)
+print(report.suffix)
+print(report.parent.parent)
+```
+
+:::solution
+
+```text title="Output"
+2026
+report.final
+.txt
+work
+```
+
+`report.parent` is `work/2026`, so its name is `2026`. Only the last full stop starts the ending, so
+the suffix is `.txt` and the stem keeps `report.final`. Going up twice from the file reaches `work`.
+
+:::
+
+::::
+
+::::exercise{#ex-paths-wrong-folder}
+
+Sam's program `show_scores.py` opens `scores.txt`, which sits beside it in `python-exercises/game`.
+Run from `python-exercises/game`, it works. Run from `python-exercises` with
+`uv run game/show_scores.py`, Python says the file doesn't exist. Explain why, and give two ways to
+fix it.
+
+:::solution
+
+`scores.txt` is a relative path, so Python looks for it in the current folder
+(:ref{#relative-from-current}). From `python-exercises`, that means `python-exercises/scores.txt`,
+which doesn't exist.
+
+Sam can `cd game` before running the program, so the current folder holds the file. Or the program
+can open `game/scores.txt`, which is the right relative path from `python-exercises`, though it then
+fails when run from inside `game`.
+
+:::
+
+::::
+
+:::::

@@ -1,0 +1,240 @@
+---
+title: Adding things up
+description:
+  Using a variable that collects a result as a loop runs, for totals, counts, strings and the
+  largest value.
+---
+
+A loop can build one answer a step at a time, such as the total of a bill or the largest score in a
+game. The answer lives in a variable that starts before the loop and changes a little in each
+iteration. You'll use this pattern to add up, count, build strings and find the largest value.
+
+## A running total
+
+To add up a set of numbers, keep a running total: start at 0, and add each number as the loop
+reaches it. Here the loop adds the numbers 1 to 4:
+
+```python run title="total.py"
+total = 0
+for number in range(1, 5):
+    total = total + number
+    print(f"Added {number}, total is now {total}")
+print(f"The total is {total}.")
+```
+
+```text title="Output"
+Added 1, total is now 1
+Added 2, total is now 3
+Added 3, total is now 6
+Added 4, total is now 10
+The total is 10.
+```
+
+The `print` inside the loop shows the total growing. `total = 0` has to come before the loop: inside
+the body, it would reset the total at the start of every iteration.
+
+:::definition[Accumulator]{#accumulator}
+
+An **accumulator** is a variable that collects a result as a loop runs. It's given a starting value
+before the loop, and each iteration updates it. A **counter** is an accumulator that goes up by 1
+each time something happens.
+
+::see-also{src="https://docs.python.org/3/tutorial/introduction.html#first-steps-towards-programming"}
+
+:::
+
+The starting value is what the answer should be if the loop never runs. Nothing added up comes to 0,
+so a total starts at 0.
+
+## A shorter way to write it
+
+Updating an accumulator means writing its name twice, as in `total = total + number`. Python has a
+shorter form that names it once.
+
+:::remark[Augmented assignment]{#augmented}
+
+`total += number` does the same as `total = total + number`. Similarly, `-=` subtracts and `*=`
+multiplies: `stock -= 1` takes 1 from `stock`, and `size *= 2` doubles `size`.
+
+::see-also{src="https://docs.python.org/3/reference/simple_stmts.html#augmented-assignment-statements"}
+
+:::
+
+The rest of this chapter uses `+=` for accumulators.
+
+## Totals from the keyboard
+
+An accumulator works the same when the numbers come from the user. This program asks how many prices
+there are, then reads and adds them up:
+
+```python run title="bill.py" input="3\n4.50\n2.25\n10"
+count = int(input("How many items? "))
+bill = 0
+for item in range(count):
+    price = float(input("Price: "))
+    bill += price
+print(f"Total to pay: {bill:.2f}")
+```
+
+```text title="Output"
+How many items? 3
+Price: 4.50
+Price: 2.25
+Price: 10
+Total to pay: 16.75
+```
+
+`range(count)` runs the body once per item. The loop variable `item` isn't used in the body, which
+is fine: the loop only needs to run the right number of times.
+
+## Counting
+
+A counter starts at 0 and goes up by 1 when something happens. Put the `+= 1` inside an `if`, and it
+counts only the iterations where the condition is `True`. This program counts the spaces in a
+sentence:
+
+```python run title="spaces.py" input="the cat sat on the mat"
+sentence = input("Sentence: ")
+spaces = 0
+for character in sentence:
+    if character == " ":
+        spaces += 1
+print(f"{spaces} spaces, so {spaces + 1} words.")
+```
+
+```text title="Output"
+Sentence: the cat sat on the mat
+5 spaces, so 6 words.
+```
+
+The word count assumes one space between each pair of words. Two spaces in a row would be counted
+twice.
+
+## Building a string
+
+`+` joins strings, so `+=` adds text to the end of a string. To build a string in a loop, start with
+the empty string `""`, which has no characters, and add a piece in each iteration:
+
+```python run title="no_vowels.py"
+word = "spaghetti"
+consonants = ""
+for letter in word:
+    if letter != "a" and letter != "e" and letter != "i" and letter != "o" and letter != "u":
+        consonants += letter
+print(consonants)
+```
+
+```text title="Output"
+spghtt
+```
+
+The starting value `""` plays the role 0 plays for a total: it's the answer when nothing has been
+added.
+
+## Keeping the largest
+
+To find the largest of several numbers, keep the largest one seen so far. Each new number is
+compared with it, and replaces it if it's bigger. The starting value needs more care here. Start at
+0, and a set of numbers that are all negative ends with the answer 0, which isn't one of them.
+
+Instead, start with the first number itself, and loop over the rest:
+
+```python run title="highest.py" input="4\n-12\n-5\n-30\n-8"
+count = int(input("How many temperatures? "))
+highest = int(input("Temperature: "))
+for reading in range(count - 1):
+    temperature = int(input("Temperature: "))
+    if temperature > highest:
+        highest = temperature
+print(f"The highest was {highest}.")
+```
+
+```text title="Output"
+How many temperatures? 4
+Temperature: -12
+Temperature: -5
+Temperature: -30
+Temperature: -8
+The highest was -5.
+```
+
+The first temperature is read before the loop, so the loop runs `count - 1` times to read the rest.
+To find the smallest instead, keep the smallest so far and replace it when a new value is lower.
+
+## Exercises
+
+:::::accordion[Exercises on adding things up, with solutions]
+
+::::exercise{#ex-adding-things-up-sum file="06-loops/ex05_sum_to_n"}
+
+Write a program that asks for a number and adds up every whole number from 1 to it.
+
+:::solution
+
+The total starts at 0, before the loop. The range needs `last + 1` as its stop number, so that
+`last` itself is added.
+
+:::
+
+::::
+
+::::exercise{#ex-adding-things-up-vowels file="06-loops/ex06_count_vowels"}
+
+Write a program that counts the vowels in a sentence, in small or capital letters.
+
+:::solution
+
+`.lower()` turns the capitals into small letters, so the `if` only needs to check five letters. The
+counter goes up by 1 for each character that matches one of them.
+
+:::
+
+::::
+
+::::exercise{#ex-adding-things-up-largest file="06-loops/ex07_largest"}
+
+Write a program that reads some numbers and prints the largest. It must work when every number is
+negative.
+
+:::solution
+
+The first number is read before the loop and becomes the largest so far. Starting at 0 instead would
+give `The largest is 0.` for -7, -3 and -10, because none of them is larger than 0.
+
+:::
+
+::::
+
+::::exercise{#ex-adding-things-up-predict}
+
+Predict what this program prints. Then run it to check.
+
+```python run title="stars.py"
+line = ""
+for n in range(1, 4):
+    line += "*"
+    print(line)
+total = 0
+for n in range(1, 4):
+    total = n
+print(total)
+```
+
+:::solution
+
+```text title="Output"
+*
+**
+***
+3
+```
+
+`line` gains a star in each iteration, and the `print` inside the loop shows it growing. The second
+loop isn't an accumulator: `total = n` replaces the value instead of adding to it, so `total` ends
+with the last value of `n`, which is 3. With `total += n`, it would print 6.
+
+:::
+
+::::
+
+:::::

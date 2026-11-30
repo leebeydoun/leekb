@@ -1,0 +1,310 @@
+---
+title: Parameters and arguments
+description:
+  Giving a function values to work with, matching them by position or by name, and default values.
+---
+
+A function with parameters does a slightly different job each time you call it, depending on the
+values you give it. You've done this with `print`, which shows whatever string you put in its
+brackets. Now you'll give your own functions values to work with, and choose how each value reaches
+the right name.
+
+## Giving a function a value
+
+`say_hello` from [Defining and calling functions](./defining-and-calling.mdx) always prints the same
+greeting. To greet a person by name, the function needs a name to work with. You add a variable name
+between the brackets of the definition, and the call puts a value in its brackets:
+
+```python run title="greet.py"
+def greet(name):
+    print(f"Hello, {name}!")
+
+
+greet("Ada")
+greet("Grace")
+```
+
+```text title="Output"
+Hello, Ada!
+Hello, Grace!
+```
+
+The first call sets `name` to `"Ada"` and runs the body. The second call sets `name` to `"Grace"`
+and runs the body again. The definition is written once, but each call prints a different line.
+
+:::definition[Parameter and argument]{#parameter-argument}
+
+A **parameter** is a variable named between the brackets of a function definition. An **argument**
+is a value given between the brackets of a call. When the function is called, each parameter is set
+to its argument before the body runs.
+
+::see-also{src="https://docs.python.org/3/faq/programming.html#what-is-the-difference-between-arguments-and-parameters"}
+
+:::
+
+So in `greet("Ada")`, `name` is the parameter and `"Ada"` is the argument. An argument can be any
+value or expression, such as a variable, a number or a sum. Python works it out first and gives the
+result to the parameter.
+
+## Matching arguments by position
+
+A function can have several parameters, separated by commas. In a call, the first argument goes to
+the first parameter, the second to the second, and so on. Here `introduce` takes a name and a city:
+
+```python run title="introduce.py"
+def introduce(name, city):
+    print(f"{name} lives in {city}.")
+
+
+introduce("Ada", "Leeds")
+introduce("Leeds", "Ada")
+```
+
+```text title="Output"
+Ada lives in Leeds.
+Leeds lives in Ada.
+```
+
+The second call has its arguments swapped, so `name` is set to `"Leeds"`. Python can't tell the
+arguments are the wrong way round: it matches them by position and gives no error. Arguments matched
+this way are called **positional arguments**.
+
+:::remark[Positional arguments]{#positional-arguments}
+
+Positional arguments are matched to parameters in order, first to first. A call has to give every
+parameter a value, and can't give more values than there are parameters. Otherwise Python reports a
+`TypeError`.
+
+::see-also{src="https://docs.python.org/3/reference/expressions.html#calls"}
+
+:::
+
+Leave out the city in a call to `introduce`, and the message names the parameter that's missing:
+
+```python run title="introduce.py"
+def introduce(name, city):
+    print(f"{name} lives in {city}.")
+
+
+introduce("Ada")
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/introduce.py", line 5, in <module>
+    introduce("Ada")
+    ~~~~~~~~~^^^^^^^
+TypeError: introduce() missing 1 required positional argument: 'city'
+```
+
+A call with an extra argument gets a message such as
+`TypeError: introduce() takes 2 positional arguments but 3 were given`.
+
+## Matching arguments by name
+
+Instead of relying on the order, you can name the parameter each argument is for. Write the
+parameter's name, an equals sign and the value. These calls give the same output, whichever order
+the arguments come in:
+
+```python run title="introduce.py"
+def introduce(name, city):
+    print(f"{name} lives in {city}.")
+
+
+introduce(name="Ada", city="Leeds")
+introduce(city="Leeds", name="Ada")
+```
+
+```text title="Output"
+Ada lives in Leeds.
+Ada lives in Leeds.
+```
+
+:::definition[Keyword argument]{#keyword-argument}
+
+A **keyword argument** is an argument written as a parameter's name, an equals sign and a value,
+such as `city="Leeds"`. It's matched to the parameter with that name, wherever it comes in the call.
+
+::see-also{src="https://docs.python.org/3/glossary.html#term-argument"}
+
+:::
+
+Keyword arguments make a call easier to read when a function has several parameters. They can follow
+positional arguments in the same call, as in `introduce("Ada", city="Leeds")`. The other way round
+isn't allowed. Put the keyword argument first, and Python stops before running anything:
+
+```python run title="introduce.py"
+def introduce(name, city):
+    print(f"{name} lives in {city}.")
+
+
+introduce(name="Ada", "Leeds")
+```
+
+```text title="Output"
+  File "/Users/sam/python-exercises/introduce.py", line 5
+    introduce(name="Ada", "Leeds")
+                                 ^
+SyntaxError: positional argument follows keyword argument
+```
+
+A keyword argument has to match a parameter's name exactly. A call such as
+`introduce("Ada", town="Leeds")` stops with
+`TypeError: introduce() got an unexpected keyword argument 'town'`.
+
+## Default values
+
+A parameter can have a value it uses when the call leaves it out. You write the default after the
+parameter's name in the definition, with an equals sign. Here a greeting is `"Hello"` unless the
+call gives another:
+
+```python run title="greet.py"
+def greet(name, greeting="Hello"):
+    print(f"{greeting}, {name}!")
+
+
+greet("Ada")
+greet("Grace", "Good morning")
+greet("Alan", greeting="Hi")
+```
+
+```text title="Output"
+Hello, Ada!
+Good morning, Grace!
+Hi, Alan!
+```
+
+The first call gives no greeting, so `greeting` takes its default. The other two calls give one,
+first by position and then by name, and it replaces the default.
+
+:::remark[Default values]{#default-value}
+
+A parameter written as `name=value` in a definition has a **default value**. A call can leave that
+argument out, and the parameter then takes the default. Parameters with defaults come after the
+parameters without them.
+
+::see-also{src="https://docs.python.org/3/tutorial/controlflow.html#default-argument-values"}
+
+:::
+
+The order rule follows from matching by position. In `def greet(greeting="Hello", name):`, the call
+`greet("Ada")` couldn't say which parameter `"Ada"` is for, so Python rejects the definition with
+`SyntaxError: parameter without a default follows parameter with a default`.
+
+`print` has parameters with defaults too. Its `sep` parameter is the text it puts between several
+arguments, which is a space by default. Its `end` parameter is the text it prints last, which is a
+new line by default:
+
+```python run title="print_options.py"
+print("10", "05", "2026", sep="/")
+print("Loading", end="...")
+print("done")
+```
+
+```text title="Output"
+10/05/2026
+Loading...done
+```
+
+The second call ends with `...` instead of a new line, so `done` is printed on the same line.
+
+## Exercises
+
+:::::accordion[Exercises on parameters and arguments, with solutions]
+
+::::exercise{#ex-parameters-label file="09-functions/ex04_shipping_label"}
+
+The `label` function in this exercise prints a name and address. Add a `country` parameter whose
+default is `"UK"`, and print it after the town. Then add a call that prints a label for Grace Hopper
+in the USA, giving the country as a keyword argument.
+
+:::solution
+
+`country="UK"` goes last in the brackets of the definition, because it has a default. The first call
+gives no country, so its label ends with `UK`. The new call gives `country="USA"` after the three
+positional arguments, and that replaces the default.
+
+:::
+
+::::
+
+::::exercise{#ex-parameters-pet-calls file="09-functions/ex05_fix_pet_calls"}
+
+Each of the three calls in this exercise has a mistake. Fix the calls, not the function, so the
+program prints a sentence about each pet.
+
+:::solution
+
+1. The third call puts a positional argument after a keyword argument. That's a syntax error, so
+   Python stops before anything runs. Give every argument by name, or give them all by position.
+2. The second call gives two arguments for three parameters, so Python stops with
+   `TypeError: describe_pet() missing 1 required positional argument: 'age'`. The first call has
+   already printed a line by then. Add the age, `2`.
+3. The first call gives its arguments in the wrong order, so it prints `dog is a 4-year-old Rex.`
+   with no error. Swap `"dog"` and `"Rex"`.
+
+:::
+
+::::
+
+::::exercise{#ex-parameters-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="order.py"
+def order(item, size="medium", count=1):
+    print(f"{count} x {size} {item}")
+
+
+order("tea")
+order("coffee", "large")
+order("juice", count=3)
+order(count=2, item="cake", size="small")
+```
+
+:::solution
+
+```text title="Output"
+1 x medium tea
+1 x large coffee
+3 x medium juice
+2 x small cake
+```
+
+The first call takes both defaults. The second gives `size` by position, so only `count` takes its
+default. The third names `count`, so `size` keeps its default of `"medium"`. The last call names
+every argument, so their order doesn't matter.
+
+:::
+
+::::
+
+::::exercise{#ex-parameters-explain}
+
+In this program, say which names are parameters and which values are arguments. Then explain why the
+call prints `7`.
+
+```python run title="add.py"
+def show_sum(a, b):
+    print(a + b)
+
+
+x = 3
+show_sum(x, 4)
+```
+
+:::solution
+
+```text title="Output"
+7
+```
+
+`a` and `b` are the parameters, named in the definition. `x` and `4` are the arguments, given in the
+call. Python works out `x` as `3`, then sets `a` to `3` and `b` to `4` by position, so the body
+prints `3 + 4`, which is `7`.
+
+:::
+
+::::
+
+:::::

@@ -1,0 +1,397 @@
+---
+title: Counting, sorting and summarising
+description:
+  Counting with a dictionary, sorting with sorted and its key and reverse options, and summarising
+  numbers with sum, len, min and max.
+---
+
+Once your data is in a list, a few numbers can describe it. You might want the count of each kind,
+the largest value, or the total. You'll count with a dictionary and put the results in order with
+`sorted`. Then you'll summarise numbers with `sum`, `len`, `min` and `max`.
+
+## Counting with a dictionary
+
+[Dictionaries](../collections/dictionaries.mdx) counted votes with a dictionary: each value is a
+key, and its count is stored under it. The loop below adds 1 to an item's count each time it meets
+the item, using `get` in place of an `if`. The first time an item appears it has no count yet, so
+`get` with a default of 0 starts it from 0:
+
+```python run title="votes.py"
+votes = ["tea", "coffee", "tea", "juice", "cocoa", "tea", "coffee", "juice"]
+counts = {}
+for vote in votes:
+    counts[vote] = counts.get(vote, 0) + 1
+print(counts)
+```
+
+```text title="Output"
+{'tea': 3, 'coffee': 2, 'juice': 2, 'cocoa': 1}
+```
+
+On the first `tea`, `counts.get("tea", 0)` gives 0, so `counts["tea"]` becomes 1. On the second
+`tea`, `get` finds the 1 and the count becomes 2.
+
+:::definition[Tally]{#tally}
+
+A **tally** is a dictionary that maps each different value to the number of times it appears. Build
+one by adding 1 to a value's count each time you meet the value, starting from 0.
+
+::see-also{src="https://docs.python.org/3/tutorial/datastructures.html#dictionaries"}
+
+:::
+
+:::remark[`get` with a default]{#get-default}
+
+`counts.get(key, default)` gives the value stored under `key` if the key is in `counts`, and
+`default` if it isn't. It never stops with a `KeyError`.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#dict.get"}
+
+:::
+
+The shorter `counts[vote] += 1` reads the old count before adding to it. To see why that fails,
+change the line in the loop to it and run the program again:
+
+```python run title="votes.py"
+votes = ["tea", "coffee", "tea", "juice", "cocoa", "tea", "coffee", "juice"]
+counts = {}
+for vote in votes:
+    counts[vote] += 1
+print(counts)
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/votes.py", line 4, in <module>
+    counts[vote] += 1
+    ~~~~~~^^^^^^
+KeyError: 'tea'
+```
+
+`counts` is empty when the loop meets `tea`, so there's no old count to read. Python's standard
+library has a ready-made counter called `Counter`. Using it takes an `import` line, which chapter 10
+explains, so this chapter counts with a dictionary.
+
+## Sorting values and keys
+
+`sorted` gives a new list with the items in order, smallest first, and leaves the original as it
+was. `reverse=True` puts the largest first. Passing a dictionary to `sorted` gives its keys in
+order, so a loop over `sorted(counts)` prints a tally alphabetically:
+
+```python run title="votes.py"
+votes = ["tea", "coffee", "tea", "juice", "cocoa", "tea", "coffee", "juice"]
+counts = {}
+for vote in votes:
+    counts[vote] = counts.get(vote, 0) + 1
+
+for drink in sorted(counts):
+    print(f"{drink}: {counts[drink]}")
+print(sorted(counts, reverse=True))
+```
+
+```text title="Output"
+cocoa: 1
+coffee: 2
+juice: 2
+tea: 3
+['tea', 'juice', 'coffee', 'cocoa']
+```
+
+Strings are sorted by comparing their characters, and every capital letter comes before every small
+letter. So `Banana` comes before `apple`:
+
+```python run title="fruit.py"
+fruit = ["pear", "Banana", "fig", "kiwi", "apple"]
+print(sorted(fruit))
+```
+
+```text title="Output"
+['Banana', 'apple', 'fig', 'kiwi', 'pear']
+```
+
+:::remark[How strings are ordered]{#string-order}
+
+Python compares two strings one character at a time, from the left. The first pair of characters
+that differ decides the order, by each character's number in Unicode. Every capital letter has a
+smaller number than every small letter. If one string runs out first, the shorter one comes first.
+
+::see-also{src="https://docs.python.org/3/reference/expressions.html#value-comparisons"}
+
+:::
+
+## Sorting by something else with `key`
+
+To sort the fruit while ignoring capitals, or by length, `sorted` needs to compare something other
+than the strings themselves. Give it `key=` and the name of a function. `sorted` calls that function
+on each item and orders the items by the results, but the list it gives back still holds the
+original items:
+
+```python run title="fruit.py"
+fruit = ["pear", "Banana", "fig", "kiwi", "apple"]
+print(sorted(fruit, key=str.lower))
+print(sorted(fruit, key=len))
+```
+
+```text title="Output"
+['apple', 'Banana', 'fig', 'kiwi', 'pear']
+['fig', 'pear', 'kiwi', 'apple', 'Banana']
+```
+
+`str.lower` is the `lower` method from [String methods](../types-and-text/string-methods.mdx), named
+through the type `str` so that it can be handed over. `str.lower("Banana")` gives `"banana"`, the
+same as `"Banana".lower()`. Write the function's name without brackets after `key=`: you're handing
+`sorted` the function, and `sorted` calls it once per item. Chapter 9 shows how to write your own
+functions to use as keys.
+
+In the second line, `pear` and `kiwi` both have four letters. They stay in the order they had in the
+original list, with `pear` first.
+
+:::remark[Sorting with a key]{#sort-key}
+
+`sorted(items, key=f)` calls `f` on each item and orders the items by the results, smallest first.
+Items whose results are equal keep the order they had before sorting, which makes the sort
+**stable**.
+
+::see-also{src="https://docs.python.org/3/howto/sorting.html#key-functions"}
+
+:::
+
+## Sorting a tally by count
+
+To list the drinks from most to fewest votes, the counts have to be sorted, not the drink names. A
+comprehension can turn the tally into a list of `(count, drink)` tuples. Tuples are compared by
+their first items, so sorting the list orders it by count:
+
+```python run title="votes.py"
+votes = ["tea", "coffee", "tea", "juice", "cocoa", "tea", "coffee", "juice"]
+counts = {}
+for vote in votes:
+    counts[vote] = counts.get(vote, 0) + 1
+
+pairs = [(count, drink) for drink, count in counts.items()]
+print(sorted(pairs, reverse=True))
+```
+
+```text title="Output"
+[(3, 'tea'), (2, 'juice'), (2, 'coffee'), (1, 'cocoa')]
+```
+
+`coffee` and `juice` both have two votes, so Python compares their second items to break the tie.
+`reverse=True` reverses that comparison too, which puts `juice` before `coffee`.
+
+:::remark[How tuples are compared]{#tuple-order}
+
+Python compares two tuples item by item, from the left. The first pair of items that differ decides
+the order. If every item is equal, the tuples are equal.
+
+::see-also{src="https://docs.python.org/3/tutorial/datastructures.html#comparing-sequences-and-other-types"}
+
+:::
+
+To put the biggest counts first but keep ties in alphabetical order, store each count with a minus
+sign and sort without `reverse`. The smallest number, `-3`, now belongs to the most popular drink,
+and ties are still broken by the drink's name, from A to Z. Unpacking each tuple in the loop gives
+the negative count back, and a second minus sign turns it positive again:
+
+```python run title="votes.py"
+votes = ["tea", "coffee", "tea", "juice", "cocoa", "tea", "coffee", "juice"]
+counts = {}
+for vote in votes:
+    counts[vote] = counts.get(vote, 0) + 1
+
+ranking = sorted([(-count, drink) for drink, count in counts.items()])
+for minus_count, drink in ranking[:3]:
+    print(f"{drink}: {-minus_count}")
+```
+
+```text title="Output"
+tea: 3
+coffee: 2
+juice: 2
+```
+
+The slice `ranking[:3]` keeps the first three tuples, which gives the top three drinks.
+
+## Summarising numbers
+
+A summary turns a list of numbers into a few values that describe it. `sum` adds the numbers up,
+`len` counts them, and `min` and `max` give the smallest and largest. The average is the sum divided
+by the count:
+
+```python run title="sales.py"
+takings = [120, 95, 210, 180, 75]
+average = sum(takings) / len(takings)
+print(f"Total: {sum(takings)}")
+print(f"Days: {len(takings)}")
+print(f"Lowest {min(takings)}, highest {max(takings)}, average {average:.2f}")
+```
+
+```text title="Output"
+Total: 680
+Days: 5
+Lowest 75, highest 210, average 136.00
+```
+
+`max` also works on a list of tuples, and compares them as `sorted` does. To find the record with
+the largest value in a field, make `(value, name)` tuples and take the largest:
+
+```python run title="longest.py"
+books = [
+    {"title": "Dune", "pages": 412},
+    {"title": "Emma", "pages": 474},
+    {"title": "Persuasion", "pages": 249},
+]
+pages, title = max([(book["pages"], book["title"]) for book in books])
+print(f"Longest: {title}, {pages} pages")
+```
+
+```text title="Output"
+Longest: Emma, 474 pages
+```
+
+An empty list has no smallest or largest number, so `min` and `max` stop with an error when they're
+given one:
+
+```python run title="empty.py"
+takings = []
+print(sum(takings))
+print(max(takings))
+```
+
+```text title="Output"
+0
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/empty.py", line 3, in <module>
+    print(max(takings))
+          ~~~^^^^^^^^^
+ValueError: max() iterable argument is empty
+```
+
+An **iterable** is anything a `for` loop can go through, such as a list. Dividing by `len(takings)`
+would fail too, because the length of an empty list is 0. So check that a list has items before you
+summarise it, as in `if len(takings) > 0:`.
+
+:::remark[Summaries of an empty list]{#empty-summary}
+
+`sum` of an empty list gives 0 and `len` gives 0. `min` and `max` of an empty list stop with a
+`ValueError`, and dividing by its length stops with a `ZeroDivisionError`.
+
+::see-also{src="https://docs.python.org/3/library/functions.html#max"}
+
+:::
+
+## Totals for each group
+
+Counting and summing combine with grouping. To total a field for each group, keep a dictionary that
+goes from each group to its running total. It works like a tally, except that each record adds its
+amount instead of 1:
+
+```python run title="branches.py"
+sales = [
+    {"branch": "Leeds", "amount": 120},
+    {"branch": "York", "amount": 80},
+    {"branch": "Leeds", "amount": 45},
+    {"branch": "Hull", "amount": 60},
+    {"branch": "York", "amount": 100},
+]
+totals = {}
+for sale in sales:
+    branch = sale["branch"]
+    totals[branch] = totals.get(branch, 0) + sale["amount"]
+
+for branch in sorted(totals):
+    print(f"{branch}: {totals[branch]}")
+print(f"All branches: {sum(totals.values())}")
+```
+
+```text title="Output"
+Hull: 60
+Leeds: 165
+York: 180
+All branches: 405
+```
+
+`totals.values()` gives the three branch totals, and `sum` adds them up. For an average in each
+group, keep a tally of the number of sales as well. Dividing each group's total by its count then
+gives its average.
+
+## Exercises
+
+:::::accordion[Exercises on counting, sorting and summarising, with solutions]
+
+::::exercise{#ex-counting-word-count file="08-working-with-data/ex05_word_count"}
+
+Ask for a line of text and count how many times each word appears, ignoring capitals. Print each
+word with its count, in alphabetical order.
+
+:::solution
+
+`text.lower().split()` gives the words in lowercase, so `The` and `the` are counted together. The
+tally starts each new word at 0 with `get`. Looping over `sorted(counts)` prints the words
+alphabetically, and `counts[word]` gives each count.
+
+:::
+
+::::
+
+::::exercise{#ex-counting-top-sellers file="08-working-with-data/ex06_top_sellers"}
+
+Total a market stall's sales by item, then print the three best sellers, highest first, with ties in
+alphabetical order.
+
+:::solution
+
+The totals dictionary works like a tally that adds each sale's quantity. `gloves` and `hat` both
+sold 11. With `reverse=True`, `hat` would come before `gloves`, so the solution sorts
+`(-total, item)` tuples without `reverse` instead. The `place` variable counts up from 1 to number
+the lines.
+
+:::
+
+::::
+
+::::exercise{#ex-counting-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="predict.py"
+pairs = [(2, "b"), (1, "z"), (2, "a")]
+print(sorted(pairs))
+print(max(pairs))
+words = ["ccc", "a", "bb", "dd"]
+print(sorted(words, key=len))
+```
+
+:::solution
+
+```text title="Output"
+[(1, 'z'), (2, 'a'), (2, 'b')]
+(2, 'b')
+['a', 'bb', 'dd', 'ccc']
+```
+
+Tuples are compared by their first items, so `(1, 'z')` comes first. The other two tie on 2, and
+`'a'` comes before `'b'` (:ref{#tuple-order}). The largest tuple is `(2, 'b')`. Sorted by length,
+`bb` and `dd` both have two letters, so they keep their original order (:ref{#sort-key}).
+
+:::
+
+::::
+
+::::exercise{#ex-counting-explain}
+
+A program works out the average mark of the students in a form with `sum(marks) / len(marks)`. It
+works for every form but stops with an error for a form that has no students yet. Explain why, and
+how to fix it.
+
+:::solution
+
+A form with no students gives an empty `marks` list, so `len(marks)` is 0 and the division stops
+with a `ZeroDivisionError` (:ref{#empty-summary}). Check the length first. When `len(marks) > 0`,
+work out the average. Otherwise, print a message such as `No students yet.` instead.
+
+:::
+
+::::
+
+:::::

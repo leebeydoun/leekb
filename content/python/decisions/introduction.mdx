@@ -1,0 +1,61 @@
+---
+title: Introduction
+description:
+  Comparing values, choosing what to run with if, else and elif, and checking what people type.
+---
+
+Your programs so far have run every line, whatever the user typed. In this chapter they start to
+choose: they compare values, run different lines depending on the answer, and check typed answers
+before using them.
+
+## Guides in this chapter
+
+1. [Comparisons](./comparisons.mdx): compare numbers and strings, and get `True` or `False` back
+2. [if, else and elif](./if-else-and-elif.mdx): run a block only when a condition is `True`, and
+   choose one path out of several
+3. [Combining conditions](./combining-conditions.mdx): join conditions with `and` and `or`, turn one
+   round with `not`, and control the order with brackets
+4. [Nested decisions](./nested-decisions.mdx): put one `if` statement inside another, and know when
+   `and` or `elif` does the job instead
+5. [Checking input and boundaries](./checking-input-and-boundaries.mdx): check an answer before
+   converting it, reject values out of range, and test where a decision changes
+6. [Simplifying conditions](./simplifying-conditions.mdx): chain comparisons, store a condition
+   directly, and stop comparing with `True`
+7. [Concept check](./test-yourself.mdx): a quiz on the ideas in this chapter
+8. [Exercises](./exercises.mdx): programs that make decisions, using the whole chapter
+
+{/* Keep this summary in sync with the pages whenever they change. */}
+
+:::accordion[Summary of definitions and rules]
+
+**Definitions**
+
+| Term                                        | Meaning                                                                          |
+| ------------------------------------------- | -------------------------------------------------------------------------------- |
+| :ref{#comparison-operators}                 | `==`, `!=`, `<`, `>`, `<=` and `>=`, which compare two values and give a bool    |
+| :ref[if statement and block]{#if-statement} | `if`, a condition and a colon, then an indented block that runs when it's `True` |
+| :ref[and, or and not]{#boolean-operators}   | Operators that combine conditions or reverse one                                 |
+| :ref{#nested-if}                            | An `if` statement inside a block of another `if` statement                       |
+| :ref{#boundary}                             | A value where a condition's result changes                                       |
+
+**Rules**
+
+| Rule                       | Statement                                                                           |
+| -------------------------- | ----------------------------------------------------------------------------------- |
+| :ref{#assign-or-compare}   | `=` stores a value; `==` compares two values and changes neither                    |
+| :ref{#comparing-strings}   | Strings are equal exactly when every character matches; capitals sort first         |
+| :ref{#comparing-types}     | `int` and `float` compare by value; a string never equals a number                  |
+| :ref{#indentation-rules}   | A colon needs an indented block below it, indented the same throughout              |
+| :ref{#first-true-wins}     | Python runs the block of the first `True` condition and skips the rest              |
+| :ref{#complete-conditions} | Each side of `and` and `or` must be a whole condition                               |
+| :ref{#boolean-precedence}  | Comparisons, then `not`, then `and`, then `or`; brackets come first                 |
+| :ref{#short-circuit}       | `and` stops at a `False` left side, and `or` at a `True` one                        |
+| :ref{#nesting-and-and}     | Two nested `if` statements without `else` work like one `if` with `and`             |
+| :ref{#else-if-is-elif}     | An `else` holding only an `if` statement can become `elif`                          |
+| :ref{#isdigit}             | `isdigit` gives `True` for a non-empty string of digits, safe to convert with `int` |
+| :ref{#test-boundaries}     | Test the values on each side of every boundary, plus wrongly typed answers          |
+| :ref{#chained-comparisons} | `a < b < c` means `a < b and b < c`                                                 |
+| :ref{#store-condition}     | Store a condition's bool directly instead of choosing `True` or `False` with `if`   |
+| :ref{#no-equals-true}      | Write `if x:` and `if not x:`, not `if x == True:` and `if x == False:`             |
+
+:::

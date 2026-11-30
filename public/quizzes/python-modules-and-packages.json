@@ -1,0 +1,253 @@
+{
+  "title": "Review: Modules and packages",
+  "description": "Each new attempt shuffles the questions. More stars mean a harder question.",
+  "questions": [
+    {
+      "id": "what-is-a-module",
+      "stars": 1,
+      "topic": "Importing modules",
+      "question": "What is a module?",
+      "options": [
+        "A file of Python code whose functions and variables other programs can use",
+        "A function that is always available, such as `print`",
+        "A folder that uv creates for each project",
+        "A program that can only be run, never imported"
+      ],
+      "answer": 0,
+      "explanation": "A :ref[module]{#module} is a file of Python code. Python comes with a few hundred, and every `.py` file you write is one too."
+    },
+    {
+      "id": "dot-name",
+      "stars": 1,
+      "topic": "Importing modules",
+      "question": "After `import math`, what does `math.pi` refer to?",
+      "options": [
+        "The variable `pi` inside the `math` module",
+        "A function you have to call as `math.pi()`",
+        "A new variable called `math.pi` in your own program",
+        "Nothing until you also write `from math import pi`"
+      ],
+      "answer": 0,
+      "explanation": "`pi` is an :ref[attribute]{#attribute} of the module `math`, so `math.pi` reaches the variable inside it. `import math` makes the name `math` refer to the module (:ref{#import-statement})."
+    },
+    {
+      "id": "from-import-names",
+      "stars": 2,
+      "topic": "Importing modules",
+      "question": "A program starts with `from math import sqrt`. Which line then gives a `NameError`?",
+      "options": [
+        "`print(sqrt(9))`",
+        "`print(math.sqrt(9))`",
+        "`print(sqrt(16) + 1)`",
+        "`root = sqrt(2)`"
+      ],
+      "answer": 1,
+      "explanation": "`from math import sqrt` gives the program the name `sqrt` but not the name `math` (:ref{#from-import}), so `math.sqrt` fails."
+    },
+    {
+      "id": "import-as",
+      "stars": 2,
+      "topic": "Importing modules",
+      "question": "After `import statistics as stats`, which call works?",
+      "options": [
+        "`statistics.mean([1, 2])`",
+        "`stats.mean([1, 2])`",
+        "Both of them",
+        "Neither, because `as` only works with `from` imports"
+      ],
+      "answer": 1,
+      "explanation": "`as` gives the module the name `stats` in your program, and the name `statistics` isn't defined (:ref{#import-as})."
+    },
+    {
+      "id": "error-kinds",
+      "stars": 3,
+      "topic": "Importing modules",
+      "question": "`import math` works, but `math.squareroot(2)` stops the program. Which error does it give?",
+      "options": [
+        "`ModuleNotFoundError`, because the module can't be found",
+        "`AttributeError`, because the module has no name `squareroot`",
+        "`SyntaxError`, because the name is spelled wrongly",
+        "`ImportError`, because the import line is wrong"
+      ],
+      "answer": 1,
+      "explanation": "The module was found and imported. The name after the dot is the problem: `squareroot` isn't an :ref[attribute]{#attribute} of `math`, so Python reports an `AttributeError`."
+    },
+    {
+      "id": "module-search",
+      "stars": 2,
+      "topic": "Writing your own modules",
+      "question": "`garden.py` contains `import shapes`. Where does Python look first for `shapes.py`?",
+      "options": [
+        "In the folder holding `garden.py`, the program you ran",
+        "In the standard library",
+        "On PyPI, the Python Package Index",
+        "In every folder on the computer, in alphabetical order"
+      ],
+      "answer": 0,
+      "explanation": "Python looks in the program's own folder first, then in the standard library and installed packages (:ref{#module-search})."
+    },
+    {
+      "id": "shadowing",
+      "stars": 3,
+      "topic": "Writing your own modules",
+      "question": "A learner saves their homework as `random.py`. In the same folder, `import random` followed by `random.randint(1, 6)` gives an `AttributeError`. Why?",
+      "options": [
+        "The standard library's `random` module was deleted",
+        "`import random` found the learner's file first, and that file has no `randint`",
+        "`randint` only works after `random.seed`",
+        "Two modules can't be imported in the same folder"
+      ],
+      "answer": 1,
+      "explanation": "Python looks in the program's folder before the standard library (:ref{#module-search}), so the learner's `random.py` hides the real module. Renaming the file fixes it."
+    },
+    {
+      "id": "runs-once",
+      "stars": 2,
+      "topic": "Writing your own modules",
+      "question": "A module contains `print(\"Loading\")` outside any function. A program imports it twice. How many times is `Loading` printed?",
+      "options": [
+        "Never, because imports don't run code",
+        "Once",
+        "Twice",
+        "Once for each function in the module"
+      ],
+      "answer": 1,
+      "explanation": "The first import runs the module's code, so `Loading` is printed. The second import reuses the loaded module without running it again (:ref{#module-runs-once})."
+    },
+    {
+      "id": "dunder-name-value",
+      "stars": 2,
+      "topic": "Writing your own modules",
+      "question": "In `shapes.py`, what is `__name__` when another program runs `import shapes`?",
+      "options": [
+        "`\"__main__\"`",
+        "`\"shapes\"`",
+        "`\"shapes.py\"`",
+        "The name of the program that imported it"
+      ],
+      "answer": 1,
+      "explanation": "In an imported module, :ref[`__name__`]{#dunder-name} is the module's name, without `.py`. It's `\"__main__\"` only in the file you run."
+    },
+    {
+      "id": "main-check",
+      "stars": 2,
+      "topic": "Writing your own modules",
+      "question": "Why put a module's checks inside `if __name__ == \"__main__\":`?",
+      "options": [
+        "So they run when you run the module's file, but not when another program imports it",
+        "So they run only when another program imports the module",
+        "So Python runs them before any other code in the file",
+        "So the module can't be imported by mistake"
+      ],
+      "answer": 0,
+      "explanation": "Code in that block runs when the file is run directly, and is skipped on import (:ref{#main-check}). The checks stay in the module's file without filling other programs' output."
+    },
+    {
+      "id": "standard-library",
+      "stars": 1,
+      "topic": "The standard library",
+      "question": "What do you need to do before `import statistics` works in a new program?",
+      "options": [
+        "Install it with `uv add statistics`",
+        "Nothing: it's part of the standard library, which comes with Python",
+        "Download `statistics.py` into the program's folder",
+        "Write `from python import statistics` instead"
+      ],
+      "answer": 1,
+      "explanation": "The :ref[standard library]{#standard-library} comes with Python, so its modules can be imported without installing anything."
+    },
+    {
+      "id": "seed",
+      "stars": 3,
+      "topic": "The standard library",
+      "question": "A program calls `random.seed(5)` and then `random.randint(1, 6)` three times. What happens when it runs again?",
+      "options": [
+        "It prints the same three numbers as the first run",
+        "It prints three 5s",
+        "It prints three different numbers each time",
+        "It stops, because `seed` and `randint` can't be used together"
+      ],
+      "answer": 0,
+      "explanation": "Setting the seed fixes where the sequence starts, so the same seed gives the same results each run (:ref{#random-seed}). The seed isn't one of the numbers."
+    },
+    {
+      "id": "date-type",
+      "stars": 1,
+      "topic": "The standard library",
+      "question": "What does `date(2026, 3, 14)` make, after `from datetime import date`?",
+      "options": [
+        "The string `\"2026-03-14\"`",
+        "A date value for 14 March 2026",
+        "The number of days since the start of 2026",
+        "A date for 3 February 2026, since the day comes first"
+      ],
+      "answer": 1,
+      "explanation": "A :ref[date]{#date} holds a year, a month and a day, given in that order. `print` shows it as `2026-03-14`, but it's a `date`, not a string."
+    },
+    {
+      "id": "date-arithmetic",
+      "stars": 2,
+      "topic": "The standard library",
+      "question": "What is `(date(2026, 3, 1) - date(2026, 2, 1)).days`?",
+      "options": [
+        "`28`",
+        "`30`",
+        "`1`",
+        "An error, because dates can't be subtracted"
+      ],
+      "answer": 0,
+      "explanation": "Subtracting two dates gives a `timedelta`, and its `days` attribute counts the days between them (:ref{#date-arithmetic}). February 2026 has 28 days."
+    },
+    {
+      "id": "counter-missing",
+      "stars": 2,
+      "topic": "The standard library",
+      "question": "After `counts = Counter([\"tea\", \"tea\", \"coffee\"])`, what is `counts[\"juice\"]`?",
+      "options": ["`0`", "A `KeyError`", "`None`", "`3`"],
+      "answer": 0,
+      "explanation": "A :ref[Counter]{#counter} gives `0` for a key it hasn't counted, where an ordinary dictionary would give a `KeyError`."
+    },
+    {
+      "id": "package",
+      "stars": 1,
+      "topic": "Packages and environments",
+      "question": "What is a package?",
+      "options": [
+        "A folder of modules that Python can import",
+        "Any file that ends in `.py`",
+        "The list of names a module defines",
+        "A program that has been compressed into a ZIP file"
+      ],
+      "answer": 0,
+      "explanation": "A :ref[package]{#package} is a folder of modules, such as `shop` holding `prices.py`, imported as `shop.prices`."
+    },
+    {
+      "id": "venv",
+      "stars": 2,
+      "topic": "Packages and environments",
+      "question": "Why does each uv project get its own virtual environment?",
+      "options": [
+        "So each project's installed packages don't affect other projects",
+        "So programs run faster",
+        "Because Python can only run one program per folder",
+        "So the project's code is hidden from other programs"
+      ],
+      "answer": 0,
+      "explanation": "A :ref[virtual environment]{#virtual-environment} holds the packages for one project. Two projects can then use different packages, or different versions of one, without clashing."
+    },
+    {
+      "id": "uv-add",
+      "stars": 3,
+      "topic": "Packages and environments",
+      "question": "In a uv project, what does `uv add humanize` do?",
+      "options": [
+        "Installs `humanize` from PyPI into the project's environment, and lists it in `pyproject.toml`",
+        "Copies `humanize.py` into the project's folder",
+        "Installs `humanize` for every project on the computer",
+        "Adds `import humanize` to the top of `main.py`"
+      ],
+      "answer": 0,
+      "explanation": "`uv add` installs the package into the project's own `.venv` and records it under `dependencies` (:ref{#uv-add}). Other projects don't see it."
+    }
+  ]
+}

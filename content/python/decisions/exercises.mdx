@@ -1,0 +1,106 @@
+---
+title: Exercises
+description: Exercises on the whole chapter, with worked solutions.
+---
+
+Write two programs that check their input and then decide between several answers. Then predict what
+a program with nested and combined conditions prints, and explain a mistake at a boundary. Try each
+task before opening its solution.
+
+The code exercises are in `chapters/05-decisions/exercises`. To check them, `cd` into
+`python-exercises` and run `uv run check.py 05`.
+
+:::::accordion[Exercises on decisions, with solutions]
+
+::::exercise{#ex-decisions-parking file="05-decisions/ex10_parking_charge"}
+
+A car park charges £2 for 1 hour, £5 for 2 to 4 hours and £10 for 5 to 24 hours, and blue badge
+holders park for free. Write a program that asks for the hours and whether the driver has a badge,
+and prints the charge. If the hours aren't a whole number from 1 to 24, it says so and doesn't ask
+about the badge.
+
+:::solution
+
+The first condition, `not answer.isdigit() or not 1 <= int(answer) <= 24`, rejects bad hours. It
+works because `or` stops early: when the answer isn't made of digits, the left side is `True`, so
+Python never runs `int(answer)`. In the `else` block, the badge is checked before the hours, because
+a badge holder pays nothing however long they stay. The remaining `elif` parts go up the price
+bands, and each one only needs its upper limit.
+
+:::
+
+::::
+
+::::exercise{#ex-decisions-triangle file="05-decisions/ex11_triangle_sides"}
+
+Write a program that asks for three whole-number side lengths and says whether they make an
+equilateral, isosceles or scalene triangle, or no triangle at all. It rejects answers that aren't
+whole numbers above 0.
+
+:::solution
+
+`not (a.isdigit() and b.isdigit() and c.isdigit())` is `True` when any answer fails the check, so
+one `if` covers all three. After converting, a side of 0 still has to be rejected, because `isdigit`
+accepts `"0"`.
+
+Three sides make a triangle exactly when each is shorter than the other two added together. So the
+program rejects the sides when any of the three sums is too short. Then `a == b == c` checks for an
+equilateral triangle. The isosceles check after it doesn't need to rule out three equal sides,
+because the equilateral branch has already caught them.
+
+:::
+
+::::
+
+::::exercise{#ex-decisions-predict}
+
+Predict what this program prints when the user types `15` and then `no`. Then run it to check.
+
+```python run title="pool.py" input="15\nno"
+age = int(input("Age: "))
+member = input("Member? (yes/no): ") == "yes"
+if age < 16 or age >= 65:
+    if member:
+        print("Free swim")
+    else:
+        print("Concession: £2")
+elif member:
+    print("Member: £3")
+else:
+    print("Adult: £5")
+```
+
+:::solution
+
+```text title="Output"
+Age: 15
+Member? (yes/no): no
+Concession: £2
+```
+
+`member` stores the bool from `"no" == "yes"`, which is `False`. `15 < 16` is `True`, so the outer
+condition is `True` and Python runs its block. Inside, `member` is `False`, so the nested `else`
+prints `Concession: £2`. The `elif` and the last `else` are skipped.
+
+:::
+
+::::
+
+::::exercise{#ex-decisions-explain}
+
+A shop's program says orders "over £50" get free delivery, and checks `total >= 50`. A customer
+spends exactly £50 and gets free delivery, but the shop's rule says they shouldn't. Explain which
+value shows the mistake, why testing £30 and £80 didn't find it, and how to fix it.
+
+:::solution
+
+£50 is the boundary of the rule. "Over £50" means more than 50, so 50 itself should pay for
+delivery, but `50 >= 50` is `True`. For £30 and £80, `>=` and `>` give the same answer, so those
+tests can't tell them apart. Change the condition to `total > 50`, and test 50 and 50.01 to check
+both sides of the boundary.
+
+:::
+
+::::
+
+:::::

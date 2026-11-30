@@ -1,0 +1,93 @@
+---
+title: "Stage 2: The ledger"
+description:
+  Writing the finance app's second module, which makes transactions and works out the totals the
+  report needs.
+---
+
+The second stage is a module for transactions. It makes a transaction from what the user types. It
+also works out the totals the report needs: money in, money out, and spending by category and by
+month. It imports the money module from stage 1 to read each amount.
+
+## The plan
+
+A transaction is a dictionary with three keys. The date is a `date` from the `datetime` module, so
+the app can tell which month it falls in. The amount is in pence, positive for money coming in and
+negative for money spent:
+
+```python
+{"date": date(2026, 3, 10), "category": "food", "amount": -4280}
+```
+
+A list of these dictionaries holds every transaction. The module has five functions, each taking
+strings or that list:
+
+| Function                                            | Returns                                          |
+| --------------------------------------------------- | ------------------------------------------------ |
+| `make_transaction(day_text, category, amount_text)` | one transaction, made from three typed strings   |
+| `money_in(transactions)`                            | the total of the positive amounts                |
+| `money_out(transactions)`                           | the total spent, as a positive number            |
+| `spending_by_category(transactions)`                | a `Counter` of the amount spent in each category |
+| `spending_by_month(transactions)`                   | a `Counter` of the amount spent in each month    |
+
+The report shows money spent as positive amounts, such as `Money out: £755.45`. So `money_out` and
+the two `Counter`s turn each negative amount into a positive one before adding it up.
+
+## A worked example
+
+Take these five transactions. They are also the worked example for stage 3:
+
+| Date       | Category  | Amount typed |
+| ---------- | --------- | ------------ |
+| 2026-03-01 | salary    | `1500`       |
+| 2026-03-03 | rent      | `-650`       |
+| 2026-03-10 | food      | `-42.80`     |
+| 2026-03-24 | food      | `-38.15`     |
+| 2026-04-02 | transport | `-24.50`     |
+
+`money_in` gives `150000`, the salary in pence. `money_out` adds the four amounts spent, 65000,
+4280, 3815 and 2450 pence, to give `75545` pence, which is £755.45.
+
+`spending_by_category` gives `rent: 65000`, `food: 8095` and `transport: 2450`, because the two food
+amounts add up to 4280 + 3815 = 8095. `spending_by_month` gives `2026-03: 73095` and
+`2026-04: 2450`. The salary is money coming in, so neither `Counter` includes it.
+
+## Writing the code
+
+`make_transaction` builds the dictionary from three parts: `date.fromisoformat(day_text)` for the
+date, the category as it is, and `money.to_pence(amount_text)` for the amount. The starter already
+imports the stage 1 module as `money`.
+
+For `money_in`, a comprehension keeps the positive amounts and `sum` adds them up. `money_out` does
+the same with the negative amounts, then turns the total positive.
+
+The two `Counter` functions follow the pattern from
+[Counting with Counter](../modules-and-packages/the-standard-library.mdx#counting-with-counter).
+Start with an empty `Counter()`, then loop over the transactions, adding each amount spent to the
+count for its key. For months, the key is `t["date"].strftime("%Y-%m")`, which gives a string such
+as `"2026-03"`. A key like this sorts into date order, which stage 3 uses.
+
+Finish with a block of checks under `if __name__ == "__main__":`, using a short list of transactions
+whose totals you've worked out by hand. Include an empty list: `money_out([])` should give `0`.
+
+## Exercise
+
+:::::accordion[Stage 2 exercise, with solution]
+
+::::exercise{#ex-finance-stage2 file="projects/finance-app/stage2_ledger"}
+
+Write the ledger module: `make_transaction`, the four totals, and a block of checks that runs only
+when the file is run.
+
+:::solution
+
+`money_in` and `money_out` each sum a comprehension that keeps one sign of amount, and `money_out`
+puts a minus sign in front of the total. The two `Counter` functions skip money coming in, and add
+`-t["amount"]`, the amount spent as a positive number. Because a `Counter` starts each count at 0,
+`spent[key] += -t["amount"]` works the first time a key appears.
+
+:::
+
+::::
+
+:::::

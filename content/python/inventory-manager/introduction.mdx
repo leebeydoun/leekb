@@ -1,0 +1,42 @@
+---
+title: Introduction
+description:
+  Building a shop's stock manager and contacts book, two menu-driven programs that keep their data
+  in lists and dictionaries.
+---
+
+In this project you'll build two programs for a small shop. The first keeps track of its stock: you
+add items, sell them, and ask which ones are running low. The second is a contacts book that stores
+people's phone numbers and finds them by name or city. Both show a menu, carry out the choice you
+type, and show the menu again until you quit.
+
+## What you'll use
+
+Each program keeps its data in a dictionary or a list of records while it runs. When it ends, the
+data is gone, and the next run starts empty. Chapter 11 shows how to save data in a file so it lasts
+between runs. The project uses these chapters:
+
+- [Input, output and planning](../input-output-and-planning/introduction.mdx): asking questions,
+  checking answers and formatting output with f-strings
+- [Decisions](../decisions/introduction.mdx): choosing what to do with `if`, `elif` and `else`
+- [Loops](../loops/introduction.mdx): repeating the menu with `while True` and leaving with `break`
+- [Collections](../collections/introduction.mdx): keeping the stock in a dictionary and the contacts
+  in a list of dictionaries
+- [Working with data](../working-with-data/introduction.mdx): filtering, grouping, counting and
+  sorting the data
+
+## Stages
+
+1. [The stock menu](./stage-1-stock-menu.mdx): a menu loop that adds stock and shows it in
+   alphabetical order
+2. [Selling and reports](./stage-2-selling.mdx): selling stock, a total and a report of the items
+   running low
+3. [The contacts book](./stage-3-contacts.mdx): a second program that adds, searches and groups
+   contacts
+
+Each stage ends with an exercise. Its starter is in `projects/inventory-manager/exercises`, and the
+task is written at the top of the file. To check all three stages, `cd` into `python-exercises` and
+run `uv run check.py inventory-manager`.
+
+The tests type answers into your program and look for particular lines in what it prints. So match
+the wording, capitals and full stops of each message in the task exactly.

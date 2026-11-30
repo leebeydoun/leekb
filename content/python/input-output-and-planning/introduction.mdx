@@ -1,0 +1,60 @@
+---
+title: Introduction
+description:
+  Asking the user questions, converting and formatting their answers, and planning a program before
+  writing it.
+---
+
+Your programs will start asking questions. You'll read what the user types, turn it into numbers to
+calculate with, and print the results neatly. You'll also see what happens when the answer isn't
+what the program expected, and plan a program on paper before you write it.
+
+## Guides in this chapter
+
+1. [Asking the user a question](./asking-a-question.mdx): ask with `input`, write clear prompts and
+   print several values at once
+2. [Numbers from the keyboard](./numbers-from-the-keyboard.mdx): convert answers with `int` and
+   `float`, and choose between them
+3. [Formatting output with f-strings](./f-strings.mdx): put values into text, and choose decimal
+   places, commas and column widths
+4. [Spotting bad input](./spotting-bad-input.mdx): see which answers stop a program, tidy answers
+   before converting them, and test with awkward answers
+5. [Planning a program](./planning-a-program.mdx): list the inputs and outputs, write the steps in
+   plain words and work an example by hand
+6. [From plan to Python](./from-plan-to-python.mdx): turn the steps into comments, fill them in one
+   at a time and test against the worked example
+7. [Concept check](./test-yourself.mdx): a quiz on the ideas in this chapter
+8. [Exercises](./exercises.mdx): programs that ask, calculate and print, using the whole chapter
+
+After this chapter, the [household budget calculator](../budget-calculator/introduction.mdx) project
+puts all of it together.
+
+{/* Keep this summary in sync with the pages whenever they change. */}
+
+:::accordion[Summary of definitions and rules]
+
+**Definitions**
+
+| Term                                        | Meaning                                                                        |
+| ------------------------------------------- | ------------------------------------------------------------------------------ |
+| :ref[User and prompt]{#input}               | The person running a program, and the string `input` shows them before waiting |
+| :ref[f-string]{#f-string}                   | A string with `f` before it, whose braces hold expressions to fill in          |
+| :ref[ValueError]{#value-error}              | The error from a function given a value of the right type that it can't use    |
+| :ref[Edge case]{#edge-case}                 | An input at the limit of what a program should handle, such as zero            |
+| :ref[Inputs, processing and outputs]{#ipo}  | What a program takes in, the work it does, and what it shows                   |
+| :ref[Algorithm]{#algorithm}                 | A list of precise steps, carried out in order, that solves a problem           |
+| :ref[Test case]{#test-case}                 | Inputs for a program together with the output you expect                       |
+| :ref[Incremental development]{#incremental} | Writing a program a piece at a time, running and checking it after each piece  |
+
+**Rules**
+
+| Rule                      | Statement                                                                                  |
+| ------------------------- | ------------------------------------------------------------------------------------------ |
+| :ref{#input-gives-string} | `input` always gives back a string, even when the user types digits                        |
+| :ref{#print-values}       | `print` shows values separated by commas with one space between each pair                  |
+| :ref{#inside-out}         | In a call inside another call's brackets, the inner call runs first                        |
+| :ref{#convert-typed}      | `int` converts a string spelling a whole number; `float` also accepts a decimal point      |
+| :ref{#format-spec}        | After a colon in braces: `<`, `>` or `^`, a width, `,` and `.2f` set how a value looks     |
+| :ref{#what-converts}      | Commas, currency signs, words and empty answers stop `int` and `float` with a `ValueError` |
+
+:::

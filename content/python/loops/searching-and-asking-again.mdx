@@ -1,0 +1,229 @@
+---
+title: Searching and asking again
+description:
+  Looking through a sequence for the first match, and asking a question until the answer is usable.
+---
+
+This guide builds two loops that the projects ahead use again and again: one that searches for
+something, and one that asks a question until the answer is usable. Both combine what this chapter
+has covered so far: a loop, an `if`, a way to stop early and something to report at the end. You'll
+write each one and see why it's shaped the way it is.
+
+## Searching for the first match
+
+A search goes through a sequence and checks each item. It can stop at the first match, because the
+answer is already known, and it needs a message for when nothing matches. `break` and a loop's
+`else` cover both. This program checks whether a number is prime, which means no whole number from 2
+up to one less than it divides it exactly:
+
+```python run title="prime.py" input="91"
+number = int(input("Number: "))
+for divisor in range(2, number):
+    if number % divisor == 0:
+        print(f"{number} isn't prime: it divides by {divisor}.")
+        break
+else:
+    print(f"{number} is prime.")
+```
+
+```text title="Output"
+Number: 91
+91 isn't prime: it divides by 7.
+```
+
+The loop tries 2, 3, 4, 5 and 6 before it reaches 7. There's no need to try the rest once 7 divides
+91 exactly, so `break` ends the search. For 97, no divisor matches, the loop runs to the end, and
+the `else` block prints `97 is prime.`
+
+## Recording what the search found
+
+A loop's `else` block can only say "nothing matched". To use the result later in the program, record
+it in a variable during the loop, called a flag.
+
+:::definition[Flag]{#flag}
+
+A **flag** is a variable that holds `True` or `False` to record whether something has happened. It
+starts with one value before a loop, and the loop changes it when the thing happens.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#boolean-type-bool"}
+
+:::
+
+This program checks a password for a digit. The flag `has_digit` starts as `False`, and the loop
+sets it to `True` at the first digit:
+
+```python run title="password.py" input="sunshine"
+password = input("New password: ")
+has_digit = False
+for character in password:
+    if character.isdigit():
+        has_digit = True
+        break
+if has_digit:
+    print("Password accepted.")
+else:
+    print("Add at least one digit.")
+```
+
+```text title="Output"
+New password: sunshine
+Add at least one digit.
+```
+
+The flag is still there after the loop, so the `if` after the loop can use it, and so can any other
+line later in the program. A search that also needs to know where it found the match keeps a counter
+too, as you'll do in the exercise on finding a letter.
+
+## Asking again until the answer is usable
+
+A program that needs a number can't use an answer like `ten`: `int("ten")` stops the program with an
+error. [Checking input and boundaries](../decisions/checking-input-and-boundaries.mdx) used
+`isdigit` to spot such answers and print a message. With a loop, the program can ask again instead,
+as many times as it takes:
+
+```python run title="tickets.py" input="two\n2"
+answer = input("How many tickets? ")
+while not answer.isdigit():
+    print("Please type a number, such as 2.")
+    answer = input("How many tickets? ")
+tickets = int(answer)
+print(f"{tickets} tickets cost {tickets * 8} pounds.")
+```
+
+```text title="Output"
+How many tickets? two
+Please type a number, such as 2.
+How many tickets? 2
+2 tickets cost 16 pounds.
+```
+
+When the loop ends, its condition is `False`, so `answer.isdigit()` is `True`. That's why
+`int(answer)` after the loop can't fail. A loop like this is called a validation loop.
+
+:::definition[Validation loop]{#validation-loop}
+
+A **validation loop** asks for input, checks it, and asks again for as long as the answer fails the
+check. After the loop, the program knows the answer passed.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#str.isdigit"}
+
+:::
+
+## Checking more than one thing
+
+An answer can need several checks, such as "digits" and "from 1 to 5". The second check needs `int`,
+which only works once the first has passed. A `while True:` loop with `if`, `elif` and `else` runs
+the checks in order, and leaves with `break` when every one has passed:
+
+```python run title="rating.py" input="great\n7\n4"
+while True:
+    answer = input("Rate the film from 1 to 5: ")
+    if not answer.isdigit():
+        print("Please type a number.")
+    elif int(answer) < 1 or int(answer) > 5:
+        print("That's not from 1 to 5.")
+    else:
+        break
+rating = int(answer)
+print(f"You gave it {rating} stars.")
+```
+
+```text title="Output"
+Rate the film from 1 to 5: great
+Please type a number.
+Rate the film from 1 to 5: 7
+That's not from 1 to 5.
+Rate the film from 1 to 5: 4
+You gave it 4 stars.
+```
+
+The `elif` line runs only when `isdigit` has passed, so `int(answer)` there never sees `great`. Each
+failed check prints its own message, which tells the user what to fix.
+
+## Exercises
+
+:::::accordion[Exercises on searching and asking again, with solutions]
+
+::::exercise{#ex-searching-ask-age file="06-loops/ex11_ask_age"}
+
+Write a program that asks for an age until the answer is made of digits, then prints the age in ten
+years.
+
+:::solution
+
+This is the validation loop from `tickets.py`. The answer `-3` fails too, because `-` isn't a digit,
+so `"-3".isdigit()` is `False`.
+
+:::
+
+::::
+
+::::exercise{#ex-searching-find-letter file="06-loops/ex12_find_letter"}
+
+Write a program that says where a letter first appears in a word, counting from 1, or that the word
+doesn't contain it.
+
+:::solution
+
+`position` is a counter that goes up by 1 for every letter, so it always holds the position of the
+current letter. `break` stops at the first match, so a later `n` in `banana` can't replace the
+answer. The loop's `else` block runs only when no letter matched.
+
+:::
+
+::::
+
+::::exercise{#ex-searching-predict}
+
+Predict what this program prints when the user types `abc`, then `12a`, then `12`. Then run it with
+those answers to check.
+
+```python run title="even.py" input="abc\n12a\n12"
+while True:
+    answer = input("Even number: ")
+    if not answer.isdigit():
+        print("Digits only.")
+        continue
+    if int(answer) % 2 == 1:
+        print("That's odd.")
+        continue
+    break
+print(f"Thanks for {answer}.")
+```
+
+:::solution
+
+```text title="Output"
+Even number: abc
+Digits only.
+Even number: 12a
+Digits only.
+Even number: 12
+Thanks for 12.
+```
+
+`abc` and `12a` each fail `isdigit`, because `isdigit` needs every character to be a digit. They
+reach `continue`, which goes back to the top and asks again. `12` passes both checks and reaches
+`break`.
+
+:::
+
+::::
+
+::::exercise{#ex-searching-order}
+
+In `rating.py`, a classmate swaps the checks so the range check comes first:
+`if int(answer) < 1 or int(answer) > 5:`, then `elif not answer.isdigit():`. What happens when the
+user types `great`, and why?
+
+:::solution
+
+The program stops with a `ValueError`. The first check calls `int("great")`, which can't turn the
+word into a number, so the error happens before `isdigit` is ever checked. The digits check must
+come first, so `int` only sees answers made of digits.
+
+:::
+
+::::
+
+:::::

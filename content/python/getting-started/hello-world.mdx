@@ -1,0 +1,187 @@
+---
+title: Hello, world
+description: Creating a Python file, writing a print instruction, and running the program.
+---
+
+You'll write a Python program that prints `Hello, world!` in the terminal. Seeing that line tells
+you your setup can run a Python file.
+
+## Creating a program file
+
+Save this program in a plain text file so you can edit it and run it again. Use the `.py` ending to
+identify it as a Python file.
+
+To create one, open the `python-exercises` folder in your code editor. Make a new file there, using
+File, then New File, and save it as `hello.py`. The file is empty, which is a program with no
+instructions: running it would do nothing.
+
+## Writing the instruction
+
+Now type this line into `hello.py`, exactly as it appears, and save the file:
+
+```python title="hello.py"
+print("Hello, world!")
+```
+
+Each part of the line does something different:
+
+- **`print`**: the name of an instruction built into Python, which shows text on the screen
+- **`(` and `)`**: the brackets enclose the text to show
+- **`"` and `"`**: the double quotation marks show where the text starts and ends
+- **`Hello, world!`**: the text itself, including its comma, its space and its exclamation mark
+
+:::definition[Function call]{#function-call}
+
+A **function** is a piece of code you can ask Python to run. To call a function such as `print`,
+write its name followed by brackets. This is a **function call**.
+
+Put any values you want to give the function inside the brackets. For example, in
+`print("Hello, world!")`, you give `print` the text to show.
+
+::see-also{src="https://docs.python.org/3/reference/expressions.html#calls"}
+
+:::
+
+:::definition[String]{#string}
+
+A **string** is a piece of text. In these examples, you write a string by putting quotation marks
+around the text. The quotation marks tell Python where the text starts and ends.
+
+::see-also{src="https://docs.python.org/3/reference/lexical_analysis.html#string-and-bytes-literals"}
+
+:::
+
+## Running the program
+
+Run the program from the `python-exercises` folder. If your terminal is in a different folder,
+follow the `cd` step in
+[Downloading the exercises folder](./installing-python.mdx#downloading-the-exercises-folder). Then
+type:
+
+```sh
+uv run hello.py
+```
+
+This command asks uv to start Python and give it `hello.py` to follow, the same way
+`uv run check.py 01` ran the checker. Python reads the file, calls `print`, and the text appears on
+the next line of the terminal. Whatever a program shows like this is called its **output**. Here's
+the program again, with the output it gives:
+
+```python run title="hello.py"
+print("Hello, world!")
+```
+
+```text title="Output"
+Hello, world!
+```
+
+The brackets mark the call to `print`. The quotation marks show where the string begins and ends.
+The output shows the string's text.
+
+:::remark[What print shows]{#exact-output}
+
+`print` shows the text in the string you give it, then moves to a new line. Calling it with empty
+brackets moves to a new line without showing any text.
+
+::see-also{src="https://docs.python.org/3/library/functions.html#print"}
+
+:::
+
+## Changing the program
+
+To change the message, replace the text between the quotation marks, save the file and run it again.
+`print` doesn't tidy the text, so spaces and capitals come out as typed. Replace the line in
+`hello.py` with this one:
+
+```python run title="hello.py"
+print("Hello,    WORLD")
+```
+
+```text title="Output"
+Hello,    WORLD
+```
+
+Keep the double quotation marks around the text. You can include punctuation such as brackets inside
+them. Replace the line again and run it:
+
+```python run title="hello.py"
+print("Room 101 is on floor 1 (turn left).")
+```
+
+```text title="Output"
+Room 101 is on floor 1 (turn left).
+```
+
+The brackets inside the string are printed like any other character. Python knows they're part of
+the text, because they come after the opening quotation mark and before the closing one.
+
+## Exercises
+
+:::::accordion[Exercises on hello world, with solutions]
+
+::::exercise{#ex-hello-world-greeting file="01-getting-started/ex01_greeting"}
+
+Write a program that prints these two lines, exactly as shown:
+
+```text
+Hello, world!
+I am learning Python.
+```
+
+The starter file puts the task in a string. Three double quotation marks at each end let the string
+span several lines. The task text stays in the file unless you ask Python to print it.
+
+The line starting with `#` is a **comment**, a note Python skips. Write your two `print` calls below
+that line, one under the other.
+
+:::solution
+
+Each `print` call shows one line. The first call prints `Hello, world!`. The second call prints
+`I am learning Python.` on the next line.
+
+:::
+
+::::
+
+::::exercise{#ex-hello-world-predict}
+
+Before running it, predict exactly what this program prints. Then replace the line in `hello.py`
+with it and run the file.
+
+```python run title="hello.py"
+print("She said 'hi' to me.")
+```
+
+:::solution
+
+```text title="Output"
+She said 'hi' to me.
+```
+
+The string starts at the first double quotation mark and ends at the next one. The single quotation
+marks inside it are ordinary characters, so they're printed.
+
+:::
+
+::::
+
+::::exercise{#ex-hello-world-parts}
+
+In the line `print("Good morning")`, say which part is:
+
+1. the name of the function
+2. the string
+3. the characters that mark where the string starts and ends
+
+:::solution
+
+1. `print` is the name of the function.
+2. `Good morning` is the string. It includes the space between the two words.
+3. The two double quotation marks mark its ends. They are not part of the string, so they don't
+   appear in the output.
+
+:::
+
+::::
+
+:::::

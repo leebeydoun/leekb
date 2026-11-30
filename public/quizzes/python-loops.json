@@ -1,0 +1,327 @@
+{
+  "title": "Review: Loops",
+  "description": "Each new attempt shuffles the questions. More stars mean a harder question.",
+  "questions": [
+    {
+      "id": "iteration",
+      "stars": 1,
+      "topic": "While loops",
+      "question": "In a loop, what is an iteration?",
+      "options": [
+        "The line that starts the loop",
+        "One run through the loop's body",
+        "The variable the condition checks",
+        "The line after the loop"
+      ],
+      "answer": 1,
+      "explanation": "A :ref[loop]{#loop} runs its block again and again, and each run through the block is one iteration."
+    },
+    {
+      "id": "while-body",
+      "stars": 1,
+      "topic": "While loops",
+      "question": "Which lines does a `while` loop repeat?",
+      "options": [
+        "Every line below the `while` line, to the end of the file",
+        "Only the line straight after the `while` line",
+        "The indented lines below the `while` line",
+        "The lines above the `while` line"
+      ],
+      "answer": 2,
+      "explanation": "The indented lines below the `while` line form the loop's body (:ref{#while-loop}). The first line that isn't indented comes after the loop and runs once."
+    },
+    {
+      "id": "condition-at-top",
+      "stars": 3,
+      "topic": "While loops",
+      "question": "A loop's condition is `n < 3`. Halfway through the body, `n` becomes 5. What happens next?",
+      "options": [
+        "The loop stops at once, skipping the rest of the body",
+        "The rest of the body runs, then the condition is checked and the loop ends",
+        "Python reports an error, because the condition is now `False`",
+        "The loop runs forever"
+      ],
+      "answer": 1,
+      "explanation": "Python checks the condition only at the top, before each iteration (:ref{#while-steps}). The whole body runs, and the next check gives `False`."
+    },
+    {
+      "id": "never-runs",
+      "stars": 2,
+      "topic": "While loops",
+      "question": "`count = 10` comes before `while count < 5:`. How many times does the body run?",
+      "options": ["0", "1", "5", "10"],
+      "answer": 0,
+      "explanation": "The condition is checked before the first iteration too (:ref{#while-steps}). `10 < 5` is `False` straight away, so the body never runs."
+    },
+    {
+      "id": "infinite-loop-cause",
+      "stars": 2,
+      "topic": "Stopping a loop",
+      "question": "A loop starts `while total < 100:`, and its body prints `total` but never changes it. What happens if `total` starts at 0?",
+      "options": [
+        "The loop runs 100 times",
+        "Python spots the problem and reports an error",
+        "The loop runs once",
+        "The loop runs until someone stops the program"
+      ],
+      "answer": 3,
+      "explanation": "Nothing in the body changes `total`, so every check gives `True` and it's an :ref[infinite loop]{#infinite-loop}. Python doesn't detect this: the program keeps printing 0."
+    },
+    {
+      "id": "not-equal-jump",
+      "stars": 3,
+      "topic": "Stopping a loop",
+      "question": "`n` starts at 0 and goes up by 3 each iteration. Which condition makes the loop infinite?",
+      "options": [
+        "`while n < 10:`",
+        "`while n <= 10:`",
+        "`while n != 10:`",
+        "`while n != 12:`"
+      ],
+      "answer": 2,
+      "explanation": "`n` goes 0, 3, 6, 9, 12 and jumps over 10, so `n != 10` is always `True`: an :ref[infinite loop]{#infinite-loop}. The `<` and `<=` checks fail once `n` passes 10, and `n` does land on 12."
+    },
+    {
+      "id": "ctrl-c",
+      "stars": 1,
+      "topic": "Stopping a loop",
+      "question": "Your program is stuck in a loop and the terminal keeps filling with output. How do you stop it?",
+      "options": [
+        "Press Ctrl+C in the terminal",
+        "Type `stop` and press Enter",
+        "Save the file again",
+        "Wait: Python stops every loop after a minute"
+      ],
+      "answer": 0,
+      "explanation": "Ctrl+C stops the running program, and Python prints a traceback ending in `KeyboardInterrupt` (:ref{#ctrl-c})."
+    },
+    {
+      "id": "sentinel-second-input",
+      "stars": 3,
+      "topic": "Stopping a loop",
+      "question": "A loop reads items until the user types `done`. The program calls `input` once before the loop and once at the end of the body. Why the second call?",
+      "options": [
+        "To check the first answer twice",
+        "So the next check of the condition sees a new answer",
+        "Because `while` needs two `input` calls to work",
+        "To print the item"
+      ],
+      "answer": 1,
+      "explanation": "The condition checks for the :ref[sentinel]{#sentinel}. Without the second `input`, the answer never changes, so the loop never sees `done` and runs forever."
+    },
+    {
+      "id": "sentinel-choice",
+      "stars": 2,
+      "topic": "Stopping a loop",
+      "question": "A program adds up prices until a stop value is typed. Why is `0` a poor choice of stop value?",
+      "options": [
+        "Python can't compare an answer with `0`",
+        "`0` would stop the loop before it starts",
+        "Something might cost 0, so a real price would end the loop",
+        "A stop value must be a word"
+      ],
+      "answer": 2,
+      "explanation": "A :ref[sentinel value]{#sentinel} must be something that can't be real data. A free item would be read as \"stop\"."
+    },
+    {
+      "id": "loop-variable",
+      "stars": 1,
+      "topic": "For loops and range",
+      "question": "In `for seat in range(1, 4):`, what does `seat` hold?",
+      "options": [
+        "The number 4",
+        "Each of 1, 2 and 3 in turn, one per iteration",
+        "The number of iterations so far, starting at 0",
+        "All three numbers at once"
+      ],
+      "answer": 1,
+      "explanation": "Before each iteration, Python assigns the next item to the loop variable (:ref{#for-loop}). `range(1, 4)` gives 1, 2 and 3."
+    },
+    {
+      "id": "range-stop",
+      "stars": 2,
+      "topic": "For loops and range",
+      "question": "Which `range` gives the numbers 1 to 10, including 10?",
+      "options": [
+        "`range(10)`",
+        "`range(1, 10)`",
+        "`range(1, 11)`",
+        "`range(0, 10)`"
+      ],
+      "answer": 2,
+      "explanation": "A range stops before its stop number (:ref{#range}). To include 10, the stop must be 11. `range(10)` gives 0 to 9."
+    },
+    {
+      "id": "range-step",
+      "stars": 3,
+      "topic": "For loops and range",
+      "question": "What numbers does `range(10, 0, -2)` give?",
+      "options": [
+        "10, 8, 6, 4, 2, 0",
+        "10, 8, 6, 4, 2",
+        "0, 2, 4, 6, 8, 10",
+        "None, because 10 is bigger than 0"
+      ],
+      "answer": 1,
+      "explanation": "A negative step counts down, and the range still stops before its stop number, so 0 is left out (:ref{#range})."
+    },
+    {
+      "id": "for-string",
+      "stars": 2,
+      "topic": "For loops and range",
+      "question": "How many times does the body of `for c in \"to go\":` run?",
+      "options": [
+        "2, once per word",
+        "4, once per letter",
+        "5, once per character",
+        "1"
+      ],
+      "answer": 2,
+      "explanation": "A `for` loop over a string runs once per character, and the space is a character (:ref{#for-string})."
+    },
+    {
+      "id": "accumulator-inside",
+      "stars": 3,
+      "topic": "Adding things up",
+      "question": "A program puts `total = 0` inside a `for` loop's body, above `total += price`. What does it print as the total after the loop?",
+      "options": [
+        "The sum of all the prices",
+        "0",
+        "Only the last price",
+        "An error, because `total` is set twice"
+      ],
+      "answer": 2,
+      "explanation": "An :ref[accumulator]{#accumulator} gets its starting value before the loop. Here every iteration resets `total` to 0 before adding, so only the last price survives."
+    },
+    {
+      "id": "largest-start",
+      "stars": 4,
+      "topic": "Adding things up",
+      "question": "A program finds the largest of some temperatures by starting `highest = 0` and replacing it with any larger reading. What goes wrong when the readings are -4, -9 and -2?",
+      "options": [
+        "It prints -2, correctly",
+        "It prints 0, which isn't one of the readings",
+        "It prints -9",
+        "Python reports an error for negative numbers"
+      ],
+      "answer": 1,
+      "explanation": "No reading is larger than 0, so `highest` is never replaced. Starting the :ref[accumulator]{#accumulator} at the first reading fixes it."
+    },
+    {
+      "id": "augmented",
+      "stars": 1,
+      "topic": "Adding things up",
+      "question": "What does `score += 5` do?",
+      "options": [
+        "Sets `score` to 5",
+        "Adds 5 to `score`",
+        "Checks whether `score` is 5",
+        "Prints `score` plus 5"
+      ],
+      "answer": 1,
+      "explanation": "`score += 5` does the same as `score = score + 5` (:ref{#augmented})."
+    },
+    {
+      "id": "break",
+      "stars": 2,
+      "topic": "break, continue and else on loops",
+      "question": "What happens when Python reaches `break` inside a loop?",
+      "options": [
+        "The program ends",
+        "The rest of this iteration is skipped and the next one starts",
+        "The loop ends at once, and Python carries on after it",
+        "The loop starts again from its first iteration"
+      ],
+      "answer": 2,
+      "explanation": ":ref[break]{#break} ends the loop it's in. The program carries on from the first line after the loop. Skipping to the next iteration is what `continue` does."
+    },
+    {
+      "id": "continue",
+      "stars": 2,
+      "topic": "break, continue and else on loops",
+      "question": "In `for n in range(1, 5):`, the body is `if n == 2:` with `continue` inside, then `print(n)`. What does it print?",
+      "options": ["1", "1, 3 and 4", "1, 2, 3 and 4", "3 and 4"],
+      "answer": 1,
+      "explanation": ":ref[continue]{#continue} skips the rest of the iteration for 2, so its `print` doesn't run. The loop carries on with 3 and 4."
+    },
+    {
+      "id": "loop-else",
+      "stars": 3,
+      "topic": "break, continue and else on loops",
+      "question": "When does the `else` block after a `for` loop run?",
+      "options": [
+        "When the loop's body never runs, and at no other time",
+        "After every iteration",
+        "When the loop ends without reaching `break`",
+        "When the loop ends with `break`"
+      ],
+      "answer": 2,
+      "explanation": "Read a loop's `else` as \"if no `break` happened\" (:ref{#loop-else}). A loop that never runs also ends without `break`, so its `else` runs too, but so does any loop that goes through every item."
+    },
+    {
+      "id": "nested-count",
+      "stars": 2,
+      "topic": "Loops inside loops",
+      "question": "An outer loop runs over `range(4)` and an inner loop over `range(3)`. How many times does the inner body run?",
+      "options": ["3", "4", "7", "12"],
+      "answer": 3,
+      "explanation": "The inner loop runs all 3 of its iterations in each of the 4 outer iterations (:ref{#nested-loops}), so 4 × 3 = 12."
+    },
+    {
+      "id": "nested-break",
+      "stars": 4,
+      "topic": "Loops inside loops",
+      "question": "In nested loops, a `break` in the inner body runs during the first outer iteration. What happens?",
+      "options": [
+        "Both loops end",
+        "The inner loop ends, and the outer loop goes on to its next iteration",
+        "The outer loop ends, and the inner loop carries on",
+        "The program ends"
+      ],
+      "answer": 1,
+      "explanation": ":ref[break]{#break} ends only the loop it's written in, the innermost one. The outer loop carries on, and the inner loop starts afresh in its next iteration (:ref{#nested-loops})."
+    },
+    {
+      "id": "flag",
+      "stars": 2,
+      "topic": "Searching and asking again",
+      "question": "A search loop sets `found = True` when it finds a match. What should `found` be set to before the loop?",
+      "options": [
+        "`True`, so the loop can start",
+        "`False`, meaning nothing has been found yet",
+        "`0`, as for a total",
+        "Nothing: the loop creates it"
+      ],
+      "answer": 1,
+      "explanation": "A :ref[flag]{#flag} starts with the value for \"it hasn't happened\". If the loop never finds a match, `found` must still exist and say `False`."
+    },
+    {
+      "id": "validation-after",
+      "stars": 3,
+      "topic": "Searching and asking again",
+      "question": "A loop runs `while not answer.isdigit():`, asking again each time. Why can the line after it call `int(answer)` safely?",
+      "options": [
+        "`int` never fails",
+        "The loop ends only when its condition is `False`, so `answer.isdigit()` is `True`",
+        "The loop turns `answer` into a number",
+        "`isdigit` removes any letters from the answer"
+      ],
+      "answer": 1,
+      "explanation": "A :ref[validation loop]{#validation-loop} only ends once the answer passes its check. Here that means every character is a digit, which `int` can convert."
+    },
+    {
+      "id": "check-order",
+      "stars": 4,
+      "topic": "Searching and asking again",
+      "question": "A validation loop checks that an answer is digits and that it's from 1 to 5. Why must the digits check come first?",
+      "options": [
+        "Python always runs `isdigit` first anyway",
+        "The range check calls `int`, which stops the program with an error for an answer like `five`",
+        "The range check doesn't work on numbers",
+        "Either order gives the same result"
+      ],
+      "answer": 1,
+      "explanation": "In a :ref[validation loop]{#validation-loop} with several checks, each check can rely on the ones before it. `int(\"five\")` raises a `ValueError`, so it must only see answers that passed `isdigit`."
+    }
+  ]
+}

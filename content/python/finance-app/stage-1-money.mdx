@@ -1,0 +1,74 @@
+---
+title: "Stage 1: Money"
+description:
+  Writing the first module of the finance app, which turns typed amounts into pence and pence back
+  into pounds.
+---
+
+The first stage is a module of two functions for amounts of money. One reads an amount the user
+types, such as `42.80`, and the other shows an amount in pounds, such as `£42.80`. The other two
+stages import this module, so every amount in the app goes through these two functions.
+
+## The plan
+
+The app stores every amount as a whole number of pence. Adding decimals can give a tiny error, as
+[Rounding and its limits](../numbers-and-variables/rounding-and-its-limits.mdx) showed with
+`0.1 + 0.2`. Adding integers is exact, so a total in pence is always right to the penny.
+
+The user types amounts in pounds, and the report shows them in pounds. So the module converts in
+both directions:
+
+| Function              | Takes                              | Returns                       |
+| --------------------- | ---------------------------------- | ----------------------------- |
+| `to_pence(text)`      | an amount typed in pounds, a `str` | the amount in pence, an `int` |
+| `format_money(pence)` | an amount in pence, an `int`       | the amount in pounds, a `str` |
+
+Money spent is negative, so both functions handle a minus sign. A negative amount is shown with the
+minus sign before the pound sign, as in `-£3.00`.
+
+## A worked example
+
+`to_pence("12.50")` turns the string into the float `12.5`, then multiplies by 100 to give `1250`.
+Multiplying by 100 isn't always exact: `4.35 * 100` gives `434.99999999999994`. Rounding to the
+nearest whole number fixes it, giving `435`. `round` with one argument returns an `int`, which is
+what the app needs.
+
+`format_money(123456)` divides by 100 to give `1234.56`, then writes it with `,.2f`, as in
+[Formatting output with f-strings](../input-output-and-planning/f-strings.mdx). That gives
+`£1,234.56`. For a negative amount, write the minus sign yourself and format the amount without it:
+`format_money(-300)` gives `-£3.00`, not `£-3.00`.
+
+## Writing the code
+
+Write each function with a docstring, then its body. Under them, add a block of checks:
+
+```python
+if __name__ == "__main__":
+    print(to_pence("12.50") == 1250)
+```
+
+Add one check for each case in the starter's task, and run the file. Every line it prints should be
+`True`. A `False` points at the case that's wrong. Because the checks sit under
+`if __name__ == "__main__":`, stage 2 can import the module without printing them.
+
+## Exercise
+
+:::::accordion[Stage 1 exercise, with solution]
+
+::::exercise{#ex-finance-stage1 file="projects/finance-app/stage1_money"}
+
+Write the money module: `to_pence`, `format_money` and a block of checks that runs only when the
+file is run.
+
+:::solution
+
+`to_pence` converts the string with `float`, multiplies by 100 and rounds, so `"4.35"` gives `435`
+and not `434.99999999999994`. `format_money` checks the sign first. A negative amount returns `-£`
+followed by the amount with its sign removed, `-pence / 100`. The checks compare each result with
+the answer from the task, so running the file prints `True` once for each check.
+
+:::
+
+::::
+
+:::::

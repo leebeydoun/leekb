@@ -1,0 +1,72 @@
+---
+title: Introduction
+description:
+  "Lists, tuples, dictionaries and sets: keeping many values under one name and working through
+  them."
+---
+
+You'll keep several values under one name and work through them with loops. Lists hold items in
+order, tuples hold fixed groups, dictionaries look values up by key, and sets keep each value once.
+
+## Guides in this chapter
+
+1. [Why collections](./why-collections.mdx): replace a row of separate variables with one list, and
+   meet the four kinds of collection
+2. [Lists](./lists.mdx): write lists, add and remove items, and check what a list contains
+3. [Indexing and slicing](./indexing-and-slicing.mdx): find items and characters by position, change
+   them, and take runs of them
+4. [Processing lists](./processing-lists.mdx): total, sort and filter lists, and convert between
+   lists and text with `split` and `join`
+5. [Tuples](./tuples.mdx): group fixed values together and unpack them into variables
+6. [Dictionaries](./dictionaries.mdx): store values under keys, look them up and count with them
+7. [Sets](./sets.mdx): remove duplicates and compare two groups
+8. [Nested data](./nested-data.mdx): put collections inside collections to hold grids and records
+9. [Concept check](./test-yourself.mdx): a quiz on the ideas in this chapter
+10. [Exercises](./exercises.mdx): programs that combine the chapter's collections
+
+{/* Keep this summary in sync with the pages whenever they change. */}
+
+:::accordion[Summary of definitions and rules]
+
+**Definitions**
+
+| Term                                  | Meaning                                                                    |
+| ------------------------------------- | -------------------------------------------------------------------------- |
+| :ref{#collection}                     | A value that holds other values, called its items                          |
+| :ref{#list}                           | An ordered collection that can be changed, written `[1, 2, 3]`             |
+| :ref{#index}                          | An item's position, counting from 0, used as `items[0]`                    |
+| :ref[Mutable and immutable]{#mutable} | Whether a value can be changed after it's made: lists can, strings can't   |
+| :ref{#slice}                          | `items[start:stop]`, the items from `start` up to but not including `stop` |
+| :ref{#tuple}                          | An ordered collection that can't be changed, written `(3, 4)`              |
+| :ref{#unpacking}                      | Assigning a collection's items to several names, as in `x, y = point`      |
+| :ref{#dictionary}                     | A collection of values stored under keys, written `{"Ada": 36}`            |
+| :ref{#set}                            | A collection with no order and no repeats, written `{1, 2, 3}`             |
+| :ref{#nested-data}                    | A collection whose items are collections, such as a list of lists          |
+
+**Rules**
+
+| Rule                    | Statement                                                                       |
+| ----------------------- | ------------------------------------------------------------------------------- |
+| :ref{#loop-over-items}  | A `for` loop over a list runs once for each item, in order                      |
+| :ref{#append-remove}    | `append` adds to the end; `remove` takes out the first equal item               |
+| :ref{#membership}       | `x in items` is `True` when an item equals `x`                                  |
+| :ref{#shared-list}      | `yours = mine` makes two names for one list, not a copy                         |
+| :ref{#valid-indexes}    | A list of length `n` has indexes `0` to `n - 1`; others give an `IndexError`    |
+| :ref{#negative-index}   | `items[-1]` is the last item, `items[-2]` the one before                        |
+| :ref{#change-by-index}  | `items[i] = x`, `insert` and `pop` change a list by position                    |
+| :ref{#slice-past-end}   | A slice past the end takes the items that exist, without an error               |
+| :ref{#sum-min-max}      | `sum`, `min` and `max` total a list and find its smallest and largest items     |
+| :ref{#sorted-and-sort}  | `sorted` gives a new sorted list; `sort` sorts the list itself and gives `None` |
+| :ref{#enumerate}        | `enumerate` gives each item with its index                                      |
+| :ref{#split}            | `text.split()` breaks a string into a list of words                             |
+| :ref{#join}             | `sep.join(items)` joins a list of strings with `sep` between them               |
+| :ref{#unpack-in-loop}   | `for a, b in pairs:` unpacks each tuple in turn                                 |
+| :ref{#dict-assign}      | `d[key] = value` adds or replaces an entry; `del d[key]` removes one            |
+| :ref{#in-and-get}       | `in` checks a dictionary's keys; `get` gives a default for a missing key        |
+| :ref{#dict-loop}        | A loop over a dictionary visits its keys in the order they were added           |
+| :ref{#dict-keys}        | Each key appears once, and keys must be immutable                               |
+| :ref{#set-order}        | A set has no indexes; sort it to print in a fixed order                         |
+| :ref{#set-operations}   | `\|`, `&` and `-` give the union, intersection and difference of two sets       |
+| :ref{#chained-indexing} | `data[i][j]` indexes the outer collection, then the inner one                   |
+
+:::

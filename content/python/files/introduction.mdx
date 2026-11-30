@@ -1,0 +1,67 @@
+---
+title: Introduction
+description:
+  "Paths, text files, CSV and JSON: saving a program's data in files and reading it back."
+---
+
+A program's variables vanish when it stops, so anything worth keeping has to go in a file. You'll
+find files with paths, read and write text, and store tables as CSV and nested data as JSON.
+
+## Guides in this chapter
+
+1. [Paths](./paths.mdx): name a file's location, build paths with `pathlib`, and list the files in a
+   folder
+2. [Reading and writing text files](./reading-and-writing-text-files.mdx): open a file in a `with`
+   block, write lines, read them back and add to the end
+3. [CSV files](./csv-files.mdx): read and write tables with the `csv` module, as lists and as
+   dictionaries
+4. [JSON files and checking loaded data](./json-files.mdx): save lists and dictionaries as JSON,
+   load them back and check them before use
+5. [Concept check](./test-yourself.mdx): a quiz on the ideas in this chapter
+6. [Exercises](./exercises.mdx): programs that combine paths, text, CSV and JSON
+
+{/* Keep this summary in sync with the pages whenever they change. */}
+
+:::accordion[Summary of definitions and rules]
+
+**Definitions**
+
+| Term                                    | Meaning                                                                     |
+| --------------------------------------- | --------------------------------------------------------------------------- |
+| :ref{#path}                             | The location of a file or folder: the folders on the way, then its name     |
+| :ref[Absolute path]{#absolute-relative} | A path from the top of the computer's storage                               |
+| :ref[Relative path]{#absolute-relative} | A path from the current folder                                              |
+| :ref{#path-object}                      | A value made by `Path(...)` that stores a path. `/` joins it to more parts. |
+| :ref{#text-file}                        | A file of characters in lines, each ending with `"\n"`                      |
+| :ref{#encoding}                         | A rule for storing characters as bytes, here always `"utf-8"`               |
+| :ref{#csv-file}                         | A text file holding a table: one row per line, commas between fields        |
+| :ref{#json}                             | A text format for nested data built from objects, arrays and plain values   |
+
+**Rules**
+
+| Rule                         | Statement                                                                         |
+| ---------------------------- | --------------------------------------------------------------------------------- |
+| :ref{#relative-from-current} | Python finds a relative path by starting from the current folder                  |
+| :ref{#path-parts}            | `.name`, `.stem`, `.suffix` and `.parent` give the parts of a path                |
+| :ref{#path-exists}           | `.exists()` checks for a file or folder, and `.mkdir()` makes a folder            |
+| :ref{#glob}                  | `.glob("*.txt")` finds matching names in a folder, in no fixed order              |
+| :ref{#with-closes}           | A `with` block closes the file when the block ends                                |
+| :ref{#open-modes}            | Mode `"r"` reads, `"w"` empties then writes, and `"a"` adds to the end            |
+| :ref{#write-no-newline}      | `write` adds exactly the string it's given, so end each line with `"\n"`          |
+| :ref{#lines-keep-newline}    | Looping over a file gives its lines with their newlines, which `.strip()` removes |
+| :ref{#read-write-text}       | `.read_text` and `.write_text` read or replace a whole file in one call           |
+| :ref{#missing-file}          | Reading a missing file stops the program with `FileNotFoundError`                 |
+| :ref{#csv-reader}            | `csv.reader` gives each row as a list of strings, header first                    |
+| :ref{#csv-newline}           | Open a file for the `csv` module with `newline=""`                                |
+| :ref{#csv-dictreader}        | `csv.DictReader` gives each row after the header as a dictionary                  |
+| :ref{#csv-strings}           | Every field read from a CSV file is a string                                      |
+| :ref{#csv-writer}            | `writer.writerow` writes a list as a row, quoting fields where needed             |
+| :ref{#csv-dictwriter}        | A `DictWriter` writes dictionaries in the columns its `fieldnames` list gives     |
+| :ref{#json-strings}          | `json.dumps` turns a value into JSON text, and `json.loads` turns it back         |
+| :ref{#json-files}            | `json.dump` writes a value into an open file, and `json.load` reads one back      |
+| :ref{#json-changes}          | JSON turns dictionary keys into strings and tuples into lists                     |
+| :ref{#isinstance}            | `isinstance(value, kind)` checks whether `value` has the type `kind`              |
+| :ref{#check-loaded}          | Check loaded data's types and keys, outside first, before using it                |
+| :ref{#json-invalid}          | Text that isn't valid JSON stops `json.load` with a `JSONDecodeError`             |
+
+:::

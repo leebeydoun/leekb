@@ -1,0 +1,268 @@
+---
+title: Requirements and planning
+description:
+  Turning a description of a reading log into requirements, choosing its data format, and planning
+  its modules, functions and stages.
+---
+
+A larger program needs a plan before it needs code. You'll turn a short description of a reading log
+into requirements that can each be checked. Then you'll decide how the program stores its books,
+split it into modules and functions, and choose the order to build them in.
+
+## The description
+
+Planning starts from a description written by the person who wants the program, in their own words.
+It says what they want to do, not how a program would do it. Here's the description for this
+chapter's program:
+
+> I'd like a program to keep track of the books I read. When I start a book, I add its title, its
+> author and how many pages it has. When I finish one, I give it a rating out of 5. I want to see
+> how many books I've finished, how many pages that comes to, my average rating, and which books I
+> liked best. My old list is in a spreadsheet, which I can save as a CSV file. I'll use this for
+> years, so it mustn't lose anything.
+
+This is a good start, but you can't write code from it yet. It doesn't say what happens if you add
+the same book twice, or whether a rating of 3.5 is allowed. Nor does it say what "mustn't lose
+anything" means for the program. Each of those gaps would force you to guess halfway through writing
+a function.
+
+## Writing requirements
+
+To close the gaps, rewrite the description as a list of requirements. Each one states one thing the
+program must do, precisely enough that you could try it and say whether the program does it.
+
+:::definition[Requirement]{#requirement}
+
+A **requirement** is one thing a program must do, stated precisely enough to check. It says what the
+user does or gives, and what the program does in reply, including when the input is wrong.
+
+:::
+
+Here are the reading log's requirements:
+
+1. **Add**: the user gives a title, an author and a number of pages. The program adds the book to
+   the log as unfinished.
+2. **Finish**: the user gives a title and a rating, a whole number from 1 to 5. The program marks
+   that book as finished with that rating. Capitals in the title don't matter.
+3. **List**: the program shows every book on one line, with its title, author, pages and either its
+   rating or "not finished".
+4. **Report**: the program shows the number of books, the number finished, the pages in the finished
+   books, the average rating of the finished books to 1 decimal place, the pages read for each
+   author, and the three highest-rated books.
+5. **Import**: the user names a CSV file with the columns `title`, `author`, `pages` and `rating`.
+   The program adds each book in it to the log. An empty rating means the book isn't finished.
+6. **Keep**: the program saves the log to `books.json` after every change, and loads it when it
+   starts.
+7. **Rules**: every book has a title and an author, and at least 1 page. No two books share a title,
+   ignoring capitals.
+8. **Bad input**: the program never stops with an error because of something the user typed or a row
+   in a CSV file. It says what was wrong and carries on.
+
+Compare requirement 6 with "it mustn't lose anything". The description states a wish, and the
+requirement says what the program does to meet it. You can check requirement 6 by adding a book,
+closing the program and looking in `books.json`.
+
+## Questions the description leaves open
+
+An **edge case** is an input at the edge of what a program expects, such as an empty list or a file
+that isn't there. [Errors, debugging and testing](../errors-and-testing/introduction.mdx) looked for
+edge cases in single functions. At the planning stage, look for them in the whole program, and write
+down a decision for each one before you write any code:
+
+| Question                                         | Decision                                                  |
+| ------------------------------------------------ | --------------------------------------------------------- |
+| What if a title is already in the log?           | Refuse the new book and say why                           |
+| What if a rating is 0, 7 or `good`?              | Refuse it and say a rating is a whole number from 1 to 5  |
+| What if no book is finished yet?                 | The report says so, instead of dividing by zero           |
+| What if `books.json` doesn't exist yet?          | Start with an empty log: this is the first run            |
+| What if `books.json` is damaged?                 | Stop with a message, and don't save over it               |
+| What if one row of a CSV file is bad?            | Skip that row, say which line it was on, and keep reading |
+| What if the user types a file name that's wrong? | Say there's no such file, and go back to the menu         |
+
+The decision for a damaged `books.json` protects requirement 6. If the program started with an empty
+log instead, its first save would replace the damaged file, and every book in it would be lost.
+
+## Choosing the data format
+
+Every part of the program reads or changes books, so decide what a book looks like first. In the
+reading log, a book is a dictionary with five keys:
+
+- **`"title"`** and **`"author"`**: strings
+- **`"pages"`**: a whole number of at least 1
+- **`"finished"`**: `True` or `False`
+- **`"rating"`**: from 1 to 5 for a finished book, and 0 for an unfinished one
+
+The whole log is a list of these dictionaries, and `books.json` holds that list as JSON. Here's the
+sample log in the exercises folder:
+
+```json title="books.json"
+[
+  {
+    "title": "Small Island",
+    "author": "Andrea Levy",
+    "pages": 530,
+    "finished": true,
+    "rating": 4
+  },
+  {
+    "title": "The Hobbit",
+    "author": "J. R. R. Tolkien",
+    "pages": 310,
+    "finished": true,
+    "rating": 5
+  },
+  {
+    "title": "Middlemarch",
+    "author": "George Eliot",
+    "pages": 880,
+    "finished": false,
+    "rating": 0
+  }
+]
+```
+
+The CSV file from the spreadsheet has one row per book. Three of its rows can't be imported. The
+Hobbit is already in the sample log, Dracula has `lots` for its pages, and Frankenstein has a rating
+of 7. So importing it into the sample log should add Persuasion and Emma, and report the other three
+rows:
+
+```text title="old-list.csv"
+title,author,pages,rating
+Persuasion,Jane Austen,249,4
+Emma,Jane Austen,474,
+The Hobbit,J. R. R. Tolkien,310,5
+Dracula,Bram Stoker,lots,3
+Frankenstein,Mary Shelley,280,7
+```
+
+Small files like these are worth writing before the code. They pin down the format, so every
+function agrees on it, and they give you something to try each function on as you build it.
+
+:::definition[Sample data]{#sample-data}
+
+**Sample data** is a small set of made-up records in a program's format. You write it while
+planning, then use it to try and test the program's functions.
+
+:::
+
+## Splitting the program into modules
+
+A program of this size is easier to build and test in several modules, each with one job. The most
+useful split separates the functions that ask and print from the ones that work things out. A
+function that takes values and returns a result can be tested by calling it and comparing what it
+returns. A function that calls `input()` needs someone to type answers.
+
+So **only one module asks questions and prints**. Every other function takes its values as arguments
+and returns a result, or raises an error to report a problem. Here's the plan:
+
+| Module        | Its job                        | Functions                                                                                        |
+| ------------- | ------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `books`       | One book and the rules         | `check_book`, `make_book`, `finish_book`, `find_book`, `add_book`, `describe_book`               |
+| `storage`     | Keeping the log in a JSON file | `load_books`, `save_books`                                                                       |
+| `importer`    | Reading a CSV file             | `whole_number`, `book_from_row`, `read_csv`                                                      |
+| `report`      | The numbers in the report      | `finished_books`, `pages_read`, `average_rating`, `pages_by_author`, `top_books`, `report_lines` |
+| `reading_log` | The menu: asks and prints      | `list_books`, `add_command`, `finish_command`, `import_command`, `report_command`, `main`        |
+
+Each module imports only what it needs. `storage` and `importer` use the rules in `books`, and
+`reading_log` uses all four of the others. `report` imports nothing, so it can be built and tested
+on its own.
+
+The plan also fixes what each function takes and returns. You can write that down as Python straight
+away: a `def` line for each function, with a string under it saying what the function does. A
+function whose body is only that string does nothing and returns `None`, so the file already runs:
+
+```python run title="skeleton.py"
+def pages_read(books):
+    """Return the total number of pages in the finished books."""
+
+
+print(pages_read([]))
+```
+
+```text title="Output"
+None
+```
+
+A file like this is called a **skeleton**. You then fill in the functions one at a time, running the
+file after each. The starter files for this chapter's exercises are skeletons of the plan.
+
+## Planning the stages
+
+The modules depend on each other, so the order you build them in matters. Build a module only once
+everything it imports is finished and tested. Then, when a test fails, the bug is in the module
+you're working on and not in one underneath it. The reading log is built in five stages:
+
+1. `books`, which every other module relies on
+2. `storage`, so books can be saved and loaded
+3. `importer`, which reads a CSV file into books
+4. `report`, which needs only the list of books
+5. `reading_log`, the menu that joins the other four
+
+Each stage ends with a module you can run and test before starting the next. In the exercises folder
+each module's file name starts with its exercise number, such as `ex02_books.py`, so later stages
+write `from ex02_books import check_book`. [Building it in stages](./building-in-stages.mdx) works
+through the five stages.
+
+## Exercises
+
+:::::accordion[Exercises on requirements and planning, with solutions]
+
+::::exercise{#ex-requirements-sample file="13-capstone/ex01_sample_books"}
+
+Write three sample books in the format from [Choosing the data format](#choosing-the-data-format).
+Include at least one finished book, at least one unfinished book, and two finished books by the same
+author. The later stages' tests use books like these.
+
+:::solution
+
+Each book is a dictionary with the same five keys. The finished books have a rating from 1 to 5, and
+the unfinished one has a rating of 0. Persuasion and Emma are both by Jane Austen, so a report on
+these books has two lots of pages to add up for her.
+
+:::
+
+::::
+
+::::exercise{#ex-requirements-vague}
+
+Each of these requirements is too vague to check. Rewrite each one so that you could try it and say
+whether the program meets it:
+
+1. The report should show how the reading is going.
+2. Ratings should be sensible.
+3. The import should cope with bad files.
+
+:::solution
+
+Answers can vary. Each rewrite names what the program shows or does, for which input:
+
+1. The report shows the number of books finished and the total pages in them.
+2. A rating is a whole number from 1 to 5. The program refuses any other rating and says why.
+3. A CSV row with pages or a rating that isn't a whole number is skipped, and the program shows the
+   row's line number and what was wrong. If the file doesn't exist, the program says so and goes
+   back to the menu.
+
+:::
+
+::::
+
+::::exercise{#ex-requirements-modules}
+
+A new requirement says the user can delete a book by giving its title. The plan gains two functions:
+`remove_book(books, title)`, which removes the book or raises `ValueError` if there's no such title,
+and `delete_command(books)`, which asks for the title. Say which module each one belongs in, and
+why.
+
+:::solution
+
+`remove_book` belongs in `books`. It changes the list and raises an error for a problem, without
+asking or printing, so a test can call it directly. It can use `find_book` from the same module.
+
+`delete_command` belongs in `reading_log`, because it calls `input()` and prints the result. It
+calls `remove_book`, catches its `ValueError` and prints the message, as the other commands do.
+
+:::
+
+::::
+
+:::::

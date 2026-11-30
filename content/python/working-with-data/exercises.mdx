@@ -1,0 +1,110 @@
+---
+title: Exercises
+description: Exercises on the whole chapter, with worked solutions.
+---
+
+These exercises use all three guides together. You'll build a report from a list of records and
+repair a tally that gives the wrong answer. Then you'll explain what a few lines of code do. Try
+each task before opening its solution.
+
+To check the code exercises, `cd` into `python-exercises` and run `uv run check.py 08`.
+
+:::::accordion[Exercises on working with data, with solutions]
+
+::::exercise{#ex-working-with-data-report file="08-working-with-data/ex07_class_report"}
+
+A list of records holds each student's name, form and test mark. Print one summary line for the
+whole year, then one for each form. Each line gives the number of students, the average mark and the
+student with the top mark.
+
+:::solution
+
+The year's line works on the whole list. A list comprehension pulls out the marks, and `max` of the
+`(mark, name)` tuples gives the top mark together with its student's name. Unpacking that tuple
+gives the two values to print.
+
+The forms come from grouping the students by the `form` field. Each group is a list of records, so
+the same three steps work on it as on the whole list. `:.1f` in the f-string rounds each average to
+one decimal place.
+
+:::
+
+::::
+
+::::exercise{#ex-working-with-data-survey file="08-working-with-data/ex08_fix_the_survey"}
+
+A program counts the answers to a survey about favourite colours, but it has three mistakes. Fix
+them so it prints each colour with its count, most popular first, with ties in alphabetical order.
+
+:::solution
+
+Python reports the mistakes in this order, one at a time:
+
+1. `counts[answer] += 1` stops with `KeyError: 'Red'`, because the first answer has no count yet.
+   Use `counts.get(colour, 0) + 1`, which starts each new colour from 0.
+2. Once the program runs, `Red`, `red` and `RED` are counted as three different colours. Lowercase
+   each answer before counting it.
+3. Then `green` comes before `blue`, because `reverse=True` also reverses the order of the tie. Sort
+   `(-count, colour)` tuples without `reverse`, and turn each count positive again when you print
+   it.
+
+:::
+
+::::
+
+::::exercise{#ex-working-with-data-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="orders.py"
+orders = [
+    {"dish": "soup", "table": 2},
+    {"dish": "pie", "table": 1},
+    {"dish": "soup", "table": 1},
+    {"dish": "salad", "table": 2},
+    {"dish": "soup", "table": 3},
+]
+counts = {}
+for order in orders:
+    counts[order["dish"]] = counts.get(order["dish"], 0) + 1
+print(counts)
+print(sorted({order["table"] for order in orders if order["dish"] == "soup"}))
+```
+
+:::solution
+
+```text title="Output"
+{'soup': 3, 'pie': 1, 'salad': 1}
+[1, 2, 3]
+```
+
+The tally counts each dish, and the keys appear in the order each dish first turns up. The set
+comprehension keeps the table of every soup order, and `sorted` turns that set into a list in order.
+Every table ordered soup, so all three appear.
+
+:::
+
+::::
+
+::::exercise{#ex-working-with-data-explain}
+
+To remove every product that's out of stock, a program loops over `products` and calls
+`products.remove(product)` for each one whose quantity is 0. When two empty products sit next to
+each other in the list, the second one is left behind. Explain why, and give a line that removes
+them all.
+
+:::solution
+
+Removing an item moves every later item one place to the left. So the next product slides into the
+position the loop has already checked. The loop then moves on to the following position and skips it
+(:ref{#new-list-not-remove}). Build a new list of the products to keep instead:
+
+```python
+products = [product for product in products if product["quantity"] > 0]
+```
+
+:::
+
+::::
+
+:::::

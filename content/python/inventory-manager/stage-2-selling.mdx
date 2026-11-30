@@ -1,0 +1,136 @@
+---
+title: Selling and reports
+description:
+  Selling stock with checks on every answer, adding a total, and reporting the items that are
+  running low.
+---
+
+In this stage the stock manager learns to sell, and to report what needs ordering. You'll add two
+choices to the menu from [The stock menu](./stage-1-stock-menu.mdx), and a total to the stock list.
+
+## What the finished stage does
+
+The menu now has five choices. Before this part of the run, the user added 4 bolts and 12 nuts. Now
+they sell 3 bolts and try to sell 20 nuts. Then they ask for the low stock report and the full list:
+
+```text title="Output"
+
+1. Add stock
+2. Sell
+3. Show stock
+4. Low stock
+5. Quit
+Choose 1 to 5: 2
+Item: bolts
+How many? 3
+bolts: 1 left
+
+1. Add stock
+2. Sell
+3. Show stock
+4. Low stock
+5. Quit
+Choose 1 to 5: 2
+Item: nuts
+How many? 20
+Only 12 nuts left.
+
+1. Add stock
+2. Sell
+3. Show stock
+4. Low stock
+5. Quit
+Choose 1 to 5: 4
+bolts: 1
+
+1. Add stock
+2. Sell
+3. Show stock
+4. Low stock
+5. Quit
+Choose 1 to 5: 3
+bolts: 1
+nuts: 12
+Total: 13 items
+
+1. Add stock
+2. Sell
+3. Show stock
+4. Low stock
+5. Quit
+Choose 1 to 5: 5
+Goodbye.
+```
+
+## Selling with checks
+
+Selling can go wrong in three ways:
+
+- the item isn't in stock
+- the amount isn't a whole number
+- the amount is more than the shop has
+
+Check them in that order, because each check needs the one before it to have passed. You can't
+compare an amount with the stock of an item that doesn't exist.
+
+The first check decides whether to ask for an amount at all, so the other checks go inside its
+`else`. This program has the same shape, with a fixed stock dictionary and the menu left out:
+
+```python run title="sell.py" input="bolts\n10"
+stock = {"bolts": 4, "nuts": 12}
+item = input("Item: ").strip().lower()
+if item not in stock:
+    print(f"There's no {item} in stock.")
+else:
+    amount = input("How many? ").strip()
+    if not amount.isdigit():
+        print("Please type a whole number.")
+    elif int(amount) > stock[item]:
+        print(f"Only {stock[item]} {item} left.")
+    else:
+        stock[item] = stock[item] - int(amount)
+        print(f"{item}: {stock[item]} left")
+```
+
+```text title="Output"
+Item: bolts
+How many? 10
+Only 4 bolts left.
+```
+
+An item sold down to 0 stays in the dictionary with a count of 0. That's what the shop wants: the
+item still exists, and the low stock report should list it.
+
+## The total and the low stock report
+
+The total is a summary of the dictionary's values, so `sum(stock.values())` gives it in one step.
+With no stock, `sum` of no values gives 0, so the total line works for an empty dictionary too.
+
+The low stock report filters and sorts. A list comprehension keeps the items with fewer than 5 in
+stock, as `(count, item)` tuples. Tuples sort by their first item, so `sorted` puts the lowest count
+first and breaks ties by name, as in
+[Counting, sorting and summarising](../working-with-data/counting-sorting-and-summarising.mdx). A
+`for` loop then unpacks each tuple and prints the item and its count.
+
+## Exercise
+
+:::::accordion[Stage 2 exercise, with solution]
+
+::::exercise{#ex-inventory-stage2 file="projects/inventory-manager/stage2_selling"}
+
+The starter holds the finished stage 1. Renumber the menu, then add the sell choice, the total and
+the low stock report. The full wording of every message is in the task at the top of the file.
+
+:::solution
+
+The menu has two new branches, and the quit and show branches move to new numbers. The sell branch
+nests its checks inside the `else` of the first one, so it asks `How many?` only for an item that
+exists. The show branch adds one line after its loop with `sum(stock.values())`. The low stock
+branch builds and sorts the `(count, item)` tuples in one line, then prints them, or the message
+when the list is empty.
+
+:::
+
+::::
+
+:::::

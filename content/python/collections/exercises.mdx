@@ -1,0 +1,138 @@
+---
+title: Exercises
+description: Exercises on the whole chapter, with worked solutions.
+---
+
+These programs use several kinds of collection together. You'll build a dictionary from typed
+answers, update one from a list of tuples, and repair a vote counter. Try each task before opening
+its solution.
+
+The starter files are in `chapters/07-collections/exercises`. To check them, `cd` into
+`python-exercises` and run `uv run check.py 07`.
+
+:::::accordion[Exercises on collections, with solutions]
+
+::::exercise{#ex-collections-report file="07-collections/ex15_class_report"}
+
+Write a program that reads test results, one per answer, until the user presses Enter without typing
+anything. Each answer is a name and a score, such as `Ada 17`. Store the results in a dictionary.
+Then print each result in alphabetical order of name, the class average rounded to 1 decimal place,
+and the best result:
+
+```text
+Result: Kofi 14
+Result: Ada 17
+Result: Mei 9
+Result:
+Ada: 17
+Kofi: 14
+Mei: 9
+Average: 13.3
+Best: Ada (17)
+```
+
+:::solution
+
+`answer.split()` gives a list of two strings, so `name, score = answer.split()` unpacks it. Store
+`int(score)` under the key `name`. After the loop, `sorted(scores)` gives the names in order, and
+`sum(scores.values())` divided by `len(scores)` gives the average.
+
+To find the best result, loop over the items and keep the name with the highest score so far.
+
+:::
+
+::::
+
+::::exercise{#ex-collections-stock file="07-collections/ex16_stock_check"}
+
+The starter file has a shop's stock in a dictionary and the day's orders in a list of
+`(item, amount)` tuples. For each order, send it and reduce the stock if there's enough, or print a
+message if there isn't. Then list the items that have run out:
+
+```text
+Sent 3 apples
+Not enough pears: have 1, wanted 2
+Sent 4 plums
+Sent 1 pears
+Sent 2 apples
+Out of stock: apples, pears
+```
+
+:::solution
+
+`for item, wanted in orders:` unpacks each order. `stock[item]` gives the amount in stock, and
+assigning `stock[item] = have - wanted` updates it. For the last line, loop over `stock.items()`,
+append each item whose amount is 0 to a new list, then sort and join it.
+
+:::
+
+::::
+
+::::exercise{#ex-collections-tally file="07-collections/ex17_fix_the_tally"}
+
+The program in this exercise counts votes for colours typed on one line, then prints each colour
+with its count in alphabetical order. It has three mistakes. Run it with the answer
+`red blue red green red blue`, and fix one mistake at a time.
+
+:::solution
+
+The solution file explains the three fixes. The votes are separated by spaces, so `split` needs
+nothing in its brackets. A repeated vote must add 1 to the count instead of setting it to 1.
+`sorted(counts)` gives the keys alone, so the loop takes one name and looks up each count.
+
+:::
+
+::::
+
+::::exercise{#ex-collections-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="team.py"
+team = ["Ada", "Ben"]
+squad = team
+squad.append("Cleo")
+roles = {"Ada": "captain"}
+for player in team:
+    print(f"{player}: {roles.get(player, 'player')}")
+print(sorted(set(team) - {"Ben"}))
+```
+
+:::solution
+
+```text title="Output"
+Ada: captain
+Ben: player
+Cleo: player
+['Ada', 'Cleo']
+```
+
+`squad` and `team` are two names for one list, so appending to `squad` adds Cleo to `team` too. Only
+Ada has a role in the dictionary, so `get` gives the default `'player'` for the others. Removing Ben
+from the set of names leaves Ada and Cleo.
+
+:::
+
+::::
+
+::::exercise{#ex-collections-choose}
+
+Choose a list, tuple, dictionary or set for each of these, and give a reason:
+
+1. the moves made so far in a game, in order
+2. the red, green and blue values of one colour
+3. the price of each item on a menu
+4. the different countries a traveller has visited
+
+:::solution
+
+1. A list: the moves have an order, and the game adds a new one each turn.
+2. A tuple: a colour always has exactly three values, and they shouldn't change by accident.
+3. A dictionary: each price is looked up by the item's name, which makes a natural key.
+4. A set: each country should count once, however many visits, and the order doesn't matter.
+
+:::
+
+::::
+
+:::::

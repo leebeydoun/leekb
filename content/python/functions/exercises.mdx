@@ -1,0 +1,146 @@
+---
+title: Exercises
+description: Exercises on the whole chapter, with worked solutions.
+---
+
+These exercises build small programs out of several functions that call each other, with arguments,
+defaults and return values. Two more ask you to trace a program and to explain an error. Try each
+task before opening its solution.
+
+The code exercises are in `chapters/09-functions/exercises`. To check them, `cd` into
+`python-exercises` and run `uv run check.py 09`.
+
+:::::accordion[Exercises on functions, with solutions]
+
+::::exercise{#ex-functions-weather file="09-functions/ex12_weather_report"}
+
+Fill in `to_fahrenheit`, `describe` and `report` in this exercise, so the program prints a line of
+the weather report for each day. `report` should call the other two functions.
+
+:::solution
+
+`to_fahrenheit` returns `round(celsius * 9 / 5 + 32)`. `describe` tests the ranges from coldest to
+warmest and returns as soon as one matches, so each test only has to check the upper limit. `report`
+puts the day, the temperature and the two results into one f-string, and the loop at the bottom
+prints each line it returns.
+
+The boundaries are the edge cases to check by hand: `describe(0)` is `"freezing"`, `describe(10)` is
+`"mild"` and `describe(20)` is `"warm"`.
+
+:::
+
+::::
+
+::::exercise{#ex-functions-passwords file="09-functions/ex13_password_checker"}
+
+Fill in `has_digit`, `has_capital` and `problems` in this exercise. `problems` takes a password and
+a minimum length, 8 by default, and returns a list of what's wrong with the password.
+
+:::solution
+
+`has_digit` loops over the characters and returns `True` as soon as it finds a digit. That `return`
+ends the loop too. If the loop finishes without finding one, the function returns `False`.
+`has_capital` works the same way with `isupper`.
+
+`problems` starts with an empty list and appends a message for each test the password fails. So the
+messages come out in the order the tests are written. It calls `has_digit` and `has_capital`, and
+uses `min_length` in place of a fixed 8, so a call such as `problems("Sunflower42", min_length=12)`
+gives `["too short"]`.
+
+:::
+
+::::
+
+::::exercise{#ex-functions-gradebook file="09-functions/ex14_gradebook"}
+
+Each record in this exercise is a dictionary holding a student's name and a list of marks. Fill in
+`average`, `best_student` and `report`, so the program prints each student's average and the name of
+the best student.
+
+:::solution
+
+`average` handles the empty list first, because `sum(marks) / len(marks)` would divide by zero. For
+other lists it returns the mean rounded to 1 decimal place.
+
+`best_student` starts with the first student as the best so far. It replaces them only when another
+student's average is strictly higher, so a tie keeps the student who comes first. `report` builds a
+list of lines and returns it, and the loop at the bottom does the printing. Both call `average`
+instead of working out the mean again.
+
+:::
+
+::::
+
+::::exercise{#ex-functions-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="shop.py"
+stock = 5
+
+
+def sell(stock, amount=1):
+    stock = stock - amount
+    return stock
+
+
+def restock(amount):
+    print(f"Adding {amount}")
+    return amount * 2
+
+
+left = sell(stock, 2)
+print(stock, left)
+print(sell(left))
+print(restock(3) + sell(10, amount=4))
+```
+
+:::solution
+
+```text title="Output"
+5 3
+2
+Adding 3
+12
+```
+
+The parameter `stock` in `sell` is local, so the global `stock` stays `5` and `left` is `3`. Then
+`sell(left)` uses the default `amount` of `1` and returns `2`. On the last line, `restock(3)` prints
+`Adding 3` while it runs and returns `6`, and `sell(10, amount=4)` returns `6`, so the sum is `12`.
+
+:::
+
+::::
+
+::::exercise{#ex-functions-explain}
+
+This program should print `Hello, Ada!`, but it prints `None` on the line after the greeting.
+Explain why, and give two different ways to fix it.
+
+```python run title="hello.py"
+def greet(name):
+    print(f"Hello, {name}!")
+
+
+print(greet("Ada"))
+```
+
+:::solution
+
+```text title="Output"
+Hello, Ada!
+None
+```
+
+`greet` prints the greeting itself, then finishes without a `return`, so the call gives back `None`.
+The outer `print` then shows that `None`.
+
+One fix is to call `greet("Ada")` on its own, without the outer `print`. The other is to change the
+function to `return f"Hello, {name}!"`, so the outer `print` shows the string it returns. The second
+fix lets the caller use the greeting in other ways too, such as storing it in a variable.
+
+:::
+
+::::
+
+:::::

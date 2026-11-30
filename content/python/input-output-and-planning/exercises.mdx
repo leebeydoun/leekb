@@ -1,0 +1,106 @@
+---
+title: Exercises
+description: Exercises on the whole chapter, with worked solutions.
+---
+
+Each program here asks questions, converts the answers, calculates and prints the results neatly.
+Plan the bigger ones before you write them. Try each task before opening its solution.
+
+The exercise files are in `chapters/04-input-output-and-planning/exercises`. To run one, `cd` into
+`python-exercises` and give `uv run` the file's path. To check them all, run `uv run check.py 04`.
+
+:::::accordion[Exercises on input, output and planning, with solutions]
+
+::::exercise{#ex-input-output-temperature file="04-input-output-and-planning/ex11_temperature"}
+
+Write a program that asks for a temperature in Celsius and prints it in Fahrenheit, both to one
+decimal place. To convert, multiply by 9, divide by 5, then add 32.
+
+:::solution
+
+A temperature can have a decimal point, so the answer uses `float`. Python multiplies and divides
+before it adds, so `celsius * 9 / 5 + 32` follows the conversion in the right order. `.1f` shows
+both temperatures to one decimal place.
+
+:::
+
+::::
+
+::::exercise{#ex-input-output-fuel file="04-input-output-and-planning/ex12_fuel_cost"}
+
+Write a program that works out the fuel cost of a car journey. It asks for the journey's length in
+miles, the car's miles per gallon and the price of a litre of fuel. A gallon is 4.546 litres. Plan
+it first, as comments, and work the example in the starter file by hand.
+
+:::solution
+
+By hand, 120 miles at 45 miles per gallon needs 120 ÷ 45 = 2.667 gallons. That's 2.667 × 4.546 =
+12.12 litres, and at £1.45 a litre it costs £17.58. The program follows the same steps, with the
+plan's steps kept as comments.
+
+:::
+
+::::
+
+::::exercise{#ex-input-output-payslip file="04-input-output-and-planning/ex13_payslip"}
+
+Write a program that asks for a name, an hourly rate and the hours worked. It then prints a tidy
+payslip, with the numbers lined up in a column.
+
+:::solution
+
+`strip` removes the spaces around the name, and `title` gives each word a capital first letter. In
+the table, `<14` puts each label on the left of 14 characters. `>10,.2f` puts each number on the
+right of 10 characters, with commas and two decimal places.
+
+:::
+
+::::
+
+::::exercise{#ex-input-output-predict}
+
+Predict exactly what this program prints if the user types `3` and then `2.5`. Then run it to check.
+
+```python run title="scores.py" input="3\n2.5"
+games = input("Games played: ")
+points = float(input("Points per game: "))
+print(games * 2)
+print(f"Total: {int(games) * points:.1f}")
+print("Average:", points)
+```
+
+:::solution
+
+```text title="Output"
+Games played: 3
+Points per game: 2.5
+33
+Total: 7.5
+Average: 2.5
+```
+
+`games` was never converted, so it's the string `"3"`, and `games * 2` repeats it. Inside the
+f-string, `int(games)` converts it to 3, and 3 × 2.5 is 7.5. The last line prints two values with a
+space between them.
+
+:::
+
+::::
+
+::::exercise{#ex-input-output-explain}
+
+A program asks `Price: ` and converts the answer with `float`. Users in some countries write a
+decimal comma, as in `4,99`. Explain what happens when one of them uses the program, and one way to
+let it accept their answer.
+
+:::solution
+
+`float("4,99")` stops the program with a `ValueError`, because `float` doesn't accept a comma. Using
+`replace` to change the comma into a point before converting gives `"4.99"`, which `float` accepts.
+That would break a price like `1,250.00`, though, where the comma separates thousands.
+
+:::
+
+::::
+
+:::::

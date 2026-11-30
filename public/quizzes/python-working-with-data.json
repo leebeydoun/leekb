@@ -1,0 +1,215 @@
+{
+  "title": "Review: Working with data",
+  "description": "Each new attempt shuffles the questions. More stars mean a harder question.",
+  "questions": [
+    {
+      "id": "list-comprehension-result",
+      "stars": 1,
+      "topic": "Comprehensions",
+      "question": "What does `[n + 1 for n in [5, 6, 7]]` give?",
+      "options": ["`[5, 6, 7]`", "`[6, 7, 8]`", "`8`", "`[5, 6, 7, 1]`"],
+      "answer": 1,
+      "explanation": "A :ref[list comprehension]{#list-comprehension} works out the expression `n + 1` once for each item and collects the results in a new list, in the same order."
+    },
+    {
+      "id": "comprehension-original-unchanged",
+      "stars": 2,
+      "topic": "Comprehensions",
+      "question": "After `prices = [2, 4]` and `doubled = [p * 2 for p in prices]`, what is `prices`?",
+      "options": [
+        "`[4, 8]`",
+        "`[2, 4]`",
+        "`[2, 4, 4, 8]`",
+        "It's empty, because the comprehension used up its items"
+      ],
+      "answer": 1,
+      "explanation": "A :ref[list comprehension]{#list-comprehension} builds a new list. The original collection doesn't change, so `prices` is still `[2, 4]` and `doubled` is `[4, 8]`."
+    },
+    {
+      "id": "condition-tests-original",
+      "stars": 3,
+      "topic": "Comprehensions",
+      "question": "What does `[n * 10 for n in [1, 5, 9] if n > 4]` give?",
+      "options": ["`[10, 50, 90]`", "`[50, 90]`", "`[90]`", "`[5, 9]`"],
+      "answer": 1,
+      "explanation": "The condition tests each original item before the expression runs (:ref{#comprehension-order}). Only 5 and 9 are greater than 4, and multiplying them by 10 gives 50 and 90."
+    },
+    {
+      "id": "set-or-dict",
+      "stars": 2,
+      "topic": "Comprehensions",
+      "question": "Which of these builds a set?",
+      "options": [
+        "`[w.lower() for w in words]`",
+        "`{w: w.lower() for w in words}`",
+        "`{w.lower() for w in words}`",
+        "`{}`"
+      ],
+      "answer": 2,
+      "explanation": "Curly brackets with one expression and no colon make a :ref[set comprehension]{#set-comprehension}. With `key: value` they make a :ref[dictionary comprehension]{#dict-comprehension}, and square brackets make a list."
+    },
+    {
+      "id": "dict-comprehension-repeated-key",
+      "stars": 3,
+      "topic": "Comprehensions",
+      "question": "What does `{len(w): w for w in [\"ox\", \"cat\", \"ant\"]}` give?",
+      "options": [
+        "`{2: 'ox', 3: 'cat', 3: 'ant'}`",
+        "`{2: 'ox', 3: 'cat'}`",
+        "`{2: 'ox', 3: 'ant'}`",
+        "An error, because two words have the same length"
+      ],
+      "answer": 2,
+      "explanation": "`cat` and `ant` both give the key 3. In a :ref[dictionary comprehension]{#dict-comprehension}, the later value replaces the earlier one, so 3 ends up with `'ant'`."
+    },
+    {
+      "id": "comprehension-name-after",
+      "stars": 3,
+      "topic": "Comprehensions",
+      "question": "A program runs `total = [x * 2 for x in range(3)]` and then `print(x)`, with no other `x` in the program. What happens?",
+      "options": [
+        "It prints `2`, the last value `x` took",
+        "It prints `4`, the last result",
+        "It stops with a `NameError`",
+        "It prints `[0, 2, 4]`"
+      ],
+      "answer": 2,
+      "explanation": "The name a comprehension sets with `for` exists only inside the comprehension (:ref{#comprehension-scope}). After it, Python doesn't know `x`, unlike the variable of a `for` loop."
+    },
+    {
+      "id": "record-fields",
+      "stars": 1,
+      "topic": "Filtering and grouping records",
+      "question": "In `{\"title\": \"Emma\", \"pages\": 474}`, used as a record of one book, what are the fields?",
+      "options": [
+        "`\"Emma\"` and `474`",
+        "`\"title\"` and `\"pages\"`",
+        "The whole dictionary",
+        "The list the dictionary is stored in"
+      ],
+      "answer": 1,
+      "explanation": "A :ref[record]{#record} describes one thing, and its keys are its fields. `\"title\"` and `\"pages\"` are the fields, and `\"Emma\"` and `474` are this book's values for them."
+    },
+    {
+      "id": "filter-titles",
+      "stars": 2,
+      "topic": "Filtering and grouping records",
+      "question": "`books` is a list of records with `title` and `pages` fields. Which line makes a list of the titles of books over 300 pages?",
+      "options": [
+        "`[book for book in books if book[\"pages\"] > 300]`",
+        "`[book[\"title\"] for book in books if book[\"pages\"] > 300]`",
+        "`[book[\"title\"] > 300 for book in books]`",
+        "`[book[\"pages\"] for book in books if book[\"title\"] > 300]`"
+      ],
+      "answer": 1,
+      "explanation": "To :ref[filter]{#filter}, the condition after `if` tests each record's pages, and the expression before `for` chooses what to keep, here the title. The first option keeps whole records, not titles."
+    },
+    {
+      "id": "remove-while-looping",
+      "stars": 3,
+      "topic": "Filtering and grouping records",
+      "question": "A loop goes through `[3, 0, 0, 5]` and removes each 0 from the same list. What is left afterwards?",
+      "options": ["`[3, 5]`", "`[3, 0, 5]`", "`[3, 0, 0, 5]`", "`[]`"],
+      "answer": 1,
+      "explanation": "Removing the first 0 moves the second 0 into the position the loop has already checked, so the loop skips it. That's why you build a new list instead (:ref{#new-list-not-remove})."
+    },
+    {
+      "id": "lookup-loses-records",
+      "stars": 3,
+      "topic": "Filtering and grouping records",
+      "question": "Four orders come from two customers. What does `{order[\"customer\"]: order for order in orders}` hold?",
+      "options": [
+        "Four entries, one per order",
+        "Two entries, each holding that customer's last order",
+        "Two entries, each holding a list of that customer's orders",
+        "Nothing, because the keys repeat"
+      ],
+      "answer": 1,
+      "explanation": "A key holds one value (:ref{#one-value-per-key}), so each later order replaces the earlier one with the same customer. To keep every order, group them instead (:ref{#grouping})."
+    },
+    {
+      "id": "grouping-empty-list",
+      "stars": 3,
+      "topic": "Filtering and grouping records",
+      "question": "A grouping loop runs `groups[team].append(name)` for each player, starting from `groups = {}`. Why does it stop with a `KeyError`?",
+      "options": [
+        "`append` doesn't work on dictionaries",
+        "The first time a team appears, `groups` has no list for it yet",
+        "Team names can't be dictionary keys",
+        "The loop must use a comprehension instead"
+      ],
+      "answer": 1,
+      "explanation": "When :ref[grouping]{#grouping}, each key needs an empty list before anything can be appended to it. Add `if team not in groups: groups[team] = []` before the `append`."
+    },
+    {
+      "id": "tally-get",
+      "stars": 2,
+      "topic": "Counting, sorting and summarising",
+      "question": "In a tally loop, why write `counts[word] = counts.get(word, 0) + 1` rather than `counts[word] += 1`?",
+      "options": [
+        "`+=` doesn't work on dictionary values",
+        "`get` gives 0 for a word that has no count yet, where `counts[word]` would stop with a `KeyError`",
+        "`get` sorts the dictionary as it counts",
+        "`get` stops the same word being counted twice"
+      ],
+      "answer": 1,
+      "explanation": "A :ref[tally]{#tally} starts each value from 0. `get` with a default gives that 0 when the key is missing (:ref{#get-default}), but `counts[word] += 1` has to read an old count that doesn't exist."
+    },
+    {
+      "id": "string-order-capitals",
+      "stars": 2,
+      "topic": "Counting, sorting and summarising",
+      "question": "What does `sorted([\"bee\", \"Ant\", \"ape\"])` give?",
+      "options": [
+        "`['Ant', 'ape', 'bee']`",
+        "`['ape', 'Ant', 'bee']`",
+        "`['ape', 'bee', 'Ant']`",
+        "`['bee', 'ape', 'Ant']`"
+      ],
+      "answer": 0,
+      "explanation": "Strings compare character by character, and capital letters come before small ones (:ref{#string-order}). `A` comes before `a` and `b`, so `Ant` is first, then `ape`, then `bee`."
+    },
+    {
+      "id": "sort-key-stable",
+      "stars": 3,
+      "topic": "Counting, sorting and summarising",
+      "question": "What does `sorted([\"kiwi\", \"fig\", \"pear\"], key=len)` give?",
+      "options": [
+        "`[3, 4, 4]`",
+        "`['fig', 'kiwi', 'pear']`",
+        "`['fig', 'pear', 'kiwi']`",
+        "`['pear', 'kiwi', 'fig']`"
+      ],
+      "answer": 1,
+      "explanation": "`sorted` orders the words by their lengths but gives back the words themselves (:ref{#sort-key}). `kiwi` and `pear` tie on 4, so they keep their original order, with `kiwi` first."
+    },
+    {
+      "id": "tuple-order",
+      "stars": 3,
+      "topic": "Counting, sorting and summarising",
+      "question": "What does `sorted([(2, \"tea\"), (3, \"jam\"), (2, \"bun\")], reverse=True)` give?",
+      "options": [
+        "`[(3, 'jam'), (2, 'bun'), (2, 'tea')]`",
+        "`[(3, 'jam'), (2, 'tea'), (2, 'bun')]`",
+        "`[(2, 'bun'), (2, 'tea'), (3, 'jam')]`",
+        "`[(2, 'tea'), (3, 'jam'), (2, 'bun')]`"
+      ],
+      "answer": 1,
+      "explanation": "Tuples compare by their first items, and a tie is decided by the next item (:ref{#tuple-order}). `reverse=True` reverses both comparisons, so `'tea'` comes before `'bun'`."
+    },
+    {
+      "id": "empty-summary",
+      "stars": 4,
+      "topic": "Counting, sorting and summarising",
+      "question": "`marks` is an empty list. Which line stops with an error?",
+      "options": [
+        "`print(sum(marks))`",
+        "`print(len(marks))`",
+        "`print(max(marks))`",
+        "`print(sorted(marks))`"
+      ],
+      "answer": 2,
+      "explanation": "An empty list has no largest item, so `max` stops with a `ValueError` (:ref{#empty-summary}). `sum` and `len` give 0, and `sorted` gives an empty list."
+    }
+  ]
+}

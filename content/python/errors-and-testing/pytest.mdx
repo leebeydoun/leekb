@@ -1,0 +1,266 @@
+---
+title: Automated tests with pytest
+description:
+  Writing test functions, running them with pytest, reading a failure, and checking that a function
+  raises an exception.
+---
+
+Every exercise in your exercises folder comes with tests that a tool called pytest runs, and that's
+how `uv run check.py` knows whether your program works. You can write tests like these for your own
+code. You'll write test functions, run them with pytest, read the report when one fails, and check
+that a function raises the exception it should.
+
+## The tests in your exercises folder
+
+A **test** is a function whose only job is to check other code with `assert`. Every chapter folder
+in `python-exercises` has a `tests` folder of them. Here's the test for the first exercise in
+chapter 1, from `chapters/01-getting-started/tests/test_ex01_greeting.py`:
+
+```python title="test_ex01_greeting.py"
+def test_prints_both_lines(run):
+    run("ex01_greeting").should_print("Hello, world!", "I am learning Python.")
+```
+
+`run` is a helper written for the exercises folder: it runs your program and collects what it
+prints. `should_print` then checks the printed lines, and fails with a message if they're different.
+`uv run check.py 01` asks pytest to run every test in the chapter's `tests` folder, then reports the
+results in plain English.
+
+Your own tests can be shorter, because they can call your functions directly and check the result
+with `assert`, as in [`assert` and edge cases](./assert-and-edge-cases.mdx).
+
+## Writing a test file
+
+pytest looks for tests by name. In a file whose name starts with `test_`, every function whose name
+starts with `test_` is a test. Put the function you're testing in one file, and its tests in another
+that imports it. Save this as `marks.py` in `python-exercises`:
+
+```python title="marks.py"
+def percentage(marks, out_of):
+    if out_of <= 0:
+        raise ValueError(f"out_of must be more than 0, not {out_of}")
+    return marks / out_of * 100
+```
+
+Then save the tests beside it, as `test_marks.py`:
+
+```python title="test_marks.py"
+from marks import percentage
+
+
+def test_full_marks():
+    assert percentage(20, 20) == 100
+
+
+def test_half_marks():
+    assert percentage(10, 20) == 50
+
+
+def test_no_marks():
+    assert percentage(0, 20) == 0
+```
+
+Each test checks one thing, and its name says what. Nothing in the file calls the test functions:
+pytest finds them and calls each one for you.
+
+:::definition[Automated test]{#automated-test}
+
+An **automated test** is a function that calls some code and checks the result with `assert`. pytest
+runs every function whose name starts with `test` in the file you give it. A test **passes** if it
+finishes without an exception, and **fails** if it raises one.
+
+::see-also{src="https://docs.pytest.org/en/stable/how-to/assert.html#asserting-with-the-assert-statement"}
+
+:::
+
+## Running pytest
+
+pytest is installed in the exercises folder already, because the checker uses it. Run it with
+`uv run pytest` and the name of the test file, from the `python-exercises` folder:
+
+```sh
+uv run pytest test_marks.py
+```
+
+```text title="Terminal"
+============================= test session starts ==============================
+platform darwin -- Python 3.15.0b4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/sam/python-exercises
+configfile: pyproject.toml
+collected 3 items
+
+test_marks.py ...                                                        [100%]
+
+============================== 3 passed in 0.01s ===============================
+```
+
+The version numbers depend on your computer. pytest collected the three test functions, then printed
+a dot for each test that passed. The last line counts the results.
+
+Always give a file name. Without one, pytest runs every test in every chapter folder of
+`python-exercises`, including the exercises you haven't done yet.
+
+## Reading a failure
+
+A failing test shows the check that failed and the values involved, so you can see what went wrong
+without adding `print` calls. To see one, introduce a bug: in `marks.py`, change `* 100` to `* 10`.
+Then run the tests again:
+
+```text title="Terminal"
+============================= test session starts ==============================
+platform darwin -- Python 3.15.0b4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/sam/python-exercises
+configfile: pyproject.toml
+collected 3 items
+
+test_marks.py FF.                                                        [100%]
+
+=================================== FAILURES ===================================
+_______________________________ test_full_marks ________________________________
+
+    def test_full_marks():
+>       assert percentage(20, 20) == 100
+E       assert 10.0 == 100
+E        +  where 10.0 = percentage(20, 20)
+
+test_marks.py:5: AssertionError
+_______________________________ test_half_marks ________________________________
+
+    def test_half_marks():
+>       assert percentage(10, 20) == 50
+E       assert 5.0 == 50
+E        +  where 5.0 = percentage(10, 20)
+
+test_marks.py:9: AssertionError
+=========================== short test summary info ============================
+FAILED test_marks.py::test_full_marks - assert 10.0 == 100
+FAILED test_marks.py::test_half_marks - assert 5.0 == 50
+========================= 2 failed, 1 passed in 0.01s ==========================
+```
+
+Each failing test gets its own section. The `>` marks the line that failed, and the lines starting
+with `E` say why: `percentage(20, 20)` gave `10.0`, not `100`. Under them, `test_marks.py:5` gives
+the file and line number. `test_no_marks` still passed, because 0 × 10 and 0 × 100 are both 0.
+Change `* 10` back to `* 100` before going on.
+
+## Checking that an exception is raised
+
+A test should also check that a function refuses what it should refuse. pytest's tool for this is
+`pytest.raises`, which you use with `with`, as you did for files. The test passes when the code in
+the `with` block raises the exception named in brackets, and fails otherwise. Add this test to
+`test_marks.py`, with `import pytest` at the top of the file:
+
+```python title="test_marks.py"
+import pytest
+
+from marks import percentage
+
+
+def test_out_of_zero_is_refused():
+    with pytest.raises(ValueError):
+        percentage(18, 0)
+```
+
+Now `uv run pytest test_marks.py` reports `4 passed`. If `percentage` lost its `raise` line, the
+division by zero would raise `ZeroDivisionError` instead, and the test would fail, because it
+expects `ValueError`.
+
+:::remark[`pytest.raises`]{#pytest-raises}
+
+A `with pytest.raises(ValueError):` block passes if the code inside it raises `ValueError`. It fails
+the test if the code raises no exception, and a different type of exception fails the test too.
+
+::see-also{src="https://docs.pytest.org/en/stable/how-to/assert.html#assertions-about-expected-exceptions"}
+
+:::
+
+## Tests in the exercises folder
+
+The checker runs pytest on each chapter's `tests` folder, so a file there named `test_` would be
+treated as one of the chapter's checks. So the exercises where you write tests have names starting
+with `ex`, such as `ex11_shipping_tests.py`. pytest still runs the tests in a file whose name you
+give it, whatever the file is called:
+
+```sh
+cd chapters/12-errors-and-testing/exercises
+uv run pytest ex11_shipping_tests.py
+```
+
+:::remark[How pytest finds tests]{#pytest-finds-tests}
+
+Given a folder, or nothing, pytest looks in files named `test_*.py` or `*_test.py`. Given a file
+name, it uses that file whatever its name. In those files, it runs every function whose name starts
+with `test`.
+
+::see-also{src="https://docs.pytest.org/en/stable/explanation/goodpractices.html#conventions-for-python-test-discovery"}
+
+:::
+
+Once a function has tests, you can change it and rerun them with one command. If they still pass,
+the behaviour they check hasn't changed. Each time you find a bug, add a test that fails because of
+it, then fix the bug, so the test stops that bug from returning unnoticed.
+
+## Exercises
+
+Run the tests in these exercises from inside the folder:
+`cd chapters/12-errors-and-testing/exercises`, then `uv run pytest ex11_shipping_tests.py`.
+
+:::::accordion[Exercises on pytest, with solutions]
+
+::::exercise{#ex-pytest-shipping file="12-errors-and-testing/ex11_shipping_tests"}
+
+`shipping_cost(weight)` charges £4 for a parcel up to 2 kg, £8 up to 10 kg, and £15 above that. It
+raises `ValueError` for a weight of 0 or less. Write test functions for it, including one that uses
+`pytest.raises`. The checker runs your tests against the correct function, which must pass them, and
+against four buggy versions, which must each fail at least one.
+
+:::solution
+
+The tests check one weight in each band, both sides of each boundary, and the refusal. Weights of 2
+and 10 are where a `<` written in place of `<=` would charge the wrong band, so those catch the
+boundary bugs. `pytest.raises` checks that 0 is refused, and a negative weight checks the other side
+of the same rule.
+
+:::
+
+::::
+
+::::exercise{#ex-pytest-read-failure}
+
+pytest prints this for a test of a function `to_pence`. Say which test failed, on which line, what
+the function returned, and what the test expected.
+
+```text
+    def test_one_pound_fifty():
+>       assert to_pence(1.5) == 150
+E       assert 15.0 == 150
+E        +  where 15.0 = to_pence(1.5)
+
+test_money.py:12: AssertionError
+```
+
+:::solution
+
+`test_one_pound_fifty` failed, on line 12 of `test_money.py`. `to_pence(1.5)` returned `15.0`, and
+the test expected `150`. The function probably multiplies by 10 instead of 100.
+
+:::
+
+::::
+
+::::exercise{#ex-pytest-explain}
+
+A classmate writes one test with twenty `assert` lines, covering every case of their function.
+Explain why separate test functions, each with a descriptive name, would serve them better.
+
+:::solution
+
+A test stops at its first failing `assert`, so with one big test, the first failure hides whether
+the other nineteen checks pass. Separate tests all run, and pytest names each failing one. A name
+like `test_out_of_zero_is_refused` tells you which behaviour broke before you read any code.
+
+:::
+
+::::
+
+:::::

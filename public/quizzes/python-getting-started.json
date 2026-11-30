@@ -1,0 +1,295 @@
+{
+  "title": "Review: Getting started",
+  "description": "Each new attempt shuffles the questions. More stars mean a harder question.",
+  "questions": [
+    {
+      "id": "exact-instructions",
+      "stars": 1,
+      "topic": "What programming is",
+      "question": "A program contains `print(\"Helo, wrold!\")`. What does it show when it runs?",
+      "options": [
+        "`Hello, world!`, because Python corrects the spelling",
+        "`Helo, wrold!`",
+        "An error message, because the words are misspelled",
+        "Nothing, until you fix the spelling"
+      ],
+      "answer": 1,
+      "explanation": "A :ref[program]{#program} is carried out exactly as written. The misspellings are part of the string, so Python prints them as they are."
+    },
+    {
+      "id": "why-a-language",
+      "stars": 2,
+      "topic": "What programming is",
+      "question": "Why do people write programs in a programming language instead of machine code?",
+      "options": [
+        "The processor understands Python directly",
+        "A programming language is text people can read and write, and a program turns it into steps the computer carries out",
+        "A programming language lets the computer guess what you meant",
+        "Machine code can only show text, not do calculations"
+      ],
+      "answer": 1,
+      "explanation": "Machine code is instructions coded as numbers, which are hard for people to read. A :ref[programming language]{#programming-language} is readable text with strict rules, and a program such as Python turns it into steps the computer carries out."
+    },
+    {
+      "id": "two-pythons",
+      "stars": 2,
+      "topic": "What programming is",
+      "question": "When you install Python, what are you putting on your computer?",
+      "options": [
+        "The rules of the Python language, as a document",
+        "A code editor for writing `.py` files",
+        "The program that reads Python code and carries out its instructions",
+        "A copy of every Python program ever written"
+      ],
+      "answer": 2,
+      "explanation": "The name :ref[Python]{#python} means both the language and the program that runs code written in it. Installing Python puts that program on your computer."
+    },
+    {
+      "id": "path-parts",
+      "stars": 1,
+      "topic": "Files, folders and the terminal",
+      "question": "Which folder holds the file in `/Users/sam/Documents/notes.txt`?",
+      "options": [
+        "`Users`",
+        "`sam`",
+        "`Documents`",
+        "The current folder, whichever it is"
+      ],
+      "answer": 2,
+      "explanation": "A :ref[path]{#path} names the folders leading to the file from the outside in. The folder named straight before `notes.txt` is the one that holds it."
+    },
+    {
+      "id": "cd-not-found",
+      "stars": 2,
+      "topic": "Files, folders and the terminal",
+      "question": "The terminal is in `/Users/sam`, and `/Users/sam/Documents/python-exercises` exists. Why does `cd python-exercises` report that it can't find the folder?",
+      "options": [
+        "`cd` only works with full paths",
+        "`cd` looks for `python-exercises` in the current folder, and it's inside Documents instead",
+        "Folder names with a dash need quotation marks",
+        "The terminal must be restarted after creating a folder"
+      ],
+      "answer": 1,
+      "explanation": "A name without a full path is looked for in the :ref[current folder]{#current-folder}. `python-exercises` isn't directly inside `/Users/sam`, so `cd Documents/python-exercises` is needed."
+    },
+    {
+      "id": "cd-up",
+      "stars": 2,
+      "topic": "Files, folders and the terminal",
+      "question": "The terminal is in `/Users/sam/Documents/python-exercises`. Which folder is it in after `cd ..`?",
+      "options": [
+        "`/Users/sam`",
+        "`/Users/sam/Documents`",
+        "`/`, the top of the disk",
+        "It stays in `python-exercises`"
+      ],
+      "answer": 1,
+      "explanation": "Two dots name the folder that holds the current one, so `cd ..` moves up one level (:ref{#cd})."
+    },
+    {
+      "id": "program-file",
+      "stars": 1,
+      "topic": "Hello, world",
+      "question": "Why write your Python program in a file?",
+      "options": [
+        "Python can only read instructions typed into the terminal",
+        "A file keeps the instructions, so you can run, change and rerun the program",
+        "Files make a program run faster than typed commands",
+        "The `.py` ending makes the program run as soon as you save it"
+      ],
+      "answer": 1,
+      "explanation": "Saving a :ref[program]{#program} in a file means you can change it and run it again."
+    },
+    {
+      "id": "quotes-not-printed",
+      "stars": 1,
+      "topic": "Hello, world",
+      "question": "What does `print(\"Hello, world!\")` show in the terminal?",
+      "options": [
+        "`print(\"Hello, world!\")`",
+        "`\"Hello, world!\"`",
+        "`Hello, world!`",
+        "`Hello world`"
+      ],
+      "answer": 2,
+      "explanation": "The quotation marks only show where the :ref[string]{#string} starts and ends, so they aren't printed. The text between them appears exactly, comma and exclamation mark included (:ref{#exact-output})."
+    },
+    {
+      "id": "function-call-parts",
+      "stars": 2,
+      "topic": "Hello, world",
+      "question": "In `print(\"Ready\")`, what do the brackets do?",
+      "options": [
+        "They mark where the text starts and ends",
+        "They make `print` a call and hold what is handed to it",
+        "They are printed around the text",
+        "They are optional decoration"
+      ],
+      "answer": 1,
+      "explanation": "The brackets make `print(\"Ready\")` a :ref[function call]{#function-call}. They enclose the text you give to `print`. The quotation marks mark the ends of that text."
+    },
+    {
+      "id": "order-of-output",
+      "stars": 2,
+      "topic": "Several instructions",
+      "question": "A program has `print(\"B\")` on line 1 and `print(\"A\")` on line 2. What does it print?",
+      "options": [
+        "`B`, then `A`",
+        "`A`, then `B`, because Python sorts the output",
+        "Only `A`, because the last line wins",
+        "`B` and `A` on one line"
+      ],
+      "answer": 0,
+      "explanation": "Python runs the calls in order (:ref{#top-to-bottom}). The first call prints `B` and ends the line. The second prints `A` on the next line."
+    },
+    {
+      "id": "empty-line",
+      "stars": 2,
+      "topic": "Several instructions",
+      "question": "Which of these puts an empty line in a program's output?",
+      "options": [
+        "Leaving an empty line between two instructions in the file",
+        "Writing `print` on its own, without brackets",
+        "Writing `print()`",
+        "Writing `# empty line`"
+      ],
+      "answer": 2,
+      "explanation": "`print()` moves to a new line without showing any text (:ref{#exact-output}). Python skips blank lines and :ref[comments]{#comment}, so those change nothing in the output. Without brackets, `print` isn't a :ref[function call]{#function-call}, so it prints nothing."
+    },
+    {
+      "id": "comment",
+      "stars": 1,
+      "topic": "Several instructions",
+      "question": "What does Python do with `# check the spelling` in `print(\"Hi\")  # check the spelling`?",
+      "options": [
+        "Prints it",
+        "Skips it, because it's a comment",
+        "Reports an error, because it isn't an instruction",
+        "Runs it as an instruction"
+      ],
+      "answer": 1,
+      "explanation": "The `#` here is outside a string, so it starts a :ref[comment]{#comment}. Python skips the rest of the line."
+    },
+    {
+      "id": "read-last-line",
+      "stars": 2,
+      "topic": "Reading error messages",
+      "question": "Which part of an error message says what went wrong?",
+      "options": [
+        "The first line",
+        "The line with the `^` marks",
+        "The last line",
+        "The file path"
+      ],
+      "answer": 2,
+      "explanation": "The last line names the kind of error and describes it, so it's the place to start (:ref{#read-from-bottom}). The lines above it give the file and line number to look at."
+    },
+    {
+      "id": "syntax-error-nothing-runs",
+      "stars": 3,
+      "topic": "Reading error messages",
+      "question": "A program has five `print` calls, and the fourth is missing its closing quotation mark. What appears when it runs?",
+      "options": [
+        "The first three lines, then an error message",
+        "Only an error message",
+        "All five lines, with the fourth one cut short",
+        "The first three lines and the fifth, skipping the fourth"
+      ],
+      "answer": 1,
+      "explanation": "The missing quotation mark leaves a string unfinished. Python finds this syntax error before running the file (:ref[two kinds of error]{#error-kinds}). None of the five calls prints anything."
+    },
+    {
+      "id": "runtime-error-earlier-lines",
+      "stars": 3,
+      "topic": "Reading error messages",
+      "question": "A program has five lines. The fourth says `Print(\"four\")` with a capital P. The other four call `print`. What appears when you run the program?",
+      "options": [
+        "Only an error message",
+        "The first three lines, then an error message",
+        "All five lines",
+        "The first three lines and the fifth"
+      ],
+      "answer": 1,
+      "explanation": "Python can read `Print(\"four\")` as a function call. When it reaches that line, it reports a runtime error because it can't find a function called `Print` (:ref[two kinds of error]{#error-kinds}). The first three calls have printed their lines. The program stops before the fifth call."
+    },
+    {
+      "id": "fix-loop",
+      "stars": 4,
+      "topic": "Reading error messages",
+      "question": "You fix a missing closing quotation mark on line 2. The next run reports a missing closing bracket on line 5. Why didn't Python report both the first time?",
+      "options": [
+        "Fixing the quotation mark created the error on line 5",
+        "Python stopped checking the file at the first syntax error it found",
+        "Python ran line 2 before it checked line 5",
+        "Python checks a different line each time you run the file"
+      ],
+      "answer": 1,
+      "explanation": "Python stops checking at the first syntax error it finds, so it reported only line 2 (:ref[two kinds of error]{#error-kinds}). Once you fixed that, the check reached line 5 and found the missing bracket."
+    },
+    {
+      "id": "prompt-shows-value",
+      "stars": 2,
+      "topic": "The Python prompt",
+      "question": "What does Python show when you type `\"Hi\"` at the `>>>` prompt?",
+      "options": [
+        "Nothing, because there's no `print`",
+        "`Hi`",
+        "`'Hi'`",
+        "An error, because a string isn't an instruction"
+      ],
+      "answer": 2,
+      "explanation": "`\"Hi\"` is an :ref[expression]{#expression}, so the prompt shows its value as you'd write it in code, with quotation marks (:ref{#prompt-shows-value})."
+    },
+    {
+      "id": "expression-in-file",
+      "stars": 3,
+      "topic": "The Python prompt",
+      "question": "A file contains one line, `2 + 3`. What does running it print?",
+      "options": ["`5`", "`2 + 3`", "Nothing", "An error message"],
+      "answer": 2,
+      "explanation": "Only the prompt shows the value of an expression you type (:ref{#prompt-shows-value}). In a file, Python works out `2 + 3` and moves on, and only `print` produces output."
+    },
+    {
+      "id": "error-at-prompt",
+      "stars": 3,
+      "topic": "The Python prompt",
+      "question": "At the `>>>` prompt you type `Print(\"Hi\")` and get a `NameError`. What happens next?",
+      "options": [
+        "Python closes and the terminal's prompt comes back",
+        "`>>>` comes back, and you can type the next instruction",
+        "Python repeats the line until you fix it",
+        "Python asks whether you meant `print` and runs it"
+      ],
+      "answer": 1,
+      "explanation": "At the :ref[Python prompt]{#python-prompt}, an error is reported and then `>>>` comes back. In a file, the same error would stop the program."
+    },
+    {
+      "id": "which-prompt",
+      "stars": 2,
+      "topic": "The Python prompt",
+      "question": "You see `>>>` and type `cd Documents`. What happens?",
+      "options": [
+        "The terminal moves into Documents",
+        "Python reports a syntax error, because `cd` isn't Python",
+        "Python leaves and runs the command",
+        "Nothing, because Python skips commands it doesn't know"
+      ],
+      "answer": 1,
+      "explanation": "`>>>` is the :ref[Python prompt]{#python-prompt}, so whatever you type there is read as Python. Leave Python first (:ref{#exit-prompt}), then use `cd` at the :ref[terminal's prompt]{#terminal}."
+    },
+    {
+      "id": "leave-prompt",
+      "stars": 1,
+      "topic": "The Python prompt",
+      "question": "How do you leave the Python prompt?",
+      "options": [
+        "Type `exit()` and press Enter",
+        "Type `cd ..`",
+        "Type `uv stop`",
+        "Close the file in your editor"
+      ],
+      "answer": 0,
+      "explanation": "`exit()` leaves Python and brings back the terminal's prompt. Control and D does the same on macOS and Linux (:ref{#exit-prompt})."
+    }
+  ]
+}

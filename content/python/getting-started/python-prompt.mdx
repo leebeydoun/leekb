@@ -1,0 +1,282 @@
+---
+title: The Python prompt
+description:
+  Starting Python's interactive prompt, trying instructions and expressions, and how the prompt
+  differs from running a file.
+---
+
+Python can also run instructions one at a time, as you type them. Each line runs as soon as you
+press Enter, so you can try something out without creating a file. The prompt forgets everything
+when you leave it, so programs you want to keep still belong in files.
+
+## Starting the prompt
+
+So far, `uv run` has started Python with a file to read. Leave out the file, and Python waits for
+you to type instructions instead. In the terminal, move into the `python-exercises` folder, so that
+uv uses Python 3.15, and type:
+
+```sh
+uv run python
+```
+
+Python shows two lines about itself, then `>>>`:
+
+```text
+Python 3.15.0b4 (main, Jul 18 2026, 16:55:51) [Clang 22.1.3 ] on darwin
+Type "help", "copyright", "credits" or "license" for more information.
+>>>
+```
+
+The first line names the exact version of Python and the computer it was built for, so it's
+different on yours. The `>>>` is Python's own prompt. It takes the place of the terminal's prompt
+until you leave Python.
+
+:::definition[Python prompt]{#python-prompt}
+
+The **Python prompt**, `>>>`, shows that Python is waiting for an instruction. Python runs each
+instruction as soon as you press Enter, then shows the prompt again.
+
+::see-also{src="https://docs.python.org/3/tutorial/interpreter.html#interactive-mode"}
+
+:::
+
+Terminal commands such as `cd` and `uv run` don't work at `>>>`, because they aren't Python. Typing
+one there gives a syntax error:
+
+```text
+>>> uv run hello.py
+  File "<python-input-0>", line 1
+    uv run hello.py
+       ^^^
+SyntaxError: invalid syntax
+```
+
+If you see this, leave Python as shown in [Leaving the prompt](#leaving-the-prompt), then type the
+command at the terminal's prompt.
+
+## Trying instructions
+
+At `>>>`, type the `print` call from [Hello, world](./hello-world.mdx) and press Enter:
+
+```text
+>>> print("Hello, world!")
+Hello, world!
+>>>
+```
+
+Python ran the call straight away and showed its output on the next line. Then `>>>` came back,
+ready for the next instruction.
+
+An instruction can span more than one line. Type the same call without its closing bracket and press
+Enter. Python shows `...` instead of `>>>`, because the call isn't finished. Type the closing
+bracket on the new line and press Enter again:
+
+```text
+>>> print("Hello, world!"
+... )
+Hello, world!
+```
+
+To run an earlier line again, press the Up arrow key. The line reappears after `>>>`, and you can
+change it before pressing Enter.
+
+## Expressions and their values
+
+At the prompt you can see a value without `print`. Type a piece of code that Python can work out,
+such as a sum or a string, and Python shows what it comes to:
+
+```text
+>>> 2 + 3
+5
+>>> "Hello, world!"
+'Hello, world!'
+```
+
+The string comes back inside quotation marks, because the prompt shows a value as you'd write it in
+code. `print` shows only the text. Python chose single quotation marks here, which mean the same as
+double ones.
+
+Chapter 2, _Numbers and variables_, covers calculations like `2 + 3`. Chapter 3, _Types and text_,
+covers both kinds of quotation mark.
+
+:::definition[Expression]{#expression}
+
+An **expression** is a piece of code that Python works out to a value. `2 + 3` works out to `5`, and
+the string `"Hello, world!"` works out to itself.
+
+::see-also{src="https://docs.python.org/3/glossary.html#term-expression"}
+
+:::
+
+:::remark[The prompt shows values]{#prompt-shows-value}
+
+When the line you type at the prompt is an expression, Python shows its value. A call to `print`
+shows its text without quotation marks, at the prompt and in a file alike.
+
+::see-also{src="https://docs.python.org/3/tutorial/introduction.html#using-python-as-a-calculator"}
+
+:::
+
+## Errors at the prompt
+
+A mistake at the prompt gives the same kind of error message as in a file. To see one, type `print`
+with a capital P, then type the call correctly:
+
+```text
+>>> Print("Hello")
+Traceback (most recent call last):
+  File "<python-input-0>", line 1, in <module>
+    Print("Hello")
+    ^^^^^
+NameError: name 'Print' is not defined. Did you mean: 'print'?
+>>> print("Hello")
+Hello
+```
+
+There's no file, so the message names `<python-input-0>` instead. Python counts what you type from
+0, so this is the first instruction since Python started. The error doesn't end the session: `>>>`
+comes back, and the corrected call runs. In a file, the same error would stop the program.
+
+## Leaving the prompt
+
+When you've finished trying things, leave Python to get the terminal's own prompt back.
+
+:::remark[Leaving the prompt]{#exit-prompt}
+
+Type `exit()` and press Enter to leave Python. You can also press Control and D together on macOS or
+Linux, or Control and Z and then Enter on Windows.
+
+::see-also{src="https://docs.python.org/3/tutorial/interpreter.html#invoking-the-interpreter"}
+
+:::
+
+Python doesn't keep anything you typed at `>>>`. To keep an instruction, write it in a file.
+
+## The prompt and a file
+
+Python runs the same instructions at the prompt and in a file, but the two behave differently. In
+`sum.py`, the first line is an expression. Python works out its value and moves on without showing
+it:
+
+```python run title="sum.py"
+2 + 3
+print("Done")
+```
+
+```text title="Output"
+Done
+```
+
+Only the `print` call produces output. The prompt and a file differ in three ways:
+
+- **Values**: the prompt shows the value of each expression you type, but a file shows only what
+  `print` prints
+- **Errors**: after an error, the prompt waits for the next instruction, but a file stops running
+- **Keeping code**: the prompt forgets everything when you leave, but a file keeps the code to run
+  again
+
+So use the prompt to check what one line does, and write programs in files.
+
+## Exercises
+
+:::::accordion[Exercises on the Python prompt, with solutions]
+
+::::exercise{#ex-python-prompt-predict}
+
+Start the Python prompt and type these three lines, one at a time. Before pressing Enter each time,
+predict what Python will show.
+
+```text
+"Good morning"
+print("Good morning")
+3 + 4
+```
+
+:::solution
+
+```text
+>>> "Good morning"
+'Good morning'
+>>> print("Good morning")
+Good morning
+>>> 3 + 4
+7
+```
+
+The first line is a string, so the prompt shows its value, with quotation marks. The second is a
+`print` call, which shows the text alone. The third is a sum, and the prompt shows its value, `7`.
+
+:::
+
+::::
+
+::::exercise{#ex-python-prompt-to-file file="01-getting-started/ex06_prompt_to_file"}
+
+The starter file holds two strings, one per line. Typed at the prompt, each one shows its value, but
+running the file prints nothing. Change the program so that it prints:
+
+```text
+Bus 42
+Leaves from stop B
+```
+
+:::solution
+
+In a file, Python works out each string and moves on without showing it. Put each string inside a
+`print` call, so the program shows its text.
+
+:::
+
+::::
+
+::::exercise{#ex-python-prompt-errors}
+
+You type these three lines at the prompt, one at a time. The middle one is missing its quotation
+marks. Predict what Python shows. Then predict what happens when the same three lines are in a file.
+
+```text
+print("one")
+print(two)
+print("three")
+```
+
+:::solution
+
+At the prompt, each line runs as you type it. The error on the second line doesn't end the session,
+so the third line still runs:
+
+```text
+>>> print("one")
+one
+>>> print(two)
+Traceback (most recent call last):
+  File "<python-input-1>", line 1, in <module>
+    print(two)
+          ^^^
+NameError: name 'two' is not defined
+>>> print("three")
+three
+```
+
+In a file, the runtime error stops the program, so `three` is never printed:
+
+```python run title="count.py"
+print("one")
+print(two)
+print("three")
+```
+
+```text title="Output"
+one
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/count.py", line 2, in <module>
+    print(two)
+          ^^^
+NameError: name 'two' is not defined
+```
+
+:::
+
+::::
+
+:::::

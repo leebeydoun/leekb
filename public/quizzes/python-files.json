@@ -1,0 +1,290 @@
+{
+  "title": "Review: Files and data formats",
+  "description": "Each new attempt shuffles the questions. More stars mean a harder question.",
+  "questions": [
+    {
+      "id": "relative-path",
+      "stars": 2,
+      "topic": "Paths",
+      "question": "A program opens `data/scores.txt`. You run it from the folder `python-exercises/game`. Where does Python look for the file?",
+      "options": [
+        "In `python-exercises/game/data/scores.txt`",
+        "In the folder that holds the program, wherever you run it from",
+        "At the top of the computer's storage, in `/data/scores.txt`",
+        "In every folder on the computer until it finds one"
+      ],
+      "answer": 0,
+      "explanation": "`data/scores.txt` is a :ref[relative path]{#absolute-relative}, so Python starts from the current folder, the one the terminal is in (:ref{#relative-from-current}). That's `python-exercises/game`, wherever the program file itself is."
+    },
+    {
+      "id": "absolute-path",
+      "stars": 1,
+      "topic": "Paths",
+      "question": "Which of these is an absolute path?",
+      "options": [
+        "`notes/monday.txt`",
+        "`../hello.py`",
+        "`/Users/sam/python-exercises/hello.py`",
+        "`hello.py`"
+      ],
+      "answer": 2,
+      "explanation": "An :ref[absolute path]{#absolute-relative} starts at the top of the computer's storage, which on a Mac is `/`. The others start from the current folder, and `..` means the folder one level up."
+    },
+    {
+      "id": "join-paths",
+      "stars": 2,
+      "topic": "Paths",
+      "question": "What does `print(Path(\"photos\") / \"2026\" / \"beach.jpg\")` print on a Mac?",
+      "options": [
+        "`photos/2026/beach.jpg`",
+        "`photos2026beach.jpg`",
+        "An error, because you can't divide a path by a string",
+        "`0.0`, because `/` divides"
+      ],
+      "answer": 0,
+      "explanation": "Between a :ref[Path object]{#path-object} and a string, `/` joins them into a longer :ref{#path}, with the separator your computer uses. It doesn't divide anything."
+    },
+    {
+      "id": "path-suffix",
+      "stars": 2,
+      "topic": "Paths",
+      "question": "For `p = Path(\"work\") / \"report.final.txt\"`, what is `p.stem`?",
+      "options": ["`report`", "`report.final`", "`.txt`", "`work`"],
+      "answer": 1,
+      "explanation": "Only the last full stop starts the suffix, so `p.suffix` is `.txt` and `p.stem` is the rest of the name, `report.final` (:ref{#path-parts})."
+    },
+    {
+      "id": "glob-order",
+      "stars": 3,
+      "topic": "Paths",
+      "question": "Why sort the result of `Path(\"notes\").glob(\"*.txt\")` before printing the names?",
+      "options": [
+        "`glob` gives the paths in reverse alphabetical order",
+        "`glob` can give the paths in any order",
+        "`glob` finds nothing unless the result is sorted",
+        "Sorting removes files that don't end in `.txt`"
+      ],
+      "answer": 1,
+      "explanation": "`glob` finds every matching name, but promises no order (:ref{#glob}). `sorted` makes the order the same every time. To check a folder or file exists first, use `.exists()` (:ref{#path-exists})."
+    },
+    {
+      "id": "encoding",
+      "stars": 2,
+      "topic": "Reading and writing text files",
+      "question": "Why write `encoding=\"utf-8\"` when you open a text file?",
+      "options": [
+        "It makes the file smaller",
+        "Without it, computers can assume different encodings, so the file may not read back the same",
+        "It's needed only for files with numbers in",
+        "It stops the file being changed"
+      ],
+      "answer": 1,
+      "explanation": "A :ref[text file]{#text-file} is stored as bytes, and the :ref{#encoding} is the rule for turning characters into bytes and back. Naming UTF-8 makes the result the same on every computer."
+    },
+    {
+      "id": "with-closes",
+      "stars": 2,
+      "topic": "Reading and writing text files",
+      "question": "What does the `with` in `with open(\"log.txt\", \"a\", encoding=\"utf-8\") as file:` do?",
+      "options": [
+        "It closes the file when the indented block ends",
+        "It checks that the file exists before opening it",
+        "It repeats the block once for each line in the file",
+        "It makes the file read-only"
+      ],
+      "answer": 0,
+      "explanation": "A `with` block closes the file when the block ends (:ref{#with-closes}), which finishes saving what you wrote. Mode `\"a\"` creates the file if needed (:ref{#open-modes})."
+    },
+    {
+      "id": "mode-w",
+      "stars": 3,
+      "topic": "Reading and writing text files",
+      "question": "A file holds 100 lines. A program opens it with mode `\"w\"` and writes one line. How many lines does the file hold afterwards?",
+      "options": [
+        "101",
+        "100",
+        "1",
+        "None, because `\"w\"` can't write to a file that exists"
+      ],
+      "answer": 2,
+      "explanation": "Mode `\"w\"` empties the file as soon as it opens it, then writes (:ref{#open-modes}). To keep the 100 lines and add one, use mode `\"a\"`."
+    },
+    {
+      "id": "write-newline",
+      "stars": 2,
+      "topic": "Reading and writing text files",
+      "question": "A program calls `file.write(\"tea\")` then `file.write(\"cake\")`. What does the file hold?",
+      "options": [
+        "`tea` and `cake` on separate lines",
+        "`teacake` on one line",
+        "`tea cake`, with a space",
+        "Only `cake`"
+      ],
+      "answer": 1,
+      "explanation": "`write` adds exactly the string it's given and doesn't end the line (:ref{#write-no-newline}). Write `\"tea\\n\"` to put `cake` on the next line."
+    },
+    {
+      "id": "lines-newline",
+      "stars": 3,
+      "topic": "Reading and writing text files",
+      "question": "A file holds `eggs` and `milk` on two lines. What does `for line in file: print(line)` show?",
+      "options": [
+        "`eggs` and `milk` on two lines",
+        "`eggs` and `milk` with an empty line after each",
+        "`eggsmilk`",
+        "`['eggs', 'milk']`"
+      ],
+      "answer": 1,
+      "explanation": "Each line keeps its `\"\\n\"`, and `print` adds another, giving an empty line after each (:ref{#lines-keep-newline}). `line.strip()` removes the file's newline."
+    },
+    {
+      "id": "read-text",
+      "stars": 1,
+      "topic": "Reading and writing text files",
+      "question": "What does `Path(\"notes.txt\").read_text(encoding=\"utf-8\")` give?",
+      "options": [
+        "A list of the file's lines",
+        "The whole contents of the file as one string",
+        "The file's name",
+        "`True` if the file exists"
+      ],
+      "answer": 1,
+      "explanation": "`read_text` opens the file, reads all of it into one string and closes it (:ref{#read-write-text})."
+    },
+    {
+      "id": "missing-file",
+      "stars": 2,
+      "topic": "Reading and writing text files",
+      "question": "What happens when a program runs `open(\"menu.txt\", encoding=\"utf-8\")` and there's no `menu.txt` in the current folder?",
+      "options": [
+        "Python creates an empty `menu.txt`",
+        "The program stops with `FileNotFoundError`",
+        "`open` gives an empty string",
+        "Python searches the program's folder instead"
+      ],
+      "answer": 1,
+      "explanation": "With no mode, `open` reads, and reading needs the file to exist (:ref{#missing-file}). Modes `\"w\"` and `\"a\"` would create it instead."
+    },
+    {
+      "id": "csv-quoted",
+      "stars": 3,
+      "topic": "CSV files",
+      "question": "A CSV row is `Pizza,\"tomato, cheese\",9.50`. How many fields does `csv.reader` give for it?",
+      "options": [
+        "Four, one for each comma-separated piece",
+        "Three, because the quoted field is one field",
+        "Two, because quotation marks start a new row",
+        "One, because the row has quotation marks"
+      ],
+      "answer": 1,
+      "explanation": "In a :ref[CSV file]{#csv-file}, quotation marks keep a field with a comma in it together. `csv.reader` handles them and gives three fields (:ref{#csv-reader}), where `.split(\",\")` would give four."
+    },
+    {
+      "id": "csv-strings",
+      "stars": 2,
+      "topic": "CSV files",
+      "question": "A `DictReader` gives a row `{'item': 'tea', 'price': '2'}`. What is `row[\"price\"] * 3`?",
+      "options": ["`6`", "`'222'`", "A `TypeError`", "`'6'`"],
+      "answer": 1,
+      "explanation": ":ref[Every field is a string]{#csv-strings}, so `'2' * 3` repeats the string. Convert it with `int` or `float` first. The `DictReader` used the header row for the keys (:ref{#csv-dictreader})."
+    },
+    {
+      "id": "csv-newline",
+      "stars": 3,
+      "topic": "CSV files",
+      "question": "Why open a file for the `csv` module with `newline=\"\"`?",
+      "options": [
+        "It removes the newline from the end of each row",
+        "It lets the `csv` module handle line endings itself, so quoted line breaks and Windows files work",
+        "It puts an empty line between rows",
+        "It's needed only when reading, never when writing"
+      ],
+      "answer": 1,
+      "explanation": "The `csv` module handles line endings itself (:ref{#csv-newline}). Without `newline=\"\"`, a line break inside a quoted field is read wrongly, and on Windows a written file gets an empty line between rows."
+    },
+    {
+      "id": "csv-dictwriter",
+      "stars": 3,
+      "topic": "CSV files",
+      "question": "A `DictWriter` is made with `fieldnames=[\"name\", \"city\"]`. What decides the order of the columns in the file?",
+      "options": [
+        "The order of the keys in the first dictionary written",
+        "The `fieldnames` list",
+        "Alphabetical order of the keys",
+        "The order you call `writerow`"
+      ],
+      "answer": 1,
+      "explanation": "A `DictWriter` writes its columns in the order of `fieldnames`, and `writeheader` writes those names first (:ref{#csv-dictwriter}). A `csv.writer` writes lists instead (:ref{#csv-writer})."
+    },
+    {
+      "id": "json-types",
+      "stars": 2,
+      "topic": "JSON files and checking loaded data",
+      "question": "What does `json.loads('{\"ok\": true, \"note\": null}')` give?",
+      "options": [
+        "`{'ok': True, 'note': None}`",
+        "`{'ok': 'true', 'note': 'null'}`",
+        "`{\"ok\": true, \"note\": null}` as a string",
+        "An error, because `true` isn't Python"
+      ],
+      "answer": 0,
+      "explanation": "In :ref{#json}, `true` and `null` become `True` and `None`. `json.loads` turns JSON text into a Python value (:ref{#json-strings})."
+    },
+    {
+      "id": "json-dump-load",
+      "stars": 1,
+      "topic": "JSON files and checking loaded data",
+      "question": "Which call saves the dictionary `settings` as JSON into an open file `file`?",
+      "options": [
+        "`json.dumps(settings, file)`",
+        "`json.dump(settings, file)`",
+        "`file.write(settings)`",
+        "`json.load(settings, file)`"
+      ],
+      "answer": 1,
+      "explanation": "`json.dump` writes a value into an open file, and `json.load` reads one back (:ref{#json-files}). `json.dumps` gives a string instead, and `write` needs a string."
+    },
+    {
+      "id": "json-keys",
+      "stars": 3,
+      "topic": "JSON files and checking loaded data",
+      "question": "A program saves `{1: \"gold\"}` as JSON and loads it back into `medals`. What happens with `medals[1]`?",
+      "options": [
+        "It gives `\"gold\"`",
+        "It stops with a `KeyError`, because the key is now `\"1\"`",
+        "It gives `None`",
+        "It gives `\"1\"`"
+      ],
+      "answer": 1,
+      "explanation": "JSON object keys are always strings, so the number key comes back as `\"1\"` (:ref{#json-changes}). Tuples come back as lists in the same way."
+    },
+    {
+      "id": "check-order",
+      "stars": 4,
+      "topic": "JSON files and checking loaded data",
+      "question": "A program loads `data` from a JSON file and needs `data[\"volume\"]` to be a whole number. Which check is safe whatever the file holds?",
+      "options": [
+        "`isinstance(data[\"volume\"], int) and \"volume\" in data`",
+        "`isinstance(data, dict) and \"volume\" in data and isinstance(data[\"volume\"], int)`",
+        "`\"volume\" in data and isinstance(data, dict)`",
+        "`data[\"volume\"] != None`"
+      ],
+      "answer": 1,
+      "explanation": "Check the outside first, then the key, then its type (:ref{#check-loaded}). `and` stops at the first `False`, so `data[\"volume\"]` is read only when it exists. `isinstance` checks a value's type (:ref{#isinstance})."
+    },
+    {
+      "id": "invalid-json",
+      "stars": 2,
+      "topic": "JSON files and checking loaded data",
+      "question": "A settings file holds `{\"volume\": 7,}`, with a comma after the last value. What happens when a program calls `json.load` on it?",
+      "options": [
+        "It gives `{'volume': 7}`, ignoring the comma",
+        "It gives `None`",
+        "It stops with a `JSONDecodeError` that gives the line and column",
+        "It gives an empty dictionary"
+      ],
+      "answer": 2,
+      "explanation": "Text that isn't valid JSON stops `json.load` with a `JSONDecodeError` (:ref{#json-invalid}). Checks with `isinstance` and `in` only help once the file has loaded."
+    }
+  ]
+}

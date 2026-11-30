@@ -1,0 +1,287 @@
+---
+title: Importing modules
+description:
+  Loading a module with import, using the names it holds, and reading the errors a wrong import
+  gives.
+---
+
+Python keeps most of its tools out of the way until a program asks for them. A program asks with an
+`import` line, which loads a module of ready-made functions and values. You'll import modules in
+three ways, and read the error messages Python gives when an import goes wrong.
+
+## Modules and `import`
+
+Functions such as `print`, `len` and `round` are always available, but they are a small part of what
+Python offers. The rest is stored in modules, grouped by topic, and a program loads the ones it
+needs. The `math` module, for example, holds square roots, rounding up and down, and the number pi.
+
+:::definition[Module]{#module}
+
+A **module** is a file of Python code whose functions and variables other programs can use. Python
+comes with a few hundred modules, and every `.py` file you write is a module too.
+
+::see-also{src="https://docs.python.org/3/glossary.html#term-module"}
+
+:::
+
+To use a module, write `import` followed by its name. Put the line at the top of the program, so it
+runs before any line that uses the module:
+
+```python run title="circle.py"
+import math
+
+radius = 3
+area = math.pi * radius**2
+print(round(area, 2))
+print(math.sqrt(49))
+```
+
+```text title="Output"
+28.27
+7.0
+```
+
+After `import math`, the name `math` refers to the module. `math.pi`, read "math dot pi", is the
+variable `pi` inside that module, and `math.sqrt` is its square root function. The dot works as it
+does in `name.upper()`, where it picks out a method that belongs to a string.
+
+:::definition[Attribute]{#attribute}
+
+An **attribute** is a name that belongs to a value, written after the value and a dot. In
+`math.sqrt`, `sqrt` is an attribute of the module `math`.
+
+::see-also{src="https://docs.python.org/3/glossary.html#term-attribute"}
+
+:::
+
+:::remark[What import does]{#import-statement}
+
+`import math` finds the module called `math` and runs its code, the first time a program imports it.
+Then it makes the name `math` refer to the module, so `math.sqrt` reaches the function inside.
+
+::see-also{src="https://docs.python.org/3/reference/simple_stmts.html#the-import-statement"}
+
+:::
+
+Keeping the module's name in front of each function shows where the function comes from. A reader
+who sees `math.sqrt` knows to look in the `math` module, and your own variables can't clash with
+names inside it.
+
+## Importing names directly
+
+When a program calls the same function again and again, writing the module's name each time gets
+long. Instead, write `from`, the module's name, `import`, and the names you want. Python then gives
+those names to your program directly:
+
+```python run title="hypotenuse.py"
+from math import sqrt
+
+a = 5
+b = 12
+print(sqrt(a**2 + b**2))
+```
+
+```text title="Output"
+13.0
+```
+
+To import several names, separate them with commas, as in `from math import sqrt, pi`.
+
+:::remark[Importing names from a module]{#from-import}
+
+`from math import sqrt` runs the module, as `import math` does, but gives your program the name
+`sqrt` and not the name `math`. Using `math.sqrt` after it gives a `NameError`.
+
+::see-also{src="https://docs.python.org/3/tutorial/modules.html#more-on-modules"}
+
+:::
+
+This program imports `sqrt` the same way, then reaches for `math.pi` on line 4:
+
+```python run title="hypotenuse.py"
+from math import sqrt
+
+print(sqrt(16))
+print(math.pi)
+```
+
+```text title="Output"
+4.0
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/hypotenuse.py", line 4, in <module>
+    print(math.pi)
+          ^^^^
+NameError: name 'math' is not defined. Did you forget to import 'math'?
+```
+
+## Giving a module a shorter name
+
+Some module names are long, and a program might need one on every other line. Adding `as` and a new
+name to the import line gives the module that name in your program. The `statistics` module, which
+works out averages, can be imported as `stats`:
+
+```python run title="average.py"
+import statistics as stats
+
+times = [12, 15, 11, 14]
+print(stats.mean(times))
+```
+
+```text title="Output"
+13
+```
+
+:::remark[Renaming on import]{#import-as}
+
+`import statistics as stats` imports the module and gives it the name `stats` in your program. The
+name `statistics` isn't defined. `as` works on a `from` import too: `from math import sqrt as root`
+gives the function the name `root`.
+
+::see-also{src="https://docs.python.org/3/reference/simple_stmts.html#the-import-statement"}
+
+:::
+
+Rename a module when its name is long or clashes with one of your own names. Otherwise keep the real
+name, because a reader recognises `statistics` faster than a short name you made up.
+[The standard library](./the-standard-library.mdx) covers `statistics` and four other modules.
+
+## When an import goes wrong
+
+Each way an import can fail gives its own kind of error. The last line of the message names the
+module or attribute Python couldn't find, so read it first, as in
+[Reading error messages](../getting-started/error-messages.mdx).
+
+A misspelled module name gives a `ModuleNotFoundError`. Python looked for a module called `maths`
+and found none:
+
+```python run title="sizes.py"
+import maths
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/sizes.py", line 1, in <module>
+    import maths
+ModuleNotFoundError: No module named 'maths'
+```
+
+When the module exists but the name after the dot doesn't, Python gives an `AttributeError`. The
+`math` module has no function called `squareroot`:
+
+```python run title="sizes.py"
+import math
+
+print(math.squareroot(2))
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/sizes.py", line 3, in <module>
+    print(math.squareroot(2))
+          ^^^^^^^^^^^^^^^
+AttributeError: module 'math' has no attribute 'squareroot'
+```
+
+A `from` import of a name the module doesn't have gives an `ImportError` on the import line itself:
+
+```python run title="sizes.py"
+from math import squareroot
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/sizes.py", line 1, in <module>
+    from math import squareroot
+ImportError: cannot import name 'squareroot' from 'math' (unknown location)
+```
+
+The fix is the same in all three cases: check the spelling against the module's documentation. Each
+module has a page in the [Python documentation](https://docs.python.org/3/library/index.html),
+listing every function it holds. The page for `math` is
+[docs.python.org/3/library/math.html](https://docs.python.org/3/library/math.html).
+
+## Exercises
+
+:::::accordion[Exercises on importing modules, with solutions]
+
+::::exercise{#ex-importing-modules-paint file="10-modules-and-packages/ex01_paint_tins"}
+
+Write a program that asks for the width and height of a wall, and works out how many tins of paint
+it needs. One tin covers 5 square metres. `math.ceil` rounds a number up to the next whole number,
+so `math.ceil(2.16)` gives `3`.
+
+:::solution
+
+The area is the width times the height. Dividing it by 5 gives the number of tins as a decimal, such
+as 2.16 for a 10.8 square metre wall. Two tins aren't enough, so `math.ceil` rounds up to 3. When
+the area divides exactly, as 10 square metres does, `math.ceil(2.0)` gives `2`.
+
+:::
+
+::::
+
+::::exercise{#ex-importing-modules-predict}
+
+Predict what this program prints. Then run it to check.
+
+```python run title="floors.py"
+from math import floor
+
+print(floor(7.9))
+print(math.floor(7.9))
+```
+
+:::solution
+
+```text title="Output"
+7
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/floors.py", line 4, in <module>
+    print(math.floor(7.9))
+          ^^^^
+NameError: name 'math' is not defined. Did you forget to import 'math'?
+```
+
+`floor` rounds down, so the first line prints `7`. The `from` import gave the program the name
+`floor` but not the name `math`, so `math.floor` stops the program with a `NameError`.
+
+:::
+
+::::
+
+::::exercise{#ex-importing-modules-errors}
+
+Say which kind of error each line gives, and why:
+
+1. `import Math`
+2. `import math`, then `math.root(9)`
+3. `from math import root`
+
+:::solution
+
+1. `ModuleNotFoundError`. Python treats capital and small letters as different, so there is no
+   module called `Math`.
+2. `AttributeError`. The module `math` exists, but it has no attribute called `root`.
+3. `ImportError`. The module exists, but it has no name `root` to import.
+
+:::
+
+::::
+
+::::exercise{#ex-importing-modules-choose}
+
+A program calls `statistics.mean` once and `math.sqrt` twenty times. Suggest an import line for each
+module, and give a reason for each choice.
+
+:::solution
+
+`import statistics` suits a function used once: the full name `statistics.mean` tells a reader where
+it comes from. `from math import sqrt` suits a function used twenty times, because it saves writing
+`math.` twenty times. `import math` would also work. It keeps the source visible, at the cost of
+longer lines.
+
+:::
+
+::::
+
+:::::

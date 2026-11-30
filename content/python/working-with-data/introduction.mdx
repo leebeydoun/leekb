@@ -1,0 +1,54 @@
+---
+title: Introduction
+description:
+  Building new collections with comprehensions, filtering and grouping records, and counting,
+  sorting and summarising them.
+---
+
+You'll take lists of records, such as books, sales or votes, and turn them into answers. You'll pick
+out the records that match, sort them into groups, count them and add them up. Each answer takes a
+few lines built from the lists and dictionaries of chapter 7.
+
+## Guides in this chapter
+
+1. [Comprehensions](./comprehensions.mdx): build a new list, dictionary or set from a collection in
+   one expression, keeping only the items you want
+2. [Filtering and grouping records](./filtering-and-grouping-records.mdx): keep records as
+   dictionaries in a list, pick out the ones that match, look them up by a field and sort them into
+   groups
+3. [Counting, sorting and summarising](./counting-sorting-and-summarising.mdx): count values with a
+   dictionary, sort by count or with a key, and find totals, averages, smallest and largest values
+4. [Concept check](./test-yourself.mdx): a quiz on the ideas in this chapter
+5. [Exercises](./exercises.mdx): reports to build and a tally to fix, using the whole chapter
+
+{/* Keep this summary in sync with the pages whenever they change. */}
+
+:::accordion[Summary of definitions and rules]
+
+**Definitions**
+
+| Term                      | Meaning                                                                         |
+| ------------------------- | ------------------------------------------------------------------------------- |
+| :ref{#list-comprehension} | `[expression for name in collection]`, a new list with one result per item      |
+| :ref{#dict-comprehension} | `{key: value for name in collection}`, a new dictionary with one entry per item |
+| :ref{#set-comprehension}  | `{expression for name in collection}`, a new set of the different results       |
+| :ref{#record}             | A dictionary describing one thing, whose keys are its fields                    |
+| :ref{#filter}             | Making a new collection of only the items that pass a test                      |
+| :ref{#grouping}           | A dictionary from each value of a field to a list of the records that have it   |
+| :ref{#tally}              | A dictionary from each different value to the number of times it appears        |
+
+**Rules**
+
+| Rule                       | Statement                                                                         |
+| -------------------------- | --------------------------------------------------------------------------------- |
+| :ref{#comprehension-order} | A comprehension checks its condition on each item before working out the result   |
+| :ref{#comprehension-scope} | A comprehension's loop name exists only inside the comprehension                  |
+| :ref{#new-list-not-remove} | Build a new list instead of removing items while a loop goes through the list     |
+| :ref{#one-value-per-key}   | Storing a value under an existing key replaces the old value                      |
+| :ref{#get-default}         | `d.get(key, default)` gives `default` when the key is missing                     |
+| :ref{#string-order}        | Strings compare character by character, with capitals before small letters        |
+| :ref{#sort-key}            | `sorted(items, key=f)` orders items by `f(item)`, keeping ties in their old order |
+| :ref{#tuple-order}         | Tuples compare item by item from the left, and the first difference decides       |
+| :ref{#empty-summary}       | `min` and `max` of an empty list stop with an error, and `sum` gives 0            |
+
+:::

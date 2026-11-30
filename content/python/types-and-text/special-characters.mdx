@@ -1,0 +1,215 @@
+---
+title: Special characters
+description:
+  Writing line breaks, tabs, quotation marks and backslashes inside a string with escape sequences,
+  and keeping backslashes with raw strings.
+---
+
+Some characters are awkward to type inside a string. Pressing Enter would end the line, and a
+quotation mark of the same kind as the ones around the string would end the string. Python lets you
+write each of them as a backslash, `\`, followed by one more character. You'll use these to lay out
+output, and see why Windows file paths need extra care.
+
+## Escape sequences
+
+A backslash inside a string changes the meaning of the character after it. `\n` is a line break, so
+one string can print on several lines without three quotation marks at each end:
+
+```python run title="escapes.py"
+print("First line\nSecond line")
+print('It\'s here.')
+print("She said \"hi\".")
+print("A backslash: \\")
+```
+
+```text title="Output"
+First line
+Second line
+It's here.
+She said "hi".
+A backslash: \
+```
+
+`\'` and `\"` put a quotation mark into the string without ending it. To get a backslash itself,
+write two: `\\`. In each case the pair of characters in the code becomes one character in the
+string.
+
+:::definition[Escape sequence]{#escape-sequence}
+
+An **escape sequence** is a backslash followed by another character, inside a string literal. The
+pair stands for one character that would be hard to type there.
+
+::see-also{src="https://docs.python.org/3/reference/lexical_analysis.html#escape-sequences"}
+
+:::
+
+:::remark[Common escape sequences]{#common-escapes}
+
+These escape sequences stand for these characters:
+
+- **`\n`**: a line break, also called a newline
+- **`\t`**: a tab
+- **`\'`**: a single quotation mark
+- **`\"`**: a double quotation mark
+- **`\\`**: one backslash
+
+::see-also{src="https://docs.python.org/3/reference/lexical_analysis.html#escape-sequences"}
+
+:::
+
+## Tabs
+
+A tab moves the output along to the next column stop. Most terminals put a stop every 8 characters,
+so tabs line up short pieces of text in columns, even when the pieces have different lengths:
+
+```python run title="scores.py"
+print("Name\tScore")
+print("Ada\t12")
+print("Grace\t9")
+```
+
+```text title="Output"
+Name	Score
+Ada	12
+Grace	9
+```
+
+The three scores start in the same column, although `Ada` is shorter than `Grace`. A tab is one
+character, however wide it looks. Text longer than 7 characters pushes the next column along a stop,
+so tabs only line up short pieces.
+
+## Backslashes in file paths
+
+Windows writes file paths with backslashes, such as `C:\new\test.txt`. Inside a string, Python reads
+`\n` and `\t` in that path as escape sequences. Here's what happens when you print it:
+
+```python run title="path.py"
+print("C:\new\test.txt")
+```
+
+```text title="Output"
+C:
+ew	est.txt
+```
+
+`\n` became a line break and `\t` became a tab, so the path is split over two lines with a gap in
+it. One fix is to double every backslash, as in `"C:\\new\\test.txt"`. The other is to put an `r`
+directly before the opening quotation mark, which makes a raw string:
+
+```python run title="path.py"
+print("C:\\new\\test.txt")
+print(r"C:\new\test.txt")
+```
+
+```text title="Output"
+C:\new\test.txt
+C:\new\test.txt
+```
+
+:::definition[Raw string]{#raw-string}
+
+A **raw string** is a string literal with an `r` before its opening quotation mark, as in
+`r"C:\new"`. In a raw string, a backslash is an ordinary character, so no escape sequences happen.
+
+::see-also{src="https://docs.python.org/3/reference/lexical_analysis.html#raw-strings"}
+
+:::
+
+A backslash followed by a letter with no special meaning, such as `\d`, stays in the string as
+written. Python still warns about it when the program runs, with a `SyntaxWarning` that says
+`"\d" is an invalid escape sequence`. The program carries on, but the warning means you should
+double the backslash or use a raw string.
+
+## Characters beyond the keyboard
+
+A string can hold letters from any language, symbols and emoji, as well as the characters on your
+keyboard. Type them, or paste them, between the quotation marks as usual:
+
+```python run title="cafe.py"
+print("Café: 2 croissants, €4.80")
+print("Grüße aus München")
+```
+
+```text title="Output"
+Café: 2 croissants, €4.80
+Grüße aus München
+```
+
+Each of `é`, `€` and `ü` is one character, the same as a plain letter. Python stores text in a
+standard called Unicode, which gives a number to almost every character in use. Chapter 20 looks at
+Unicode in detail.
+
+## Exercises
+
+:::::accordion[Exercises on special characters, with solutions]
+
+::::exercise{#ex-special-characters-prices file="03-types-and-text/ex06_price_list"}
+
+Using a single `print` call, print a three-line price list for tea, coffee and cake. Put one tab
+between each item and its price.
+
+:::solution
+
+Write the whole list as one string. Put `\t` between each item and its price, and `\n` between the
+lines. Don't put a `\n` after the last price, because `print` already ends the line.
+
+:::
+
+::::
+
+::::exercise{#ex-special-characters-path file="03-types-and-text/ex07_fix_path"}
+
+This program should print the Windows path `C:\new\tasks.txt`, but it prints two lines with a gap in
+the second. Work out why, then fix the `print` call.
+
+:::solution
+
+In an ordinary string, `\n` is a line break and `\t` is a tab. So the path prints as `C:`, then a
+new line holding `ew`, a tab and `asks.txt`. Putting `r` before the opening quotation mark makes a
+raw string, which keeps every backslash. Doubling each backslash, as in `"C:\\new\\tasks.txt"`,
+works too.
+
+:::
+
+::::
+
+::::exercise{#ex-special-characters-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="predict.py"
+print("1\n2\\3")
+print('Say \'cheese\'')
+print(r"No\new line")
+```
+
+:::solution
+
+```text title="Output"
+1
+2\3
+Say 'cheese'
+No\new line
+```
+
+`\n` starts a new line after `1`, and `\\` is one backslash. `\'` puts a single quotation mark into
+a string that started with one. The last string is raw, so `\n` stays as a backslash and an `n`.
+
+:::
+
+::::
+
+::::exercise{#ex-special-characters-explain}
+
+Explain why `"\\"` is a string of one character, but `r"\\"` is a string of two.
+
+:::solution
+
+In an ordinary string, `\\` is an escape sequence that stands for one backslash. In a raw string
+there are no escape sequences, so both backslashes stay as they are.
+
+:::
+
+::::
+
+:::::

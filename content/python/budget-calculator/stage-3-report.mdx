@@ -1,0 +1,95 @@
+---
+title: "Stage 3: The full report"
+description: Adding each line's share of the pay and a savings goal to the budget calculator.
+---
+
+The last stage turns the budget table into a report. A new column shows each line as a share of the
+pay. In the worked example, it shows that rent takes more than a third. A final sentence says how
+long the household would take to save for a goal, such as a holiday, if it saved everything left
+over.
+
+## The plan
+
+Stage 3 asks the same five questions as stage 2, then one more: the savings goal in pounds. As well
+as the total spending and what's left over, it works out:
+
+- **a share for each line of the table**: the amount divided by the pay, times 100, which gives a
+  percentage
+- **the months to reach the goal**: the goal divided by what's left over each month
+
+The steps are:
+
+1. Ask for the monthly pay, the four costs and the savings goal.
+2. Work out the total spending and what's left over, as in stage 2.
+3. Work out each line's share of the pay, as a percentage.
+4. Work out how many months the goal takes.
+5. Print an empty line and the table, then an empty line and the sentence about the goal.
+
+The table has a third column for the shares. Each share is right-aligned in 7 characters with one
+decimal place, followed by a `%` sign written outside the braces. The heading row uses the same
+widths, with `Share` in 8 characters so that it ends above the `%` signs.
+
+## A worked example
+
+Use the numbers from stage 2, with a savings goal of £3,000. The share for rent is 850 ÷ 2,150 × 100
+= 39.53..., which is 39.5% to one decimal place. The other shares work the same way.
+
+What's left over is £674.50 a month, so the goal takes 3,000 ÷ 674.50 = 4.447... months, about 4.4.
+The whole run should look like this:
+
+```text
+Monthly take-home pay (£): 2150
+Rent (£): 850
+Bills (£): 210.50
+Food (£): 320
+Transport (£): 95
+Savings goal (£): 3000
+
+Item                Amount   Share
+Rent                850.00   39.5%
+Bills               210.50    9.8%
+Food                320.00   14.9%
+Transport            95.00    4.4%
+Total spending    1,475.50   68.6%
+Left over           674.50   31.4%
+
+Saving £674.50 a month reaches £3,000.00 in 4.4 months.
+```
+
+The shares of the four costs add up to the share for total spending, give or take the rounding. The
+total spending and what's left over add up to 100%. Checking those two facts catches a wrong share.
+
+## Writing the code
+
+Start from your stage 2 program. Add the question about the goal, then one line for each share, each
+with its own name such as `rent_share`. The starter file has no plan in it this time, so copy the
+steps above in as comments first.
+
+Months are rounded to one decimal place. A goal of 4.4 months means the household reaches it during
+the fifth month. Rounding up to a whole number of months needs the `math` module from chapter 10, so
+this stage leaves it as a decimal.
+
+The report has the same blind spot as stage 2. If nothing is left over, the goal sentence divides by
+zero and the program stops with a `ZeroDivisionError`. Chapter 5 adds `if`, which lets the program
+check for that first and print a warning instead.
+
+## Exercise
+
+:::::accordion[Stage 3 exercise, with solution]
+
+::::exercise{#ex-budget-stage3 file="projects/budget-calculator/stage3_report"}
+
+Write stage 3 of the budget calculator. It asks for the pay, four costs and a savings goal, then
+prints the full report from the worked example.
+
+:::solution
+
+Each share is the amount divided by the pay, times 100. The heading row puts `Item`, `Amount` and
+`Share` in 16, 10 and 8 characters. Every other row uses `<16`, `>10,.2f` and `>7.1f` followed by
+`%`. The last line uses `,.2f` for both amounts of money and `.1f` for the months.
+
+:::
+
+::::
+
+:::::

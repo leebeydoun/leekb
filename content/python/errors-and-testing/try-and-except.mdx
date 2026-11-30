@@ -1,0 +1,332 @@
+---
+title: "`try` and `except`"
+description:
+  Catching an exception so the program can carry on, choosing which kinds to catch, and asking again
+  after a bad answer.
+---
+
+A program that asks for a number stops with a `ValueError` when someone types a word instead. With
+`try` and `except`, the program can catch that exception and do something sensible, such as explain
+what it wanted and carry on. You'll catch exceptions, choose which kinds to catch, and ask again
+until the answer is usable.
+
+## Catching an exception
+
+Some errors are expected even in a correct program, because they depend on what the user types or
+which files exist. For those, you tell Python which lines might fail and what to do instead. This
+program sells cinema tickets at £8 each:
+
+```python run title="tickets.py" input="3"
+answer = input("How many tickets? ")
+try:
+    tickets = int(answer)
+    print(f"That's £{tickets * 8}, please.")
+except ValueError:
+    print("Please type a whole number, such as 3.")
+print("Enjoy the film.")
+```
+
+```text title="Output"
+How many tickets? 3
+That's £24, please.
+Enjoy the film.
+```
+
+The indented lines under `try:` form the **try block**. With the answer `3`, both of its lines run,
+and Python skips the indented line under `except ValueError:`. Now run it again and type `three`:
+
+```python run title="tickets.py" input="three"
+answer = input("How many tickets? ")
+try:
+    tickets = int(answer)
+    print(f"That's £{tickets * 8}, please.")
+except ValueError:
+    print("Please type a whole number, such as 3.")
+print("Enjoy the film.")
+```
+
+```text title="Output"
+How many tickets? three
+Please type a whole number, such as 3.
+Enjoy the film.
+```
+
+This time `int(answer)` raises `ValueError`, so Python leaves the try block at once. The price line
+never runs. Python runs the except block instead, and then carries on with the line after the whole
+statement, so the program still finishes.
+
+:::definition[`try` statement]{#try-statement}
+
+A **`try` statement** has a try block, then one or more **except clauses**, each naming a type of
+exception with a block of its own. An except clause **catches**, or **handles**, an exception of the
+type it names that's raised in the try block.
+
+::see-also{src="https://docs.python.org/3/tutorial/errors.html#handling-exceptions"}
+
+:::
+
+## How Python runs a `try` statement
+
+Python runs the try block as normal until a line in it raises an exception. If none does, the except
+clauses are skipped. If one does, Python compares the exception's type with each except clause in
+turn and runs the block of the first one that matches.
+
+:::remark[How a `try` statement runs]{#how-try-runs}
+
+1. Python runs the try block.
+2. If no exception is raised, Python skips every except clause.
+3. If an exception is raised, the rest of the try block is skipped. Python runs the block of the
+   first except clause that names the exception's type, then carries on after the `try` statement.
+4. If no except clause names that type, the exception isn't caught here. It carries on as if the
+   `try` weren't there, which in the programs on this page stops the program with a traceback.
+
+::see-also{src="https://docs.python.org/3/reference/compound_stmts.html#the-try-statement"}
+
+:::
+
+Rule 4 matters when the try block has a mistake of a different kind. Here `tickets` is misspelled as
+`ticket` on the price line. The answer is a valid number, so `int` succeeds, and then the misspelled
+name raises `NameError`:
+
+```python run title="tickets.py" input="3"
+answer = input("How many tickets? ")
+try:
+    tickets = int(answer)
+    print(f"That's £{ticket * 8}, please.")
+except ValueError:
+    print("Please type a whole number, such as 3.")
+print("Enjoy the film.")
+```
+
+```text title="Output"
+How many tickets? 3
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/tickets.py", line 4, in <module>
+    print(f"That's £{ticket * 8}, please.")
+                     ^^^^^^
+NameError: name 'ticket' is not defined. Did you mean: 'tickets'?
+```
+
+The except clause names only `ValueError`, so the `NameError` stops the program. That's what you
+want: a misspelled name is a mistake to fix, and the traceback shows you where it is. So name the
+types you expect in each except clause, and keep each try block to the lines that might raise them.
+
+## Several kinds of exception
+
+One try block can raise different exceptions, each needing its own response. Give the `try`
+statement one except clause for each. This program shares a bill, and the number of people can go
+wrong in two ways: it might not be a whole number, or it might be zero:
+
+```python run title="bill.py" input="60\n0"
+total = int(input("Bill in pounds: "))
+people = input("Number of people: ")
+try:
+    print(f"Each person pays £{total / int(people)}.")
+except ValueError:
+    print("The number of people must be a whole number.")
+except ZeroDivisionError:
+    print("There must be at least one person.")
+```
+
+```text title="Output"
+Bill in pounds: 60
+Number of people: 0
+There must be at least one person.
+```
+
+The answer `0` passes `int`, then dividing by it raises `ZeroDivisionError`. Python checks the
+clauses in order: `ValueError` doesn't match, so it moves on to `ZeroDivisionError`, which does.
+
+## Using the exception's message
+
+Sometimes you want the exception's own message, to show the user or to note what went wrong. Write
+`as` and a name after the type, and that name refers to the exception inside the except block.
+Printing it shows the message:
+
+```python run title="convert.py" input="2.5"
+answer = input("Whole number: ")
+try:
+    number = int(answer)
+except ValueError as error:
+    print(f"That didn't work: {error}")
+```
+
+```text title="Output"
+Whole number: 2.5
+That didn't work: invalid literal for int() with base 10: '2.5'
+```
+
+## Asking again
+
+A program that stops at the first bad answer makes the user start again. Instead, ask inside a loop
+and leave the loop with `break` once the answer converts:
+
+```python run title="age.py" input="thirty\n30"
+while True:
+    answer = input("Your age: ")
+    try:
+        age = int(answer)
+        break
+    except ValueError:
+        print("Please type your age in digits, such as 30.")
+print(f"Next year you'll be {age + 1}.")
+```
+
+```text title="Output"
+Your age: thirty
+Please type your age in digits, such as 30.
+Your age: 30
+Next year you'll be 31.
+```
+
+`break` only runs when `int(answer)` succeeds. A bad answer skips it, prints the message and goes
+round the loop again.
+
+## Files that might not exist
+
+Whether a file exists depends on the computer, not on your code, so a missing file is an exception
+worth catching. In [Reading and writing text files](../files/reading-and-writing-text-files.mdx), a
+missing file raised `FileNotFoundError`. Here the program prints a message instead:
+
+```python run title="notes.py"
+try:
+    with open("notes.txt") as file:
+        print(file.read())
+except FileNotFoundError:
+    print("No notes yet. Add some to notes.txt.")
+```
+
+```text title="Output"
+No notes yet. Add some to notes.txt.
+```
+
+There's no `notes.txt` in this folder, so the program takes the except clause. Create `notes.txt`
+beside `notes.py`, write a line in it, and the program prints the file instead.
+
+## Exercises
+
+Exercise 4 reads a file, so run it from inside its folder:
+`cd chapters/12-errors-and-testing/exercises`, then `uv run ex04_read_notes.py`.
+
+:::::accordion[Exercises on try and except, with solutions]
+
+::::exercise{#ex-try-and-except-tickets file="12-errors-and-testing/ex02_ticket_price"}
+
+Make the ticket program handle bad answers. If the answer is a whole number, it prints the price at
+£8 per ticket. If not, it prints `Please type a whole number, such as 3.` instead of stopping:
+
+```text
+How many tickets? three
+Please type a whole number, such as 3.
+```
+
+:::solution
+
+Only `int(answer)` can raise `ValueError`, and the price line needs `tickets`, so both go in the try
+block. When `int` fails, the rest of the try block is skipped, so the price line never runs with no
+value for `tickets`.
+
+:::
+
+::::
+
+::::exercise{#ex-try-and-except-ask-again file="12-errors-and-testing/ex03_ask_again"}
+
+Write a program that keeps asking `How many minutes? ` until the answer is a whole number. After
+each bad answer it prints `Type a whole number of minutes, such as 45.` Then it prints the time in
+hours and minutes:
+
+```text
+How many minutes? an hour
+Type a whole number of minutes, such as 45.
+How many minutes? 90
+That's 1 h 30 min.
+```
+
+:::solution
+
+The loop only ends through `break`, which comes after `int(answer)`. So the loop goes round again
+after every bad answer. `//` gives the whole hours and `%` gives the minutes left over.
+
+:::
+
+::::
+
+::::exercise{#ex-try-and-except-notes file="12-errors-and-testing/ex04_read_notes"}
+
+Write a program that prints each line of `notes.txt` with a dash in front. If the file doesn't
+exist, it prints `No notes yet.` instead. With `notes.txt` holding two lines, `buy milk` and
+`call Sam`, it prints:
+
+```text
+- buy milk
+- call Sam
+```
+
+The folder has no `notes.txt` to start with, so run your program once to see the message. Then
+create the file with a few lines and run it again.
+
+:::solution
+
+`open` raises `FileNotFoundError` when the file is missing, so the `with` statement goes inside the
+try block. Each line read from the file ends with a newline, and `strip` removes it so `print`
+doesn't add an empty line after each note.
+
+:::
+
+::::
+
+::::exercise{#ex-try-and-except-predict}
+
+Predict what this program prints when the user types `0`. Then run it to check.
+
+```python run title="halves.py" input="0"
+try:
+    number = int(input("Number: "))
+    print(f"Half of it is {number / 2}.")
+    print(f"It goes into 10 {10 / number} times.")
+    print("Done.")
+except ValueError:
+    print("Not a number.")
+```
+
+:::solution
+
+```text title="Output"
+Number: 0
+Half of it is 0.0.
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/halves.py", line 4, in <module>
+    print(f"It goes into 10 {10 / number} times.")
+                             ~~~^~~~~~~~
+ZeroDivisionError: division by zero
+```
+
+`int("0")` works and half of 0 is `0.0`, so the first two lines of the try block run. Then
+`10 / number` raises `ZeroDivisionError`. The rest of the try block is skipped, so `Done.` never
+prints. The only except clause names `ValueError`, so nothing catches the exception and the program
+stops with a traceback.
+
+:::
+
+::::
+
+::::exercise{#ex-try-and-except-explain}
+
+A classmate puts their whole 40-line program in one try block. It has except clauses for
+`ValueError`, `TypeError`, `IndexError` and `KeyError`, and each one prints `Something went wrong.`
+Explain what this costs them when one of their own lines has a mistake.
+
+:::solution
+
+A mistake such as a wrong list position raises one of those four types, so the program prints
+`Something went wrong.` instead of a traceback. The mistake is still there, but there's no line
+number and no exception message to find it with, and any of the 40 lines could have raised it. A
+short try block that names the exceptions the user can cause handles those, and still reports your
+own mistakes with a traceback.
+
+:::
+
+::::
+
+:::::

@@ -1,0 +1,208 @@
+{
+  "title": "Review: Numbers and variables",
+  "description": "Each new attempt shuffles the questions. More stars mean a harder question.",
+  "questions": [
+    {
+      "id": "string-or-calculation",
+      "stars": 1,
+      "topic": "Numbers and arithmetic",
+      "question": "What does `print(\"3 * 4\")` show?",
+      "options": [
+        "`12`",
+        "`3 * 4`",
+        "`\"3 * 4\"`",
+        "An error, because a string can't contain `*`"
+      ],
+      "answer": 1,
+      "explanation": "The quotation marks make `3 * 4` a string, so `print` shows its characters. Without them, it would be an :ref[expression]{#expression} that Python works out to give `12`."
+    },
+    {
+      "id": "which-is-float",
+      "stars": 1,
+      "topic": "Numbers and arithmetic",
+      "question": "Which of these is a float?",
+      "options": ["`7`", "`-7`", "`7.0`", "`\"7\"`"],
+      "answer": 2,
+      "explanation": "A float is written with a decimal point, even when it's a whole number (:ref[integers and floats]{#int-float}). `7` and `-7` are integers, and `\"7\"` is a string."
+    },
+    {
+      "id": "slash-gives-float",
+      "stars": 2,
+      "topic": "Numbers and arithmetic",
+      "question": "What does `print(9 / 3)` show?",
+      "options": ["`3`", "`3.0`", "`3.3`", "`0`"],
+      "answer": 1,
+      "explanation": "`/` always gives a float, even when the division comes out exact (:ref{#division}). Use `//` for a whole-number answer."
+    },
+    {
+      "id": "floor-and-remainder",
+      "stars": 2,
+      "topic": "Numbers and arithmetic",
+      "question": "What are `17 // 5` and `17 % 5`?",
+      "options": [
+        "`3` and `2`",
+        "`3.4` and `2`",
+        "`3` and `0.4`",
+        "`2` and `3`"
+      ],
+      "answer": 0,
+      "explanation": "Five fits into 17 three times, with 2 left over. `//` gives the 3 and `%` gives the remainder 2 (:ref{#division})."
+    },
+    {
+      "id": "mixed-gives-float",
+      "stars": 2,
+      "topic": "Numbers and arithmetic",
+      "question": "What does `print(4 + 2.0)` show?",
+      "options": [
+        "`6`",
+        "`6.0`",
+        "`4 + 2.0`",
+        "An error, because an integer can't be added to a float"
+      ],
+      "answer": 1,
+      "explanation": "When one value is a float, the answer is a float, even if it's a whole number (:ref{#mixed-arithmetic})."
+    },
+    {
+      "id": "print-label",
+      "stars": 1,
+      "topic": "Numbers and arithmetic",
+      "question": "What does `print(\"Total:\", 5)` show?",
+      "options": ["`Total:5`", "`Total: 5`", "`Total:, 5`", "`\"Total:\" 5`"],
+      "answer": 1,
+      "explanation": "`print` shows each value in order with a space between them (:ref{#print-several}). The comma separates the values, so it isn't printed, and the quotation marks only mark the ends of the string."
+    },
+    {
+      "id": "multiply-before-add",
+      "stars": 2,
+      "topic": "Order of operations",
+      "question": "What does `print(2 + 3 * 4)` show?",
+      "options": ["`20`", "`14`", "`24`", "`9`"],
+      "answer": 1,
+      "explanation": "`*` has higher :ref[precedence]{#precedence} than `+`, so Python works out `3 * 4` first and then adds 2."
+    },
+    {
+      "id": "left-to-right",
+      "stars": 3,
+      "topic": "Order of operations",
+      "question": "What does `print(20 / 2 * 5)` show?",
+      "options": ["`2.0`", "`50.0`", "`50`", "`2`"],
+      "answer": 1,
+      "explanation": "`/` and `*` are on the same level, so Python applies them from left to right (:ref{#precedence-rules}). `20 / 2` is `10.0`, and times 5 is `50.0`."
+    },
+    {
+      "id": "minus-and-power",
+      "stars": 4,
+      "topic": "Order of operations",
+      "question": "What does `print(-3 ** 2)` show?",
+      "options": ["`9`", "`-9`", "`-6`", "`6`"],
+      "answer": 1,
+      "explanation": "Powers come before a minus sign in front of a value (:ref{#precedence-rules}). So Python works out `3 ** 2`, which is 9, and then makes it negative. Write `(-3) ** 2` to get 9."
+    },
+    {
+      "id": "round-places",
+      "stars": 1,
+      "topic": "Rounding and its limits",
+      "question": "What does `round(3.14159, 2)` give?",
+      "options": ["`3`", "`3.14`", "`3.15`", "`3.1`"],
+      "answer": 1,
+      "explanation": "The second value says how many decimal places to keep (:ref{#round}). The third decimal is 1, so the answer rounds down to `3.14`."
+    },
+    {
+      "id": "round-half",
+      "stars": 3,
+      "topic": "Rounding and its limits",
+      "question": "What does `round(2.5)` give?",
+      "options": [
+        "`3`, because halves always round up",
+        "`2`, because 2 is the even neighbour",
+        "`2.5`, because it's already rounded",
+        "`2`, because `round` always rounds down"
+      ],
+      "answer": 1,
+      "explanation": "A number exactly halfway between two whole numbers rounds to the even one (:ref{#round-half-even}). So `round(2.5)` is 2, but `round(3.5)` is 4."
+    },
+    {
+      "id": "tenths-not-exact",
+      "stars": 3,
+      "topic": "Rounding and its limits",
+      "question": "Why does `print(0.1 + 0.2)` show `0.30000000000000004`?",
+      "options": [
+        "Python adds decimals one digit at a time and makes a slip",
+        "0.1 has no exact binary form, so Python stores a value a tiny amount off",
+        "`print` adds extra digits to every float",
+        "Floats can only hold 16 digits, so the last one is random"
+      ],
+      "answer": 1,
+      "explanation": "Python stores floats in binary, and one tenth can't be written exactly in binary, so the stored values are a tiny amount off (:ref{#float-approximation}). Adding integers doesn't have this problem."
+    },
+    {
+      "id": "assignment-direction",
+      "stars": 2,
+      "topic": "Variables",
+      "question": "What does `total = 4 + 5` do?",
+      "options": [
+        "Checks whether `total` is equal to `4 + 5`",
+        "Prints `9`",
+        "Works out `4 + 5` and makes `total` refer to 9",
+        "Makes `total` refer to the calculation `4 + 5`, worked out each time it's used"
+      ],
+      "answer": 2,
+      "explanation": "Python evaluates the right side first and then gives the result the name on the left (:ref{#assignment-order}). An :ref[assignment]{#variable} prints nothing, and the variable stores the answer, not the calculation."
+    },
+    {
+      "id": "use-before-assign",
+      "stars": 2,
+      "topic": "Variables",
+      "question": "A program's first line is `print(score)` and its second is `score = 3`. What happens?",
+      "options": [
+        "It prints `3`",
+        "It prints `score`",
+        "It prints nothing",
+        "It stops with a `NameError`"
+      ],
+      "answer": 3,
+      "explanation": "Python runs the lines in order, so `score` has no value when the first line needs it (:ref{#assign-before-use})."
+    },
+    {
+      "id": "running-total",
+      "stars": 3,
+      "topic": "Changing a variable",
+      "question": "After `count = 5`, then `count += 2`, then `count = count * 2`, what is `count`?",
+      "options": ["`10`", "`12`", "`14`", "`7`"],
+      "answer": 2,
+      "explanation": "`count += 2` is an :ref[augmented assignment]{#augmented-assignment} that makes `count` 7. The last line works out `7 * 2` with the latest value (:ref{#latest-value}), so `count` becomes 14."
+    },
+    {
+      "id": "copy-value",
+      "stars": 3,
+      "topic": "Changing a variable",
+      "question": "After `a = 10`, then `b = a`, then `a = 3`, what does `print(b)` show?",
+      "options": [
+        "`3`, because `b` follows `a`",
+        "`10`",
+        "`13`",
+        "An error, because `a` has changed"
+      ],
+      "answer": 1,
+      "explanation": "`b = a` gives `b` the value `a` has at that moment, 10. Assigning a new value to `a` afterwards doesn't change `b` (:ref{#assign-from-variable})."
+    },
+    {
+      "id": "valid-name",
+      "stars": 2,
+      "topic": "Naming and tracing variables",
+      "question": "Which of these can be a variable name?",
+      "options": ["`2nd_score`", "`second score`", "`second_score`", "`class`"],
+      "answer": 2,
+      "explanation": "A name uses letters, digits and underscores, doesn't start with a digit and isn't a :ref[keyword]{#keyword} (:ref{#name-rules}). `class` is a keyword, and a space splits a name in two."
+    },
+    {
+      "id": "trace-swap",
+      "stars": 4,
+      "topic": "Naming and tracing variables",
+      "question": "After `a = 3`, then `b = 8`, then `a = b`, then `b = a`, what does `print(a, b)` show?",
+      "options": ["`8 3`", "`8 8`", "`3 3`", "`3 8`"],
+      "answer": 1,
+      "explanation": "A :ref[trace table]{#trace-table} shows it: `a = b` makes `a` 8, and the old value 3 is gone. Then `b = a` gives `b` the new value of `a`, which is also 8."
+    }
+  ]
+}

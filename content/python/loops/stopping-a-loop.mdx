@@ -1,0 +1,209 @@
+---
+title: Stopping a loop
+description:
+  Making sure a loop's condition turns False, stopping one that doesn't, and ending a loop when the
+  user says so.
+---
+
+A `while` loop stops only when its condition turns `False`, so something in the body has to change
+that condition. When nothing does, the program runs until you stop it. You'll learn to spot those
+loops, stop them, and write loops that end when the user types a chosen word.
+
+## Something in the body must change
+
+A `while` loop's condition uses one or more variables. If the body never changes any of them, every
+check gives the same answer as the first one. So once the loop starts, it never stops.
+
+In this program the body prints `count` but never changes it. So `count < 3` stays `True`:
+
+```python title="forever.py"
+count = 0
+while count < 3:
+    print(count)
+print("Finished")
+```
+
+It prints `0` over and over, and never reaches `print("Finished")`. Adding `count = count + 1` to
+the body fixes it: after three iterations `count` is 3, and the check fails.
+
+:::definition[Infinite loop]{#infinite-loop}
+
+An **infinite loop** is a loop whose condition never becomes `False`, so it keeps running until
+someone stops the program.
+
+::see-also{src="https://docs.python.org/3/reference/compound_stmts.html#the-while-statement"}
+
+:::
+
+## Stopping a program that won't stop
+
+Sooner or later, you'll run a program with an infinite loop. The terminal fills with output, or
+shows nothing and doesn't come back to the prompt. Either way, you can stop it from the keyboard.
+
+:::remark[Stopping a running program]{#ctrl-c}
+
+Pressing Ctrl+C in the terminal stops the running program. Python prints a traceback whose last line
+is `KeyboardInterrupt`. This is the same on Windows, macOS and Linux.
+
+::see-also{src="https://docs.python.org/3/library/exceptions.html#KeyboardInterrupt"}
+
+:::
+
+The traceback looks like the ones in
+[Reading error messages](../getting-started/error-messages.mdx). It names the line Python was
+running when you pressed the keys, which is somewhere inside the loop:
+
+```text
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/forever.py", line 3, in <module>
+    print(count)
+    ~~~~~^^^^^^^
+KeyboardInterrupt
+```
+
+Nothing is wrong with Python here. The message tells you where the program was when you stopped it,
+which helps you find the loop that didn't end.
+
+## Steps that jump past the end
+
+A loop can also run forever when its variable does change. This happens when the condition waits for
+one exact value and the steps jump over it. Here `number` goes up in threes and the loop waits for
+it to equal 10:
+
+```python
+number = 1
+while number != 10:
+    print(number)
+    number = number + 3
+```
+
+`number` takes the values 1, 4, 7, 10, so this one stops. Start it at 2 instead, and `number` goes
+2, 5, 8, 11, 14 and on. It never equals 10, so `number != 10` is always `True`.
+
+Writing `while number < 10:` fixes both versions, because once `number` passes 10 the check fails,
+whether or not it landed on 10 exactly. Prefer `<`, `<=`, `>` or `>=` to `!=` when a loop counts up
+or down.
+
+## Stopping when the user says so
+
+Sometimes the number of iterations depends on the user, such as a program that keeps reading items
+until they've finished. Then the condition checks what the user typed, and one chosen answer ends
+the loop. Here the word `done` ends it:
+
+```python run title="shopping.py" input="milk\nbread\ndone"
+item = input("Item (or done): ")
+while item != "done":
+    print(f"Added {item}.")
+    item = input("Item (or done): ")
+print("List finished.")
+```
+
+```text title="Output"
+Item (or done): milk
+Added milk.
+Item (or done): bread
+Added bread.
+Item (or done): done
+List finished.
+```
+
+The program asks in two places. The question before the loop gives the first check an answer to look
+at. The question at the end of the body gives the next check a new answer. Leave out the second
+`input` and `item` never changes, which makes the loop infinite.
+
+:::definition[Sentinel value]{#sentinel}
+
+A **sentinel value** is a chosen value, such as the word `done`, that means "stop" instead of being
+data. The loop's condition checks for it, and the loop ends when it arrives.
+
+::see-also{src="https://docs.python.org/3/reference/compound_stmts.html#the-while-statement"}
+
+:::
+
+Pick a sentinel that can't be real data. A shopping list would never contain the word `done`, but a
+program reading prices shouldn't use `0` if something might cost nothing.
+
+## Exercises
+
+:::::accordion[Exercises on stopping a loop, with solutions]
+
+::::exercise{#ex-stopping-a-loop-savings file="06-loops/ex02_savings"}
+
+This program should work out how many weeks it takes to save at least 100 pounds at 15 pounds a
+week. It never stops. Stop it with Ctrl+C, find out why, and fix the condition.
+
+:::solution
+
+`savings` goes 15, 30, 45, 60, 75, 90, 105, so it jumps from 90 to 105 without ever equalling 100.
+The check `savings != 100` stays `True` forever. With `savings < 100`, the check fails at 105 and
+the program prints `After 7 weeks Sam has 105 pounds.`
+
+:::
+
+::::
+
+::::exercise{#ex-stopping-a-loop-shout file="06-loops/ex03_shout"}
+
+Write a program that keeps asking for a word and prints it back in capital letters, until the user
+types `stop`. Then it prints `Bye!`.
+
+:::solution
+
+Ask once before the loop and again at the end of the body, as in `shopping.py`. The word `stop` is
+the sentinel: the condition `word != "stop"` ends the loop before `stop` reaches `print`, so it's
+never shouted.
+
+:::
+
+::::
+
+::::exercise{#ex-stopping-a-loop-predict}
+
+Predict what this program prints when the user types `5`, then `2`, then `0`. Then run it with those
+answers to check.
+
+```python run title="countdowns.py" input="5\n2\n0"
+start = int(input("Start from: "))
+while start != 0:
+    print(f"{start} to go")
+    start = int(input("Start from: "))
+print("All done")
+```
+
+:::solution
+
+```text title="Output"
+Start from: 5
+5 to go
+Start from: 2
+2 to go
+Start from: 0
+All done
+```
+
+`0` is the sentinel. Each other answer is printed once and then replaced by the next one, so the
+program never counts down. Each iteration prints one line and asks again.
+
+:::
+
+::::
+
+::::exercise{#ex-stopping-a-loop-spot}
+
+Which of these loops are infinite? For each infinite one, say what to change.
+
+1. `n = 10`, then `while n > 0:` with the body `n = n - 1`
+2. `n = 10`, then `while n > 0:` with the body `print(n)`
+3. `n = 1`, then `while n != 20:` with the body `n = n * 2`
+
+:::solution
+
+1. It stops: `n` goes down by 1 each time and the check fails at 0.
+2. It's infinite: the body never changes `n`. Add `n = n - 1` to the body.
+3. It's infinite: `n` goes 1, 2, 4, 8, 16, 32 and never equals 20. Use `while n < 20:` instead.
+
+:::
+
+::::
+
+:::::

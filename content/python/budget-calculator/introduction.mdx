@@ -1,0 +1,58 @@
+---
+title: Introduction
+description:
+  A project that turns a household's monthly pay and costs into a budget report, built in three
+  stages.
+---
+
+In this project you'll build a budget calculator for a household. It asks for the monthly take-home
+pay and the main costs, then prints a report showing:
+
+- what the pay comes to each year and each week
+- where the money goes each month
+- what share of the pay each cost takes
+- how long it takes to save for a goal
+
+## What you'll use
+
+The project uses everything from the first four chapters:
+
+- [Getting started](../getting-started/introduction.mdx): `print`, empty lines and comments
+- [Numbers and variables](../numbers-and-variables/introduction.mdx): arithmetic and variables
+- [Types and text](../types-and-text/introduction.mdx): converting between `str` and `float`
+- [Input, output and planning](../input-output-and-planning/introduction.mdx): `input`, f-strings
+  and planning a program
+
+## The stages
+
+You'll build the calculator in three stages. Each stage is a program of its own, and each one
+extends the last:
+
+1. [Income](./stage-1-income.mdx): turn a monthly pay into yearly and weekly amounts
+2. [Spending](./stage-2-spending.mdx): add up four costs and print a budget table
+3. [The full report](./stage-3-report.mdx): add each line's share of the pay and a savings goal
+
+Every stage guide starts with a plan, as in
+[Planning a program](../input-output-and-planning/planning-a-program.mdx), and ends with the stage's
+exercise. Write the code under the plan's comments, one step at a time.
+
+## Running and checking the stages
+
+The starter files are in `projects/budget-calculator/exercises`. To run one, `cd` into
+`python-exercises` and give `uv run` the file's path:
+
+```sh
+uv run projects/budget-calculator/exercises/stage1_income.py
+```
+
+To check every stage, run:
+
+```sh
+uv run check.py budget-calculator
+```
+
+The checker types the answers from each stage's worked example, plus a second set, and compares what
+your program prints with what it should print.
+
+Each stage builds on the code of the one before. Stage 2 asks for the pay again, as stage 1 did, and
+stage 3 repeats all of stage 2. So copy the lines you need from your last stage into the next one.

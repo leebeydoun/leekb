@@ -1,0 +1,253 @@
+---
+title: Checking input and boundaries
+description:
+  Checking typed answers before converting them, rejecting values out of range, and testing at the
+  edges.
+---
+
+A program can't control what people type. With `if`, it can check an answer before using it, and
+reply with a helpful message instead of stopping with an error. In this guide you'll check that an
+answer is a whole number and that it's in range. Then you'll test the values where a decision
+changes.
+
+## Checking before converting
+
+In [Spotting bad input](../input-output-and-planning/spotting-bad-input.mdx), you saw that `int`
+stops the program when the text isn't a whole number. This program asks for a month, and someone
+types its name:
+
+```python run title="month.py" input="March"
+month = int(input("Month (1 to 12): "))
+print(f"Month number {month}")
+```
+
+```text title="Output"
+Month (1 to 12): March
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/month.py", line 1, in <module>
+    month = int(input("Month (1 to 12): "))
+ValueError: invalid literal for int() with base 10: 'March'
+```
+
+To avoid this, keep the answer as a string, check it, and convert it only when the check passes. The
+string method `isdigit` does the check. It gives `True` when the string is made only of digits, and
+`False` otherwise:
+
+```python run title="digits.py"
+print("12".isdigit())
+print("March".isdigit())
+print("4.5".isdigit())
+print("-3".isdigit())
+print("".isdigit())
+```
+
+```text title="Output"
+True
+False
+False
+False
+False
+```
+
+The decimal point in `"4.5"` and the minus sign in `"-3"` aren't digits, so both give `False`. The
+empty string, which is what `input` gives when someone presses Enter without typing, gives `False`
+too.
+
+:::remark[What isdigit checks]{#isdigit}
+
+`text.isdigit()` gives `True` when `text` has at least one character and every character is a digit.
+Otherwise it gives `False`. Strings that pass this check for the digits 0 to 9 can be converted with
+`int`.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#str.isdigit"}
+
+:::
+
+Put the check in an `if` statement, and convert inside the block that runs when it passes:
+
+```python run title="month.py" input="March"
+answer = input("Month (1 to 12): ")
+if answer.isdigit():
+    month = int(answer)
+    print(f"Month number {month}")
+else:
+    print("Please type the month as a number, such as 3.")
+```
+
+```text title="Output"
+Month (1 to 12): March
+Please type the month as a number, such as 3.
+```
+
+`isdigit` rejects negative numbers and decimals. That suits an age, a month or a number of tickets,
+which are always whole and never negative. Checking a decimal like `4.5` before converting it needs
+`try`, from chapter 12, Errors, debugging and testing.
+
+## Checking the range
+
+A whole number can still be wrong. `13` passes `isdigit`, but there is no 13th month. So once the
+answer is converted, check that it lies in the range the program can use:
+
+```python run title="month.py" input="13"
+answer = input("Month (1 to 12): ")
+if not answer.isdigit():
+    print("Please type the month as a number, such as 3.")
+else:
+    month = int(answer)
+    if month < 1 or month > 12:
+        print("There are only 12 months.")
+    else:
+        print(f"Month number {month}")
+```
+
+```text title="Output"
+Month (1 to 12): 13
+There are only 12 months.
+```
+
+The program checks the form of the answer first, and the range second. The range check is nested,
+because `int(answer)` can only run once the answer has passed `isdigit`.
+
+## Boundaries
+
+A **boundary** is the value where a decision changes its answer. In the month program, 1 and 12 are
+boundaries: 0 is rejected but 1 is accepted, and 12 is accepted but 13 is rejected.
+
+:::definition[Boundary]{#boundary}
+
+A **boundary** of a condition is a value where its result changes as the value goes up by one step,
+from `True` to `False` or the other way round.
+
+:::
+
+Mixing up `<` and `<=` changes a program's answer only at a boundary. A rule that says "18 or over"
+needs `age >= 18`. Writing `age > 18` instead gives the same answer for every age except 18 itself:
+
+```python run title="vote.py" input="18"
+age = int(input("Age: "))
+if age > 18:
+    print("You can vote.")
+else:
+    print("You can't vote yet.")
+```
+
+```text title="Output"
+Age: 18
+You can't vote yet.
+```
+
+The program works for 17 and for 19, so trying one young age and one old age would never show the
+mistake. Only 18 does.
+
+## Testing at the boundaries
+
+To test a decision, try the values on each side of every boundary. For a condition that changes
+between 17 and 18, try 17 and 18; for the month check, try 0, 1, 12 and 13. Then add an answer that
+isn't a number, and an empty answer.
+
+:::remark[Test at the boundaries]{#test-boundaries}
+
+To test a decision, run it with the values on each side of every boundary. Add answers in the wrong
+form, such as a word or an empty answer. A mistake with `<` and `<=` changes the result only at a
+boundary.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#comparisons"}
+
+:::
+
+For the month program, that's six runs:
+
+| Typed   | Expected output                                 |
+| ------- | ----------------------------------------------- |
+| `0`     | `There are only 12 months.`                     |
+| `1`     | `Month number 1`                                |
+| `12`    | `Month number 12`                               |
+| `13`    | `There are only 12 months.`                     |
+| `March` | `Please type the month as a number, such as 3.` |
+| nothing | `Please type the month as a number, such as 3.` |
+
+If one run gives something else, the table tells you which value and which check to look at.
+
+## Exercises
+
+:::::accordion[Exercises on checking input and boundaries, with solutions]
+
+::::exercise{#ex-checking-input-age file="05-decisions/ex07_check_the_age"}
+
+The program in this exercise crashes when someone types a word instead of a whole number. Change it
+to check the answer with `isdigit` before converting it, and print a helpful message when the check
+fails.
+
+:::solution
+
+Store the answer as a string first. Call `int` only inside the block that runs when
+`answer.isdigit()` is `True`. Answers like `twelve`, `12.5`, `-3` and an empty answer all fail the
+check, so they reach the `else` block.
+
+:::
+
+::::
+
+::::exercise{#ex-checking-input-grade file="05-decisions/ex08_exam_grade"}
+
+Write a program that turns an exam mark out of 100 into a grade from A to U. It rejects answers that
+aren't whole numbers, and marks above 100. Test it at every boundary.
+
+:::solution
+
+Check the form with `isdigit` first. Then check the top of the range, `mark > 100`. After that, the
+grades go from the highest down, each with `>=`, so 70 is an A and 69 falls through to the B check.
+A mark can't be below 0, because `isdigit` rejects the minus sign, so the `else` at the bottom
+catches 0 to 39.
+
+:::
+
+::::
+
+::::exercise{#ex-checking-input-boundaries}
+
+A water park lets in children who are at least 110 cm tall and under 15 years old. List the heights
+and ages you'd use to test a program that checks this rule, and say why.
+
+:::solution
+
+The height boundary is between 109 and 110, so test 109 and 110. The age boundary is between 14 and
+15, so test 14 and 15.
+
+Change one value at a time and keep the other inside the rule. For example, test 109 cm and 110 cm
+at age 10, then ages 14 and 15 at 120 cm. Then try a word and an empty answer for each question.
+
+:::
+
+::::
+
+::::exercise{#ex-checking-input-predict}
+
+Predict what this program prints when the user types `07`. Then run it to check.
+
+```python run title="hours.py" input="07"
+answer = input("Hour (0 to 23): ")
+if not answer.isdigit():
+    print("Not a whole number.")
+elif int(answer) > 23:
+    print("Too late in the day.")
+else:
+    print(f"Hour {int(answer)}")
+```
+
+:::solution
+
+```text title="Output"
+Hour (0 to 23): 07
+Hour 7
+```
+
+Both characters of `07` are digits, so `isdigit` gives `True` and `not` makes the first condition
+`False`. `int("07")` is the number 7, which isn't more than 23, so the `else` block prints `Hour 7`,
+without the leading zero.
+
+:::
+
+::::
+
+:::::

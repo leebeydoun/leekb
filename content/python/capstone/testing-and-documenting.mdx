@@ -1,0 +1,362 @@
+---
+title: Testing and documenting it
+description:
+  Writing pytest tests for the reading log, checking them with planted bugs, adding docstrings and a
+  README, and running the finished program with uv.
+---
+
+A program that works today still needs tests and documentation before you can rely on it next year.
+You'll write pytest tests for the reading log's report and check that they catch planted bugs. Then
+you'll document the functions with docstrings, write a README for the whole program and run the
+finished program with uv.
+
+## Choosing what to test
+
+Each requirement and each edge case from the plan needs at least one test. The tests call the
+functions in the modules that don't ask or print, because those can be checked by comparing what
+they return. That's every stage except the menu, and it's why the plan kept `input()` and `print` in
+one module.
+
+Here's how some of the requirements and decisions become tests of the report:
+
+| Requirement or decision                | Test                                                        |
+| -------------------------------------- | ----------------------------------------------------------- |
+| Pages read include only finished books | `pages_read` on a log with an unfinished book               |
+| The average uses only finished books   | `average_rating` where counting a 0 would change the answer |
+| No book is finished yet                | `average_rating` on a log of unfinished books gives `0.0`   |
+| Pages read for each author             | `pages_by_author` on two books by the same author           |
+| The three highest-rated books          | `top_books` with a tie, and with more books than `count`    |
+
+Each test needs data that would expose the mistake it's looking for. A test of `pages_by_author`
+with one book per author passes whether the function adds pages up or not. So the sample books in
+the tests include two by the same author.
+
+## Writing the tests
+
+The tests for the report go in `ex08_test_report.py`, beside `ex05_report.py`. They're ordinary
+pytest tests: functions whose names start with `test_`, each with an `assert`. The file starts with
+sample books that every test can use:
+
+```python title="ex08_test_report.py"
+from ex05_report import average_rating, pages_by_author, pages_read, top_books
+
+BOOKS = [
+    {"title": "Persuasion", "author": "Jane Austen", "pages": 249, "finished": True, "rating": 4},
+    {"title": "Emma", "author": "Jane Austen", "pages": 474, "finished": True, "rating": 4},
+    {"title": "Dracula", "author": "Bram Stoker", "pages": 418, "finished": False, "rating": 0},
+    {"title": "Beloved", "author": "Toni Morrison", "pages": 324, "finished": True, "rating": 5},
+]
+
+
+def test_pages_read_counts_only_finished_books():
+    assert pages_read(BOOKS) == 249 + 474 + 324
+```
+
+Writing `249 + 474 + 324` instead of `1047` shows which books the test expects to be counted.
+Dracula's 418 pages are left out, so a `pages_read` that counts every book fails this test.
+
+The file's name starts with `ex08_`, not `test_`. When pytest searches a folder, it collects only
+files named `test_*.py`, so your tests stay out of the checker's run on the chapter's `tests`
+folder. Pytest still runs a file whose name you type. From inside the exercises folder, run:
+
+```sh
+uv run pytest ex08_test_report.py
+```
+
+On your computer, the first lines name your copy of `python-exercises`. With all the tests passing,
+the output looks like this:
+
+```text title="Terminal"
+============================= test session starts ==============================
+platform darwin -- Python 3.15.0b4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/sam/python-exercises
+configfile: pyproject.toml
+collected 6 items
+
+ex08_test_report.py ......                                               [100%]
+
+============================== 6 passed in 0.02s ===============================
+```
+
+uv runs pytest from the `python-exercises` project, which it finds in a folder above this one. So
+the command works from inside `chapters/13-capstone/exercises`.
+
+:::remark[Which files pytest runs]{#pytest-collects}
+
+Given a folder, pytest runs the tests in files named `test_*.py` or `*_test.py` inside it. Given a
+file's name, it runs the tests in that file, whatever it's called.
+
+::see-also{src="https://docs.pytest.org/en/stable/explanation/goodpractices.html#conventions-for-python-test-discovery"}
+
+:::
+
+## Checking the tests with a planted bug
+
+A test that has never failed might not be checking anything. It could call the wrong function, or
+use data where every answer looks right. To check a test, break the code on purpose and run the
+tests again: at least one of them should fail.
+
+:::definition[Planted bug]{#planted-bug}
+
+A **planted bug** is a mistake you put into working code on purpose, to check that your tests notice
+it. If every test still passes, the tests have a gap.
+
+:::
+
+Try it on `average_rating` in your `ex05_report.py`. Change `finished_books(books)` in its first
+line to `books`, so that it averages every book's rating. Then run the tests. With tests like the
+ones in the solution, the output includes this failure:
+
+```text title="Terminal"
+ex08_test_report.py .F....                                               [100%]
+
+=================================== FAILURES ===================================
+_________________ test_average_rating_uses_only_finished_books _________________
+
+    def test_average_rating_uses_only_finished_books():
+        # (4 + 4 + 5) / 3 rounds to 4.3; counting Dracula's 0 would give 3.2
+>       assert average_rating(BOOKS) == 4.3
+E       AssertionError: assert 3.2 == 4.3
+```
+
+The test of the average failed, and pytest shows its `assert`: `average_rating` gave `3.2` where the
+test expected `4.3`. So this test catches the bug. Put `finished_books(books)` back before you go
+on.
+
+The checker does the same for exercise 8. It runs your tests on a working copy of the report, then
+plants seven bugs in the copy, one at a time. Your tests pass the exercise when they pass on the
+working copy and at least one of them fails for every bug.
+
+## Docstrings
+
+The string under each `def` line in the starter files is a docstring. It documents the function for
+someone who calls it without reading its code. It says what the function takes, what it returns and
+what errors it raises.
+
+:::definition[Docstring]{#docstring}
+
+A **docstring** is a string written as the first line of a function's body, or at the top of a
+module. Python keeps it as the function's or module's documentation.
+
+::see-also{src="https://docs.python.org/3/glossary.html#term-docstring"}
+
+:::
+
+A docstring is written with three double quotation marks at each end, so it can span several lines.
+The first line is one sentence saying what the function does or returns, such as
+`"""Return the total number of pages in the finished books."""`. When the first line isn't enough, a
+blank line follows, then the details, such as what happens in an edge case.
+
+`help` shows a function's docstring under its name and parameters, the way another programmer would
+read it:
+
+```python run title="goal.py"
+def books_left(goal, finished):
+    """Return how many more books to finish to reach goal, or 0 if it's reached.
+
+    finished is the number of books finished so far.
+    """
+    if finished >= goal:
+        return 0
+    return goal - finished
+
+
+help(books_left)
+```
+
+```text title="Output"
+Help on function books_left in module __main__:
+
+books_left(goal, finished)
+    Return how many more books to finish to reach goal, or 0 if it's reached.
+
+    finished is the number of books finished so far.
+```
+
+:::remark[help shows the docstring]{#help-shows-docstring}
+
+`help(name)` prints the function's name and parameters, followed by its docstring. Called on an
+imported module, it shows the module's docstring and those of its functions.
+
+::see-also{src="https://docs.python.org/3/library/functions.html#help"}
+
+:::
+
+A docstring and a comment do different jobs. The docstring says what the function does, for someone
+calling it. A comment inside the function explains how the code does it, for someone changing the
+code, and `help` never shows it.
+
+## A README
+
+Docstrings describe each function, but someone who has never seen the program needs to know what
+it's for and how to start it. That goes in a README, a file in the program's folder that a new
+reader opens first.
+
+:::definition[README]{#readme}
+
+A **README** is a text file, such as `README.md`, in a program's main folder. It says what the
+program does, how to run it, how to run its tests and which files it uses.
+
+:::
+
+The `.md` ending means the file is written in Markdown, a way of formatting plain text. In Markdown,
+a line starting with `#` is a heading, and a line starting with `-` is an item in a list. Here's a
+README for the reading log:
+
+```markdown title="README.md"
+# Reading log
+
+Keeps track of the books you read: add a book when you start it, give it a rating out of 5 when you
+finish it, and see a report of what you've read.
+
+## Running it
+
+From this folder, run:
+
+    uv run ex06_reading_log.py
+
+Choose a command from the menu by typing its number.
+
+## Files
+
+- `books.json`: the log, saved after every change. If it doesn't exist, the log starts empty.
+- `ex02_books.py` to `ex06_reading_log.py`: the program's modules, in the order they were built.
+- `ex08_test_report.py`: tests for the report.
+
+## Importing from a spreadsheet
+
+Save the spreadsheet as a CSV file with the columns title, author, pages and rating. Leave the
+rating empty for a book you haven't finished. Rows that break a rule are skipped and listed after
+the import.
+
+## Running the tests
+
+    uv run pytest ex08_test_report.py
+```
+
+The README repeats nothing that a docstring says. It gives the commands to type and the files to
+know about, which are the things no single function can tell you.
+
+## Running the finished program with uv
+
+Once all five stages pass, the reading log is a complete program. Run it from inside the exercises
+folder, so that it finds `books.json`:
+
+```sh
+cd chapters/13-capstone/exercises
+uv run ex06_reading_log.py
+```
+
+uv runs it with the same Python the checker uses. The program imports your four other modules from
+the same folder, loads `books.json` and shows the menu. Add a book, quit, and run it again: the book
+is still there, because `add_command` saved it. To start with an empty log, rename `books.json`, and
+the program starts as it would on its first run.
+
+## What comes next
+
+The reading log uses everything in Volume I: values and types, decisions and loops, collections,
+functions, modules, files, errors and tests. Volume II, Intermediate Python, starts from programs
+like this one and shows what's going on underneath them.
+
+Chapter 14 explains why `finish_book` could change a book in the log without returning it: two names
+can refer to the same dictionary. Chapter 17 introduces classes, which give a book its own type with
+its rules built in, in place of a dictionary and a separate `check_book`. Chapter 18 returns to
+larger programs, with type annotations and packages that can be installed and run as commands.
+
+## Exercises
+
+:::::accordion[Exercises on testing and documenting, with solutions]
+
+::::exercise{#ex-testing-docstrings file="13-capstone/ex07_reading_goal"}
+
+The functions in `ex07_reading_goal.py` work, but they have no docstrings. Add one to each function,
+saying what it returns in terms of its parameters. Then add `help(goal_message)` at the end and run
+the file to read your docstring.
+
+:::solution
+
+Each first line starts with "Return" and names the parameters, so a reader knows what to pass and
+what comes back. The docstring of `goal_message` adds a second paragraph saying what `finished`
+means, which the first line leaves out. Answers can vary in wording.
+
+:::
+
+::::
+
+::::exercise{#ex-testing-report file="13-capstone/ex08_test_report"}
+
+Write pytest tests for the report in `ex08_test_report.py`. Run them with
+`uv run pytest ex08_test_report.py` from inside the exercises folder. Then plant a bug in your
+`ex05_report.py`, check that a test fails, and undo the change.
+
+:::solution
+
+The average test uses data where counting Dracula's 0 would change the answer. The tie between Emma
+and Persuasion catches a `top_books` that gets the alphabetical order wrong. Asking for 2 of 3
+finished books catches one that ignores `count`. The test with no finished books catches an
+`average_rating` that divides by zero.
+
+:::
+
+::::
+
+::::exercise{#ex-testing-predict}
+
+This function has a comment, but no docstring. Predict what `help` prints, then run the program to
+check.
+
+```python run title="pages.py"
+def pages_read(books):
+    # add up the pages of the finished books
+    total = 0
+    for book in books:
+        if book["finished"]:
+            total += book["pages"]
+    return total
+
+
+help(pages_read)
+```
+
+:::solution
+
+```text title="Output"
+Help on function pages_read in module __main__:
+
+pages_read(books)
+```
+
+`help` shows the function's name and parameters, and nothing else. A comment isn't a docstring:
+Python skips it, so it isn't kept with the function. To have `help` describe the function, make the
+first line of the body a string, such as
+`"""Return the total number of pages in the finished books."""`.
+
+:::
+
+::::
+
+::::exercise{#ex-testing-gap}
+
+A classmate's tests for `pages_by_author` use these two books, and they pass. When the checker
+plants the bug "pages_by_author keeps only the last book by each author", every test still passes.
+Explain why, and how to fix the tests.
+
+```python
+BOOKS = [
+    {"title": "Emma", "author": "Jane Austen", "pages": 474, "finished": True, "rating": 3},
+    {"title": "Beloved", "author": "Toni Morrison", "pages": 324, "finished": True, "rating": 5},
+]
+```
+
+:::solution
+
+Each author has only one book, so keeping the last book by an author gives the same total as adding
+up all of them. The data can't tell the two apart, so a test on it can't fail. Add a second finished
+book by Jane Austen after Emma, such as Persuasion with 249 pages, and expect her total to be
+`474 + 249`. The planted bug then gives 249, and the test fails.
+
+:::
+
+::::
+
+:::::

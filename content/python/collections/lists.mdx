@@ -1,0 +1,275 @@
+---
+title: Lists
+description:
+  Writing lists, adding and removing items, checking whether a list contains a value, and two names
+  for one list.
+---
+
+A list keeps its items in order, and you can change it after it's made: add items, remove them, and
+check what it contains. That makes a list the place to collect answers as a program runs, such as
+the guests a user types in one by one.
+
+## Writing a list
+
+You write a list with square brackets around its items and a comma between each pair. The items can
+be any values, including a mix of types. A pair of brackets with nothing inside is an empty list,
+ready to fill later:
+
+```python run title="lists.py"
+pets = ["cat", "dog", "rabbit"]
+mixed = ["Ada", 36, 1.75, True]
+empty = []
+print(pets)
+print(mixed)
+print(empty)
+print(len(pets))
+print(len(empty))
+```
+
+```text title="Output"
+['cat', 'dog', 'rabbit']
+['Ada', 36, 1.75, True]
+[]
+3
+0
+```
+
+Printing a list shows it the way you'd write it in code, with brackets and commas. Each string
+appears in single quotation marks, so you can tell the string `'36'` from the number `36`. To print
+the items without the brackets, loop over the list and print each one.
+
+:::definition[List]{#list}
+
+A **list** is a collection that keeps its items in order and can be changed. Write one with square
+brackets around the items and commas between them. `[]` is an empty list. `len` gives the number of
+items.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#lists"}
+
+:::
+
+## Adding items
+
+A list method changes the list it's called on. You call it with a dot after the list, as you call a
+string method such as `name.upper()`. The `append` method adds an item to the end of the list. That
+lets a program start with an empty list and fill it as the user types:
+
+```python run title="guests.py" input="Ada\nBen\nCleo\n"
+guests = []
+name = input("Guest (blank to finish): ")
+while name != "":
+    guests.append(name)
+    name = input("Guest (blank to finish): ")
+print(f"{len(guests)} guests: {guests}")
+```
+
+```text title="Output"
+Guest (blank to finish): Ada
+Guest (blank to finish): Ben
+Guest (blank to finish): Cleo
+Guest (blank to finish):
+3 guests: ['Ada', 'Ben', 'Cleo']
+```
+
+Notice the line `guests.append(name)` has no `=`. A string method gives back a new string and leaves
+the original as it was, so you store its result. A list method such as `append` changes the list
+itself, so there's nothing to store. Its result is `None`, Python's value for "no value".
+
+## Removing items
+
+The `remove` method takes out an item by its value. If the value appears more than once, `remove`
+takes out the first one only:
+
+```python run title="queue.py"
+queue = ["Ada", "Ben", "Ada", "Cleo"]
+queue.remove("Ada")
+print(queue)
+```
+
+```text title="Output"
+['Ben', 'Ada', 'Cleo']
+```
+
+Removing a value that isn't in the list stops the program. Change the second line of `queue.py` to
+remove `"Zak"`, who isn't in the queue:
+
+```python run title="queue.py"
+queue = ["Ada", "Ben", "Ada", "Cleo"]
+queue.remove("Zak")
+print(queue)
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/queue.py", line 2, in <module>
+    queue.remove("Zak")
+    ~~~~~~~~~~~~^^^^^^^
+ValueError: list.remove(x): x not in list
+```
+
+The message reads "x not in list", where `x` stands for the value you passed. The next section shows
+how to check for a value before removing it.
+
+:::remark[Adding and removing items]{#append-remove}
+
+`items.append(x)` adds `x` to the end of the list `items`. `items.remove(x)` takes out the first
+item equal to `x`, and stops the program with a `ValueError` if there isn't one. Both change the
+list itself.
+
+::see-also{src="https://docs.python.org/3/tutorial/datastructures.html#more-on-lists"}
+
+:::
+
+## Checking what a list contains
+
+The `in` operator asks whether a value is one of a list's items. It gives `True` or `False`, so it
+fits in an `if` condition. `not in` asks the opposite question:
+
+```python run title="party.py" input="Zak"
+guests = ["Ada", "Ben", "Cleo"]
+name = input("Name: ")
+if name in guests:
+    print(f"Welcome, {name}!")
+else:
+    print(f"Sorry, {name} isn't on the list.")
+if "Dev" not in guests:
+    print("Dev hasn't been invited.")
+```
+
+```text title="Output"
+Name: Zak
+Sorry, Zak isn't on the list.
+Dev hasn't been invited.
+```
+
+An item must equal the value exactly, so `"ada"` is not in this list, because capital and small
+letters count as different. To remove a value safely, check `if name in guests:` first, then call
+`guests.remove(name)` inside the `if`.
+
+:::remark[Membership]{#membership}
+
+`x in items` is `True` when one of the items equals `x`, and `False` otherwise. `x not in items`
+gives the opposite answer.
+
+::see-also{src="https://docs.python.org/3/reference/expressions.html#membership-test-operations"}
+
+:::
+
+## Two names for one list
+
+Assigning a list to a second name doesn't copy it. Both names then refer to the same list, so a
+change made through one name shows through the other:
+
+```python run title="shared.py"
+mine = ["tea"]
+yours = mine
+yours.append("coffee")
+print(mine)
+```
+
+```text title="Output"
+['tea', 'coffee']
+```
+
+There is one list here, with two names. Numbers don't behave like this, because `b = b + 1` makes
+`b` refer to a new number and leaves the old one alone. `append` changes the list in place instead.
+Chapter 14 explains names and copies fully, in _Mutability_ and _Copying objects_.
+
+:::remark[Assigning a list doesn't copy it]{#shared-list}
+
+After `yours = mine`, both names refer to one list. A method such as `append`, called through either
+name, changes that one list.
+
+::see-also{src="https://docs.python.org/3/faq/programming.html#why-did-changing-list-y-also-change-list-x"}
+
+:::
+
+## Exercises
+
+:::::accordion[Exercises on lists, with solutions]
+
+::::exercise{#ex-lists-shopping file="07-collections/ex02_shopping_list"}
+
+Write a program that asks `Item: ` again and again, adding each answer to a list, until the user
+presses Enter without typing anything. Then print how many items there are, and each item after a
+dash:
+
+```text
+Item: milk
+Item: eggs
+Item: bread
+Item:
+3 items:
+- milk
+- eggs
+- bread
+```
+
+:::solution
+
+Start with an empty list. Ask once before the `while` loop and again at the end of its body, as in
+`guests.py`. Then the loop stops as soon as the answer is empty. After the loop, `len(items)` gives
+the count, and a `for` loop prints each item with its dash.
+
+:::
+
+::::
+
+::::exercise{#ex-lists-guests file="07-collections/ex03_guest_list"}
+
+The starter file has a list of invited guests. Ask `Name: `, then print `Welcome, Priya!` if the
+name is on the list, or `Sorry, Sam isn't on the list.` if it isn't, using whatever name was typed.
+
+:::solution
+
+`name in guests` is `True` exactly when the typed name equals one of the items, so it makes the
+condition of the `if`. The `else` branch handles every other name.
+
+:::
+
+::::
+
+::::exercise{#ex-lists-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="colours.py"
+colours = ["red", "blue", "red", "green"]
+colours.append("red")
+colours.remove("red")
+print(colours)
+print(len(colours))
+print("red" in colours)
+```
+
+:::solution
+
+```text title="Output"
+['blue', 'red', 'green', 'red']
+4
+True
+```
+
+`append` adds a third `"red"` at the end. `remove` takes out only the first `"red"`, so two are left
+and the list has four items. `"red"` is still one of them, so `in` gives `True`.
+
+:::
+
+::::
+
+::::exercise{#ex-lists-explain}
+
+A classmate writes `items = items.append("pen")` and finds that `print(items)` shows `None`. Explain
+what went wrong and how to fix it.
+
+:::solution
+
+`append` changes the list itself and gives back no result. Python's value for "no result" is `None`,
+so the assignment replaced the list with `None`. Write `items.append("pen")` on its own, without
+`items =`.
+
+:::
+
+::::
+
+:::::

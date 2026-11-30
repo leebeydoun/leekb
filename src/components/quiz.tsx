@@ -102,10 +102,10 @@ function saveProgress(key: string, progress: Progress) {
   }
 }
 
-// the small subset of markdown that quiz text uses: $$maths$$, :ref links, **bold**, _italic_ and
-// [links](#anchor)
+// the small subset of markdown that quiz text uses: `code`, $$maths$$, :ref links, **bold**,
+// _italic_ and [links](#anchor). Code comes first, so underscores and stars inside it stay as typed
 const TOKEN =
-  /\$\$([\s\S]+?)\$\$|:ref(?:\[([^\]]*)\])?\{#([\w/-]+)\}|\*\*(.+?)\*\*|(?<!\w)_(.+?)_(?!\w)|\[([^\]]+)\]\((#[\w-]+)\)/g;
+  /`([^`]+)`|\$\$([\s\S]+?)\$\$|:ref(?:\[([^\]]*)\])?\{#([\w/-]+)\}|\*\*(.+?)\*\*|(?<!\w)_(.+?)_(?!\w)|\[([^\]]+)\]\((#[\w-]+)\)/g;
 
 function RichText({
   text,
@@ -120,10 +120,13 @@ function RichText({
   const parts: ReactNode[] = [];
   let last = 0;
   for (const match of text.matchAll(TOKEN)) {
-    const [whole, tex, refText, refId, bold, italic, linkText, href] = match;
+    const [whole, code, tex, refText, refId, bold, italic, linkText, href] =
+      match;
     if (match.index > last) parts.push(text.slice(last, match.index));
     const key = match.index;
-    if (tex !== undefined) {
+    if (code !== undefined) {
+      parts.push(<code key={key}>{code}</code>);
+    } else if (tex !== undefined) {
       const html = katex.renderToString(tex, { throwOnError: false });
       parts.push(<span key={key} dangerouslySetInnerHTML={{ __html: html }} />);
     } else if (refId !== undefined && plain) {

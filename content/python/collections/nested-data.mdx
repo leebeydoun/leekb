@@ -1,0 +1,253 @@
+---
+title: Nested data
+description:
+  "Collections inside collections: grids as lists of lists, records as dictionaries, and how to
+  reach an inner value."
+---
+
+The items of a collection can be collections themselves. A list of lists holds a grid, and a list of
+dictionaries holds a table of records. You reach an inner value by indexing more than once, working
+from the outside in.
+
+## Lists of lists
+
+A grid has rows, and each row has the same number of cells. A list with one list per row holds the
+whole grid. Writing each row on its own line makes the code look like the grid:
+
+```python run title="grid.py"
+board = [
+    ["X", "O", "X"],
+    [" ", "X", "O"],
+    ["O", " ", "X"],
+]
+print(board[1])
+print(board[1][2])
+print(len(board))
+print(len(board[0]))
+```
+
+```text title="Output"
+[' ', 'X', 'O']
+O
+3
+3
+```
+
+Python can split a list across lines while its brackets are still open, and a comma after the last
+item is allowed. `board[1]` is the second row, a list. Then `[2]` indexes that list, so
+`board[1][2]` is the third cell of the second row. `len(board)` counts the rows, and `len(board[0])`
+counts the cells in the first row.
+
+:::definition[Nested data]{#nested-data}
+
+**Nested data** is a collection whose items are themselves collections, such as a list of lists or a
+list of dictionaries.
+
+::see-also{src="https://docs.python.org/3/tutorial/datastructures.html#nested-list-comprehensions"}
+
+:::
+
+:::remark[Indexing nested data]{#chained-indexing}
+
+Python reads `data[i][j]` from left to right. `data[i]` gives an inner collection, and `[j]` then
+indexes that inner collection. Each pair of square brackets can be an index or a key, whichever the
+collection at that level takes.
+
+::see-also{src="https://docs.python.org/3/reference/expressions.html#subscriptions"}
+
+:::
+
+To visit every cell, put one loop inside another, as in
+[Loops inside loops](../loops/loops-inside-loops.mdx). The outer loop visits each row, and the inner
+loop visits each cell in that row:
+
+```python run title="grid.py"
+board = [
+    ["X", "O", "X"],
+    [" ", "X", "O"],
+    ["O", " ", "X"],
+]
+crosses = 0
+for row in board:
+    for cell in row:
+        if cell == "X":
+            crosses = crosses + 1
+print(f"{crosses} crosses")
+for row in board:
+    print("|".join(row))
+```
+
+```text title="Output"
+4 crosses
+X|O|X
+ |X|O
+O| |X
+```
+
+Each row is a list of strings, so `join` turns it into one line for printing.
+
+## Lists of dictionaries
+
+A record is a group of facts about one thing, such as a book's title, author and year. A dictionary
+holds one record, with a key for each fact. A list of these dictionaries then holds a table, one
+record per item:
+
+```python run title="books.py"
+books = [
+    {"title": "Emma", "author": "Austen", "year": 1815},
+    {"title": "Dracula", "author": "Stoker", "year": 1897},
+    {"title": "Middlemarch", "author": "Eliot", "year": 1871},
+]
+print(books[1]["title"])
+for book in books:
+    if book["year"] < 1850:
+        print(f"{book['title']} by {book['author']}")
+```
+
+```text title="Output"
+Dracula
+Emma by Austen
+```
+
+`books[1]` is the second dictionary, and `["title"]` looks up a key in it. Inside the loop, `book`
+is one dictionary at a time, so `book["year"]` is that book's year. The keys inside the f-string use
+single quotation marks, which keeps them distinct from the double quotation marks around the
+f-string.
+
+Keys name each fact, which makes `book["year"]` clearer than a tuple's `book[2]`. To add a record,
+`append` a new dictionary to the list.
+
+## Dictionaries of lists
+
+A dictionary of lists groups items under labels. Each key is a group, and its value is a list of the
+items in that group. Looking up a key gives a list, so list methods work on it directly:
+
+```python run title="clubs.py"
+clubs = {
+    "chess": ["Ada", "Ben"],
+    "music": ["Cleo"],
+}
+clubs["music"].append("Dev")
+clubs["art"] = []
+for club, members in clubs.items():
+    print(f"{club}: {len(members)} members")
+```
+
+```text title="Output"
+chess: 2 members
+music: 2 members
+art: 0 members
+```
+
+`clubs["music"].append("Dev")` changes the list stored in the dictionary, so there's no need to
+assign it back. A new group starts as an empty list, ready for `append`.
+
+## Choosing a shape
+
+Pick the shape from the questions the program will ask of the data:
+
+- **list of lists**: a grid, where you find a cell by its row and column number
+- **list of dictionaries**: a table of records, where you visit each record and read its facts by
+  name
+- **dictionary of lists**: items in named groups, where you look up a group by its label
+
+Printing nested data at any stage shows its shape, with brackets inside brackets, and helps when an
+index or key gives something you didn't expect.
+
+## Exercises
+
+:::::accordion[Exercises on nested data, with solutions]
+
+::::exercise{#ex-nested-gradebook file="07-collections/ex13_gradebook"}
+
+The starter file has a list of students, each a dictionary with a name and a list of scores. Print
+each student's average, rounded to 1 decimal place, then the student with the highest average:
+
+```text
+Ada: 81.0
+Ben: 67.3
+Cleo: 88.5
+Top student: Cleo
+```
+
+:::solution
+
+Loop over the list. For each student, `student["scores"]` is a list, so `sum` divided by `len` gives
+the average. To find the top student, keep the best name and average so far in two variables, and
+replace them whenever a student's average is higher.
+
+:::
+
+::::
+
+::::exercise{#ex-nested-seating file="07-collections/ex14_seating_plan"}
+
+The starter file has a seating plan as a list of rows, each a list of seats, with `"-"` for an empty
+seat. Print each row numbered from 1, then the number of empty seats:
+
+```text
+Row 1: Ada - Ben
+Row 2: - - Cleo
+Row 3: Dev Eve -
+Empty seats: 4
+```
+
+:::solution
+
+`enumerate` with `start=1` numbers the rows. `" ".join(row)` makes each row into a line. Each row's
+`count("-")` gives its empty seats, added to a running total.
+
+:::
+
+::::
+
+::::exercise{#ex-nested-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="shop.py"
+shop = {
+    "fruit": ["apple", "pear"],
+    "bread": ["loaf"],
+}
+shop["fruit"].append("plum")
+print(shop["fruit"][-1])
+print(len(shop))
+print(len(shop["fruit"]))
+print(shop["bread"][0][0])
+```
+
+:::solution
+
+```text title="Output"
+plum
+2
+3
+l
+```
+
+`append` added `"plum"` to the end of the fruit list, so index `-1` finds it. `shop` has two keys,
+while the fruit list now has three items. In the last line, `shop["bread"]` is a list, `[0]` is its
+first item, `"loaf"`, and the second `[0]` is that string's first letter.
+
+:::
+
+::::
+
+::::exercise{#ex-nested-explain}
+
+A program stores a timetable as a dictionary, with a day as each key and a list of lessons as each
+value. Explain what `timetable["Monday"][0]` gives, and why `timetable[0]["Monday"]` stops the
+program.
+
+:::solution
+
+`timetable["Monday"]` looks up a key and gives Monday's list of lessons, and `[0]` then gives the
+first lesson. `timetable[0]` looks for the key `0` in the dictionary. There's no such key, so the
+program stops with a `KeyError` before `["Monday"]` is reached.
+
+:::
+
+::::
+
+:::::

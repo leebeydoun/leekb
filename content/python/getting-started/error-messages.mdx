@@ -1,0 +1,243 @@
+---
+title: Reading error messages
+description:
+  Breaking a program on purpose, reading what Python reports, and fixing the mistake it points to.
+---
+
+An **error message** tells you what went wrong and where to look. You'll break a short program on
+purpose, then use Python's message to find and fix the mistake.
+
+## The parts of an error message
+
+To see an error message, take the program from [Hello, world](./hello-world.mdx) and delete its
+closing quotation mark. Save it and run it:
+
+```python run title="hello.py"
+print("Hello, world!)
+```
+
+```text title="Output"
+  File "/Users/sam/python-exercises/hello.py", line 1
+    print("Hello, world!)
+          ^
+SyntaxError: unterminated string literal (detected at line 1)
+```
+
+The message has four parts:
+
+1. **Which file and line**: `File "/Users/sam/python-exercises/hello.py", line 1`. The
+   :ref[path]{#path} is the file's location on your computer.
+2. **The line itself**: `print("Hello, world!)`, copied from your file.
+3. **Where on the line**: here the `^` points to the opening quotation mark, where the unfinished
+   string starts.
+4. **What went wrong**: the last line begins `SyntaxError: unterminated string literal`.
+
+Read the last line first. `SyntaxError` names the kind of mistake, and the rest describes it. A
+string written out in quotation marks is called a **string literal**. "Unterminated" means it never
+ends: Python reached the end of the line without finding the closing quotation mark.
+
+:::definition[Error message]{#error-message}
+
+An **error message** is Python's report of what went wrong and where to look in your file.
+
+:::
+
+:::remark[Reading an error message]{#read-from-bottom}
+
+Read the last line to find out what went wrong. Look above it for the file name and line number. Fix
+the mistake in that file. Save your changes and run the program again.
+
+::see-also{src="https://docs.python.org/3/tutorial/errors.html"}
+
+:::
+
+## Two kinds of error
+
+Before Python runs a file, it checks how the instructions are written. That check caught the missing
+quotation mark in `hello.py`, so none of the file ran. Once a file passes the check, Python starts
+carrying out its instructions.
+
+:::definition[Syntax errors and runtime errors]{#error-kinds}
+
+A **syntax error** is a mistake in how the code is written. If Python finds one while checking the
+file, it stops before running any of the instructions.
+
+Python reports a **runtime error** while carrying out an instruction. Earlier instructions may
+already have run.
+
+::see-also{src="https://docs.python.org/3/tutorial/errors.html"}
+
+:::
+
+In `count.py`, the second call contains `two` without quotation marks. Python treats `two` as a name
+and looks for what it refers to. The program gives that name no meaning, so the call fails:
+
+```python run title="count.py"
+print("one")
+print(two)
+```
+
+```text title="Output"
+one
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/count.py", line 2, in <module>
+    print(two)
+          ^^^
+NameError: name 'two' is not defined
+```
+
+The first call printed `one` before the second failed. Python shows where it was when the error
+happened in a **traceback**. Here the traceback points to line 2 of `count.py`. The last line
+explains what went wrong.
+
+## Breaking a program on purpose
+
+Try each change in `hello.py` and run the file to see the message it produces. Restore the original
+program before trying the next change.
+
+**Leave out the closing bracket.** Python reaches the end of the file with the bracket still open:
+
+```python run title="hello.py"
+print("Hello, world!"
+```
+
+```text title="Output"
+  File "/Users/sam/python-exercises/hello.py", line 1
+    print("Hello, world!"
+         ^
+SyntaxError: '(' was never closed
+```
+
+The `^` points at the bracket that was opened, not at the end of the line where the closing one
+belongs. Python can't know where you meant it to go, so it shows you where the bracket started.
+
+**Use a capital P.** Python treats capital and small letters as different, so `Print` is a different
+name from `print`, and Python knows no job called `Print`:
+
+```python run title="hello.py"
+Print("Hello, world!")
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/hello.py", line 1, in <module>
+    Print("Hello, world!")
+    ^^^^^
+NameError: name 'Print' is not defined. Did you mean: 'print'?
+```
+
+The message ends with a suggestion. Python noticed that `print` is a name it knows and is spelled
+almost the same, so it offers it as the likely fix.
+
+This is a runtime error, like `print(two)`: Python only finds out that `Print` doesn't exist when it
+runs that line.
+
+**Indent a line.** Replace the contents of `hello.py` with the two calls below, putting one space
+before the second call:
+
+```python run title="hello.py"
+print("Hello")
+ print("world")
+```
+
+```text title="Output"
+  File "/Users/sam/python-exercises/hello.py", line 2
+    print("world")
+IndentationError: unexpected indent
+```
+
+To **indent** a line, put spaces before its first character. Both calls belong at the left edge. An
+`IndentationError` is a kind of syntax error. Python finds the unexpected space while checking this
+file, so neither call runs.
+
+## Fixing one mistake at a time
+
+A program can have more than one mistake, but Python reports them one at a time. A syntax error
+stops Python at the first problem it finds, and a runtime error stops the program at the line where
+it happens. So the repair process is a loop:
+
+1. Run the program.
+2. Read the last line of the error message, then the line number above it.
+3. Fix that one mistake and save.
+4. Run it again, and repeat until the program runs without an error.
+
+If Python reports another error, check its line number. Once Python starts running the file, it can
+report a runtime error on a line above the one you fixed.
+
+## Exercises
+
+:::::accordion[Exercises on reading error messages, with solutions]
+
+::::exercise{#ex-error-messages-fix file="01-getting-started/ex03_fix_errors"}
+
+The program in this exercise should print a cinema ticket, but it has three mistakes, one on each
+line. Use the loop from [Fixing one mistake at a time](#fixing-one-mistake-at-a-time) to repair it.
+
+:::solution
+
+The first `print` call is on line 13, after the task and a blank line. Python counts those lines
+when it reports a line number. It reports the mistakes in this order:
+
+1. Line 13, the first instruction, has no closing quotation mark, so Python can't tell where the
+   string ends.
+2. Line 15, the last instruction, has no closing bracket, so the call never ends. Python finds this
+   before running anything, so it's reported before the mistake on line 14.
+3. Line 14 spells `print` with a capital P. That's a runtime error, so it's reported only once the
+   other two are fixed and the program starts running.
+
+:::
+
+::::
+
+::::exercise{#ex-error-messages-kind}
+
+Decide whether each message comes from a syntax error or a runtime error. Say whether the program
+could have printed anything before the message.
+
+1. `SyntaxError: '(' was never closed`
+2. `NameError: name 'Hello' is not defined`
+3. `IndentationError: unexpected indent`
+
+:::solution
+
+1. A syntax error: Python found it while checking the file, before running anything, so no output
+   appears.
+2. A runtime error. If earlier instructions printed anything, that output appears before the error.
+3. A syntax error: an unexpected indent is a mistake in how a line is written, so it's found before
+   anything runs and no output appears.
+
+:::
+
+::::
+
+::::exercise{#ex-error-messages-predict}
+
+The second `print` call is missing both quotation marks around `Good evening`. Predict whether the
+first call prints anything, then run the file to check.
+
+```python run title="greeting.py"
+print("Good morning")
+print(Good evening)
+```
+
+:::solution
+
+```text title="Output"
+  File "/Users/sam/python-exercises/greeting.py", line 2
+    print(Good evening)
+          ^^^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+```
+
+Python reads `Good evening` as two names with a space between them. That gives a syntax error inside
+the brackets. Python stops before it runs the first `print` call.
+
+One name alone, like `two` in `count.py`, is written correctly, so Python only finds the problem
+while running. Two names side by side aren't, so Python stops before running anything. Ignore the
+comma suggestion: the fix is to put quotation marks around `Good evening`.
+
+:::
+
+::::
+
+:::::

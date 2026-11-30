@@ -1,0 +1,249 @@
+---
+title: Nested decisions
+description: Putting one if statement inside another, and knowing when to use and or elif instead.
+---
+
+A block can hold any lines, including another `if` statement. Putting one decision inside another
+lets a program make the second decision only after the first has gone a certain way. In this guide
+you'll write nested decisions, and learn when `and` or `elif` does the same job with less
+indentation.
+
+## An if inside an if
+
+A nested `if` statement sits inside the block of another one, so Python only reaches it when the
+outer condition is `True`. That makes it the place for a question that only matters in one case. A
+library asks how many books a member has out, but only after checking they have a card:
+
+```python run title="library.py" input="yes\n6"
+card = input("Do you have a library card? (yes/no): ")
+if card == "yes":
+    books = int(input("How many books do you have out? "))
+    if books < 6:
+        print("You can borrow another book.")
+    else:
+        print("Please return a book first.")
+else:
+    print("Please join the library first.")
+```
+
+```text title="Output"
+Do you have a library card? (yes/no): yes
+How many books do you have out? 6
+Please return a book first.
+```
+
+The inner `if` statement is indented by four spaces because it's in the outer block. Its own blocks
+are indented by four more, eight in all. Each `else` lines up with the `if` it belongs to. Run the
+program again and answer `no`:
+
+```python run title="library.py" input="no"
+card = input("Do you have a library card? (yes/no): ")
+if card == "yes":
+    books = int(input("How many books do you have out? "))
+    if books < 6:
+        print("You can borrow another book.")
+    else:
+        print("Please return a book first.")
+else:
+    print("Please join the library first.")
+```
+
+```text title="Output"
+Do you have a library card? (yes/no): no
+Please join the library first.
+```
+
+Python skips the whole outer block, so the second question is never asked.
+
+:::definition[Nested if statement]{#nested-if}
+
+A **nested `if` statement** is an `if` statement inside a block of another `if` statement. Python
+reaches it only when it runs the block that contains it.
+
+::see-also{src="https://docs.python.org/3/reference/compound_stmts.html#compound-statements"}
+
+:::
+
+## Nesting or and
+
+Some nested decisions say no more than `and` does. When neither `if` statement has an `else`, the
+inner block runs exactly when both conditions are `True`. These two programs print the same thing
+for every age and answer:
+
+```python run title="nested.py" input="25\nyes"
+age = int(input("Age: "))
+licence = input("Driving licence? (yes/no): ")
+if age >= 17:
+    if licence == "yes":
+        print("You can drive.")
+```
+
+```text title="Output"
+Age: 25
+Driving licence? (yes/no): yes
+You can drive.
+```
+
+```python run title="combined.py" input="25\nyes"
+age = int(input("Age: "))
+licence = input("Driving licence? (yes/no): ")
+if age >= 17 and licence == "yes":
+    print("You can drive.")
+```
+
+```text title="Output"
+Age: 25
+Driving licence? (yes/no): yes
+You can drive.
+```
+
+The `and` version needs one level of indentation instead of two, and it says the rule in one line.
+Prefer it when the program does the same thing whichever condition fails.
+
+:::remark[Nesting and and]{#nesting-and-and}
+
+When two `if` statements have no `else`, an `if b:` inside the block of `if a:` runs its block
+exactly when `a and b` is `True`. So the two can be joined into one `if a and b:`.
+
+::see-also{src="https://docs.python.org/3/reference/compound_stmts.html#the-if-statement"}
+
+:::
+
+Nesting earns its place when the two conditions failing need different responses. In the library
+program, a member with too many books gets one message and a visitor with no card gets another, so
+the decisions stay nested. Nesting is also the way to ask a question only when the first answer
+makes it relevant.
+
+## else holding an if
+
+An `else` block that holds nothing but another `if` statement adds a level of indentation for each
+choice. This program grades a test score that way:
+
+```python run title="grade.py" input="65"
+score = int(input("Score: "))
+if score >= 80:
+    print("Distinction")
+else:
+    if score >= 60:
+        print("Merit")
+    else:
+        if score >= 40:
+            print("Pass")
+        else:
+            print("Fail")
+```
+
+```text title="Output"
+Score: 65
+Merit
+```
+
+Each `else:` with an `if` straight inside it can become one `elif`. The result does the same thing,
+and every choice sits at the same depth:
+
+```python run title="grade.py" input="65"
+score = int(input("Score: "))
+if score >= 80:
+    print("Distinction")
+elif score >= 60:
+    print("Merit")
+elif score >= 40:
+    print("Pass")
+else:
+    print("Fail")
+```
+
+```text title="Output"
+Score: 65
+Merit
+```
+
+:::remark[else with an if inside]{#else-if-is-elif}
+
+An `else:` whose block is a single `if` statement, with its own `elif` and `else` parts, works the
+same as replacing `else:` and that `if` with `elif`.
+
+::see-also{src="https://docs.python.org/3/reference/compound_stmts.html#the-if-statement"}
+
+:::
+
+## Exercises
+
+:::::accordion[Exercises on nested decisions, with solutions]
+
+::::exercise{#ex-nested-decisions-cinema file="05-decisions/ex06_cinema_entry"}
+
+A cinema shows films rated 12, 15 or 18. A viewer at least as old as the rating may watch. For a 12
+film only, a younger viewer may watch with an adult. Write a program that asks for the rating and
+the age, and asks about an adult only when the answer matters.
+
+:::solution
+
+The first check, `age >= rating`, lets anyone old enough in. If that fails, the `elif` checks
+whether the film is a 12. Only then does the program ask about an adult, with an `if` statement
+nested in the `elif` block to decide from the answer. Every other case falls to the `else`.
+
+:::
+
+::::
+
+::::exercise{#ex-nested-decisions-predict}
+
+Predict what this program prints. Then run it to check.
+
+```python run title="predict.py"
+x = 4
+y = 9
+if x > 3:
+    if y > 10:
+        print("A")
+    else:
+        print("B")
+    print("C")
+else:
+    print("D")
+print("E")
+```
+
+:::solution
+
+```text title="Output"
+B
+C
+E
+```
+
+`4 > 3` is `True`, so Python runs the outer block. Inside it, `9 > 10` is `False`, so it prints `B`
+from the inner `else`. `print("C")` is in the outer block but after the inner `if` statement, so it
+runs next. The outer `else` is skipped, and `print("E")` isn't in any block, so it runs last.
+
+:::
+
+::::
+
+::::exercise{#ex-nested-decisions-explain}
+
+Rewrite this program with one `if` statement and no nesting, so it does the same thing for every
+value of `weight` and `paid`. Explain why your version is equivalent.
+
+```python
+if weight <= 20:
+    if paid == "yes":
+        print("Bag accepted.")
+```
+
+:::solution
+
+```python
+if weight <= 20 and paid == "yes":
+    print("Bag accepted.")
+```
+
+Neither `if` statement in the original has an `else`, so the message is printed exactly when both
+conditions are `True`. That's what `and` gives, by :ref{#nesting-and-and}.
+
+:::
+
+::::
+
+:::::

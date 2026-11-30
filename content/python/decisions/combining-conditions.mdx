@@ -1,0 +1,300 @@
+---
+title: Combining conditions
+description:
+  Joining comparisons with and and or, turning one round with not, and using brackets to control the
+  order.
+---
+
+Some decisions depend on two things at once. A shop might give free delivery to members, or to
+anyone spending at least £40. Python joins conditions like these with the words `and` and `or`, and
+turns one round with `not`. In this guide you'll use all three, then see how Python decides which to
+work out first.
+
+## Both must hold: and
+
+`and` joins two conditions into one that's `True` exactly when both parts are `True`. A swimming
+pool open from 9:00 until 17:00 is open when the hour is at least 9 and before 17:
+
+```python run title="pool.py" input="18"
+hour = int(input("Hour (0 to 23): "))
+if hour >= 9 and hour < 17:
+    print("The pool is open.")
+else:
+    print("The pool is closed.")
+```
+
+```text title="Output"
+Hour (0 to 23): 18
+The pool is closed.
+```
+
+`18 >= 9` is `True`, but `18 < 17` is `False`. One `False` part is enough to make the whole `and`
+condition `False`.
+
+## Either is enough: or
+
+`or` joins two conditions into one that's `True` when at least one part is `True`. It's `False` only
+when both parts are `False`:
+
+```python run title="weekend.py" input="Sunday"
+day = input("Day: ")
+if day == "Saturday" or day == "Sunday":
+    print("Weekend")
+else:
+    print("Weekday")
+```
+
+```text title="Output"
+Day: Sunday
+Weekend
+```
+
+`day == "Saturday"` is `False`, but `day == "Sunday"` is `True`, so the whole condition is `True`.
+
+## Turning a condition round: not
+
+`not` goes in front of one condition and gives the opposite answer: `not True` is `False`, and
+`not False` is `True`. It reads well in front of a bool stored in a variable:
+
+```python run title="ticket.py" input="no"
+has_ticket = input("Do you have a ticket? (yes/no): ") == "yes"
+if not has_ticket:
+    print("Please buy a ticket first.")
+```
+
+```text title="Output"
+Do you have a ticket? (yes/no): no
+Please buy a ticket first.
+```
+
+The first line stores the result of the comparison, `False`, in `has_ticket`. `not has_ticket` is
+then `True`, so the message is printed.
+
+:::definition[and, or and not]{#boolean-operators}
+
+`and`, `or` and `not` are **boolean operators**: they combine or reverse conditions.
+
+- `a and b` is `True` exactly when both `a` and `b` are `True`.
+- `a or b` is `True` exactly when at least one of `a` and `b` is `True`.
+- `not a` is `True` exactly when `a` is `False`.
+
+| `a`     | `b`     | `a and b` | `a or b` | `not a` |
+| ------- | ------- | --------- | -------- | ------- |
+| `True`  | `True`  | `True`    | `True`   | `False` |
+| `True`  | `False` | `False`   | `True`   | `False` |
+| `False` | `True`  | `False`   | `True`   | `True`  |
+| `False` | `False` | `False`   | `False`  | `True`  |
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#boolean-operations-and-or-not"}
+
+:::
+
+## Each side is a whole condition
+
+In English, "the day is Saturday or Sunday" mentions the day once. In Python, each side of `or` has
+to be a complete condition on its own, so `day` appears twice. This program leaves out the second
+`day ==`, and it calls Tuesday the weekend:
+
+```python run title="weekend.py" input="Tuesday"
+day = input("Day: ")
+if day == "Saturday" or "Sunday":
+    print("Weekend")
+else:
+    print("Weekday")
+```
+
+```text title="Output"
+Day: Tuesday
+Weekend
+```
+
+Python reads the condition as `(day == "Saturday") or "Sunday"`. The first part is `False`, so
+Python uses the second part, the string `"Sunday"`. An `if` treats any string except the empty
+string `""` as true, so the block runs whatever day is typed. Python gives no error, which makes
+this mistake hard to spot.
+
+:::remark[Complete conditions on each side]{#complete-conditions}
+
+Each side of `and` and `or` is worked out as a condition on its own. Write
+`day == "Saturday" or day == "Sunday"`, not `day == "Saturday" or "Sunday"`.
+
+::see-also{src="https://docs.python.org/3/reference/expressions.html#boolean-operations"}
+
+:::
+
+## Which part Python works out first
+
+A condition can mix comparisons with `not`, `and` and `or`. Python works out the comparisons first,
+then every `not`, then every `and`, then every `or`, as arithmetic does `*` before `+`. Brackets
+change that order, as they do in arithmetic.
+
+Here's where that matters. A cinema gives a discount to children under 16 and to people aged 65 or
+over, but only on weekdays. This version has no brackets, and it gives a 10-year-old a discount on
+Saturday:
+
+```python run title="discount.py" input="10\nSaturday"
+age = int(input("Age: "))
+day = input("Day: ")
+if age < 16 or age >= 65 and day != "Saturday":
+    print("Discount")
+else:
+    print("Full price")
+```
+
+```text title="Output"
+Age: 10
+Day: Saturday
+Discount
+```
+
+`and` comes before `or`, so Python groups the condition as
+`age < 16 or (age >= 65 and day != "Saturday")`. `age < 16` is `True`, so the whole `or` is `True`
+and the day is never considered. Brackets around the `or` give the meaning the cinema wanted:
+
+```python run title="discount.py" input="10\nSaturday"
+age = int(input("Age: "))
+day = input("Day: ")
+if (age < 16 or age >= 65) and day != "Saturday":
+    print("Discount")
+else:
+    print("Full price")
+```
+
+```text title="Output"
+Age: 10
+Day: Saturday
+Full price
+```
+
+:::remark[Order of working]{#boolean-precedence}
+
+In a condition, Python works out comparisons first, then `not`, then `and`, then `or`. Anything in
+brackets is worked out before what's outside them.
+
+::see-also{src="https://docs.python.org/3/reference/expressions.html#operator-precedence"}
+
+:::
+
+When a condition mixes `and` and `or`, add brackets even where they don't change the answer. They
+show the reader which parts go together.
+
+## Stopping early
+
+Python works out `and` and `or` from left to right, and stops as soon as it knows the answer. For
+`and`, a `False` left side settles it, so Python never looks at the right side. For `or`, a `True`
+left side settles it.
+
+This lets the left side guard the right. Dividing by zero is a runtime error, so this program checks
+the count before working out an average:
+
+```python run title="average.py"
+count = 0
+total = 0
+if count != 0 and total / count > 10:
+    print("High average")
+else:
+    print("No high average")
+```
+
+```text title="Output"
+No high average
+```
+
+`count != 0` is `False`, so Python skips `total / count` and the program never divides by zero. Swap
+the two sides, and the division runs first and stops the program with a `ZeroDivisionError`.
+
+:::remark[Stopping early]{#short-circuit}
+
+Python works out `a and b` from left to right. If `a` is `False`, it stops there and never works out
+`b`. Similarly, if `a` is `True` in `a or b`, it never works out `b`.
+
+::see-also{src="https://docs.python.org/3/reference/expressions.html#boolean-operations"}
+
+:::
+
+## Exercises
+
+:::::accordion[Exercises on combining conditions, with solutions]
+
+::::exercise{#ex-combining-conditions-delivery file="05-decisions/ex04_free_delivery"}
+
+An online shop delivers for free when the basket comes to at least £40, or when the customer is a
+member. Everyone else pays £3.50. Write a program that asks for the basket total and whether the
+customer is a member, then prints the delivery charge.
+
+:::solution
+
+Either reason is enough for free delivery, so the two comparisons are joined with `or`. Each side is
+a complete comparison: `total >= 40` and `member == "yes"`. The total can have pence, so convert it
+with `float`.
+
+:::
+
+::::
+
+::::exercise{#ex-combining-conditions-leap file="05-decisions/ex05_leap_year"}
+
+Write a program that asks for a year and says whether it's a leap year. A year that divides exactly
+by 4 is a leap year. The exception is a year that divides exactly by 100: it's a leap year only when
+it also divides exactly by 400.
+
+:::solution
+
+`year % 4 == 0` checks that 4 divides the year exactly, because the remainder is 0. The first kind
+of leap year divides by 4 and not by 100, which is `year % 4 == 0 and year % 100 != 0`. The second
+kind divides by 400. Join the two with `or`, with brackets round the `and` part.
+
+2000 divides by 400, so it's a leap year; 1900 divides by 100 but not by 400, so it isn't.
+
+:::
+
+::::
+
+::::exercise{#ex-combining-conditions-predict}
+
+Predict each line this program prints. Then run it to check.
+
+```python run title="predict.py"
+x = 5
+print(x > 3 and x < 4)
+print(x > 3 or x < 4)
+print(not x > 3)
+print(x < 0 or x > 3 and x < 10)
+print((x < 0 or x > 3) and x > 10)
+```
+
+:::solution
+
+```text title="Output"
+False
+True
+False
+True
+False
+```
+
+`5 < 4` is `False`, so the `and` on the second line is `False`, while the `or` on the third line is
+`True` because `5 > 3`. Comparisons come before `not`, so `not x > 3` is `not True`. On the fifth
+line, `and` comes first: `x > 3 and x < 10` is `True`, which makes the `or` `True`. On the last
+line, the brackets come first and give `True`, but `5 > 10` is `False`, so the `and` is `False`.
+
+:::
+
+::::
+
+::::exercise{#ex-combining-conditions-explain}
+
+A program checks `if answer == "y" or "yes":` and accepts every answer, even `no`. Explain why, and
+write the condition it needs.
+
+:::solution
+
+Each side of `or` is worked out on its own. The right side is the string `"yes"`, which an `if`
+treats as true, so the whole condition is true whatever `answer` holds. The condition needs a full
+comparison on each side: `answer == "y" or answer == "yes"`.
+
+:::
+
+::::
+
+:::::

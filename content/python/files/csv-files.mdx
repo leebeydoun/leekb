@@ -1,0 +1,345 @@
+---
+title: CSV files
+description:
+  Reading and writing tables in CSV files with the csv module, as lists and as dictionaries.
+---
+
+A CSV file stores a table as text, one row per line, with commas between the values. Spreadsheet
+programs open and save CSV files, so they're a common way to get a table into a program and back
+out. You'll read CSV files with Python's `csv` module, turn their values into numbers, and write
+tables of your own.
+
+## What a CSV file looks like
+
+Open a CSV file in a text editor and you see each row of the table on its own line. The values in a
+row, called fields, have commas between them. The first line usually holds the column names, so a
+table of marks looks like this:
+
+```text title="marks.csv"
+name,mark
+Ada,82
+Grace,95
+Alan,71
+```
+
+:::definition[CSV file]{#csv-file}
+
+A **CSV file** (comma-separated values) is a text file holding a table. Each line is a row, and
+commas separate the row's **fields**. The first row is usually a **header** naming the columns.
+
+::see-also{src="https://docs.python.org/3/library/csv.html"}
+
+:::
+
+Splitting each line at its commas with `.split(",")` looks like enough, but a field can contain a
+comma of its own. A CSV file puts such a field in double quotation marks, as in
+`Pizza,"tomato, cheese",9.50`. `.split(",")` cuts that row in the wrong place, while a `csv.reader`
+from the `csv` module reads it correctly:
+
+```python run title="menu.py"
+import csv
+from pathlib import Path
+
+Path("menu.csv").write_text(
+    'dish,toppings,price\nPizza,"tomato, cheese",9.50\nSoup,leek,4.25\n',
+    encoding="utf-8",
+)
+
+with open("menu.csv", newline="", encoding="utf-8") as file:
+    for line in file:
+        print(line.strip().split(","))
+
+with open("menu.csv", newline="", encoding="utf-8") as file:
+    for row in csv.reader(file):
+        print(row)
+```
+
+```text title="Output"
+['dish', 'toppings', 'price']
+['Pizza', '"tomato', ' cheese"', '9.50']
+['Soup', 'leek', '4.25']
+['dish', 'toppings', 'price']
+['Pizza', 'tomato, cheese', '9.50']
+['Soup', 'leek', '4.25']
+```
+
+The split version gives the Pizza row four fields, with stray quotation marks. The `csv` version
+gives three, and drops the quotation marks that only marked where the field starts and ends.
+
+## Reading rows as lists
+
+`csv.reader(file)` takes an open file and gives its rows one at a time as lists of strings, as the
+menu example shows. Every field is a string, even one that looks like a number, such as `'9.50'`.
+
+:::remark[Reading rows with csv.reader]{#csv-reader}
+
+For a file opened for reading, `csv.reader(file)` gives each row as a list of strings, from top to
+bottom. The header row comes first, like any other row.
+
+::see-also{src="https://docs.python.org/3/library/csv.html#csv.reader"}
+
+:::
+
+The menu program opens the file with `newline=""`. That argument leaves every line ending for the
+`csv` module to handle. The module needs to, because a quoted field can hold a line break, and
+Windows ends lines differently from Mac and Linux.
+
+:::remark[Open CSV files with newline=""]{#csv-newline}
+
+Open a file for `csv.reader`, `csv.writer` or their dictionary versions with `newline=""`. Without
+it, a quoted field containing a line break is read wrongly, and on Windows a written file gets an
+empty line between rows.
+
+::see-also{src="https://docs.python.org/3/library/csv.html#csv.writer"}
+
+:::
+
+To keep the header apart from the data, pass the reader to `list`, which collects every row into one
+list. Then slice the list:
+
+```python run title="rows.py"
+import csv
+from pathlib import Path
+
+Path("marks.csv").write_text("name,mark\nAda,82\nGrace,95\n", encoding="utf-8")
+
+with open("marks.csv", newline="", encoding="utf-8") as file:
+    rows = list(csv.reader(file))
+
+header = rows[0]
+print(header)
+for row in rows[1:]:
+    print(row[0], "scored", row[1])
+```
+
+```text title="Output"
+['name', 'mark']
+Ada scored 82
+Grace scored 95
+```
+
+`rows` is an ordinary list of lists by the time the `with` block closes the file, so the program can
+use it afterwards.
+
+## Reading rows as dictionaries
+
+Writing `row[1]` means remembering which column is which. A `csv.DictReader` reads the header for
+you and gives each later row as a dictionary, so you write `row["mark"]` instead. Since every value
+is a string, convert it with `int` or `float` before doing arithmetic:
+
+```python run title="average.py"
+import csv
+from pathlib import Path
+
+Path("marks.csv").write_text("name,mark\nAda,82\nGrace,95\nAlan,71\n", encoding="utf-8")
+
+total = 0
+count = 0
+with open("marks.csv", newline="", encoding="utf-8") as file:
+    for row in csv.DictReader(file):
+        print(row)
+        total += int(row["mark"])
+        count += 1
+print(f"Average: {total / count:.1f}")
+```
+
+```text title="Output"
+{'name': 'Ada', 'mark': '82'}
+{'name': 'Grace', 'mark': '95'}
+{'name': 'Alan', 'mark': '71'}
+Average: 82.7
+```
+
+The header row doesn't appear as a dictionary of its own. Its names became the keys of every other
+row.
+
+:::remark[Reading rows as dictionaries]{#csv-dictreader}
+
+`csv.DictReader(file)` uses the first row as column names. It gives each later row as a dictionary
+from column name to field, such as `{'name': 'Ada', 'mark': '82'}`.
+
+::see-also{src="https://docs.python.org/3/library/csv.html#csv.DictReader"}
+
+:::
+
+:::remark[CSV fields are strings]{#csv-strings}
+
+A CSV file stores only text, so every field the `csv` module reads is a string. Convert a field with
+`int` or `float` to calculate with it.
+
+::see-also{src="https://docs.python.org/3/library/csv.html"}
+
+:::
+
+Without the conversion, `row["mark"] + 1` stops with a `TypeError`, because Python can't add a
+number to a string.
+
+## Writing rows
+
+`csv.writer(file)` does the reverse of `csv.reader`. Its `writerow` method takes one row as a list
+and writes it as a line. It adds the commas, the line ending, and quotation marks where a field
+needs them. `writerows` writes a whole list of rows:
+
+```python run title="write_menu.py"
+import csv
+from pathlib import Path
+
+with open("menu.csv", "w", newline="", encoding="utf-8") as file:
+    writer = csv.writer(file)
+    writer.writerow(["dish", "toppings", "price"])
+    writer.writerow(["Pizza", "tomato, cheese", 9.5])
+    writer.writerows([["Soup", "leek", 4.25], ["Salad", "feta", 6]])
+
+print(Path("menu.csv").read_text(encoding="utf-8"))
+```
+
+```text title="Output"
+dish,toppings,price
+Pizza,"tomato, cheese",9.5
+Soup,leek,4.25
+Salad,feta,6
+```
+
+The writer put quotation marks around `tomato, cheese` because of its comma, and turned the numbers
+into text. A number is written the way `print` shows it, so a price comes out as `9.5`, not `9.50`.
+To choose the decimal places, write an f-string such as `f"{price:.2f}"` in place of the number.
+
+:::remark[Writing rows with csv.writer]{#csv-writer}
+
+For a file opened for writing, `writer = csv.writer(file)` makes a writer. `writer.writerow(row)`
+writes one list as a line, and `writer.writerows(rows)` writes each list in a list of lists. Fields
+are converted to text and quoted where needed.
+
+::see-also{src="https://docs.python.org/3/library/csv.html#csv.csvwriter.writerow"}
+
+:::
+
+## Writing dictionaries
+
+When your rows are dictionaries, a `csv.DictWriter` writes them. It needs the column names in order,
+given as `fieldnames=[...]`, so it knows which key goes in which column. `writeheader()` writes
+those names as the first row:
+
+```python run title="people.py"
+import csv
+from pathlib import Path
+
+people = [
+    {"name": "Ada", "city": "London"},
+    {"name": "Alan", "city": "Wilmslow"},
+]
+
+with open("people.csv", "w", newline="", encoding="utf-8") as file:
+    writer = csv.DictWriter(file, fieldnames=["name", "city"])
+    writer.writeheader()
+    for person in people:
+        writer.writerow(person)
+
+print(Path("people.csv").read_text(encoding="utf-8"))
+```
+
+```text title="Output"
+name,city
+Ada,London
+Alan,Wilmslow
+```
+
+:::remark[Writing rows from dictionaries]{#csv-dictwriter}
+
+`writer = csv.DictWriter(file, fieldnames=names)` makes a writer whose columns are the keys in the
+list `names`, in that order. `writer.writeheader()` writes the names as the header row, and
+`writer.writerow(row)` writes one dictionary as a line.
+
+::see-also{src="https://docs.python.org/3/library/csv.html#csv.DictWriter"}
+
+:::
+
+A file written by a `DictWriter` reads straight back with a `DictReader`, giving the same keys.
+
+## Exercises
+
+:::::accordion[Exercises on CSV files, with solutions]
+
+::::exercise{#ex-csv-marks file="11-files/ex05_class_marks"}
+
+The file `marks.csv` holds a class's marks, with a header row `name,mark`. Print each student's name
+and mark, then the highest mark and who got it, and the average to one decimal place. Run it from
+`chapters/11-files/exercises`.
+
+:::solution
+
+A `DictReader` gives each row as a dictionary, so `row["mark"]` is the mark as a string. Convert it
+with `int` once and use the number for the total, the count and the comparison with the best mark so
+far.
+
+:::
+
+::::
+
+::::exercise{#ex-csv-totals file="11-files/ex06_sales_totals"}
+
+The file `sales.csv` lists a shop's sales, one per row, with the columns `day`, `item` and `amount`.
+Add up the amount for each item and write the totals to `totals.csv`, with the columns `item` and
+`total`, in alphabetical order of item. Then print how many items it wrote.
+
+:::solution
+
+Read the rows with a `DictReader` and keep a running total for each item in a dictionary, as in
+[Counting, sorting and summarising](../working-with-data/counting-sorting-and-summarising.mdx). Then
+open `totals.csv` for writing, write the header with a `DictWriter`, and write one dictionary per
+item, looping over the sorted item names.
+
+:::
+
+::::
+
+::::exercise{#ex-csv-predict}
+
+Predict what this program prints. Then run it to check.
+
+```python run title="prices.py"
+import csv
+from pathlib import Path
+
+Path("prices.csv").write_text('item,price\n"Tea, green",2\nCake,3\n', encoding="utf-8")
+
+with open("prices.csv", newline="", encoding="utf-8") as file:
+    rows = list(csv.reader(file))
+
+print(len(rows))
+print(rows[1][0])
+print(rows[2][1] * 2)
+```
+
+:::solution
+
+```text title="Output"
+3
+Tea, green
+33
+```
+
+The header counts as a row, so there are three. The quotation marks keep `Tea, green` as one field
+and aren't part of it. The price `3` is the string `'3'`, so `* 2` repeats it instead of doubling it
+(:ref{#csv-strings}).
+
+:::
+
+::::
+
+::::exercise{#ex-csv-explain}
+
+A classmate reads a CSV file of temperatures with a `DictReader` and writes `if row["temp"] > 20:`.
+Python stops with a `TypeError`. Explain why, and how to fix the line.
+
+:::solution
+
+The `csv` module gives every field as a string (:ref{#csv-strings}), so `row["temp"]` is text such
+as `'21.5'`. Python can't compare a string with a number using `>`. Convert the field first:
+`if float(row["temp"]) > 20:`. Use `float` rather than `int`, since temperatures can have decimals.
+
+:::
+
+::::
+
+:::::

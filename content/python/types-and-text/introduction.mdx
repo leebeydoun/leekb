@@ -1,0 +1,63 @@
+---
+title: Introduction
+description:
+  Types of value, converting between them, and writing, joining, measuring and changing strings.
+---
+
+Every value in Python has a type, and the type decides what you can do with it. You'll learn the
+basic types and convert values from one type to another. Then you'll write strings, join them,
+measure them and change them with methods.
+
+## Guides in this chapter
+
+1. [Types of value](./types-of-value.mdx): whole numbers, decimal numbers, strings and `True` or
+   `False`, and asking Python for a value's type
+2. [Converting between types](./converting-between-types.mdx): turn strings into numbers and numbers
+   into strings with `int`, `float` and `str`
+3. [Writing strings](./writing-strings.mdx): single, double and triple quotation marks, and the
+   difference between a string and a name
+4. [Special characters](./special-characters.mdx): line breaks, tabs, quotation marks and
+   backslashes inside a string
+5. [Joining and measuring strings](./joining-and-measuring-strings.mdx): build strings with `+` and
+   `*`, print several values at once and count characters with `len`
+6. [String methods](./string-methods.mdx): change capitals, remove spaces, replace text, and search
+   and count inside a string
+7. [Concept check](./test-yourself.mdx): a quiz on the ideas in this chapter
+8. [Exercises](./exercises.mdx): small programs to write and fix, using the whole chapter
+
+{/* Keep this summary in sync with the pages whenever they change. */}
+
+:::accordion[Summary of definitions and rules]
+
+**Definitions**
+
+| Term                   | Meaning                                                                |
+| ---------------------- | ---------------------------------------------------------------------- |
+| :ref{#type}            | The kind of value: `int`, `float`, `str` or `bool`, among others       |
+| :ref{#conversion}      | Making a value of another type with `int`, `float` or `str`            |
+| :ref{#string-literal}  | A string written out between quotation marks, which aren't part of it  |
+| :ref{#escape-sequence} | A backslash and one more character, standing for one character         |
+| :ref{#raw-string}      | A string literal with `r` in front, in which a backslash is ordinary   |
+| :ref{#concatenation}   | Joining two strings end to end with `+`                                |
+| :ref{#length}          | The number of characters in a string, given by `len`                   |
+| :ref{#method}          | A function that belongs to a value's type, called as in `word.upper()` |
+
+**Rules**
+
+| Rule                      | Statement                                                                      |
+| ------------------------- | ------------------------------------------------------------------------------ |
+| :ref{#type-function}      | `type(value)` gives the value's type, printed as in `<class 'int'>`            |
+| :ref{#type-decides}       | What an operation does depends on the types; a mismatch gives a `TypeError`    |
+| :ref{#conversion-errors}  | `int` and `float` give a `ValueError` for text that isn't written as a number  |
+| :ref{#int-drops-fraction} | `int` drops the digits after the decimal point, moving towards zero            |
+| :ref{#quote-kinds}        | A string ends at the next quotation mark of the kind it started with           |
+| :ref{#triple-quotes}      | Three quotation marks at each end let a string run over several lines          |
+| :ref{#common-escapes}     | `\n` is a line break, `\t` a tab, and `\'`, `\"` and `\\` the characters shown |
+| :ref{#join-needs-strings} | `+` joins a string only to another string; convert numbers with `str`          |
+| :ref{#print-several}      | `print(a, b)` prints both values on one line with a space between              |
+| :ref{#repetition}         | A string times an `int` gives that many copies of the string                   |
+| :ref{#strings-unchanged}  | A string method gives back a new string and leaves the original unchanged      |
+| :ref{#case-sensitive}     | Searching methods treat a capital letter and its small letter as different     |
+| :ref{#find-missing}       | `find` gives the number of characters before the first match, or `-1` if none  |
+
+:::

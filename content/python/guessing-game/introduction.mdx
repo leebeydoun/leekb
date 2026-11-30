@@ -1,0 +1,37 @@
+---
+title: Introduction
+description: Building a times-table quiz and a number-guessing game, in three stages.
+---
+
+You'll build two games that run in the terminal. The first is a times-table quiz that asks ten
+questions and keeps score. The second picks a secret number from 1 to 100 and gives hints until you
+guess it. By the last stage, the guessing game limits you to seven guesses, rejects answers it can't
+use and offers another round.
+
+## What it uses
+
+Each stage uses ideas from the chapters so far:
+
+- [Getting started](../getting-started/introduction.mdx) to
+  [Input, output and planning](../input-output-and-planning/introduction.mdx): `print`, variables,
+  `input`, `int` and f-strings
+- [Decisions](../decisions/introduction.mdx): `if`, `elif` and `else`, comparisons, `and` and `or`,
+  and checking answers with `isdigit`
+- [Loops](../loops/introduction.mdx): `while` and `for` loops, counters, `break`, `else` on loops
+  and validation loops
+
+The guessing game needs one thing no chapter has covered yet: a way to pick a number at random. The
+[Guessing game](./stage-2-guessing-game.mdx) stage explains the one line that does it.
+
+## Stages
+
+1. [Times-table quiz](./stage-1-quiz.mdx): ask ten questions on one times table, mark each answer
+   and print the score
+2. [Guessing game](./stage-2-guessing-game.mdx): pick a secret number and give hints until the user
+   guesses it
+3. [Finishing the game](./stage-3-full-game.mdx): limit the guesses to seven, ask again after
+   answers it can't use, and offer another round
+
+Each stage ends with a task. The starter files are in `projects/guessing-game/exercises` in the
+exercises folder. To check all three stages, `cd` into `python-exercises` and run
+`uv run check.py guessing-game`.

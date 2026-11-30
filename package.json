@@ -5,11 +5,13 @@
   "sideEffects": false,
   "scripts": {
     "dev": "fumapress --port 4000 dev",
-    "build": "fumapress build",
+    "build": "node scripts/check-python.mjs && node scripts/zip-exercises.mjs && fumapress build",
     "start": "fumapress --port 4000 start",
     "types:check": "tsc --noEmit",
     "format": "prettier --write \"content/**/*.{md,mdx}\"",
-    "format:check": "prettier --check \"content/**/*.{md,mdx}\""
+    "format:check": "prettier --check \"content/**/*.{md,mdx}\"",
+    "check:python": "node scripts/check-python.mjs",
+    "zip:exercises": "node scripts/zip-exercises.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",

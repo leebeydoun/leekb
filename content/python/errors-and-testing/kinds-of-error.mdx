@@ -1,0 +1,335 @@
+---
+title: Kinds of error and full tracebacks
+description:
+  The common types of exception, what each one means, and reading a traceback that runs through
+  several function calls.
+---
+
+The last line of a runtime error names the kind of mistake, such as `ValueError` or `KeyError`. A
+handful of these kinds cover most of the errors a beginner meets, and each one points to a different
+place to look. You'll learn what they mean, then read tracebacks that run through several functions
+to find the line that needs fixing.
+
+## Exceptions
+
+When Python can't carry out an instruction, it stops and creates a record of what went wrong. That
+record is called an exception. If nothing in the program deals with it, Python prints a traceback
+and the program ends. You've already met three: `NameError` in
+[Reading error messages](../getting-started/error-messages.mdx), `ValueError` from `int("ten")` in
+[Numbers from the keyboard](../input-output-and-planning/numbers-from-the-keyboard.mdx), and
+`FileNotFoundError` in
+[Reading and writing text files](../files/reading-and-writing-text-files.mdx).
+
+:::definition[Exception]{#exception}
+
+An **exception** is Python's record of a runtime error. Its **type**, such as `ValueError`, names
+the kind of mistake, and its **message** describes this particular case. When Python creates an
+exception, we say it **raises** the exception.
+
+::see-also{src="https://docs.python.org/3/tutorial/errors.html#exceptions"}
+
+:::
+
+The last line of the error message shows both parts: the type, a colon, then the message. In
+`ValueError: invalid literal for int() with base 10: 'ten'`, the type is `ValueError`. The message
+says that `'ten'` isn't a whole number written in digits.
+
+## Common kinds of exception
+
+Each type of exception stands for one kind of mistake, so the type tells you what to look for on the
+line the traceback points to. Here are six you'll meet, each shown with a short program.
+
+A `TypeError` means a value has the wrong type for what you asked. Here a string and a whole number
+are joined with `+`, which works for two strings or two numbers but not one of each:
+
+```python run title="total.py"
+items = 3
+print("Items: " + items)
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/total.py", line 2, in <module>
+    print("Items: " + items)
+          ~~~~~~~~~~^~~~~~~
+TypeError: can only concatenate str (not "int") to str
+```
+
+Under the line, `^` marks the part that failed and `~` marks the rest of the expression around it.
+Here the `^` sits under the `+`.
+
+A `ValueError` means the type is right but the value isn't usable. `int` accepts strings, but only
+ones that look like whole numbers:
+
+```python run title="age.py"
+age = int("thirty")
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/age.py", line 1, in <module>
+    age = int("thirty")
+ValueError: invalid literal for int() with base 10: 'thirty'
+```
+
+A `ZeroDivisionError` comes from dividing by zero. The division `/` and the whole-number division
+`//` both raise it:
+
+```python run title="share.py"
+pizzas = 2
+people = 0
+print(pizzas / people)
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/share.py", line 3, in <module>
+    print(pizzas / people)
+          ~~~~~~~^~~~~~~~
+ZeroDivisionError: division by zero
+```
+
+An `IndexError` means a position is past the end of a list or a string. This list has two items, at
+positions 0 and 1, so position 2 doesn't exist:
+
+```python run title="queue.py"
+queue = ["Ada", "Grace"]
+print(queue[2])
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/queue.py", line 2, in <module>
+    print(queue[2])
+          ~~~~~^^^
+IndexError: list index out of range
+```
+
+A `KeyError` means a dictionary has no such key. The message shows the key that was missing. Keys
+are matched exactly, so `"Tea"` and `"tea"` are different keys:
+
+```python run title="menu.py"
+prices = {"tea": 1.5, "cake": 2.25}
+print(prices["Tea"])
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/menu.py", line 2, in <module>
+    print(prices["Tea"])
+          ~~~~~~^^^^^^^
+KeyError: 'Tea'
+```
+
+An `AttributeError` means a value has no method of that name. `append` is a list method, so a string
+doesn't have it:
+
+```python run title="shout.py"
+word = "hello"
+word.append("!")
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/shout.py", line 2, in <module>
+    word.append("!")
+    ^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'append'
+```
+
+:::remark[Common exception types]{#common-exceptions}
+
+Python raises these exceptions in these situations:
+
+| Type                | Raised when                                                    |
+| ------------------- | -------------------------------------------------------------- |
+| `NameError`         | a name is used that the program hasn't defined                 |
+| `TypeError`         | a value has the wrong type for the operation or function       |
+| `ValueError`        | a value has the right type, but its contents can't be used     |
+| `ZeroDivisionError` | a number is divided by zero                                    |
+| `IndexError`        | a list or string position is outside its length                |
+| `KeyError`          | a dictionary has no item with the key asked for                |
+| `AttributeError`    | a value has no attribute or method with that name              |
+| `FileNotFoundError` | a program tries to open a file that doesn't exist at that path |
+
+::see-also{src="https://docs.python.org/3/library/exceptions.html#concrete-exceptions"}
+
+:::
+
+## Tracebacks through function calls
+
+When an error happens inside a function, the traceback lists every call that was still running, from
+the line at the top of your file down to the line that failed. This program splits a bill between
+groups of different sizes, and the last group has zero people in it:
+
+```python run title="split_bill.py"
+def share(total, people):
+    return total / people
+
+
+def print_shares(total, groups):
+    for people in groups:
+        print(f"{people} people pay {share(total, people)} each")
+
+
+print_shares(60, [4, 3, 0])
+```
+
+```text title="Output"
+4 people pay 15.0 each
+3 people pay 20.0 each
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/split_bill.py", line 10, in <module>
+    print_shares(60, [4, 3, 0])
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/sam/python-exercises/split_bill.py", line 7, in print_shares
+    print(f"{people} people pay {share(total, people)} each")
+                                 ~~~~~^^^^^^^^^^^^^^^
+  File "/Users/sam/python-exercises/split_bill.py", line 2, in share
+    return total / people
+           ~~~~~~^~~~~~~~
+ZeroDivisionError: division by zero
+```
+
+The first two groups print their lines before the error, so they appear above the traceback. Then
+the traceback has three entries, each a `File` line with the line of code under it:
+
+1. `line 10, in <module>`: the call `print_shares(60, [4, 3, 0])`. `<module>` means the line is at
+   the top level of the file, outside any function.
+2. `line 7, in print_shares`: inside `print_shares`, the call to `share`.
+3. `line 2, in share`: inside `share`, the division that failed.
+
+Each entry is one call deeper than the entry above it. "Most recent call last" in the first line of
+the traceback means the newest call is at the bottom, next to the error.
+
+:::definition[Traceback]{#traceback}
+
+A **traceback** lists the calls that were running when an exception was raised, oldest first. Each
+entry gives the file, the line number, the function that line belongs to, and the line itself.
+`<module>` marks a line outside any function.
+
+::see-also{src="https://docs.python.org/3/tutorial/errors.html#exceptions"}
+
+:::
+
+## Finding the line to fix
+
+The bottom entry shows where Python noticed the problem, but the mistake can be higher up. In
+`split_bill.py`, the line `return total / people` is correct: dividing a total between people is
+what `share` is for. The zero came from the list `[4, 3, 0]` on line 10, two entries higher. So once
+you've read the bottom entry, check where its values came from.
+
+:::remark[Reading a full traceback]{#read-traceback}
+
+Read the last line for the exception's type and message. The entry directly above it shows the line
+that raised the exception. If that line is correct, move up one entry at a time, checking the values
+each call passed down, until you find where the wrong value came from.
+
+::see-also{src="https://docs.python.org/3/tutorial/errors.html#exceptions"}
+
+:::
+
+The fix depends on what the program should do. A group of zero people makes no sense, so here the
+fix is to remove the `0` from the list on line 10. [`try` and `except`](./try-and-except.mdx) shows
+how to deal with a bad value when you can't stop it arriving.
+
+## Exercises
+
+:::::accordion[Exercises on kinds of error and tracebacks, with solutions]
+
+::::exercise{#ex-kinds-of-error-receipt file="12-errors-and-testing/ex01_fix_the_receipt"}
+
+This café receipt program stops with a different exception on each of three lines. Run it, read the
+type and message on the last line, fix that line, and repeat until it prints:
+
+```text
+Items: 2
+First item: tea
+Cake costs 2.25
+```
+
+:::solution
+
+The three exceptions, in the order Python raises them:
+
+1. `TypeError: can only concatenate str (not "int") to str`. `len(order)` is a whole number, so it
+   can't be joined to a string with `+`. An f-string converts it for you.
+2. `IndexError: list index out of range`. The list has two items, at positions 0 and 1, and the
+   first item is at position 0.
+3. `KeyError: 'Cake'`. The dictionary's key is `"cake"` with a small c.
+
+:::
+
+::::
+
+::::exercise{#ex-kinds-of-error-name}
+
+Name the exception each line raises when run on its own, and say why.
+
+1. `print("5" * "2")`
+2. `print([10, 20, 30][3])`
+3. `print(int("4.5"))`
+4. `print({"red": 1}["blue"])`
+5. `print(total)`, in a program that never sets `total`
+
+:::solution
+
+1. `TypeError`: `*` can repeat a string a whole number of times, but it can't multiply two strings.
+2. `IndexError`: the list has positions 0, 1 and 2, so position 3 is past the end.
+3. `ValueError`: `int` takes a string, but `"4.5"` isn't a whole number.
+4. `KeyError`: the dictionary has no key `"blue"`.
+5. `NameError`: Python can't find a value for the name `total`.
+
+Check your answers by running each line in a file of its own.
+
+:::
+
+::::
+
+::::exercise{#ex-kinds-of-error-predict}
+
+Predict what this program prints before it stops, the number of entries in its traceback, and which
+line the bottom entry shows. Then run it to check.
+
+```python run title="labels.py"
+def initial(name):
+    return name[0] + "."
+
+
+def label(first, last):
+    return initial(first) + " " + initial(last)
+
+
+print(label("Ada", "Lovelace"))
+print(label("Grace", ""))
+```
+
+:::solution
+
+```text title="Output"
+A. L.
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/labels.py", line 10, in <module>
+    print(label("Grace", ""))
+          ~~~~~^^^^^^^^^^^^^
+  File "/Users/sam/python-exercises/labels.py", line 6, in label
+    return initial(first) + " " + initial(last)
+                                  ~~~~~~~^^^^^^
+  File "/Users/sam/python-exercises/labels.py", line 2, in initial
+    return name[0] + "."
+           ~~~~^^^
+IndexError: string index out of range
+```
+
+The first call prints `A. L.`. The second call stops, and the traceback has three entries: line 10
+at the top level, line 6 inside `label`, and line 2 inside `initial`. An empty string has no
+character at position 0, so `name[0]` raises `IndexError`.
+
+`initial` works for every name with at least one letter. The mistake is in the call on line 10,
+which passes an empty last name.
+
+:::
+
+::::
+
+:::::

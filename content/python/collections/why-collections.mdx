@@ -1,0 +1,169 @@
+---
+title: Why collections
+description:
+  Keeping many values under one name, looping over them, and the four kinds of collection Python
+  provides.
+---
+
+A program that works with a week of temperatures has seven values to keep track of. Python can store
+all seven as one value under one name, called a collection, and a `for` loop can then visit each one
+in turn. You'll see the problem collections solve, write your first list, and meet the four kinds of
+collection this chapter covers.
+
+## One variable per value
+
+With the variables from [Variables](../numbers-and-variables/variables.mdx), each value needs a name
+of its own. Here are five days of temperatures and their average:
+
+```python run title="temperatures.py"
+monday = 14
+tuesday = 17
+wednesday = 12
+thursday = 15
+friday = 18
+total = monday + tuesday + wednesday + thursday + friday
+print(f"Average: {total / 5}")
+```
+
+```text title="Output"
+Average: 15.2
+```
+
+The program works, but it doesn't grow well. Adding Saturday means three changes: a new variable, a
+longer sum and a `6` in place of the `5`. Missing one gives a wrong average without any error. A
+loop can't help, because a loop repeats the same lines, and each of these lines names a different
+variable.
+
+## One name for all the values
+
+A **list** holds several values in order, under one name. You write it with square brackets around
+the values and commas between them. Here's the same program with a list:
+
+```python run title="temperatures.py"
+temperatures = [14, 17, 12, 15, 18]
+total = 0
+for temperature in temperatures:
+    total = total + temperature
+print(f"Average: {total / len(temperatures)}")
+```
+
+```text title="Output"
+Average: 15.2
+```
+
+The `for` loop works as it does over a string in
+[For loops and range](../loops/for-loops-and-range.mdx). There it visited each character in turn.
+Here it visits each value in the list, so `temperature` is `14` the first time round, then `17`, and
+so on. `len` counts the values, as it counts the characters in a string.
+
+Adding Saturday now means adding one number to the first line. The loop and `len` adjust on their
+own, so the rest of the program stays the same.
+
+:::definition[Collection]{#collection}
+
+A **collection** is a value that holds other values, called its **items**. A list is one kind of
+collection.
+
+::see-also{src="https://docs.python.org/3/tutorial/datastructures.html"}
+
+:::
+
+:::remark[Looping over a collection]{#loop-over-items}
+
+A `for` loop over a list runs its body once for each item, in order. Each time round, the loop
+variable holds the next item.
+
+::see-also{src="https://docs.python.org/3/reference/compound_stmts.html#the-for-statement"}
+
+:::
+
+## Four kinds of collection
+
+Python has four built-in kinds of collection. They differ in how you find an item and in whether you
+can change them after they're made:
+
+- **List**: items in order, which you can add to, remove and change, such as `[14, 17, 12]`
+- **Tuple**: items in order that can't change once the tuple is made, such as `(3, 4)` for a point
+  on a grid
+- **Dictionary**: values stored under labels called keys, such as `{"Ada": 36, "Ben": 29}` for each
+  person's age
+- **Set**: items with no order and no repeats, such as `{"red", "green"}`
+
+To choose one, ask how the program will use the data. Temperatures in date order suit a list. Ages
+you look up by name suit a dictionary. The rest of this chapter gives each kind its own guide, then
+shows how to put collections inside each other.
+
+## Exercises
+
+:::::accordion[Exercises on why collections, with solutions]
+
+::::exercise{#ex-why-collections-register file="07-collections/ex01_register"}
+
+The starter file has a list of four names. Use a `for` loop to print each name followed by
+` is here`, then print how many pupils there are:
+
+```text
+Amara is here
+Ben is here
+Chloe is here
+Dev is here
+4 pupils
+```
+
+The program should still work if you add a fifth name to the list and change nothing else.
+
+:::solution
+
+The loop prints one line for each name, using an f-string to add ` is here`. After the loop,
+`len(names)` gives the number of names. Writing `4` instead would print the wrong count once a name
+is added, which is the problem lists solve.
+
+:::
+
+::::
+
+::::exercise{#ex-why-collections-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="count.py"
+words = ["one", "two", "three"]
+count = 0
+for word in words:
+    count = count + 1
+    print(f"{count}: {word}")
+print(f"{count} words")
+```
+
+:::solution
+
+```text title="Output"
+1: one
+2: two
+3: three
+3 words
+```
+
+The loop runs once for each of the three items. Each time round it adds 1 to `count`, then prints
+the count beside the current word. After the loop, `count` is 3.
+
+:::
+
+::::
+
+::::exercise{#ex-why-collections-explain}
+
+A program keeps a year of monthly rainfall figures in twelve variables, `january` to `december`.
+Explain why a list of twelve numbers would make the program shorter and safer to change.
+
+:::solution
+
+With a list, one `for` loop can visit every month, so the total takes three lines instead of a sum
+naming twelve variables. `len` counts the months, so no line has `12` typed into it. Adding or
+correcting a figure changes only the list, so there's no second line to forget.
+
+:::
+
+::::
+
+:::::

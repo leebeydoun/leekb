@@ -1,0 +1,184 @@
+---
+title: Order of operations
+description:
+  The order in which Python applies the operators in an expression, and using brackets to change it.
+---
+
+When an expression has more than one operator, Python has to decide which one to apply first. It
+follows the order used in maths: brackets, then powers, then multiplying and dividing, then adding
+and subtracting. You'll learn that order, and use brackets to make Python calculate what you mean.
+
+## Multiplying before adding
+
+In `2 + 3 * 4`, adding first gives 20, but multiplying first gives 14. Python multiplies first,
+because `*` comes before `+` in its order. Brackets around the addition make Python do it first
+instead:
+
+```python run title="order.py"
+print(2 + 3 * 4)
+print((2 + 3) * 4)
+```
+
+```text title="Output"
+14
+20
+```
+
+The first line works out `3 * 4` to get 12, then adds 2. The second works out `2 + 3` inside the
+brackets to get 5, then multiplies by 4.
+
+:::definition[Precedence]{#precedence}
+
+The **precedence** of an operator decides how early Python applies it. In an expression with several
+operators, Python applies the one with higher precedence first, wherever it is in the line.
+
+::see-also{src="https://docs.python.org/3/reference/expressions.html#operator-precedence"}
+
+:::
+
+## The full order
+
+Every arithmetic operator you've met has a place in Python's order. A minus sign in front of a
+value, as in `-2`, has its own place, between powers and multiplying:
+
+:::remark[Order of operations]{#precedence-rules}
+
+Python works out an expression in this order:
+
+1. anything inside brackets
+2. powers, `**`
+3. a minus sign in front of a value, as in `-2`
+4. `*`, `/`, `//` and `%`
+5. `+` and `-`
+
+Operators on the same level are applied from left to right, except `**`, which is applied from right
+to left.
+
+::see-also{src="https://docs.python.org/3/reference/expressions.html#operator-precedence"}
+
+:::
+
+The rule about operators on the same level matters most for subtracting and dividing. In
+`10 - 4 - 3`, Python subtracts from left to right, so it works out `10 - 4` first and gets 3. Here
+are four expressions that each depend on the order:
+
+```python run title="levels.py"
+print(10 - 4 - 3)
+print(100 / 10 / 5)
+print(2 ** 3 ** 2)
+print(-2 ** 2)
+```
+
+```text title="Output"
+3
+2.0
+512
+-4
+```
+
+Each answer comes from one step of the rule:
+
+- **`10 - 4 - 3`**: left to right, so `6 - 3`, which is 3
+- **`100 / 10 / 5`**: left to right, so `10 / 5`, which is `2.0`
+- **`2 ** 3 ** 2`**: right to left, so `3 ** 2` first, then `2 ** 9`, which is 512
+- **`-2 ** 2`**: the power comes before the minus sign, so `2 \*\*
+  2`is 4, and then the minus sign makes it`-4`
+
+To square the number `-2` itself, put it in brackets: `(-2) ** 2` gives `4`.
+
+## Using brackets
+
+Brackets change the order whenever Python's order isn't the one you want. A common case is an
+average. To find the average of three scores, add them and divide by 3. Without brackets, Python
+divides only the last score:
+
+```python run title="average.py"
+print(80 + 90 + 70 / 3)
+print((80 + 90 + 70) / 3)
+```
+
+```text title="Output"
+193.33333333333334
+80.0
+```
+
+The first line adds `80`, `90` and `70 / 3`, which is far too big for an average of three scores.
+The brackets in the second line make Python add the scores before dividing.
+
+Brackets can sit inside other brackets. Python works out the innermost pair first, so
+`((2 + 3) * 4) ** 2` gives `5`, then `20`, then `400`. Each opening bracket needs a closing one, or
+Python reports the `'(' was never closed` error from
+[Reading error messages](../getting-started/error-messages.mdx).
+
+You can also add brackets that don't change the answer. `2 + (3 * 4)` is still 14, but the brackets
+show a reader the order without making them remember the rule.
+
+## Exercises
+
+:::::accordion[Exercises on order of operations, with solutions]
+
+::::exercise{#ex-order-of-operations-fix file="02-numbers-and-variables/ex02_fix_the_brackets"}
+
+This program should print an average of three scores and a bill shared between 4 people. Both lines
+run but print the wrong numbers. Add brackets so that each line prints the right answer:
+
+```text
+Average: 12.0
+Each pays: 13.0
+```
+
+:::solution
+
+Python divides before it adds, so `12 + 15 + 9 / 3` divides only the 9. Brackets around
+`12 + 15 + 9` make Python add the three scores first, giving 36, and then divide by 3. The bill
+works the same way: `(30 + 22) / 4` adds the two bills before sharing them.
+
+:::
+
+::::
+
+::::exercise{#ex-order-of-operations-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="predict.py"
+print(7 + 10 % 3)
+print((7 + 10) % 3)
+print(2 * 3 ** 2)
+print(-3 ** 2)
+```
+
+:::solution
+
+```text title="Output"
+8
+2
+18
+-9
+```
+
+`%` comes before `+`, so the first line works out `10 % 3`, which is 1, and adds 7. In the second
+line the brackets come first, giving `17 % 3`, which is 2. In the third, the power comes first:
+`3 ** 2` is 9, and doubling it gives 18. In the last, the power comes before the minus sign, so
+`3 ** 2` is 9, and the minus sign makes it `-9`.
+
+:::
+
+::::
+
+::::exercise{#ex-order-of-operations-explain}
+
+A classmate expects `print(20 / 2 * 5)` to print `2.0`, because 2 times 5 is 10 and 20 divided by 10
+is 2. Python prints `50.0`. Explain why, and how to get `2.0`.
+
+:::solution
+
+`/` and `*` are on the same level, so Python applies them from left to right. It works out `20 / 2`
+first, which is `10.0`, and then multiplies by 5 to get `50.0`. To multiply first, put brackets
+around it: `20 / (2 * 5)` gives `2.0`.
+
+:::
+
+::::
+
+:::::

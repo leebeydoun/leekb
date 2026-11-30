@@ -1,0 +1,63 @@
+---
+title: Introduction
+description:
+  "Writing your own functions: definitions, parameters, return values, scope and checking each
+  function with known answers."
+---
+
+You'll write your own functions: named blocks of code that take values, work something out and give
+an answer back. By the end of the chapter, you'll build programs from small functions and check each
+one with answers you've worked out by hand.
+
+## Guides in this chapter
+
+1. [Why functions](./why-functions.mdx): what a call gives back, the trouble with repeated code, and
+   writing steps once under a name
+2. [Defining and calling functions](./defining-and-calling.mdx): write a `def` statement, see when
+   its body runs, leave it empty with `pass` and describe it with a docstring
+3. [Parameters and arguments](./parameters-and-arguments.mdx): give a function values by position or
+   by name, and give parameters default values
+4. [Returning values](./returning-values.mdx): give an answer back with `return`, see why printing
+   isn't the same, and return several values at once
+5. [Scope](./scope.mdx): local and global variables, and passing values in and out instead of
+   sharing them
+6. [Designing with functions](./designing-with-functions.mdx): give each function one job, keep
+   input and output apart from calculations, and check functions with edge cases
+7. [Concept check](./test-yourself.mdx): a quiz on the ideas in this chapter
+8. [Exercises](./exercises.mdx): programs built from several functions, using the whole chapter
+
+{/* Keep this summary in sync with the pages whenever they change. */}
+
+:::accordion[Summary of definitions and rules]
+
+**Definitions**
+
+| Term                       | Meaning                                                                        |
+| -------------------------- | ------------------------------------------------------------------------------ |
+| :ref{#built-in-function}   | A function Python provides, such as `len`, `round` or `max`                    |
+| :ref{#function-definition} | `def`, a name, brackets and a colon, then an indented body                     |
+| :ref{#docstring}           | A string on the first line of a function's body, saying what the function does |
+| :ref{#parameter-argument}  | A parameter is named in the definition; an argument is the value a call gives  |
+| :ref{#keyword-argument}    | An argument written as `name=value`, matched to the parameter with that name   |
+| :ref{#return-statement}    | `return` and an expression, which ends the function and gives back the value   |
+| :ref{#none}                | A value that stands for no value at all                                        |
+| :ref{#local-global}        | Local variables belong to one function; global ones are assigned outside them  |
+| :ref{#check}               | A call with a known answer, compared with what the function returns            |
+
+**Rules**
+
+| Rule                        | Statement                                                                           |
+| --------------------------- | ----------------------------------------------------------------------------------- |
+| :ref{#call-result}          | Python uses a call's result in place of the call                                    |
+| :ref{#calling-runs-body}    | Running a definition doesn't run the body; each call does                           |
+| :ref{#pass-statement}       | `pass` does nothing, and fills a body that has nothing in it yet                    |
+| :ref{#positional-arguments} | Positional arguments match parameters in order, and every parameter needs a value   |
+| :ref{#default-value}        | A parameter with a default can be left out of a call; defaults come last            |
+| :ref{#no-return}            | A function that finishes without `return` gives back `None`                         |
+| :ref{#return-ends}          | `return` ends the function at once, even inside a loop                              |
+| :ref{#return-several}       | `return a, b` gives back the tuple `(a, b)`, which the caller can unpack            |
+| :ref{#assignment-local}     | Assigning to a name anywhere in a function makes it local throughout the body       |
+| :ref{#global-statement}     | `global name` lets a function change a global variable; pass values in instead      |
+| :ref{#edge-case}            | Check arguments at a limit, such as a boundary between rules, zero or an empty list |
+
+:::

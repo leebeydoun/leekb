@@ -1,0 +1,115 @@
+---
+title: Exercises
+description:
+  Extending and repairing the reading log, using the whole chapter, with worked solutions.
+---
+
+These exercises extend the reading log with new requirements, and repair a program that checks a CSV
+file. Each new feature follows the chapter's steps: a precise requirement, a function that returns a
+value instead of printing, and a test. Try each task before opening its solution.
+
+The code exercises are in `chapters/13-capstone/exercises`. Run them from inside that folder, so
+they find `old-list.csv`. To check them, go back up to `python-exercises` and run
+`uv run check.py 13`.
+
+:::::accordion[Exercises on the capstone project, with solutions]
+
+::::exercise{#ex-capstone-search file="13-capstone/ex09_search_books"}
+
+A new requirement says the user can search the log for some text, and see every book whose title or
+author contains it. Write `search_books(books, text)` in `ex09_search_books.py`. Capitals don't
+matter, and neither do spaces at either end of the text.
+
+:::solution
+
+The function tidies the search text once, before the loop, with `strip` and `lower`. Then it keeps
+each book whose title or author, in small letters, contains that text. It returns the list rather
+than printing it, so the menu can decide how to show the books and a test can check the list.
+
+:::
+
+::::
+
+::::exercise{#ex-capstone-export file="13-capstone/ex10_export_csv"}
+
+A new requirement says the user can save the whole log as a CSV file, in the format the importer
+reads. Write `export_csv(books, path)` in `ex10_export_csv.py`. An unfinished book's rating is left
+empty.
+
+:::solution
+
+`csv.writer` writes each list as one row, putting commas between the values. It also puts quotation
+marks around a value that contains a comma, so a title such as `Hello, Sun` stays in one column. An
+unfinished book's rating is `""`, which the importer reads as not finished. So the importer can read
+the file back.
+
+:::
+
+::::
+
+::::exercise{#ex-capstone-fix file="13-capstone/ex11_fix_the_import"}
+
+The program in `ex11_fix_the_import.py` checks `old-list.csv` before an import, but it has three
+bugs. Run it, compare what it prints with what it should print, and fix one bug at a time.
+
+:::solution
+
+The first run stops with `ValueError: invalid literal for int() with base 10: ''` on Emma's row. The
+rating was turned into a number before the check for an empty rating, so the conversion now happens
+only when the rating isn't empty.
+
+Then Frankenstein shows as rated 7: the check used `or`, which is true for every number. Last, both
+skipped rows say line 4, because `line += 1` came at the end of the loop, which `continue` skips.
+Moving it to the start of the loop fixes the numbers.
+
+:::
+
+::::
+
+::::exercise{#ex-capstone-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="top.py"
+ratings = {"Emma": 4, "Beloved": 5, "Persuasion": 4, "Dracula": 0}
+pairs = sorted([(-rating, title) for title, rating in ratings.items() if rating > 0])
+print(pairs)
+print([title for rating, title in pairs[:2]])
+```
+
+:::solution
+
+```text title="Output"
+[(-5, 'Beloved'), (-4, 'Emma'), (-4, 'Persuasion')]
+['Beloved', 'Emma']
+```
+
+Dracula's rating of 0 fails the `if`, so it's left out. Beloved's -5 is the smallest first item, so
+it comes first. Emma and Persuasion tie on -4, so their titles decide the order
+(:ref{#tuple-order}). The slice `pairs[:2]` keeps the first two pairs, and the last line takes the
+title from each.
+
+:::
+
+::::
+
+::::exercise{#ex-capstone-plan}
+
+A new requirement says the report shows the longest finished book. Say which modules change, which
+function you'd add, and which tests you'd write for it, including an edge case.
+
+:::solution
+
+Only `report` changes. Add `longest_book(books)`, which returns the title of the finished book with
+the most pages, and add a line for it in `report_lines`. The menu doesn't change, because
+`report_command` prints whatever lines `report_lines` returns.
+
+The tests call `longest_book` on the sample books, with a long unfinished book in them to check that
+it's left out. The edge case is a log with no finished books. The plan needs a decision for it, such
+as returning an empty string, and the report then says there's no finished book yet.
+
+:::
+
+::::
+
+:::::

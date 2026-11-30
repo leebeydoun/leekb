@@ -1,0 +1,246 @@
+---
+title: Converting between types
+description:
+  Turning strings into numbers and numbers into strings with int, float and str, and what happens
+  when a conversion fails.
+---
+
+A number typed by a person, or read from a file, arrives as text. Before you can do arithmetic with
+`"3.50"`, you have to turn it into the number `3.5`. You'll do that with the functions `int`,
+`float` and `str`, and see what happens when the text isn't a number.
+
+## Text to numbers
+
+Each of the types `int`, `float` and `str` is also a function. Give one of them a value, and it
+gives back a value of that type. Here the strings `"42"` and `"3.5"` become numbers, so arithmetic
+works on them:
+
+```python run title="convert.py"
+print(int("42") + 1)
+print(float("3.5") * 2)
+print(float("2"))
+print(int(" 42 "))
+```
+
+```text title="Output"
+43
+7.0
+2.0
+42
+```
+
+`float("2")` gives `2.0`, because every `float` has a decimal point, even a whole one. The last line
+shows that `int` and `float` ignore spaces at either end of the text.
+
+:::definition[Conversion]{#conversion}
+
+A **conversion** makes a new value of a different type from an existing value:
+
+- **`int(value)`**: gives an `int`
+- **`float(value)`**: gives a `float`
+- **`str(value)`**: gives a `str`
+
+::see-also{src="https://docs.python.org/3/library/functions.html#int"}
+
+:::
+
+A conversion makes a new value and leaves the old one as it was. If a variable holds the string, it
+still holds the string afterwards. Store the converted value in a variable of its own to keep it:
+
+```python run title="ticket.py"
+price = "7"
+number = int(price)
+print(number * 3)
+print(type(price))
+print(type(number))
+```
+
+```text title="Output"
+21
+<class 'str'>
+<class 'int'>
+```
+
+## When the text isn't a number
+
+`int` accepts text that looks like a whole number, and `float` accepts text that looks like any
+number. Anything else stops the program. Here `"3.5"` has a decimal point, so it isn't a whole
+number:
+
+```python run title="convert.py"
+print(int("3.5"))
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/convert.py", line 1, in <module>
+    print(int("3.5"))
+          ~~~^^^^^^^
+ValueError: invalid literal for int() with base 10: '3.5'
+```
+
+The last line names a `ValueError`. The value given to `int` has the right type, a string, but the
+wrong contents.
+
+"Invalid literal" means the text isn't written like a whole number. "Base 10" means `int` reads it
+as an ordinary number with the digits 0 to 9. At the end, the message repeats the text that failed.
+
+`float` stops the same way when the text isn't a number. A comma as the decimal separator counts as
+"not a number", because Python only accepts a full stop:
+
+```python run title="convert.py"
+print(float("3,5"))
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/convert.py", line 1, in <module>
+    print(float("3,5"))
+          ~~~~~^^^^^^^
+ValueError: could not convert string to float: '3,5'
+```
+
+:::remark[Text that can't be converted]{#conversion-errors}
+
+`int` converts a string written as a whole number, such as `"42"` or `"-7"`. `float` converts a
+string written as any number, such as `"3.5"` or `"2"`. Spaces at either end are ignored. Any other
+string, such as `"forty"`, `"3,5"` or an empty string, stops the program with a `ValueError`.
+
+::see-also{src="https://docs.python.org/3/library/exceptions.html#ValueError"}
+
+:::
+
+When text comes from a person, a mistake like this is likely. Chapter 4 shows how to spot bad input
+before converting it.
+
+## Floats to whole numbers
+
+`int` also converts a `float`, by dropping everything after the decimal point. This isn't rounding:
+`int(3.9)` is `3`, not `4`. To get the nearest whole number, use `round` instead:
+
+```python run title="whole.py"
+print(int(3.9))
+print(round(3.9))
+print(int(-3.9))
+print(round(-3.9))
+```
+
+```text title="Output"
+3
+4
+-3
+-4
+```
+
+Dropping the part after the point moves a negative number up, towards zero, so `int(-3.9)` is `-3`.
+`round` gives the nearest whole number either way. Going the other way, `float(7)` gives `7.0`.
+
+:::remark[int drops the fractional part]{#int-drops-fraction}
+
+`int` turns a `float` into an `int` by dropping the digits after the decimal point, which moves the
+number towards zero. `int(3.9)` is `3` and `int(-3.9)` is `-3`.
+
+::see-also{src="https://docs.python.org/3/library/functions.html#int"}
+
+:::
+
+## Numbers to text
+
+`str` turns any value into a string. The string holds the same characters that `print` would show:
+
+```python run title="text.py"
+print(str(42))
+print(str(3.0))
+print(type(str(42)))
+print(str(7) * 3)
+print(7 * 3)
+```
+
+```text title="Output"
+42
+3.0
+<class 'str'>
+777
+21
+```
+
+`str(7) * 3` is a string written three times, so it gives `777`. The number `7 * 3` is `21`. You'll
+need `str` to put a number into a message, which
+[Joining and measuring strings](./joining-and-measuring-strings.mdx) shows.
+
+## Exercises
+
+:::::accordion[Exercises on converting between types, with solutions]
+
+::::exercise{#ex-converting-fix-total file="03-types-and-text/ex02_fix_total"}
+
+This program should add two prices and print `4.75`, but it prints `3.501.25`. Work out why, then
+fix the line that works out the total.
+
+:::solution
+
+`price_a` and `price_b` hold strings, so `+` joins them into `"3.501.25"`. Convert each one with
+`float` before adding. `int` won't do, because the prices have decimal points.
+
+:::
+
+::::
+
+::::exercise{#ex-converting-minutes file="03-types-and-text/ex03_minutes_and_seconds"}
+
+A stopwatch saved a time in seconds as the string `"754"`. Convert it to a whole number, then print
+the whole minutes and the seconds left over, on two lines.
+
+:::solution
+
+`int(seconds)` gives the number `754`. There are 60 seconds in a minute, so `754 // 60` gives the 12
+whole minutes and `754 % 60` gives the 34 seconds left over.
+
+:::
+
+::::
+
+::::exercise{#ex-converting-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="predict.py"
+print(int(7.99))
+print(float("2") + 1)
+print(str(5) * 2)
+print(int("5") * 2)
+```
+
+:::solution
+
+```text title="Output"
+7
+3.0
+55
+10
+```
+
+`int` drops the digits after the decimal point, so `int(7.99)` is `7`. `float("2")` is `2.0`, and
+adding an `int` to a `float` gives a `float`. `str(5)` is the string `"5"`, so `* 2` writes it
+twice. `int("5")` is the number `5`, so `* 2` doubles it.
+
+:::
+
+::::
+
+::::exercise{#ex-converting-explain}
+
+`float("12.0")` gives `12.0`, but `int("12.0")` stops with a `ValueError`. Explain why, and give a
+way to turn the string `"12.0"` into the `int` `12`.
+
+:::solution
+
+`int` only converts a string written as a whole number, and `"12.0"` has a decimal point. `float`
+accepts any number, so it works. To get an `int`, convert twice: `int(float("12.0"))`. `float` gives
+`12.0`, then `int` drops the part after the point and gives `12`.
+
+:::
+
+::::
+
+:::::

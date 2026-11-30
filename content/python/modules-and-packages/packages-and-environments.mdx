@@ -1,0 +1,282 @@
+---
+title: Packages and environments
+description:
+  Grouping modules into a package, installing other people's packages with uv, and how a uv project
+  keeps them in its own environment.
+---
+
+A package is a folder of modules, which keeps a larger program's files in order. Thousands of
+packages written by other programmers are published online, and uv can install them for a project.
+You'll build a small package, then see how the `python-exercises` folder uses uv to keep track of
+the packages it needs.
+
+## A folder of modules
+
+Once a program has several modules, putting related ones in a folder keeps them together. A folder
+of modules that Python can import is called a package. Here's a package called `shop`, beside a
+program called `till.py` that uses it:
+
+```text
+python-exercises/
+├── till.py
+└── shop/
+    ├── __init__.py
+    ├── prices.py
+    └── receipts.py
+```
+
+The file `__init__.py` marks the folder as a package. It runs when the package is first imported,
+and it can be empty, apart from a docstring. The other two files are ordinary modules:
+
+```python title="shop/prices.py"
+"""Working out prices."""
+
+
+def with_vat(price):
+    """Return the price with 20% VAT added."""
+    return round(price * 1.2, 2)
+```
+
+```python title="shop/receipts.py"
+"""Lines for printed receipts."""
+
+
+def line(item, price):
+    """Return one line of a receipt."""
+    return f"{item}: £{price:.2f}"
+```
+
+To import a module from a package, write the package's name, a dot, and the module's name:
+
+```python title="till.py"
+import shop.prices
+from shop import receipts
+
+price = shop.prices.with_vat(12.50)
+print(receipts.line("Teapot", price))
+```
+
+Run `uv run till.py`, and it prints:
+
+```text title="Output"
+Teapot: £15.00
+```
+
+`import shop.prices` makes the name `shop` available, so the full name `shop.prices.with_vat` is
+needed to reach the function. `from shop import receipts` gives the program the module directly, so
+`receipts.line` is enough. `from shop.prices import with_vat` would give the function itself, called
+as `with_vat`.
+
+:::definition[Package]{#package}
+
+A **package** is a folder of modules that Python can import. A module inside it is named with the
+package's name, a dot and the module's name, as in `shop.prices`. A folder holding an `__init__.py`
+file is a regular package.
+
+::see-also{src="https://docs.python.org/3/tutorial/modules.html#packages"}
+
+:::
+
+Importing the package on its own, with `import shop`, runs `__init__.py` but not the modules inside.
+`shop.prices` then gives an `AttributeError`, so import the module you need by its full name. Python
+also imports a folder of modules without an `__init__.py`, but including one makes it clear the
+folder is a package.
+
+## Packages from other people
+
+The standard library covers common jobs, but not everything. For drawing charts, reading Excel
+spreadsheets or talking to a website's data service, other programmers have written packages and
+published them. The usual place to publish them is the **Python Package Index**, called **PyPI** and
+read "pie pea eye", at [pypi.org](https://pypi.org).
+
+A package from PyPI isn't part of Python, so it has to be installed before a program can import it.
+Until then, importing it gives the `ModuleNotFoundError` from
+[Importing modules](./importing-modules.mdx#when-an-import-goes-wrong). uv installs packages for
+you, but first it needs somewhere to put them.
+
+## Environments
+
+Two of your projects might need different versions of the same package, or one might need a package
+the other shouldn't have. So instead of installing packages into Python itself, each project gets
+its own folder of installed packages. That folder is called a virtual environment.
+
+:::definition[Virtual environment]{#virtual-environment}
+
+A **virtual environment** is a folder holding the packages installed for one project, together with
+a link to the Python that runs it. Packages installed in one project's environment aren't visible to
+other projects.
+
+::see-also{src="https://docs.python.org/3/tutorial/venv.html#introduction"}
+
+:::
+
+uv makes a project's environment the first time you run something in the project, in a folder called
+`.venv`. The `python-exercises` folder has one. A name starting with a dot is hidden, so to see it
+in the terminal, type `ls -a` inside `python-exercises`, or `ls -Force` in PowerShell on Windows.
+The list includes `.venv`.
+
+You don't need to look inside `.venv` or change it. `uv run` uses it each time: when you ran
+`uv run check.py 01` for the first time, uv made the environment and installed pytest into it.
+
+## The project file, pyproject.toml
+
+uv learns what a project needs from a file called `pyproject.toml` in the project's folder. A folder
+with this file is a **uv project**. Open the one in `python-exercises`:
+
+```toml title="pyproject.toml"
+[project]
+name = "python-exercises"
+version = "0.1.0"
+description = "Exercises, solutions and tests for the Python guide"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+# this folder is a set of exercises, not a package to install
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["chapters", "projects"]
+addopts = "-p no:cacheprovider"
+```
+
+The file is written in TOML, a format for settings. Each heading in square brackets starts a
+section, and each line under it sets a value. The lines that matter most are:
+
+- **`requires-python = ">=3.15"`**: the project needs Python 3.15 or later
+- **`dependencies = []`**: the packages the programs import. The list is empty, because every
+  exercise uses only the standard library
+- **`dev = ["pytest>=8"]`**: pytest, the tool the checker uses, version 8 or later. It's in a
+  separate group because the exercises don't import it, only the checks do
+
+Beside `pyproject.toml` is `uv.lock`. It records the exact version of every package uv installed. So
+the folder gets the same versions on every computer. uv writes it, and you never edit it.
+
+## Starting a project of your own
+
+To use a package from PyPI, start a uv project for it outside `python-exercises`. Don't add packages
+to `python-exercises` itself: the checker relies on its `pyproject.toml` as it is. The commands
+below make a project called `savings` and install a package called `humanize`, which writes numbers
+in a friendly form. Run them from a folder outside `python-exercises`, such as your Documents
+folder:
+
+```sh
+uv init savings
+cd savings
+uv add humanize
+```
+
+`uv init savings` makes a folder called `savings` holding a `pyproject.toml`, a `main.py` and a few
+other files. `uv add humanize` downloads the package from PyPI and installs it into the project's
+`.venv`. It also adds it to the `dependencies` list in `pyproject.toml`, which now includes a line
+like `"humanize>=4.17.0"`.
+
+:::remark[Adding a package with uv]{#uv-add}
+
+In a uv project, `uv add name` installs the package called `name` from PyPI into the project's
+environment, and adds it to `dependencies` in `pyproject.toml`. `uv remove name` takes it out again.
+
+::see-also{src="https://docs.astral.sh/uv/concepts/projects/dependencies/#adding-dependencies"}
+
+:::
+
+Now replace the contents of `main.py` with this program, and run it with `uv run main.py`:
+
+```python title="main.py"
+import humanize
+
+
+def main():
+    print(humanize.intcomma(1234567))
+    print(humanize.apnumber(7))
+
+
+if __name__ == "__main__":
+    main()
+```
+
+It prints `1,234,567` and then `seven`. `uv init` wrote `main.py` in this shape, with the program in
+a function called `main` and the check from
+[Writing your own modules](./writing-your-own-modules.mdx#running-a-file-or-importing-it) at the
+bottom.
+
+`import humanize` works the same way as `import math`. The difference is where Python finds the
+module: in the project's `.venv`, where `uv add` put it. A program in `python-exercises` can't
+import `humanize`, because that folder's environment doesn't have it.
+
+## Exercises
+
+:::::accordion[Exercises on packages and environments, with solutions]
+
+::::exercise{#ex-packages-shopping file="10-modules-and-packages/ex06_shopping_list"}
+
+The `pantry` folder beside this exercise is a package with two modules, `stock` and `labels`. Import
+them from the package and print a shopping list of the items running low.
+
+:::solution
+
+`from pantry import labels, stock` gives the program both modules by their short names.
+`stock.running_low(stock.levels, 1)` returns the names of the items with 1 or fewer left: pasta,
+oats and flour. `labels.shopping_line` turns each name into a line with a box to tick.
+
+:::
+
+::::
+
+::::exercise{#ex-packages-names}
+
+A package called `games` holds a module `dice.py`, which defines a function `roll`. Write the call
+to `roll` that goes with each import line:
+
+1. `import games.dice`
+2. `from games import dice`
+3. `from games.dice import roll`
+
+:::solution
+
+1. `games.dice.roll()`
+2. `dice.roll()`
+3. `roll()`
+
+Each import line gives the program a different name. The call starts from that name.
+
+:::
+
+::::
+
+::::exercise{#ex-packages-environment}
+
+A learner runs `uv add humanize` in their `savings` project. Then they write `import humanize` in a
+program in `python-exercises`, and get `ModuleNotFoundError: No module named 'humanize'`. Explain
+why.
+
+:::solution
+
+`uv add` installed `humanize` into the `savings` project's virtual environment. `python-exercises`
+has its own environment, in its own `.venv` folder, and `humanize` isn't in it. Each project sees
+only the packages installed in its own environment.
+
+:::
+
+::::
+
+::::exercise{#ex-packages-pyproject}
+
+Say which line of `pyproject.toml` changes after `uv add humanize`. Then explain why uv records the
+package there as well as installing it.
+
+:::solution
+
+The `dependencies` list gains the package's name and a minimum version, such as
+`"humanize>=4.17.0"`. Recording it means the project says what it needs. On another computer, or
+after `.venv` is deleted, `uv run` reads the list and installs the same packages again.
+
+:::
+
+::::
+
+:::::

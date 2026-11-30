@@ -1,0 +1,264 @@
+---
+title: Spotting bad input
+description:
+  What happens when a user types something a program doesn't expect, how to tidy answers before
+  converting them, and how to test a program with awkward answers.
+---
+
+Users don't always type what a program expects. Some answers stop the program with an error, and
+others let it run but give a wrong result. You can't handle bad answers yet, but you can recognise
+both kinds and tidy up the answers that are close. You can also test your programs with awkward
+answers on purpose.
+
+## Answers that stop the program
+
+`int` only converts a string that spells a whole number. Give it anything else and it stops the
+program with an error. This program sells cinema tickets at £12.50 each, and the user types the word
+`ten`:
+
+```python run title="tickets.py" input="ten"
+tickets = int(input("How many tickets? "))
+print(f"{tickets} tickets cost £{tickets * 12.5:.2f}.")
+```
+
+```text title="Output"
+How many tickets? ten
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/tickets.py", line 1, in <module>
+    tickets = int(input("How many tickets? "))
+ValueError: invalid literal for int() with base 10: 'ten'
+```
+
+The last line names the error, `ValueError`, and quotes what was typed: `'ten'`. A **literal** is a
+value written out in full, like the string literals in
+[Reading error messages](../getting-started/error-messages.mdx). "Base 10" means the ordinary digits
+0 to 9. So the message says `'ten'` isn't a whole number written in digits.
+
+:::definition[ValueError]{#value-error}
+
+A **ValueError** is the runtime error Python reports when a function is given a value of the right
+type that it can't use. `int("ten")` gives one: `"ten"` is a string, as `int` expects, but it
+doesn't spell a whole number.
+
+::see-also{src="https://docs.python.org/3/library/exceptions.html#ValueError"}
+
+:::
+
+The same error comes from answers that look like numbers to a person but not to `int` or `float`.
+This table shows what each conversion gives for some typed answers:
+
+| Typed     | `int` gives  | `float` gives |
+| --------- | ------------ | ------------- |
+| `12`      | `12`         | `12.0`        |
+| `12`      | `12`         | `12.0`        |
+| `-12`     | `-12`        | `-12.0`       |
+| `12.5`    | `ValueError` | `12.5`        |
+| `1,200`   | `ValueError` | `ValueError`  |
+| `£5`      | `ValueError` | `ValueError`  |
+| `ten`     | `ValueError` | `ValueError`  |
+| no answer | `ValueError` | `ValueError`  |
+
+The last row is what happens when the user presses Enter without typing anything. `input` then gives
+back the empty string `""`, which isn't a number of any kind.
+
+:::remark[What int and float reject]{#what-converts}
+
+`int` and `float` stop with a `ValueError` when the string contains anything besides the number and
+spaces at either end. That includes commas, currency signs, words and the empty string. `int` also
+rejects a decimal point.
+
+::see-also{src="https://docs.python.org/3/library/functions.html#int"}
+
+:::
+
+A number that converts can still stop a program later. Here a bill is shared between the number of
+people the user types, and they type `0`:
+
+```python run title="split.py" input="60\n0"
+bill = float(input("Bill (£): "))
+people = int(input("Number of people: "))
+print(f"Each person pays £{bill / people:.2f}.")
+```
+
+```text title="Output"
+Bill (£): 60
+Number of people: 0
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/split.py", line 3, in <module>
+    print(f"Each person pays £{bill / people:.2f}.")
+                               ~~~~~^~~~~~~~
+ZeroDivisionError: division by zero
+```
+
+Both answers converted without trouble. The error comes on line 3, because no number can be divided
+by zero.
+
+## Answers that run but are wrong
+
+Some bad answers cause no error at all. If the user types `-2` tickets, `int` converts it without
+complaint, and the program carries on:
+
+```python run title="tickets.py" input="-2"
+tickets = int(input("How many tickets? "))
+print(f"{tickets} tickets cost £{tickets * 12.5:.2f}.")
+```
+
+```text title="Output"
+How many tickets? -2
+-2 tickets cost £-25.00.
+```
+
+Python can't tell that `-2` tickets makes no sense, because it doesn't know what the number means.
+The same goes for a typing slip, such as 100 tickets instead of 10. These answers are harder to spot
+than a `ValueError`, because the program finishes and the output looks normal at a glance.
+
+## Tidying an answer before converting
+
+Some answers are almost right: a price typed as `£1,250.00` holds a good number with a `£` sign and
+a comma around it. The string methods from [String methods](../types-and-text/string-methods.mdx)
+can remove those characters before the conversion. `replace` with an empty string `""` as its second
+value removes every copy of the first.
+
+```python run title="price.py" input="£1,250.00"
+text = input("Price: ")
+text = text.replace("£", "")
+text = text.replace(",", "")
+price = float(text)
+print(f"With VAT: £{price * 1.2:,.2f}")
+```
+
+```text title="Output"
+Price: £1,250.00
+With VAT: £1,500.00
+```
+
+Each line changes `text` a step further: `"£1,250.00"`, then `"1,250.00"`, then `"1250.00"`, which
+`float` accepts. Tidying works for answers that are close to a number. For an answer like `ten` the
+program still stops, because there's no number to recover.
+
+## Testing with awkward answers
+
+A program that works for the answer you had in mind may fail for the next user. So before you call a
+program finished, run it with a few answers chosen to cause trouble. An answer at the limit of what
+the program should handle, such as zero or nothing at all, is called an edge case.
+
+:::definition[Edge case]{#edge-case}
+
+An **edge case** is an input at the limit of what a program should handle. Zero, the empty string
+and huge numbers are edge cases for a program that asks for a number.
+
+::see-also{src="https://en.wikipedia.org/wiki/Edge_case"}
+
+:::
+
+For a program that asks for a number, try at least:
+
+- **a typical answer**, such as `3`, to check the program works at all
+- **edge cases**, such as `0`, `1` and pressing Enter with no answer
+- **a different form**, such as `3.0`, `3` with spaces, or `£3`
+- **a wrong answer**, such as `three` or `-3`
+
+For each one, note whether the program stops with an error, gives a wrong result or works.
+
+For now, a program can only report a problem by stopping. Chapter 5, Decisions, adds `if`, which
+lets a program check an answer and say what's wrong with it. Chapter 12 adds `try`, which lets a
+program carry on after a `ValueError` instead of stopping.
+
+## Exercises
+
+:::::accordion[Exercises on spotting bad input, with solutions]
+
+::::exercise{#ex-spotting-bad-input-tidy file="04-input-output-and-planning/ex07_tidy_price"}
+
+Write a program that asks for a price and prints the cost of two. It should accept prices typed as
+`£1,299.99` or with spaces around them, by removing those characters before converting.
+
+:::solution
+
+`strip` removes the spaces from both ends. Each `replace` with `""` removes one kind of character.
+What's left spells a number, so `float` accepts it, and `,.2f` shows the cost with commas and two
+decimal places.
+
+:::
+
+::::
+
+::::exercise{#ex-spotting-bad-input-coffee file="04-input-output-and-planning/ex08_fix_coffee"}
+
+This program works out the weekly cost of coffee, but it stops with a `ValueError` when the user
+types a price such as `2.80`. Read the error message, and fix the line it points to.
+
+:::solution
+
+The price is converted with `int`, which rejects the decimal point in `"2.80"`. A price needs
+`float`. The number of cups is a count, so `int` is right for that answer.
+
+:::
+
+::::
+
+::::exercise{#ex-spotting-bad-input-predict}
+
+This program asks for a weight. For each answer below, predict whether the program prints a line or
+stops with a `ValueError`:
+
+1. `3`
+2. `2.5`
+3. `2,5`
+4. `two`
+
+```python run title="weight.py" input="2.5"
+weight = float(input("Weight in kg: "))
+print(f"That's {weight * 1000:.0f} grams.")
+```
+
+:::solution
+
+```text title="Output"
+Weight in kg: 2.5
+That's 2500 grams.
+```
+
+1. It prints `That's 3000 grams.`: `float("3")` is 3.0.
+2. It prints `That's 2500 grams.`: `float` ignores the spaces at either end.
+3. It stops with a `ValueError`. `float` reads a comma as an unknown character, not a decimal point.
+4. It stops with a `ValueError`, because `two` doesn't spell a number in digits.
+
+:::
+
+::::
+
+::::exercise{#ex-spotting-bad-input-age}
+
+A program asks for the user's age and prints how old they'll be in ten years. A user types `-30`.
+What happens, and why doesn't Python report an error?
+
+:::solution
+
+The program prints that they'll be -20 in ten years. `-30` spells a whole number, so `int` converts
+it without complaint. Python doesn't know the number is meant to be an age, so it can't tell that a
+negative one makes no sense. Checking for that needs `if`, from chapter 5.
+
+:::
+
+::::
+
+::::exercise{#ex-spotting-bad-input-tests}
+
+A program asks how many people are sharing a taxi fare, then divides the fare between them. List
+four answers you'd test it with, and what you'd expect each to show.
+
+:::solution
+
+Any similar list works. For example:
+
+1. `4`, a typical answer: each person's share is printed.
+2. `0`, an edge case: the program stops with a `ZeroDivisionError`.
+3. `2.5`, a different form: `int` stops with a `ValueError`.
+4. `four`, a wrong answer: the program stops with a `ValueError`.
+
+:::
+
+::::
+
+:::::

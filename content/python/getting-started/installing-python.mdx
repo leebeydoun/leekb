@@ -1,0 +1,115 @@
+---
+title: Installing Python
+description: Installing uv and Python, choosing a code editor and downloading the exercises folder.
+---
+
+You'll install Python and choose an editor for writing code. Then you'll download the exercises and
+run their checker to confirm that Python can run them.
+
+Type each command in this guide at a terminal's prompt, then press Enter.
+[Opening a terminal](./files-folders-and-the-terminal.mdx#opening-a-terminal) shows how to open one.
+
+## Installing uv and Python
+
+You'll install Python with a tool called **uv**. It downloads the right version of Python and runs
+your programs with it, without changing any other Python already on your computer. Install uv first.
+
+The command for your system downloads uv's installer and runs it. Copy it into the terminal exactly
+as shown. You don't need to understand its parts:
+
+```sh title="macOS and Linux"
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+```powershell title="Windows"
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+When it finishes, close the terminal and open a new one. A new terminal knows about the `uv` command
+the installer added. Then ask uv to install Python 3.15, the version this guide uses:
+
+```sh
+uv python install 3.15
+```
+
+Look for Python 3.15 in uv's reply. uv may report that a matching version is already installed.
+
+::see-also{src="https://docs.astral.sh/uv/getting-started/installation/"}
+
+## Choosing a code editor
+
+A Python program is stored in a file whose name ends in `.py`. The file holds **plain text**: only
+the characters you type, with no fonts or formatting. A **code editor** is a program for writing
+these files. It colours the different parts of your code so they're easier to tell apart.
+
+[Visual Studio Code](https://code.visualstudio.com) is free and available for Windows, macOS and
+Linux. Download and install it, then open its Extensions panel and install Microsoft's Python
+extension, an add-on that helps the editor understand Python. If you already have an editor that
+saves plain text, you can use that instead.
+
+## Downloading the exercises folder
+
+The exercises ask you to write or repair small Python programs. The download includes:
+
+- starter files to work on
+- finished solutions to compare with your work
+- tests that check what your programs print
+
+::download{src="python-exercises.zip" label="Download the exercises folder"}
+
+Extract the `python-exercises` folder from `python-exercises.zip`:
+
+- **macOS**: double-click the ZIP file
+- **Windows**: right-click the ZIP file and choose Extract All
+- **Linux**: open the ZIP file in your archive manager and choose Extract
+
+Keep the extracted folder somewhere you can find it again, such as Documents. It contains the
+checker, `check.py`, and a `chapters` folder with one folder per chapter. Open `python-exercises` in
+your code editor using File, then Open Folder.
+
+Change the terminal's current folder to `python-exercises`, as in
+[Changing folder with cd](./files-folders-and-the-terminal.mdx#changing-folder-with-cd). Type `cd`
+followed by a space. Drag the folder from your file browser onto the terminal window so its location
+appears. Press Enter.
+
+If dragging does nothing and you're using Visual Studio Code, open `python-exercises` in the editor
+and choose Terminal, then New Terminal. The new terminal starts in the folder you opened.
+
+From `python-exercises`, run the exercise checker:
+
+```sh
+uv run check.py 01
+```
+
+The command runs `check.py`, the program that checks your exercise files. The `01` selects chapter
+1, _Getting started_, whose exercises are in `chapters/01-getting-started`. On the first run, uv
+also downloads pytest, the tool the checker uses, so it takes a little longer. The report starts
+like this:
+
+```text
+Checking 01-getting-started
+
+  not yet ex01_greeting
+          your program should print
+              Hello, world!
+              I am learning Python.
+          but it printed
+              (nothing)
+```
+
+The report lists every exercise in the chapter. On a fresh copy, each exercise says "not yet"
+because you haven't finished it. Seeing the report tells you the checker ran.
+
+Next, you'll write and run your first program in [Hello, world](./hello-world.mdx).
+
+## If something goes wrong
+
+Most installation problems have one of these causes:
+
+- **"command not found" or "not recognized" after installing uv**: close the terminal and open a new
+  one. Try `uv --version`, which should reply with a version number. If it still fails, run the
+  install command again and read its last few lines: they say how to make the terminal find `uv`.
+- **"Failed to spawn: `check.py`" when running the checker**: the terminal isn't in the
+  `python-exercises` folder. Repeat the `cd` step, dragging the folder that contains `check.py`.
+- **The download is blocked**: some school and work networks block downloads from new sites. Try
+  another network, or ask whoever manages the computer to install uv for you.

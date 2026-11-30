@@ -1,0 +1,291 @@
+---
+title: Joining and measuring strings
+description:
+  Building strings with + and *, printing several values in one call, and counting characters with
+  len.
+---
+
+Most messages a program prints are built from pieces: some fixed text, a name stored in a variable,
+a number worked out along the way. You'll join strings with `+`, repeat them with `*` and print
+several values in one call. Then you'll measure a string's length with `len`.
+
+## Joining strings with `+`
+
+Between two strings, `+` makes a new string from the first one followed by the second. This is
+called **concatenation**. `+` adds nothing between the two, so any space has to be part of one of
+the strings:
+
+```python run title="names.py"
+first = "Ada"
+last = "Lovelace"
+print(first + last)
+print(first + " " + last)
+print(last + ", " + first)
+```
+
+```text title="Output"
+AdaLovelace
+Ada Lovelace
+Lovelace, Ada
+```
+
+The second line joins three strings: `first`, a string holding one space, and `last`. The joined
+string is a new value, so you can store it in a variable like any other string.
+
+:::definition[Concatenation]{#concatenation}
+
+**Concatenation** joins two strings end to end. `a + b`, with `a` and `b` both strings, gives a new
+string holding the characters of `a` followed by those of `b`.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#common-sequence-operations"}
+
+:::
+
+`+=` works on strings too. `message += "!"` is short for `message = message + "!"`, so it adds text
+to the end of the string in `message`. Starting from the empty string, you can build a message a
+piece at a time:
+
+```python run title="cheer.py"
+message = ""
+message += "Hip "
+message += "hip "
+message += "hooray!"
+print(message)
+```
+
+```text title="Output"
+Hip hip hooray!
+```
+
+## Joining text and numbers
+
+`+` only joins a string to another string. If one side is a number, Python stops with the
+`TypeError` from [Types of value](./types-of-value.mdx). In this program, `age` holds an `int`:
+
+```python run title="age.py"
+age = 36
+print("Age: " + age)
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/age.py", line 2, in <module>
+    print("Age: " + age)
+          ~~~~~~~~^~~~~
+TypeError: can only concatenate str (not "int") to str
+```
+
+To fix it, convert the number to a string first with `str`, from
+[Converting between types](./converting-between-types.mdx). Then both sides of `+` are strings:
+
+```python run title="age.py"
+age = 36
+print("Age: " + str(age))
+```
+
+```text title="Output"
+Age: 36
+```
+
+:::remark[Joining needs two strings]{#join-needs-strings}
+
+`+` joins a string only to another string. Joining a string and a number stops the program with a
+`TypeError`. Convert the number with `str` first.
+
+::see-also{src="https://docs.python.org/3/library/functions.html#func-str"}
+
+:::
+
+## Printing several values
+
+`print` can take several values at once, separated by commas. It prints them on one line with a
+space between each pair. The values can be of any type, so you don't need `str`:
+
+```python run title="total.py"
+price = 2.5
+print("Total:", 3 * price, "pounds")
+print("Total:" + str(3 * price))
+```
+
+```text title="Output"
+Total: 7.5 pounds
+Total:7.5
+```
+
+The commas give the spaces in the first line. The second line uses `+`, which adds no spaces, so
+`Total:` runs into `7.5`.
+
+Use commas when you want a space between every value. Use `+` when you need control over every
+character, or when you want to store the joined string. Chapter 4 shows a third way, called
+f-strings.
+
+:::remark[print with several values]{#print-several}
+
+`print(a, b, c)` prints the values `a`, `b` and `c` on one line, with one space between each pair.
+They can be of any type.
+
+::see-also{src="https://docs.python.org/3/library/functions.html#print"}
+
+:::
+
+## Repeating strings with `*`
+
+Between a string and an `int`, `*` repeats the string that many times. That's how to draw a line or
+a row of symbols:
+
+```python run title="repeat.py"
+print("-" * 20)
+print("ha" * 3)
+print(3 * "ab")
+print("-" * 20)
+```
+
+```text title="Output"
+--------------------
+hahaha
+ababab
+--------------------
+```
+
+The number can come first or second. It must be an `int`: repeating a string 2.5 times makes no
+sense, so `"ha" * 2.5` stops with a `TypeError`.
+
+:::remark[Repeating a string]{#repetition}
+
+`text * n`, or `n * text`, with `text` a string and `n` an `int`, gives a new string holding `n`
+copies of `text` one after another. A number that is 0 or less gives the empty string.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#common-sequence-operations"}
+
+:::
+
+## Measuring a string with len
+
+The function `len` gives the number of characters in a string, which is called its **length**. Every
+character counts, including spaces and punctuation:
+
+```python run title="length.py"
+print(len("Ada"))
+print(len("Ada Lovelace"))
+print(len(""))
+print(len("a\nb"))
+```
+
+```text title="Output"
+3
+12
+0
+3
+```
+
+`Ada Lovelace` has 11 letters and a space, so its length is 12. The empty string has length 0. The
+escape sequence `\n` takes two characters to write but stands for one, so `"a\nb"` has length 3.
+
+:::definition[Length]{#length}
+
+The **length** of a string is the number of characters in it. `len(text)` gives the length of the
+string `text` as an `int`.
+
+::see-also{src="https://docs.python.org/3/library/functions.html#len"}
+
+:::
+
+Because `len` gives an `int`, you can use it in arithmetic or with `*`. Here the line under the
+heading is exactly as long as the heading, whatever text `heading` holds:
+
+```python run title="heading.py"
+heading = "Opening times"
+print(heading)
+print("-" * len(heading))
+```
+
+```text title="Output"
+Opening times
+-------------
+```
+
+`len` works on strings, not numbers. `len(42)` stops with a `TypeError`, because `42` has no
+characters to count. To count the digits of a number, convert it first: `len(str(42))` is `2`.
+
+## Exercises
+
+:::::accordion[Exercises on joining and measuring strings, with solutions]
+
+::::exercise{#ex-joining-underline file="03-types-and-text/ex08_underline"}
+
+Print the title stored in `title`, then a line of `=` signs exactly as long as the title. Use `len`,
+so that the line still fits if someone changes the title.
+
+:::solution
+
+`len(title)` gives the number of characters in the title, 13 for `Shopping list`. Repeating `"="`
+that many times with `*` gives a line of the right length. The test also tries a different title, to
+check that the length isn't typed in by hand.
+
+:::
+
+::::
+
+::::exercise{#ex-joining-fix-score file="03-types-and-text/ex09_fix_score"}
+
+This program should print `Sam scored 42 points`, but it stops with an error. Read the error
+message, then fix the last line, keeping the `+` signs.
+
+:::solution
+
+The last line of the error message is `TypeError: can only concatenate str (not "int") to str`.
+`points` holds the `int` `42`, and `+` can't join it to a string. Write `str(points)` instead, so
+every piece is a string.
+
+:::
+
+::::
+
+::::exercise{#ex-joining-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="predict.py"
+print("ab" + "cd" * 2)
+print(len("Hi there"))
+print("1" + "1", 1 + 1)
+word = "go"
+word += "!" * 3
+print(word, len(word))
+```
+
+:::solution
+
+```text title="Output"
+abcdcd
+8
+11 2
+go!!! 5
+```
+
+`*` comes before `+`, as it does for numbers, so `"cd"` is repeated before the join. `Hi there` has
+7 letters and a space.
+
+`"1" + "1"` joins two strings, giving `11`, while `1 + 1` adds two numbers. The comma prints them
+with a space between. Finally `word` becomes `"go!!!"`, which has 5 characters.
+
+:::
+
+::::
+
+::::exercise{#ex-joining-explain}
+
+`print("Score:", 10)` and `print("Score:" + str(10))` print slightly different lines. Say how they
+differ, and explain why.
+
+:::solution
+
+The first prints `Score: 10`, with a space, and the second prints `Score:10`, without one. With
+commas, `print` puts a space between the values it's given. `+` joins the two strings exactly as
+they are, so the line has a space exactly when one of the strings contains it.
+
+:::
+
+::::
+
+:::::

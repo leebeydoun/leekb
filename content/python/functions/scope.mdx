@@ -1,0 +1,269 @@
+---
+title: Scope
+description:
+  Local and global variables, why assigning inside a function makes a new variable, and why to avoid
+  the global statement.
+---
+
+A variable created inside a function belongs to that function. It exists while the function runs and
+disappears when the function finishes, and code outside can't see it. You'll see where each variable
+can be used, and why passing values in and returning them out works better than sharing variables.
+
+## Variables that belong to a function
+
+A function's body can create variables, as any code can. These variables are kept separate from the
+rest of the program. Each call starts with none of them, and they're gone once the call ends. So
+code after a call can't use a variable the function created:
+
+```python run title="total.py"
+def add_up(prices):
+    total = 0
+    for price in prices:
+        total = total + price
+    return total
+
+
+print(add_up([2, 3, 5]))
+print(total)
+```
+
+```text title="Output"
+10
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/total.py", line 9, in <module>
+    print(total)
+          ^^^^^
+NameError: name 'total' is not defined
+```
+
+`total` existed inside `add_up` while it ran, but the last line is outside the function. To use the
+answer outside, the function returns it, and the caller stores the result in a variable of its own.
+
+:::definition[Local and global variables]{#local-global}
+
+A **local variable** is a variable assigned inside a function, including each of its parameters. It
+can be used only inside that function, and each call gets fresh ones.
+
+A **global variable** is a variable assigned outside every function, in the main part of the file.
+Code anywhere in the file can read it, including function bodies.
+
+::see-also{src="https://docs.python.org/3/faq/programming.html#what-are-the-rules-for-local-and-global-variables-in-python"}
+
+:::
+
+The part of a program where a name can be used is called its **scope**. A local variable's scope is
+its function's body, and a global variable's scope is the whole file.
+
+## The same name inside and outside
+
+Because local variables are separate, a function can use a name that the rest of the program also
+uses. Assigning to it inside the function creates a local variable and leaves the global one alone:
+
+```python run title="names.py"
+message = "outside"
+
+
+def show():
+    message = "inside"
+    print(message)
+
+
+show()
+print(message)
+```
+
+```text title="Output"
+inside
+outside
+```
+
+There are two variables called `message`. The assignment inside `show` creates a local one, which
+the `print` inside the function finds first. The global `message` still holds `"outside"`.
+
+This separation is what lets you write a function without checking every name the rest of the
+program uses. A `total` or `count` inside one function can't overwrite a `total` or `count` anywhere
+else.
+
+## Reading a global variable
+
+A function can read a global variable without assigning to it. This suits a value that's set once
+and never changes, such as a rate the whole program uses. Writing its name in capitals tells readers
+it isn't meant to change:
+
+```python run title="vat.py"
+VAT_RATE = 0.2
+
+
+def with_vat(price):
+    return price + price * VAT_RATE
+
+
+print(with_vat(50))
+```
+
+```text title="Output"
+60.0
+```
+
+`with_vat` assigns nothing to `VAT_RATE`, so Python looks for it outside the function and finds the
+global variable.
+
+## Assigning makes a variable local
+
+The trouble starts when a function tries to change a global variable. Python decides that a name is
+local if the function assigns to it anywhere in its body. Here `add_points` reads `score` and
+assigns to it in the same line:
+
+```python run title="score.py"
+score = 0
+
+
+def add_points(points):
+    score = score + points
+
+
+add_points(5)
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/score.py", line 8, in <module>
+    add_points(5)
+    ~~~~~~~~~~^^^
+  File "/Users/sam/python-exercises/score.py", line 5, in add_points
+    score = score + points
+            ^^^^^
+UnboundLocalError: cannot access local variable 'score' where it is not associated with a value
+```
+
+Because `add_points` assigns to `score`, every `score` in its body means the local variable. To work
+out `score + points`, Python needs the local `score`, which has no value yet. The traceback shows
+two places: the call on line 8, and the line inside `add_points` where the error happened.
+
+:::remark[Assigning makes a variable local]{#assignment-local}
+
+If a function assigns to a name anywhere in its body, that name is a local variable everywhere in
+the body. Reading it before the assignment gives an `UnboundLocalError`.
+
+::see-also{src="https://docs.python.org/3/faq/programming.html#why-am-i-getting-an-unboundlocalerror-when-the-variable-has-a-value"}
+
+:::
+
+## Passing values in and out
+
+The fix is to give the function the score as an argument, and store the score it returns:
+
+```python run title="score.py"
+def add_points(score, points):
+    return score + points
+
+
+score = 0
+score = add_points(score, 5)
+score = add_points(score, 3)
+print(score)
+```
+
+```text title="Output"
+8
+```
+
+Each line that changes `score` now shows it with an `=`, so you can trace the score by reading the
+main part of the program. The function's own `score` is a parameter, a local variable that's set to
+the argument on each call.
+
+Python also has a `global` statement. Writing `global score` as the first line of the original
+`add_points` would make `score` mean the global variable, and the function would change it. That
+works, but then any function might change `score`, and finding out which one changed it means
+reading every function in the program.
+
+:::remark[The global statement]{#global-statement}
+
+`global name` at the top of a function body makes `name` refer to the global variable. Assigning to
+it inside the function then changes the global variable. Passing the value in and returning the new
+value does the same job, and keeps every change visible where the function is called.
+
+::see-also{src="https://docs.python.org/3/reference/simple_stmts.html#the-global-statement"}
+
+:::
+
+A list passed to a function is different in one way. A function can change the list itself, with a
+method such as `append`. Then the caller's list changes too, because both names refer to the same
+list.
+
+Chapter 14, How Python handles values, explains why. Until then, return a new value when a function
+needs to give back a changed result.
+
+## Exercises
+
+:::::accordion[Exercises on scope, with solutions]
+
+::::exercise{#ex-scope-score file="09-functions/ex09_fix_score"}
+
+The program in this exercise stops with an `UnboundLocalError`. Change `add_points` so it takes the
+score as a parameter and returns the new score, and change the calls to store what it returns. Don't
+use the `global` statement.
+
+:::solution
+
+`add_points(score, points)` returns `score + points`, and assigns nothing outside itself. Each call
+becomes `score = add_points(score, 5)` and so on, so the main part of the program stores the new
+score. This is the same fix as in [Passing values in and out](#passing-values-in-and-out).
+
+:::
+
+::::
+
+::::exercise{#ex-scope-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="count.py"
+count = 10
+
+
+def reset():
+    count = 0
+    return count
+
+
+def show():
+    print(count)
+
+
+print(reset())
+show()
+```
+
+:::solution
+
+```text title="Output"
+0
+10
+```
+
+`reset` assigns to `count`, so its `count` is a local variable. It returns `0`, which is printed,
+and the global `count` stays `10`. `show` assigns nothing, so it reads the global `count` and prints
+`10`.
+
+:::
+
+::::
+
+::::exercise{#ex-scope-explain}
+
+A function contains `print(level)` on its first line and `level = 1` on its last line. A global
+variable `level` holds `5`. Explain why calling the function stops with `UnboundLocalError` instead
+of printing `5`.
+
+:::solution
+
+The function assigns to `level` on its last line, so `level` is a local variable everywhere in the
+function, including the first line. When `print(level)` runs, that local variable has no value yet,
+so Python reports `UnboundLocalError`. It doesn't fall back to the global `level`.
+
+:::
+
+::::
+
+:::::

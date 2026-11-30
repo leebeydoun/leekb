@@ -11,6 +11,7 @@ import { remarkComponents } from "./src/lib/remark-components";
 import { remarkStatements } from "./src/lib/remark-statements";
 import { mdxComponents } from "./src/components/mdx";
 import { createNotebookLayoutPage } from "fumapress/layouts/notebook";
+import { searchPlugin } from "./src/lib/search-plugin";
 
 const NotebookLayout = createNotebookLayoutPage<typeof config.$context>();
 
@@ -76,6 +77,6 @@ const config = defineConfig({
       };
     },
   }),
-);
+).plugins(searchPlugin());
 
 export default config;

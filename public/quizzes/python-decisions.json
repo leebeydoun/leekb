@@ -1,0 +1,248 @@
+{
+  "title": "Review: Decisions",
+  "description": "Each new attempt shuffles the questions. More stars mean a harder question.",
+  "questions": [
+    {
+      "id": "comparison-result",
+      "stars": 1,
+      "topic": "Comparisons",
+      "question": "What does `print(4 <= 4)` show?",
+      "options": [
+        "`True`",
+        "`False`",
+        "`4`",
+        "Nothing, because 4 isn't less than 4"
+      ],
+      "answer": 0,
+      "explanation": "`<=` means \"is less than or equal to\" (:ref{#comparison-operators}). 4 is equal to 4, so the comparison gives `True`."
+    },
+    {
+      "id": "assign-or-compare",
+      "stars": 1,
+      "topic": "Comparisons",
+      "question": "`score` holds 10. What does `score == 12` do?",
+      "options": [
+        "Stores 12 in `score`",
+        "Gives `False` and leaves `score` as 10",
+        "Gives `True`, because it stores 12 successfully",
+        "Stops with an error, because `score` isn't 12"
+      ],
+      "answer": 1,
+      "explanation": "`==` compares two values and changes neither; only `=` stores a value (:ref{#assign-or-compare}). 10 isn't equal to 12, so the result is `False`."
+    },
+    {
+      "id": "string-case",
+      "stars": 2,
+      "topic": "Comparisons",
+      "question": "The user types `Yes`. What does `answer == \"yes\"` give?",
+      "options": [
+        "`True`, because Python ignores capital letters",
+        "`False`, because the first characters differ",
+        "`True`, because both strings have three letters",
+        "An error, because the capitals don't match"
+      ],
+      "answer": 1,
+      "explanation": "Strings are equal exactly when every character matches, and `Y` is a different character from `y` (:ref{#comparing-strings}). Convert with `lower()` first to ignore capitals."
+    },
+    {
+      "id": "string-and-number",
+      "stars": 2,
+      "topic": "Comparisons",
+      "question": "`guess = input(\"Guess: \")` and the user types `7`. What does `guess == 7` give?",
+      "options": [
+        "`True`, because the user typed 7",
+        "`False`, because `guess` holds the string `\"7\"`",
+        "A `TypeError`, because a string can't be compared with a number",
+        "`True`, because Python converts the string to a number"
+      ],
+      "answer": 1,
+      "explanation": "`input` gives a string, and a string is never equal to a number (:ref{#comparing-types}). `==` gives `False` rather than an error. `<` or `>` between them would stop with a `TypeError`."
+    },
+    {
+      "id": "indented-block",
+      "stars": 1,
+      "topic": "if, else and elif",
+      "question": "An `if` statement's condition is `False`. What happens to the indented lines under it, and to the first unindented line after them?",
+      "options": [
+        "Python skips the indented lines, then runs the unindented line",
+        "Python runs both, because every line runs once",
+        "Python skips both",
+        "Python runs the indented lines and skips the unindented one"
+      ],
+      "answer": 0,
+      "explanation": "When the condition is `False`, Python skips the block (:ref[if statement and block]{#if-statement}). The unindented line isn't part of the block, so it runs either way."
+    },
+    {
+      "id": "indentation-error",
+      "stars": 2,
+      "topic": "if, else and elif",
+      "question": "A program has `if age >= 18:` with the next line, `print(\"Adult\")`, at the left edge. What happens?",
+      "options": [
+        "`Adult` is always printed",
+        "`Adult` is printed only for adults",
+        "Python reports an `IndentationError` and runs none of the program",
+        "Python runs the lines above the `if`, then reports an error"
+      ],
+      "answer": 2,
+      "explanation": "A line ending in a colon must be followed by an indented block (:ref{#indentation-rules}). This is a syntax error, so Python finds it before running anything."
+    },
+    {
+      "id": "first-true-wins",
+      "stars": 3,
+      "topic": "if, else and elif",
+      "question": "An `if` prints `Warm` when `temperature >= 15`, then an `elif` prints `Hot` when `temperature >= 25`. What does it print when `temperature` is 30?",
+      "options": [
+        "`Warm`",
+        "`Hot`",
+        "`Warm`, then `Hot`",
+        "Nothing, because the conditions overlap"
+      ],
+      "answer": 0,
+      "explanation": "Python runs only the block of the first `True` condition (:ref{#first-true-wins}). `30 >= 15` is `True`, so it prints `Warm` and never checks `temperature >= 25`."
+    },
+    {
+      "id": "and-or",
+      "stars": 1,
+      "topic": "Combining conditions",
+      "question": "`hour` is 18. What does `hour >= 9 and hour < 17` give?",
+      "options": [
+        "`True`, because `hour >= 9` is `True`",
+        "`False`, because `hour < 17` is `False`",
+        "`True`, because one part is enough",
+        "An error, because `hour` is written twice"
+      ],
+      "answer": 1,
+      "explanation": "`and` is `True` exactly when both parts are `True` (:ref[and, or and not]{#boolean-operators}). One `False` part makes the whole condition `False`."
+    },
+    {
+      "id": "complete-conditions",
+      "stars": 3,
+      "topic": "Combining conditions",
+      "question": "`day` holds `\"Tuesday\"`. The condition `day == \"Saturday\" or \"Sunday\"` decides whether to print `Weekend`. What happens?",
+      "options": [
+        "`Weekend` isn't printed, because Tuesday is neither day",
+        "`Weekend` is printed, because the right side is a non-empty string",
+        "Python reports a `SyntaxError`",
+        "Python compares `day` with both strings"
+      ],
+      "answer": 1,
+      "explanation": "Each side of `or` is worked out on its own (:ref{#complete-conditions}). The right side is the string `\"Sunday\"`, which an `if` treats as true, so the block runs for every day."
+    },
+    {
+      "id": "precedence",
+      "stars": 4,
+      "topic": "Combining conditions",
+      "question": "`age` is 10 and `day` is `\"Saturday\"`. What does `age < 16 or age >= 65 and day != \"Saturday\"` give?",
+      "options": [
+        "`False`, because the day is Saturday",
+        "`True`, because `and` is worked out before `or`",
+        "`False`, because Python works from left to right",
+        "An error, because brackets are needed"
+      ],
+      "answer": 1,
+      "explanation": "`and` comes before `or` (:ref{#boolean-precedence}), so the condition means `age < 16 or (age >= 65 and day != \"Saturday\")`. `age < 16` is `True`, so the `or` is `True`. Brackets round the `or` would give `False`."
+    },
+    {
+      "id": "short-circuit",
+      "stars": 3,
+      "topic": "Combining conditions",
+      "question": "`count` is 0. What happens when Python works out `count != 0 and total / count > 10`?",
+      "options": [
+        "It stops with a `ZeroDivisionError`",
+        "It gives `False` without dividing",
+        "It gives `True`, because the right side is skipped",
+        "It divides first, because `/` comes before `and`"
+      ],
+      "answer": 1,
+      "explanation": "`and` stops as soon as its left side is `False` (:ref{#short-circuit}). `count != 0` is `False`, so Python never works out `total / count`."
+    },
+    {
+      "id": "nested-or-and",
+      "stars": 2,
+      "topic": "Nested decisions",
+      "question": "An `if b:` sits inside the block of `if a:`, and neither has an `else`. When does the inner block run?",
+      "options": [
+        "When `a` is `True`, whatever `b` is",
+        "When `a and b` is `True`",
+        "When `a or b` is `True`",
+        "When `b` is `True`, whatever `a` is"
+      ],
+      "answer": 1,
+      "explanation": "Python reaches a :ref[nested if statement]{#nested-if} only when the outer block runs, so both conditions must be `True` (:ref{#nesting-and-and}). One `if a and b:` does the same."
+    },
+    {
+      "id": "else-if",
+      "stars": 2,
+      "topic": "Nested decisions",
+      "question": "An `else:` block holds nothing but `if score >= 60:` and its own `else`. How can you remove a level of indentation?",
+      "options": [
+        "Replace `else:` and the `if` with `elif score >= 60:`",
+        "Delete the `else:` line and keep the `if`",
+        "Join the two conditions with `and`",
+        "It can't be shortened"
+      ],
+      "answer": 0,
+      "explanation": "An `else` holding only an `if` statement works the same as an `elif` (:ref{#else-if-is-elif}). Deleting `else:` would make the `if` run even when the first condition was `True`."
+    },
+    {
+      "id": "isdigit",
+      "stars": 2,
+      "topic": "Checking input and boundaries",
+      "question": "Which typed answer makes `answer.isdigit()` give `True`?",
+      "options": ["`-3`", "`4.5`", "`42`", "nothing, by pressing Enter"],
+      "answer": 2,
+      "explanation": "`isdigit` gives `True` when the string has at least one character and all are digits (:ref{#isdigit}). The minus sign and the decimal point aren't digits, and the empty string has no characters."
+    },
+    {
+      "id": "boundary-test",
+      "stars": 3,
+      "topic": "Checking input and boundaries",
+      "question": "A rule says \"18 or over\", and the program checks `age > 18`. Which test shows the mistake?",
+      "options": ["Age 17", "Age 18", "Age 19", "Age 40"],
+      "answer": 1,
+      "explanation": "18 is the :ref{#boundary}: `>` and `>=` agree on every age except 18. That's why you test the values on each side of every boundary (:ref{#test-boundaries})."
+    },
+    {
+      "id": "chained",
+      "stars": 2,
+      "topic": "Simplifying conditions",
+      "question": "What does `1 <= month <= 12` mean?",
+      "options": [
+        "`1 <= month and month <= 12`",
+        "`(1 <= month) <= 12`, comparing `True` or `False` with 12",
+        "`1 <= month or month <= 12`",
+        "It's a syntax error"
+      ],
+      "answer": 0,
+      "explanation": "A chain of comparisons means each neighbouring pair is checked, joined with `and` (:ref{#chained-comparisons})."
+    },
+    {
+      "id": "store-condition",
+      "stars": 2,
+      "topic": "Simplifying conditions",
+      "question": "Which line does the same as an `if` statement that stores `True` in `adult` when `age >= 18` and `False` otherwise?",
+      "options": [
+        "`adult = age >= 18`",
+        "`adult == age >= 18`",
+        "`adult = \"age >= 18\"`",
+        "`if adult = age >= 18:`"
+      ],
+      "answer": 0,
+      "explanation": "A comparison already gives a bool, so you can store it directly (:ref{#store-condition}). `==` would compare instead of store, and the quotation marks would store text."
+    },
+    {
+      "id": "equals-true",
+      "stars": 4,
+      "topic": "Simplifying conditions",
+      "question": "Why does `if 5 > 3 == True:` skip its block?",
+      "options": [
+        "Because `5 > 3` is `False`",
+        "Because it means `5 > 3 and 3 == True`, and `3 == True` is `False`",
+        "Because a bool can't be compared with `True`",
+        "Because `==` is worked out before `>`"
+      ],
+      "answer": 1,
+      "explanation": "`==` chains like any other comparison (:ref{#chained-comparisons}). Write `if 5 > 3:` instead, since comparing a condition with `True` adds nothing (:ref{#no-equals-true})."
+    }
+  ]
+}

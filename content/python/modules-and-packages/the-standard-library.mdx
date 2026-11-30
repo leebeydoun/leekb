@@ -1,0 +1,389 @@
+---
+title: The standard library
+description:
+  Five modules that come with Python, for maths, random choices, dates, averages and counting, and
+  how to find the rest in the documentation.
+---
+
+Python comes with a few hundred modules, ready to import, called the standard library. One of them
+may already do the job you're about to write a function for, such as working out a median or the
+number of days between two dates. You'll use five of them here, then see how to find the rest in
+Python's documentation.
+
+## What the standard library is
+
+Every installation of Python includes the same set of modules, so a program that imports one works
+on any computer with Python. You've already used `math` and `statistics` in
+[Importing modules](./importing-modules.mdx). The library's functions also handle awkward cases a
+first attempt can miss, such as a leap year, or the median of a list with an even number of items.
+
+:::definition[Standard library]{#standard-library}
+
+The **standard library** is the collection of modules that comes with Python. A program can import
+any of them without installing anything else.
+
+::see-also{src="https://docs.python.org/3/library/index.html"}
+
+:::
+
+## Rounding and roots with `math`
+
+The `math` module holds mathematical functions and constants. Two of its functions round a number to
+a whole number in a fixed direction: `math.floor` rounds down and `math.ceil` rounds up. Compare
+them with `int`, which cuts off everything after the decimal point:
+
+```python run title="rounding.py"
+import math
+
+print(math.floor(4.8), math.ceil(4.2))
+print(math.floor(-4.8), int(-4.8))
+print(math.sqrt(2))
+print(math.hypot(6, 8))
+```
+
+```text title="Output"
+4 5
+-5 -4
+1.4142135623730951
+10.0
+```
+
+For positive numbers, `math.floor` and `int` give the same answer. For negative numbers they differ:
+rounding `-4.8` down gives `-5`, while cutting off the decimals gives `-4`. `math.hypot(6, 8)` gives
+the length of the long side of a right-angled triangle whose other two sides are 6 and 8.
+
+## Random choices with `random`
+
+The `random` module makes choices a program can't predict, which games and simulations need. Three
+of its functions cover most uses:
+
+- **`random.randint(1, 6)`**: a whole number from 1 to 6, including both ends
+- **`random.choice(items)`**: one item from a list, picked at random
+- **`random.shuffle(items)`**: puts the items of a list in a random order
+
+This program gives different output each time you run it:
+
+```python title="dice.py"
+import random
+
+print(random.randint(1, 6))
+print(random.choice(["rock", "paper", "scissors"]))
+cards = ["A", "K", "Q", "J"]
+random.shuffle(cards)
+print(cards)
+```
+
+One run might print `4`, then `paper`, then `['Q', 'A', 'J', 'K']`. Run it a few times to see the
+values change.
+
+The numbers aren't truly random. Python works them out from a starting value, called the **seed**,
+which it picks differently on each run. Setting the seed yourself with `random.seed` makes the
+sequence repeat, which helps when you want to check a program's output:
+
+```python run title="seeded.py"
+import random
+
+random.seed(2026)
+print(random.randint(1, 6), random.randint(1, 6), random.randint(1, 6))
+random.seed(2026)
+print(random.randint(1, 6), random.randint(1, 6), random.randint(1, 6))
+```
+
+```text title="Output"
+1 3 5
+1 3 5
+```
+
+:::remark[Repeating random numbers]{#random-seed}
+
+After `random.seed(n)`, the `random` module's functions give the same sequence of results each time
+the program runs with the same `n` and the same version of Python.
+
+::see-also{src="https://docs.python.org/3/library/random.html#random.seed"}
+
+:::
+
+## Dates with `datetime`
+
+Dates are harder to work with than they look: months have different lengths, and leap years add a
+day to February. The `datetime` module handles this. Its `date` type stores a calendar date, made
+from a year, a month and a day, in that order:
+
+```python run title="launch.py"
+from datetime import date
+
+launch = date(2026, 3, 14)
+print(launch)
+print(launch.year, launch.month, launch.day)
+print(launch.strftime("%A %d %B %Y"))
+```
+
+```text title="Output"
+2026-03-14
+2026 3 14
+Saturday 14 March 2026
+```
+
+`print` shows a date as year, month and day, joined by hyphens. The attributes `year`, `month` and
+`day` give the three parts as integers.
+
+The `strftime` method writes the date in a format you choose. In its string, `%A` stands for the day
+of the week, `%d` the day, `%B` the month's name and `%Y` the year. The
+[format codes table](https://docs.python.org/3/library/datetime.html#format-codes) lists the rest.
+
+:::definition[Date]{#date}
+
+A **date** is a value of the type `date` from the `datetime` module, holding a year, a month and a
+day. `date(2026, 3, 14)` makes the date 14 March 2026.
+
+::see-also{src="https://docs.python.org/3/library/datetime.html#date-objects"}
+
+:::
+
+Subtracting one date from another gives the length of time between them, as a value of the type
+`timedelta`. Its attribute `days` is the number of days. Adding a `timedelta` to a date moves the
+date forward:
+
+```python run title="countdown.py"
+from datetime import date, timedelta
+
+start = date(2026, 3, 14)
+finish = date(2026, 12, 25)
+gap = finish - start
+print(gap.days)
+print(start + timedelta(days=30))
+print(finish > start)
+```
+
+```text title="Output"
+286
+2026-04-13
+True
+```
+
+`timedelta(days=30)` uses a keyword argument to say what the 30 counts. Dates compare by when they
+happen, so a later date is greater.
+
+:::remark[Arithmetic with dates]{#date-arithmetic}
+
+Subtracting two dates gives a `timedelta`, whose `days` attribute counts the days between them.
+Adding a `timedelta` to a date gives a new date. The month lengths and leap years are handled for
+you.
+
+::see-also{src="https://docs.python.org/3/library/datetime.html#timedelta-objects"}
+
+:::
+
+To turn a date typed by the user into a `date`, use `date.fromisoformat`. It reads a string written
+as year, month and day, such as `"2026-07-04"`:
+
+```python run title="weekday.py" input="2026-07-04"
+from datetime import date
+
+answer = input("Date (YYYY-MM-DD): ")
+day = date.fromisoformat(answer)
+print(day.strftime("%A"))
+```
+
+```text title="Output"
+Date (YYYY-MM-DD): 2026-07-04
+Saturday
+```
+
+A date that doesn't exist, such as `"2026-02-30"`, stops the program with
+`ValueError: day 30 must be in range 1..28 for month 2 in year 2026`.
+
+`date.today()` gives today's date, read from the computer's clock. Its value changes from day to
+day, so this program's output depends on when you run it:
+
+```python title="today.py"
+from datetime import date
+
+print(date.today())
+```
+
+## Averages with `statistics`
+
+The `statistics` module works out averages and other summaries of a list of numbers. Its three
+averages answer different questions:
+
+- **`statistics.mean`**: the total divided by how many numbers there are
+- **`statistics.median`**: the middle value once the numbers are sorted, or the mean of the two
+  middle values when there's an even number of them
+- **`statistics.mode`**: the value that comes up most often
+
+These are the goals a team scored in eight matches:
+
+```python run title="goals.py"
+import statistics
+
+goals = [1, 0, 4, 0, 2, 7, 0, 2]
+print(statistics.mean(goals))
+print(statistics.median(goals))
+print(statistics.mode(goals))
+```
+
+```text title="Output"
+2
+1.5
+0
+```
+
+The mean is 16 divided by 8, which is 2. Sorted, the goals are 0, 0, 0, 1, 2, 2, 4, 7, so the median
+is halfway between 1 and 2. The team scored 0 most often. One big win, the 7, pulls the mean up but
+barely moves the median.
+
+An empty list has no average. `statistics.mean([])` stops the program with a `StatisticsError`, so
+check that a list has items before you pass it in.
+
+## Counting with `Counter`
+
+Counting how often each value appears is a common job, and the `collections` module has a type made
+for it. A `Counter` is a dictionary whose values are counts. Give it a list, and it counts each
+item:
+
+```python run title="votes.py"
+from collections import Counter
+
+votes = ["tea", "coffee", "tea", "water", "tea", "coffee"]
+counts = Counter(votes)
+print(counts)
+print(counts["tea"])
+print(counts["juice"])
+print(counts.most_common(2))
+```
+
+```text title="Output"
+Counter({'tea': 3, 'coffee': 2, 'water': 1})
+3
+0
+[('tea', 3), ('coffee', 2)]
+```
+
+A `Counter` differs from a dictionary in two ways. Looking up a key it hasn't seen, such as
+`"juice"`, gives `0` and not a `KeyError`. Its `most_common(n)` method gives the `n` most common
+items as a list of tuples, each holding an item and its count, highest count first.
+
+:::definition[Counter]{#counter}
+
+A **Counter** is a dictionary, from the `collections` module, that maps each item to how many times
+it has been counted. A key it doesn't hold has a count of `0`.
+
+::see-also{src="https://docs.python.org/3/library/collections.html#collections.Counter"}
+
+:::
+
+Because a missing key counts as `0`, `counts[key] += 1` works for a new key too. So a `Counter` can
+count items one at a time, inside a loop:
+
+```python run title="letters.py"
+from collections import Counter
+
+letters = Counter()
+for letter in "banana":
+    letters[letter] += 1
+print(letters)
+```
+
+```text title="Output"
+Counter({'a': 3, 'n': 2, 'b': 1})
+```
+
+With an ordinary dictionary, the first `+= 1` for each letter would give a `KeyError`, as in
+[Counting, sorting and summarising](../working-with-data/counting-sorting-and-summarising.mdx).
+
+## Finding the rest
+
+The standard library has modules for files, web addresses, compression, email and much more. The
+[library index](https://docs.python.org/3/library/index.html) lists every module, grouped by topic.
+Each module's page starts with what the module is for, then describes each function with an example.
+
+You'll meet more modules as later chapters need them:
+
+- **`pathlib`** and **`csv`**: reading and writing files, in chapter 11, Files and data formats
+- **`json`**: saving data in a format other programs can read, also in chapter 11
+
+Before writing a function for a common job, such as reading a date or counting items, search the
+library index for a module that does it.
+
+## Exercises
+
+:::::accordion[Exercises on the standard library, with solutions]
+
+::::exercise{#ex-standard-library-days file="10-modules-and-packages/ex04_days_until"}
+
+Write a program that asks for today's date and the date of an event. It then says what day of the
+week the event falls on and how many days away it is. The program asks for today's date, and doesn't
+use `date.today()`, so the test can give it a fixed date.
+
+:::solution
+
+`date.fromisoformat` turns each answer into a date. Subtracting `today` from `event` gives a
+`timedelta`, and its `days` attribute is positive for a future event, `0` for today and negative for
+the past. `-days` turns a negative count into the number of days ago. `strftime("%A")` gives the day
+of the week.
+
+:::
+
+::::
+
+::::exercise{#ex-standard-library-ratings file="10-modules-and-packages/ex05_book_ratings"}
+
+Use `statistics` and a `Counter` to summarise a book club's ratings, including the ratings that
+nobody gave.
+
+:::solution
+
+`statistics.mean` and `statistics.median` give the two averages. `Counter(ratings)` counts each
+rating, and the loop over `range(5, 0, -1)` looks up 5, 4, 3, 2 and 1 in turn. Nobody gave a 1, so
+`counts[1]` gives `0`, where an ordinary dictionary would give a `KeyError`.
+
+:::
+
+::::
+
+::::exercise{#ex-standard-library-predict}
+
+Predict what this program prints, then run it to check.
+
+```python run title="weeks.py"
+from collections import Counter
+from datetime import date, timedelta
+
+day = date(2026, 1, 30)
+print(day + timedelta(days=3))
+print(Counter("coffee").most_common(2))
+```
+
+:::solution
+
+```text title="Output"
+2026-02-02
+[('f', 2), ('e', 2)]
+```
+
+January has 31 days, so three days after 30 January is 2 February. In `"coffee"`, `f` and `e` each
+appear twice and the other letters once. `most_common` puts items with equal counts in the order
+they first appeared, and the first `f` comes before the first `e`.
+
+:::
+
+::::
+
+::::exercise{#ex-standard-library-seed}
+
+A test checks a dice game by comparing its output with the output it expects. Explain why the test
+fails on most runs, and one way to make it pass every time.
+
+:::solution
+
+`random.randint` gives different numbers on each run, so the output changes and rarely matches. One
+fix is to call `random.seed` with a fixed number at the start. The game then rolls the same sequence
+every time, and the test can expect that sequence. Another is to have the test type the rolls in, so
+the program doesn't choose them.
+
+:::
+
+::::
+
+:::::

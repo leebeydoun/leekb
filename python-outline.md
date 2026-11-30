@@ -1,0 +1,552 @@
+# Python guide outline
+
+The table of contents for the Python section. Each volume holds chapters, and each chapter is a
+folder in `content/python/` holding the guides listed under it, plus a quiz and an exercises page.
+Chapters are numbered straight through, and a chapter's exercises live in
+`exercises/python/chapters/<number>-<folder>/`.
+
+Volume I is written: every guide, quiz, exercises page, exercise folder and project. Later volumes
+are a roadmap and may change when we reach them. Guides marked (done) are published.
+
+Every chapter ends with two pages that aren't listed below: a Concept check quiz and an Exercises
+page that combines the chapter's guides. Most guides also end with their own exercises, and each
+chapter has a matching folder of starter files, solutions and tests in the downloadable exercises
+folder. Each project gets its own folder in `exercises/python/projects/`, and its own section in the
+sidebar with one page per stage.
+
+- **Volume I: Programming from first principles**
+  - **1. Getting started** (`getting-started`)
+    - What programming is (done)
+    - Files, folders and the terminal (done)
+    - Installing Python (done)
+    - Hello, world (done)
+    - Several instructions (done)
+    - Reading error messages (done)
+    - The Python prompt (done)
+  - **2. Numbers and variables** (`numbers-and-variables`)
+    - Numbers and arithmetic (done)
+    - Order of operations (done)
+    - Rounding and its limits (done)
+    - Variables (done)
+    - Changing a variable (done)
+    - Naming and tracing variables (done)
+  - **3. Types and text** (`types-and-text`)
+    - Types of value (done)
+    - Converting between types (done)
+    - Writing strings (done)
+    - Special characters (done)
+    - Joining and measuring strings (done)
+    - String methods (done)
+  - **4. Input, output and planning** (`input-output-and-planning`)
+    - Asking the user a question (done)
+    - Numbers from the keyboard (done)
+    - Formatting output with f-strings (done)
+    - Spotting bad input (done)
+    - Planning a program (done)
+    - From plan to Python (done)
+  - Project (done): household budget calculator
+  - **5. Decisions** (`decisions`)
+    - Comparisons (done)
+    - `if`, `else` and `elif` (done)
+    - Combining conditions (done)
+    - Nested decisions (done)
+    - Checking input and boundaries (done)
+    - Simplifying conditions (done)
+  - **6. Loops** (`loops`)
+    - While loops (done)
+    - Stopping a loop (done)
+    - For loops and `range` (done)
+    - Adding things up (done)
+    - `break`, `continue` and `else` on loops (done)
+    - Loops inside loops (done)
+    - Searching and asking again (done)
+  - Project (done): quiz and number-guessing game (explains its one `import random` line, ahead of
+    chapter 10)
+  - **7. Collections** (`collections`)
+    - Why collections (done)
+    - Lists (done)
+    - Indexing and slicing (done)
+    - Processing lists (done)
+    - Tuples (done)
+    - Dictionaries (done)
+    - Sets (done)
+    - Nested data (done)
+  - **8. Working with data** (`working-with-data`)
+    - Comprehensions (done)
+    - Filtering and grouping records (done)
+    - Counting, sorting and summarising (done)
+  - Project (done): inventory and contacts manager
+  - **9. Functions** (`functions`)
+    - Why functions (done)
+    - Defining and calling functions (done)
+    - Parameters and arguments (done)
+    - Returning values (done)
+    - Scope (done)
+    - Designing with functions (checking a function by calling it and comparing the result, ahead of
+      (done) `assert` and pytest in chapter 12)
+  - **10. Modules and packages** (`modules-and-packages`)
+    - Importing modules (done)
+    - Writing your own modules (done)
+    - The standard library (done)
+    - Packages and environments (done)
+  - Project (done): modular personal finance app
+  - **11. Files and data formats** (`files`)
+    - Paths (done)
+    - Reading and writing text files (shows the error a missing file raises; chapter 12 handles it)
+      (done)
+    - CSV files (done)
+    - JSON files and checking loaded data (done)
+  - **12. Errors, debugging and testing** (`errors-and-testing`)
+    - Kinds of error and full tracebacks (done)
+    - `try` and `except` (done)
+    - `else`, `finally` and raising errors (done)
+    - Debugging (done)
+    - `assert` and edge cases (done)
+    - Automated tests with pytest (done)
+  - **13. Capstone project** (`capstone`)
+    - Requirements and planning (done)
+    - Building it in stages (done)
+    - Testing and documenting it (done)
+- **Volume II: Intermediate Python**
+  - **14. How Python handles values**
+    - Names, objects and references
+    - Mutability
+    - Copying objects
+    - Equality, identity and hashing
+    - Truthiness
+    - Advanced unpacking
+  - **15. Functions in depth**
+    - Advanced parameters
+    - Functions as objects and lambdas
+    - Nested functions and scope
+    - Closures
+    - Recursion
+    - Decorators
+  - **16. Iteration**
+    - Iterables and iterators
+    - Generators
+    - Generator expressions
+    - Iteration tools
+    - Data-processing pipelines
+  - **17. Classes and objects**
+    - Object-oriented programming
+    - Classes and instances
+    - Methods and class attributes
+    - Properties
+    - Inheritance and composition
+    - Dataclasses and enumerations
+  - **18. Building larger programs**
+    - Pattern matching
+    - Type annotations
+    - Exceptions in depth
+    - Context managers
+    - Packages and entry points
+    - The Python ecosystem
+  - Project: a reusable library and an application that uses it
+- **Volume III: The language exactly**
+  - **19. Syntax and execution**
+    - Reading the language reference
+    - Lexical analysis
+    - Grammar
+    - The execution model
+    - Assignment and deletion
+    - Evaluation order
+  - **20. Numbers and text**
+    - Integers
+    - Floating point
+    - Complex numbers and numeric protocols
+    - Unicode text
+    - Binary data
+  - **21. Objects and containers**
+    - Objects
+    - Sequences
+    - Mappings
+    - Sets
+    - Singletons and sentinels
+  - **22. Functions and iteration**
+    - Function calls
+    - Closures and scope
+    - Iterators
+    - Generators
+  - **23. Control flow**
+    - String formatting and template strings
+    - Control flow and patterns
+    - Exceptions
+    - Context managers
+  - Project: a test suite for the language's exact behaviour
+- **Volume IV: Objects and advanced Python**
+  - **24. Classes in depth**
+    - Classes as objects
+    - Construction
+    - Object lifetime
+    - Methods and binding
+    - Inheritance and the method resolution order
+    - Abstract base classes
+    - Advanced dataclasses
+    - Advanced enumerations
+  - **25. The data model**
+    - Special methods
+    - Representation
+    - Operator overloading
+    - Comparison and hashing
+    - Container protocols
+    - Callable and resource protocols
+  - **26. Attributes and layout**
+    - Attribute access
+    - Descriptors
+    - Slots and object layout
+  - **27. Metaprogramming**
+    - Advanced decorators
+    - Metaclasses
+    - Class creation hooks
+    - Introspection
+    - Dynamic execution and the AST
+    - Functional programming
+    - Designing frameworks
+  - Project: a declarative data-validation framework
+- **Volume V: The type system**
+  - **28. Typing foundations**
+    - How type systems work
+    - Annotation syntax
+    - Annotations at runtime
+    - Core typing constructs
+    - Type aliases
+  - **29. Generics**
+    - Type variables
+    - Generic classes
+    - Generic functions
+    - Advanced generic parameters
+    - Callable types
+  - **30. Structural types and narrowing**
+    - Protocols
+    - Typed dictionaries
+    - Narrowing
+    - Typing classes and methods
+    - Overloads
+  - **31. Typing in practice**
+    - Type relationships
+    - Newer type forms
+    - Type checkers
+    - Distributing typed packages
+    - Typed architecture
+  - Project: a fully typed, extensible data-processing library
+- **Volume VI: Computer science, data structures and algorithms**
+  - **32. The maths you need**
+    - Logic and proof (links to the Basic proofs chapter)
+    - Sets, mappings and permutations (links to the maths chapters)
+    - Counting
+  - **33. Analysing algorithms**
+    - Complexity, with the cost of Python's built-in operations
+    - Amortised and probabilistic analysis
+    - Correctness
+    - Recursion and recurrences (links to Induction and sums)
+  - **34. Linear data structures**
+    - Arrays
+    - Linked lists
+    - Stacks and queues
+    - Hash tables
+  - **35. Trees and graphs**
+    - Trees
+    - Balanced trees
+    - Heaps
+    - Tries
+    - Graphs
+    - Advanced structures
+  - **36. Searching and sorting**
+    - Searching
+    - Elementary sorting
+    - Advanced sorting
+    - Divide and conquer
+  - **37. Algorithm design**
+    - Greedy algorithms
+    - Dynamic programming
+    - Backtracking
+    - Hard problems
+  - **38. Graph, string and numerical algorithms**
+    - Graph traversal
+    - Shortest paths and spanning trees
+    - String algorithms
+    - Numerical algorithms
+  - Project: an algorithms and data-structures library
+- **Volume VII: The standard library, core services** (taught by task, linking to the docs)
+  - **39. Core tools**
+    - Finding your way around the docs
+    - Built-in functions
+    - Collections
+    - Heaps, bisection and arrays
+    - `itertools`
+    - `functools` and `operator`
+    - Copying, types and weak references
+  - **40. Numbers**
+    - `math`
+    - Exact arithmetic with `decimal` and `fractions`
+    - Statistics
+    - Randomness and `secrets`
+  - **41. Text**
+    - Text utilities
+    - Regular expressions
+    - Unicode and encodings
+    - Localisation
+  - **42. Dates and times**
+    - Dates and calendars
+    - Clocks and time zones
+  - **43. Files**
+    - Paths with `pathlib`
+    - Copying, moving and finding files
+    - Temporary files
+    - Streams and binary structures
+  - **44. Data formats and storage**
+    - JSON, CSV and TOML
+    - Serialisation with `pickle`
+    - Compression and archives
+    - SQLite and XML
+  - Project: a data-processing toolkit
+- **Volume VIII: The standard library, systems**
+  - **45. The system**
+    - The interpreter and platform
+    - The operating system
+    - Processes and signals
+    - Command-line arguments
+    - Resources and cleanup
+  - **46. Networks and the internet**
+    - Sockets
+    - HTTP
+    - URLs
+    - Email
+    - Hashing and TLS
+  - **47. Concurrency tools**
+    - Threads and queues
+    - Multiprocessing
+    - `asyncio`
+    - Executors and interpreters
+  - **48. Development tools**
+    - Logging and warnings
+    - Testing and debugging tools
+    - Profiling
+    - Language tools
+    - Imports and packages
+    - GUIs and distribution
+  - Project: a system and network diagnostics toolkit
+- **Volume IX: Professional software engineering**
+  - **49. Planning and structure**
+    - The development lifecycle
+    - Requirements
+    - Project structure
+    - The import system
+  - **50. Packaging and releasing**
+    - Environments
+    - Dependencies
+    - Packaging
+    - Publishing
+    - Continuous integration
+    - Release engineering
+  - **51. Code quality and collaboration**
+    - Coding conventions
+    - Formatting and static analysis
+    - Documentation
+    - Refactoring
+    - Debugging methodology
+    - Git
+    - Code review
+  - **52. Testing**
+    - Testing fundamentals
+    - Unit testing
+    - Advanced pytest
+    - Test doubles
+    - Integration testing
+    - Property-based testing
+    - Advanced verification
+    - Coverage and test quality
+  - Project: a professionally packaged open-source project
+- **Volume X: Design and architecture**
+  - **53. Design principles**
+    - Design fundamentals
+    - Cohesion and coupling
+    - SOLID
+    - API design
+  - **54. Design patterns**
+    - Creational patterns
+    - Structural patterns
+    - Behavioural patterns
+    - Functional patterns
+    - Dependency injection
+  - **55. Domain modelling**
+    - Modelling a domain
+    - Domain-driven design
+    - Persistence
+  - **56. Architecture styles**
+    - Layered architecture
+    - Hexagonal architecture
+    - Event-driven architecture
+    - Modular monoliths
+    - Services
+  - **57. Building for change**
+    - Extensible systems
+    - Configuration
+    - Resilience
+    - Evolving an architecture
+  - Project: a domain-driven business application
+- **Volume XI: Concurrency**
+  - **58. Concurrency foundations**
+    - Processes, threads and cores
+    - The GIL
+    - Free-threaded Python
+  - **59. Threads**
+    - Creating threads
+    - Synchronisation
+    - Correctness
+    - Communication
+  - **60. Processes and interpreters**
+    - Multiprocessing
+    - Interprocess communication
+    - Executors and futures
+    - Multiple interpreters
+  - **61. Async**
+    - Coroutines
+    - The event loop
+    - Tasks
+    - Structured concurrency
+    - Cancellation and timeouts
+  - **62. Concurrency in practice**
+    - Async iteration
+    - Async resources
+    - Async synchronisation
+    - Async networking
+    - Mixing sync and async code
+    - Other frameworks
+    - Testing concurrent code
+  - Project: a concurrent job-processing system
+- **Volume XII: Performance and native code**
+  - **63. Measuring performance**
+    - Performance principles
+    - Benchmarking
+    - Deterministic profiling
+    - Sampling profilers
+    - Memory profiling
+    - Production performance
+  - **64. Making Python faster**
+    - Better algorithms
+    - Faster Python code
+    - Caching
+    - Memory-efficient code
+    - NumPy and vectorisation
+    - JIT compilation
+    - Hardware acceleration
+  - **65. Memory and the operating system**
+    - Memory layout
+    - Buffers and zero-copy
+    - System calls and low-level I/O
+  - **66. Native code**
+    - Calling native libraries
+    - C extensions
+    - Advanced C extensions
+    - Native ABIs and wheels
+    - Cython
+    - Rust with PyO3
+    - Embedding Python
+  - Project: an optimised application with native extensions
+- **Volume XIII: Applications**
+  - **67. Automation**
+    - Command-line apps
+    - File automation
+    - System administration
+    - Documents and spreadsheets
+    - Web scraping
+    - Browser automation
+  - **68. The web**
+    - Network programming
+    - HTTP clients
+    - Web foundations
+    - Flask
+    - Django
+    - FastAPI
+    - API design
+    - Real-time APIs
+  - **69. Data storage and distributed systems**
+    - Relational databases
+    - Database access
+    - ORMs
+    - Non-relational databases
+    - Task queues
+    - Distributed applications
+  - **70. Data science and machine learning**
+    - Scientific computing
+    - Data analysis
+    - Data engineering
+    - Visualisation
+    - Machine learning
+    - Deep learning
+  - **71. Desktop, games and devices**
+    - Desktop apps
+    - Games and embedded devices
+  - Project: a substantial application in a domain of your choice
+- **Volume XIV: Security and operations**
+  - **72. Writing secure code**
+    - Threat modelling
+    - Input validation and injection
+    - Safe file and data handling
+    - Runtime security
+    - Security testing
+  - **73. Protecting data and access**
+    - Cryptography
+    - Authentication and authorisation
+    - Transport security
+    - Secrets
+    - Supply-chain security
+  - **74. Running in production**
+    - Reliability
+    - Structured logging
+    - Metrics and tracing
+    - Errors in production
+    - Incidents
+  - **75. Deployment**
+    - Containers
+    - Cloud deployment
+    - Continuous delivery
+    - Production data
+  - Project: a secure, deployed and monitored service
+- **Volume XV: CPython internals**
+  - **76. Implementation foundations**
+    - How languages are implemented
+    - C for Python programmers
+    - The CPython source tree
+    - Building and debugging CPython
+    - Starting the interpreter
+  - **77. From source to bytecode**
+    - Tokenising
+    - The PEG parser
+    - The AST
+    - Symbol tables
+    - The compiler
+    - Compiler optimisation
+    - Bytecode
+    - Code objects and frames
+  - **78. Running code**
+    - The evaluation loop
+    - Adaptive specialisation
+    - Other execution strategies
+    - Functions and generators inside
+  - **79. Objects and memory**
+    - The object model in C
+    - Numbers inside
+    - Text and bytes inside
+    - Collections inside
+    - Memory allocation
+    - Reference counting
+    - Garbage collection
+  - **80. Interpreter infrastructure**
+    - Imports inside
+    - The GIL and free threading inside
+    - Multiple interpreters inside
+    - The C API and ABI
+    - Instrumentation
+    - Contributing to CPython
+  - Project: a small interpreted language, from tokeniser to virtual machine
+
+## Notes
+
+- **Git.** Volume IX teaches it, but an optional early guide after chapter 6 would help readers keep
+  their exercises safe.
+- **Dropped from the specification:** Volume XVI, the complete reference, which repeats
+  docs.python.org. Its complexity table moves into chapter 33, and its glossary becomes a site page.
+  Exhaustive standard-library and C API coverage is dropped too.

@@ -1,0 +1,330 @@
+---
+title: String methods
+description:
+  Calling methods on strings to change case, remove spaces, replace text, and search and count
+  inside a string.
+---
+
+Strings come with their own functions, called methods. They change capitals to small letters, remove
+stray spaces, replace one word with another, and more. You'll call the methods a beginner uses most,
+and see that each one gives back a new string instead of changing the old one.
+
+## Calling a method
+
+A method is called with a dot between the value and the method's name. `"hello".upper()` asks the
+string `"hello"` for a capital-letter version of itself. The brackets make it a call, the same as
+for `print`, so they're needed even when they're empty:
+
+```python run title="shout.py"
+print("hello".upper())
+word = "Quiet Please"
+print(word.upper())
+print(word.lower())
+```
+
+```text title="Output"
+HELLO
+QUIET PLEASE
+quiet please
+```
+
+`word.upper()` works on the string stored in `word`. Each method belongs to a type, so string
+methods work on strings only. If `total` holds the number `42`, then `total.upper()` stops with an
+`AttributeError`, because numbers have no `upper` method.
+
+:::definition[Method]{#method}
+
+A **method** is a function that belongs to a value's type. To call it, write the value, a dot, the
+method's name and brackets, as in `word.upper()`. Any extra values for the method go inside the
+brackets.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#string-methods"}
+
+:::
+
+## Methods give back a new string
+
+A string never changes once it's made. So a method like `upper` doesn't change the string in a
+variable. It gives back a new string, and you have to store or print that new string to keep it:
+
+```python run title="keep.py"
+word = "hello"
+word.upper()
+print(word)
+word = word.upper()
+print(word)
+```
+
+```text title="Output"
+hello
+HELLO
+```
+
+The second line makes `"HELLO"` and then throws it away, because nothing stores it. So the first
+`print` still shows `hello`. The line `word = word.upper()` stores the new string back in `word`,
+the same way `x = x + 1` stores a new number.
+
+:::remark[Strings don't change]{#strings-unchanged}
+
+A string can't be changed after it's made. A string method that seems to change a string gives back
+a new string, and leaves the original as it was. To keep the result, store it, as in
+`word = word.upper()`.
+
+::see-also{src="https://docs.python.org/3/glossary.html#term-immutable"}
+
+:::
+
+## Changing capitals
+
+Three methods change capitals and small letters:
+
+- **`upper()`**: makes every letter a capital
+- **`lower()`**: makes every letter small
+- **`title()`**: makes the first letter of each word a capital, and the rest small
+
+```python run title="case.py"
+book = "the lord of the RINGS"
+print(book.upper())
+print(book.lower())
+print(book.title())
+```
+
+```text title="Output"
+THE LORD OF THE RINGS
+the lord of the rings
+The Lord Of The Rings
+```
+
+Characters that aren't letters, such as spaces and digits, stay as they are. `lower` is useful
+before comparing or searching text that someone typed, because people mix capitals unpredictably.
+
+## Removing spaces
+
+`strip()` removes spaces from both ends of a string, but not from the middle. A person typing into a
+form can leave stray spaces at the ends, so `strip` is a common first step. `lstrip()` removes them
+from the left end only, and `rstrip()` from the right end only. The square brackets in this program
+show where each string starts and ends:
+
+```python run title="spaces.py"
+code = "  AB 12  "
+print("[" + code + "]")
+print("[" + code.strip() + "]")
+print("[" + code.lstrip() + "]")
+print("[" + code.rstrip() + "]")
+```
+
+```text title="Output"
+[  AB 12  ]
+[AB 12]
+[AB 12  ]
+[  AB 12]
+```
+
+The space between `AB` and `12` stays in every version. `strip` also removes tabs and line breaks at
+the ends of a string.
+
+## Replacing text
+
+`replace` takes two strings: the text to find and the text to put in its place. It replaces every
+match, and it treats capitals and small letters as different:
+
+```python run title="replace.py"
+sentence = "I like cats. Cats like me."
+print(sentence.replace("like", "love"))
+print(sentence.replace("cats", "dogs"))
+print(sentence.replace("fish", "birds"))
+```
+
+```text title="Output"
+I love cats. Cats love me.
+I like dogs. Cats like me.
+I like cats. Cats like me.
+```
+
+Both copies of `like` change. Only the small-letter `cats` matches `"cats"`, so `Cats` stays. When
+there's no match, as with `fish`, the new string is the same as the old one. To delete some text,
+replace it with the empty string: `sentence.replace(" ", "")` removes every space.
+
+## Searching and counting
+
+Several methods answer questions about a string without changing it:
+
+- **`find(text)`**: where `text` first appears. The answer is the number of characters before it, or
+  `-1` if `text` doesn't appear at all.
+- **`count(text)`**: how many times `text` appears, without overlaps
+- **`startswith(text)`** and **`endswith(text)`**: whether the string starts or ends with `text`
+- **`isdigit()`**: whether the string is made only of the digits 0 to 9
+
+```python run title="search.py"
+sentence = "I like cats. Cats like me."
+print(sentence.find("like"))
+print(sentence.find("dogs"))
+print(sentence.count("like"))
+print(sentence.count("cats"))
+print("report.pdf".endswith(".pdf"))
+print("Report.PDF".endswith(".pdf"))
+print("2026".isdigit())
+print("20.26".isdigit())
+```
+
+```text title="Output"
+2
+-1
+2
+1
+True
+False
+True
+False
+```
+
+`I` and a space come before `like`, so `find` gives `2`. Chapter 7 calls this number the position of
+`like`, and uses positions to pick characters out of a string. `count("cats")` is `1` because `Cats`
+has a capital C.
+
+The last four answers are `True` or `False`, the two values of type `bool` from
+[Types of value](./types-of-value.mdx). `"Report.PDF"` doesn't end with `".pdf"`, because the
+capitals differ. `isdigit` is `False` for `"20.26"` because the full stop isn't a digit. Chapter 5
+uses answers like these to decide what a program does next.
+
+:::remark[Searching treats capitals as different]{#case-sensitive}
+
+`find`, `count`, `replace`, `startswith` and `endswith` treat a capital letter and its small letter
+as different characters. To ignore the difference, call `lower()` on the string first, and search
+for small letters.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#str.find"}
+
+:::
+
+:::remark[find when there's no match]{#find-missing}
+
+`text.find(part)` gives the number of characters before the first match of `part` in `text`. If
+`part` doesn't appear in `text`, it gives `-1`.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#str.find"}
+
+:::
+
+## Calling methods one after another
+
+A method gives back a string, so you can call another method on that string straight away. Python
+works from left to right. Here `strip` removes the spaces, then `lower` makes the result small:
+
+```python run title="email.py"
+email = "  Sam@Example.COM "
+print(email.strip().lower())
+print(email.strip().lower().endswith(".com"))
+```
+
+```text title="Output"
+sam@example.com
+True
+```
+
+The second line adds a third method. `endswith` gets the tidied string, so the capitals and spaces
+in the original don't stop it matching.
+
+## Splitting text into words
+
+`split()` cuts a string into pieces at its spaces. Given a string, such as `", "`, it cuts at that
+string instead. The pieces come back in square brackets:
+
+```python run title="split.py"
+print("eggs milk bread".split())
+print("red, green, blue".split(", "))
+```
+
+```text title="Output"
+['eggs', 'milk', 'bread']
+['red', 'green', 'blue']
+```
+
+The result is a list, a single value holding several strings in order. Chapter 7 shows what you can
+do with lists.
+
+## Exercises
+
+:::::accordion[Exercises on string methods, with solutions]
+
+::::exercise{#ex-string-methods-tidy file="03-types-and-text/ex10_tidy_name"}
+
+A name was saved as `"   gRACE hopper  "`. Print it as `Grace Hopper`, using string methods so that
+the same code tidies any name.
+
+:::solution
+
+`strip()` removes the spaces at the ends, then `title()` makes the first letter of each word a
+capital and the rest small. Calling them one after another, `typed.strip().title()`, does both.
+
+:::
+
+::::
+
+::::exercise{#ex-string-methods-vowels file="03-types-and-text/ex11_vowel_count"}
+
+Print how many vowels the sentence in `sentence` contains, counting capital and small letters alike.
+
+:::solution
+
+`count` treats `A` and `a` as different, so make every letter small with `lower()` first. Then count
+each of the five vowels in the small-letter string, and add the five counts.
+
+:::
+
+::::
+
+::::exercise{#ex-string-methods-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="predict.py"
+city = " New York "
+print(city.strip().upper())
+print(city.find("York"))
+print(city.count("o"))
+print(city.replace(" ", ""))
+print(city.strip().startswith("new"))
+```
+
+:::solution
+
+```text title="Output"
+NEW YORK
+5
+1
+NewYork
+False
+```
+
+`strip` removes the outer spaces before `upper` runs. Five characters, a space and `New` and a
+space, come before `York`. Only one `o` appears in `New York`.
+
+Replacing every space with the empty string removes all three spaces. `startswith("new")` is
+`False`, because the string starts with a capital N.
+
+:::
+
+::::
+
+::::exercise{#ex-string-methods-explain}
+
+A program contains these lines, but it prints `hello`, not `HELLO`. Explain why, and fix it.
+
+```python
+greeting = "hello"
+greeting.upper()
+print(greeting)
+```
+
+:::solution
+
+A string can't change, so `greeting.upper()` gives back a new string, `"HELLO"`, and leaves
+`greeting` as it was. Nothing stores the new string, so it's lost. Write
+`greeting = greeting.upper()` on the second line, or print `greeting.upper()` directly.
+
+:::
+
+::::
+
+:::::

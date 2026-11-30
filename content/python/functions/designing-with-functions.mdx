@@ -1,0 +1,250 @@
+---
+title: Designing with functions
+description:
+  Splitting a program into functions with one job each, keeping input and output apart from
+  calculations, and checking each function with known answers.
+---
+
+A program built from small functions is easier to check and to change than one long block of code.
+Each function does one job, takes what it needs as arguments and returns its answer. You can then
+check each function on its own, by calling it with values whose answer you already know.
+
+## One job per function
+
+A function that does one job can have a short name that tells a reader what it does. Suppose your
+description of a function needs an "and", as in "works out the price and prints the receipt". Then
+it's doing two jobs, and it's worth splitting it into two functions.
+
+This program works out a shopping bill. Each function does one part of the job, and the main part at
+the bottom puts them together:
+
+```python run title="bill.py"
+def subtotal(prices):
+    """Return the total of a list of prices."""
+    total = 0
+    for price in prices:
+        total = total + price
+    return total
+
+
+def discount(amount):
+    """Return the discount on a bill: 10% on bills of £50 or more."""
+    if amount >= 50:
+        return amount * 0.1
+    return 0
+
+
+def bill(prices):
+    """Return the amount to pay for a list of prices, after any discount."""
+    before = subtotal(prices)
+    return before - discount(before)
+
+
+print(bill([20, 15, 10]))
+print(bill([30, 25]))
+```
+
+```text title="Output"
+45
+49.5
+```
+
+`bill` reads like a description of the job: add up the prices, then take off the discount. If the
+shop changes its discount, only `discount` changes. Each function's docstring says what it returns,
+so a reader can use `subtotal` without reading its body.
+
+## Keeping input and output at the edges
+
+A function that calls `input()` needs someone at the keyboard, and a function that prints its answer
+sends it to the screen and nowhere else. A function that takes arguments and returns its answer can
+be used anywhere, including in code that tests it, as the next section shows. So keep the questions
+and the printing in the main part of the program, and let the functions do the calculations:
+
+```python run title="floor.py" input="3\n4.5"
+def floor_area(width, length):
+    """Return the area of a rectangular floor."""
+    return width * length
+
+
+width = float(input("Width in metres: "))
+length = float(input("Length in metres: "))
+print(f"The floor is {floor_area(width, length)} square metres.")
+```
+
+```text title="Output"
+Width in metres: 3
+Length in metres: 4.5
+The floor is 13.5 square metres.
+```
+
+`floor_area` doesn't know where its numbers came from. The same function could work out the area of
+every room in a list, or be checked with numbers you choose, without anyone typing anything.
+
+## Checking a function by calling it
+
+To find out whether a function works, call it with arguments whose result you've worked out by hand,
+and compare. A comparison with `==` gives `True` or `False`, so printing one tells you at a glance:
+
+```python run title="floor.py"
+def floor_area(width, length):
+    """Return the area of a rectangular floor."""
+    return width * length
+
+
+print(floor_area(3, 4) == 12)
+print(floor_area(2.5, 2) == 5)
+print(floor_area(0, 7) == 0)
+```
+
+```text title="Output"
+True
+True
+True
+```
+
+Each line is a **check**. When every check prints `True`, the function gives the right answer for
+those arguments. A `False` points at the arguments the function gets wrong, so you know which case
+to look at.
+
+:::definition[Check]{#check}
+
+A **check** calls a function with arguments whose result you already know, and compares what it
+returns with that result. Printing the comparison shows `True` when they're equal and `False` when
+they're not.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#comparisons"}
+
+:::
+
+Checks are worth writing before the body, once you know what the function should return. Write the
+function's name and docstring, add checks with answers worked out by hand, then write the body until
+every check prints `True`. When you change the function later, run the checks again to see that it
+still works. Chapter 12, Errors, debugging and testing, turns checks like these into automated tests
+with `assert` and a tool called pytest.
+
+## Choosing values to check
+
+Values in the middle of a range rarely catch a mistake. Mistakes hide at the edges, where one rule
+stops and the next one starts. In this function, delivery is meant to be free on orders of £50 or
+more, but the condition uses `>` where it needs `>=`:
+
+```python run title="delivery.py"
+def delivery_cost(order):
+    """Return the delivery charge: free from £50, otherwise £4."""
+    if order > 50:
+        return 0
+    return 4
+
+
+print(delivery_cost(20) == 4)
+print(delivery_cost(80) == 0)
+print(delivery_cost(49) == 4)
+print(delivery_cost(50) == 0)
+```
+
+```text title="Output"
+True
+True
+True
+False
+```
+
+The checks for `20` and `80` pass, so they'd never reveal the mistake. The checks either side of the
+boundary find it: `delivery_cost(50)` returns `4` instead of `0`. Changing `>` to `>=` makes all
+four checks print `True`.
+
+:::remark[Check the edge cases]{#edge-case}
+
+An :ref[edge case]{#input-output-and-planning/edge-case} is an input at the limit of what a program
+should handle. For a function, the edge cases are arguments: a value at a boundary between two
+rules, zero, an empty string and an empty list. Checks with edge cases find the mistakes that values
+in the middle miss.
+
+::see-also{src="https://docs.python.org/3/reference/expressions.html#comparisons"}
+
+:::
+
+For each function, list its edge cases before you write the checks. For `delivery_cost`, they're
+`49`, `50` and `51`, either side of the boundary, and `0`, an empty order. For a function that takes
+a list, check an empty list and a list with one item.
+
+## Exercises
+
+:::::accordion[Exercises on designing with functions, with solutions]
+
+::::exercise{#ex-designing-tickets file="09-functions/ex10_ticket_checks"}
+
+The checks at the bottom of this exercise test `ticket_price`, and one of them prints `False`. Add
+checks for ages 15 and 66, then fix the function so every check prints `True`.
+
+:::solution
+
+The check for age `65` prints `False`, because the condition `age > 65` leaves 65 out of the £6
+price. Changing it to `age >= 65` fixes the function. The new checks test the ages beside each
+boundary, `15` one below 16 and `66` one above 65, which are edge cases.
+
+:::
+
+::::
+
+::::exercise{#ex-designing-word-stats file="09-functions/ex11_word_stats"}
+
+Fill in the three functions in this exercise until every check prints `True`. `summary` should call
+the other two functions. Add a check for `summary("")`.
+
+:::solution
+
+`word_count` returns the length of `text.split()`, which is `0` for an empty string. `longest_word`
+keeps the longest word so far, and replaces it only when a word is strictly longer, so the first of
+two equal words wins. Starting from `""` means an empty text gives back `""`.
+
+`summary` puts the two results into an f-string. For an empty text it returns
+`"0 words, longest: "`, so that's the answer to check against.
+
+:::
+
+::::
+
+::::exercise{#ex-designing-edges}
+
+A function `can_vote(age)` should return `True` for ages 18 and over, and `False` otherwise. List
+the edge cases you'd check, with the result you'd expect for each, and say what kind of mistake each
+one would catch.
+
+:::solution
+
+- `can_vote(17)` should be `False`: catches a boundary in the wrong place, such as `age >= 17`
+- `can_vote(18)` should be `True`: catches `>` written where `>=` is needed
+- `can_vote(0)` should be `False`: the lowest age, in case the function mishandles zero
+
+A middle value such as `can_vote(40)` shows that the function works at all. But it would pass with
+every one of those mistakes.
+
+:::
+
+::::
+
+::::exercise{#ex-designing-split}
+
+This function does two jobs. Say what they are, and describe how you'd split it so that it can be
+checked without anyone typing anything.
+
+```python
+def ask_and_convert():
+    miles = float(input("Miles: "))
+    print(miles * 1.609)
+```
+
+:::solution
+
+It asks the user for a distance, and it converts miles to kilometres and prints the result. Split
+the calculation into its own function, `to_kilometres(miles)`, which returns `miles * 1.609`. The
+main part of the program then calls `input`, passes the number to `to_kilometres` and prints what it
+returns. Now a check such as `print(to_kilometres(10) == 16.09)` tests the conversion with no typing
+at all.
+
+:::
+
+::::
+
+:::::

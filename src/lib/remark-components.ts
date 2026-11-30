@@ -5,10 +5,13 @@
  * Blocks:     :::definition[Title]{#id} ... :::     (any statement kind, also proof and solution)
  *             :::proof{source="https://en.wikipedia.org/wiki/..."} ... :::     (source required)
  *             :::accordion[Title] ... :::
+ *             ::::exercise{#id file="01-getting-started/ex01_greeting"}     (a Python exercise whose
+ *             code is in exercises/python/chapters, see exerciseFromFolder)
  *             :::area-model{row-sizes="3 2" col-sizes="3 2"} with a table inside, see below
  * One line:   ::number-line{from=-4 to=6 points="-2, 4" jumps="-2>4" intervals="(-2, 3]; [5, oo)"}
  *             ::graph{lines="2x + y = 1; 3x - 2y = 4" points="6/7, -5/7" x="-4 4" y="-4 4"}
  *             ::diagonal-square     (the tilted square of area 2 inside a 2 by 2 square)
+ *             ::download{src="python-exercises.zip" label="..."}     (a file in public/downloads)
  *             ::quiz{src="numbers"}     (questions from public/quizzes/numbers.json, checked here)
  *             ::see-also{src="https://en.wikipedia.org/wiki/..."}     (a source for an unproved
  *             statement, placed inside it)
@@ -418,6 +421,10 @@ const SOURCE_SITES: Record<string, string> = {
   "betterexplained.com": "BetterExplained",
   "math.stackexchange.com": "Math Stack Exchange",
   "www.cuemath.com": "Cuemath",
+  "docs.python.org": "Python documentation",
+  "peps.python.org": "Python Enhancement Proposals",
+  "docs.astral.sh": "uv documentation",
+  "docs.pytest.org": "pytest documentation",
 };
 
 // every proof links to an outside source a reader can check it against
@@ -450,6 +457,76 @@ function proofSource(url: string | null | undefined, file: File, node: Node) {
     .trim();
   const name = page.charAt(0).toUpperCase() + page.slice(1);
   return name ? `${site}: ${name}` : site;
+}
+
+const EXERCISES = join(process.cwd(), "exercises", "python");
+
+// an exercise whose code lives in the downloadable folder, e.g. file="01-getting-started/ex01_greeting":
+// the page says which file to open and how to check it, and the solution shows the solution file,
+// read here so the code on the page is never a hand-made copy. scripts/check-python.mjs runs it.
+function exerciseFromFolder(
+  path: string,
+  children: RootContent[],
+  file: File,
+  node: Node,
+): RootContent[] {
+  // a chapter exercise is "01-getting-started/ex01_greeting"; a project stage is
+  // "projects/budget-calculator/stage1_totals"
+  const parts = path.split("/");
+  const isProject = parts[0] === "projects";
+  const [chapter, name, ...rest] = isProject ? parts.slice(1) : parts;
+  if (!chapter || !name || rest.length)
+    fail(
+      file,
+      node,
+      `file="${path}" should look like "01-getting-started/ex01_greeting" or "projects/budget-calculator/stage1_totals"`,
+    );
+  const base = isProject ? `projects/${chapter}` : `chapters/${chapter}`;
+  const read = (folder: string, fileName: string) => {
+    try {
+      return readFileSync(join(EXERCISES, base, folder, fileName), "utf8");
+    } catch {
+      fail(file, node, `Missing ${join("exercises/python", base, folder, fileName)}`);
+    }
+  };
+  read("exercises", `${name}.py`);
+  read("tests", `test_${name}.py`);
+  // the solution file's opening docstring repeats the task, so the page leaves it out
+  const solution = read("solutions", `${name}.py`)
+    .replace(/^"""[\s\S]*?"""\s*/, "")
+    .trimEnd();
+
+  // the checker takes a chapter's number, or a project's folder name
+  const target = isProject ? chapter : chapter.split("-")[0];
+  const code = (value: string): PhrasingContent => ({ type: "inlineCode", value });
+  const where: RootContent = {
+    type: "paragraph",
+    children: [
+      { type: "text", value: "Open " },
+      code(`${base}/exercises/${name}.py`),
+      { type: "text", value: " in the exercises folder. When you're done, check it with " },
+      code(`uv run check.py ${target}`),
+      { type: "text", value: "." },
+    ],
+  };
+  const listing: RootContent = {
+    type: "code",
+    lang: "python",
+    meta: `title="solutions/${name}.py"`,
+    value: solution,
+  };
+
+  // put the solution file at the top of the :::solution block, before its explanation
+  const solutionBlock = children.find(
+    (child): child is MdxJsxFlowElement =>
+      child.type === "mdxJsxFlowElement" && child.name === "Solution",
+  );
+  if (!solutionBlock)
+    fail(file, node, "An exercise with a file needs a :::solution explaining it");
+  solutionBlock.children = [listing, ...solutionBlock.children];
+  // the task, then where to find the file, then the solution
+  const task = children.filter((child) => child !== solutionBlock);
+  return [...task, where, solutionBlock];
 }
 
 function convert(node: Directive, file: File): RootContent {
@@ -493,6 +570,16 @@ function convert(node: Directive, file: File): RootContent {
         [],
       );
     }
+    if (node.name === "download") {
+      if (!a.src || !/^[\w.-]+$/.test(a.src))
+        fail(file, node, '::download needs a file name, e.g. ::download{src="python-exercises.zip"}');
+      return element(
+        "mdxJsxFlowElement",
+        "Download",
+        { src: a.src, label: a.label ?? undefined },
+        [],
+      );
+    }
     if (node.name === "quiz") {
       if (!a.src)
         fail(file, node, '::quiz needs a src, e.g. ::quiz{src="numbers"}');
@@ -529,6 +616,14 @@ function convert(node: Directive, file: File): RootContent {
         sourceTitle: proofSource(a.source, file, node),
       },
       children,
+    );
+
+  if (node.name === "exercise" && a.file)
+    return element(
+      "mdxJsxFlowElement",
+      "Exercise",
+      { id: a.id ?? undefined, title: label },
+      exerciseFromFolder(a.file, children, file, node),
     );
 
   const name = blocks.get(node.name);

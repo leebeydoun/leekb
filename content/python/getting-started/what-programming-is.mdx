@@ -1,0 +1,141 @@
+---
+title: What programming is
+description:
+  What a program is, why people write programs in a programming language, and what Python does with
+  one.
+---
+
+A program is a set of instructions for a computer, and programming means writing those instructions.
+In this chapter you'll write programs in a language called Python and run them on your own computer.
+First, here's what a program is made of and what the computer does with it.
+
+## Programs are instructions
+
+Every app on your computer is a program, from the web browser to the calculator. Each one works by
+following instructions that a person wrote. Every instruction is a small step, such as showing a
+line of text or adding two numbers. The computer carries out millions of them every second.
+
+:::definition[Program]{#program}
+
+A **program** is a set of instructions for the computer to carry out.
+
+:::
+
+Carrying out a program's instructions is called **running** the program. A program that has been
+written but not run does nothing yet. It's a list of steps waiting to be followed.
+
+## Following instructions exactly
+
+The computer follows what you wrote, not what you meant. It carries out each instruction exactly as
+written, even when a person would see at once that it's wrong.
+
+Here's a one-line Python program with two spelling mistakes in its message. `print` shows the text
+between the quotation marks, and [Hello, world](./hello-world.mdx) explains each part of the line:
+
+```python run title="typo.py"
+print("Helo, wrold!")
+```
+
+```text title="Output"
+Helo, wrold!
+```
+
+Python shows the mistakes because they're part of the instruction. Fixing them is your job: change
+the text, then run the program again.
+
+When an instruction breaks Python's rules, Python stops and reports the problem instead of guessing
+what you meant. [Reading error messages](./error-messages.mdx) shows how to read those reports.
+
+## Programming languages
+
+The part of the computer that carries out instructions, its processor, understands only instructions
+coded as numbers. These numbers are called **machine code**, and they're slow to write and hard for
+people to read. So people write programs in a programming language, and another program turns them
+into steps the computer can carry out.
+
+:::definition[Programming language]{#programming-language}
+
+A **programming language** is a way of writing instructions as text, with strict rules for spelling
+and punctuation. People can read it, and a program can turn it into steps the computer carries out.
+
+:::
+
+## Python, the language and the program
+
+Python is one programming language among hundreds, and its name covers two things that work
+together. When you write Python, you're writing in the language. When you run what you wrote, a
+program called Python reads it and carries it out.
+
+:::definition[Python]{#python}
+
+**Python** is a programming language. The program that reads Python code and carries out its
+instructions is also called Python.
+
+::see-also{src="https://docs.python.org/3/glossary.html#term-interpreted"}
+
+:::
+
+So installing Python means putting that second program on your computer. You'll do that in
+[Installing Python](./installing-python.mdx). After that, each time you run one of your programs,
+Python reads the file and carries out its instructions in turn.
+
+Your programs will live in files, and you'll run them by typing commands into a window called a
+terminal. [Files, folders and the terminal](./files-folders-and-the-terminal.mdx) shows how both
+work.
+
+## Exercises
+
+:::::accordion[Exercises on what programming is, with solutions]
+
+::::exercise{#ex-what-programming-is-predict}
+
+This program has a spelling mistake in its message. Predict exactly what it prints.
+
+```python run title="mat.py"
+print("The cat sat on teh mat.")
+```
+
+:::solution
+
+```text title="Output"
+The cat sat on teh mat.
+```
+
+Python shows the text exactly as it's written in the instruction, so `teh` stays misspelled. Python
+can't tell that you meant `the`.
+
+:::
+
+::::
+
+::::exercise{#ex-what-programming-is-two-meanings}
+
+Someone says "Python ran my Python program". Explain what each use of the word Python means in that
+sentence.
+
+:::solution
+
+The first Python is the program that reads Python code and carries out its instructions. The second
+is the language: "my Python program" is a program written in the Python language.
+
+:::
+
+::::
+
+::::exercise{#ex-what-programming-is-language}
+
+The computer's processor understands only machine code. Explain why people write programs in a
+programming language instead. Then say what has to happen before the computer can carry out such a
+program.
+
+:::solution
+
+Machine code is instructions coded as numbers, which are slow to write and hard for people to read.
+A programming language is text that people can read and write. Python, or another program like it,
+then reads the program and turns it into steps the computer carries out.
+
+:::
+
+::::
+
+:::::

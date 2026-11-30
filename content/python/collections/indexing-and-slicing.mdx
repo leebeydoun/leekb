@@ -1,0 +1,375 @@
+---
+title: Indexing and slicing
+description:
+  Finding an item by its position, counting from the end, changing items, indexing strings and
+  taking slices.
+---
+
+Every item in a list has a position, and Python counts positions from 0. With a position you can
+read one item, change it, or take out a run of items. Strings work the same way for reading, because
+a string is a row of characters in order.
+
+## Positions start at 0
+
+An item's position in a list is called its index. The first item has index 0, the second index 1,
+and so on. To get an item, write its index in square brackets after the list:
+
+```python run title="podium.py"
+podium = ["Ada", "Ben", "Cleo", "Dev"]
+print(podium[0])
+print(podium[1])
+print(podium[3])
+```
+
+```text title="Output"
+Ada
+Ben
+Dev
+```
+
+Counting from 0 means the last index is one less than the length. `podium` has 4 items, so its
+indexes run from 0 to 3. Asking for index 4 stops the program. Change the last line of `podium.py`
+to print `podium[4]`:
+
+```python run title="podium.py"
+podium = ["Ada", "Ben", "Cleo", "Dev"]
+print(podium[0])
+print(podium[1])
+print(podium[4])
+```
+
+```text title="Output"
+Ada
+Ben
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/podium.py", line 4, in <module>
+    print(podium[4])
+          ~~~~~~^^^
+IndexError: list index out of range
+```
+
+:::definition[Index]{#index}
+
+An item's **index** is its position in a list or string, counting from 0. Write the index in square
+brackets after the list to get that item, as in `podium[0]`.
+
+::see-also{src="https://docs.python.org/3/reference/expressions.html#subscriptions"}
+
+:::
+
+:::remark[Valid indexes]{#valid-indexes}
+
+A list of length `n` has indexes from `0` to `n - 1`. Any other whole number counting from the
+front, such as `n`, stops the program with `IndexError: list index out of range`.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#common-sequence-operations"}
+
+:::
+
+## Counting from the end
+
+A negative index counts back from the end of the list. Index `-1` is the last item, `-2` the one
+before it, and so on. This finds the last item without knowing how long the list is:
+
+```python run title="podium.py"
+podium = ["Ada", "Ben", "Cleo", "Dev"]
+print(podium[-1])
+print(podium[-2])
+print(podium[len(podium) - 1])
+```
+
+```text title="Output"
+Dev
+Cleo
+Dev
+```
+
+The first and last lines print the same item. Python turns `-1` into `len(podium) - 1` for you, so
+`podium[-1]` is the shorter way to write it. Going too far back, such as `podium[-5]` here, gives
+the same `IndexError` as going too far forward.
+
+:::remark[Negative indexes]{#negative-index}
+
+A negative index counts from the end: `items[-1]` is the last item and `items[-2]` the one before
+it. For a list of length `n`, `items[-k]` is the same item as `items[n - k]`.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#common-sequence-operations"}
+
+:::
+
+## Changing an item
+
+To replace an item, assign to its index, as you'd assign to a variable. The list keeps its length,
+and the old item is gone.
+
+Two list methods also use positions. `insert` puts a new item at an index and moves the later items
+along. `pop` takes out the item at an index and gives it back, or takes the last item when the
+brackets are empty:
+
+```python run title="podium.py"
+podium = ["Ada", "Ben", "Cleo", "Dev"]
+podium[1] = "Eve"
+print(podium)
+podium.insert(0, "Fay")
+print(podium)
+last = podium.pop()
+print(f"{last} left")
+print(podium)
+```
+
+```text title="Output"
+['Ada', 'Eve', 'Cleo', 'Dev']
+['Fay', 'Ada', 'Eve', 'Cleo', 'Dev']
+Dev left
+['Fay', 'Ada', 'Eve', 'Cleo']
+```
+
+After `insert`, Ada moved from index 0 to index 1, and every item after her moved along by one.
+
+:::remark[Changing a list by position]{#change-by-index}
+
+`items[i] = x` replaces the item at index `i` with `x`. `items.insert(i, x)` puts `x` at index `i`,
+moving later items along by one. `items.pop(i)` removes the item at index `i` and gives it back.
+`items.pop()` does the same for the last item.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#mutable-sequence-types"}
+
+:::
+
+## Indexing strings
+
+A string is a sequence of characters, so indexing works on it the same way. Index 0 is the first
+character, and `-1` is the last:
+
+```python run title="word.py"
+word = "python"
+print(word[0])
+print(word[-1])
+print(word[2])
+```
+
+```text title="Output"
+p
+n
+t
+```
+
+Reading a character works, but changing one doesn't. Try to replace the first letter of `word` with
+a `j`:
+
+```python run title="word.py"
+word = "python"
+word[0] = "j"
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/word.py", line 2, in <module>
+    word[0] = "j"
+    ~~~~^^^
+TypeError: 'str' object does not support item assignment
+```
+
+A string can't be changed after it's made. To get `jython`, build a new string from the pieces you
+want, and assign it to the name. The next section shows how to take the piece after the first
+letter.
+
+:::definition[Mutable and immutable]{#mutable}
+
+A value is **mutable** if it can be changed after it's made, and **immutable** if it can't. Lists
+are mutable. Strings and numbers are immutable: operations on them give new values instead.
+
+::see-also{src="https://docs.python.org/3/glossary.html#term-mutable"}
+
+:::
+
+## Slices
+
+A slice takes a run of items, written with two indexes and a colon between them. `items[1:3]` starts
+at index 1 and stops before index 3, so it holds the items at indexes 1 and 2. Leave out the first
+index to start from the beginning, or the second to go to the end:
+
+```python run title="slices.py"
+podium = ["Ada", "Ben", "Cleo", "Dev"]
+print(podium[1:3])
+print(podium[:2])
+print(podium[2:])
+word = "python"
+print(word[1:4])
+print("j" + word[1:])
+```
+
+```text title="Output"
+['Ben', 'Cleo']
+['Ada', 'Ben']
+['Cleo', 'Dev']
+yth
+jython
+```
+
+A slice of a list is a new list, and a slice of a string is a new string. Because the slice stops
+before its second index, `items[:2]` and `items[2:]` split a list into two parts with nothing left
+over and nothing repeated. Unlike an index, a slice that runs past the end gives no error: it takes
+whatever items exist, so `podium[2:10]` gives `['Cleo', 'Dev']`.
+
+A third number after another colon sets a **step**. `items[::2]` takes every second item. A step of
+`-1` goes backwards, so `word[::-1]` is the string reversed:
+
+```python run title="slices.py"
+podium = ["Ada", "Ben", "Cleo", "Dev"]
+print(podium[::2])
+word = "python"
+print(word[::-1])
+```
+
+```text title="Output"
+['Ada', 'Cleo']
+nohtyp
+```
+
+:::definition[Slice]{#slice}
+
+A **slice** `items[start:stop]` is a new list, or string, holding the items from index `start` up to
+but not including index `stop`. Leaving out `start` begins at the first item, and leaving out `stop`
+runs to the end. `items[start:stop:step]` takes every `step`th item, going backwards when `step` is
+negative.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#common-sequence-operations"}
+
+:::
+
+:::remark[Slices past the end]{#slice-past-end}
+
+A slice whose indexes go past the end of the list takes the items that exist, and gives no error. It
+may give an empty list.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#common-sequence-operations"}
+
+:::
+
+## Looping with positions
+
+A `for` loop over a list gives you each item but not its index. When you need both, loop over
+`range(len(items))`, which counts through the indexes, and use each index to get the item:
+
+```python run title="positions.py"
+podium = ["Ada", "Ben", "Cleo"]
+for i in range(len(podium)):
+    print(f"{i + 1}. {podium[i]}")
+```
+
+```text title="Output"
+1. Ada
+2. Ben
+3. Cleo
+```
+
+`len(podium)` is 3, so `i` takes the values 0, 1 and 2, the valid indexes. Adding 1 numbers the
+places from 1 for the reader. [Processing lists](./processing-lists.mdx) shows `enumerate`, a
+shorter way to get both.
+
+## Exercises
+
+:::::accordion[Exercises on indexing and slicing, with solutions]
+
+::::exercise{#ex-indexing-first-last file="07-collections/ex04_first_and_last"}
+
+Write a program that asks `Word: `, then prints the word's first letter, its last letter, and the
+letters in between:
+
+```text
+Word: python
+First letter: p
+Last letter: n
+Middle: ytho
+```
+
+The program should work for a word of any length from 3 letters up.
+
+:::solution
+
+`word[0]` is the first letter and `word[-1]` the last, whatever the length. The slice `word[1:-1]`
+starts after the first letter and stops before the last one. A negative index works in a slice as it
+does on its own.
+
+:::
+
+::::
+
+::::exercise{#ex-indexing-palindrome file="07-collections/ex05_palindrome"}
+
+A palindrome reads the same backwards, such as `level`. Write a program that asks `Word: ` and
+prints `Level is a palindrome` or `python is not a palindrome`, using the word as typed. Capital
+letters shouldn't matter.
+
+:::solution
+
+Make a lowercase copy with `lower`, so `Level` becomes `level`. Then compare it with its reverse,
+`letters[::-1]`. Print the original `word` in the message, so the reader sees what they typed.
+
+:::
+
+::::
+
+::::exercise{#ex-indexing-week file="07-collections/ex06_fix_the_week"}
+
+The program in this exercise should print the first day of the week, the last day and the weekend.
+Each of its three `print` lines has a mistake in an index or a slice. Find and fix them.
+
+:::solution
+
+The solution file lists the three fixes, and each one comes from a rule in this guide:
+
+- indexes start at 0
+- the last index is one less than the length
+- a slice stops before its second index
+
+:::
+
+::::
+
+::::exercise{#ex-indexing-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="letters.py"
+letters = ["a", "b", "c", "d", "e"]
+print(letters[1:4])
+print(letters[-2:])
+print(letters[3:3])
+print(letters[::-2])
+```
+
+:::solution
+
+```text title="Output"
+['b', 'c', 'd']
+['d', 'e']
+[]
+['e', 'c', 'a']
+```
+
+`[1:4]` takes indexes 1, 2 and 3. `[-2:]` starts two from the end and runs to the end. `[3:3]` stops
+before it starts, so it's empty. `[::-2]` starts at the last item and takes every second item going
+backwards.
+
+:::
+
+::::
+
+::::exercise{#ex-indexing-explain}
+
+`cities` is a list of 5 cities. Explain why `cities[5]` stops the program with an error but
+`cities[3:10]` doesn't.
+
+:::solution
+
+An index must name a real item, and a list of 5 has indexes 0 to 4, so index 5 gives an
+`IndexError`. A slice takes whatever items fall in its range, so `cities[3:10]` gives the items at
+indexes 3 and 4 and ignores the rest.
+
+:::
+
+::::
+
+:::::

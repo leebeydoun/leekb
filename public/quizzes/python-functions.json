@@ -1,0 +1,276 @@
+{
+  "title": "Review: Functions",
+  "description": "Each new attempt shuffles the questions. More stars mean a harder question.",
+  "questions": [
+    {
+      "id": "call-stands-for-result",
+      "stars": 1,
+      "topic": "Why functions",
+      "question": "What does `print(len(\"cat\") + 1)` show?",
+      "options": ["`len(\"cat\") + 1`", "`4`", "`cat1`", "`3`"],
+      "answer": 1,
+      "explanation": "`len` is a :ref[built-in function]{#built-in-function}. Its call gives back `3`, which takes the call's place (:ref{#call-result}), so Python prints `3 + 1`."
+    },
+    {
+      "id": "why-define",
+      "stars": 1,
+      "topic": "Why functions",
+      "question": "A program prints the same four-line heading in six places. What does putting those lines in a function change?",
+      "options": [
+        "The program runs faster",
+        "The heading is printed once, however many times it's needed",
+        "Python can then find mistakes in the heading",
+        "The heading's text is written once, so a change happens in one place"
+      ],
+      "answer": 3,
+      "explanation": "The lines go in the body of one :ref[function definition]{#function-definition}, and each call runs them. Six calls still print the heading six times, but its text appears once in the file."
+    },
+    {
+      "id": "def-does-not-run",
+      "stars": 2,
+      "topic": "Defining and calling functions",
+      "question": "A file contains only a definition of `warn()`, whose body prints `Careful!`. What happens when you run the file?",
+      "options": [
+        "It prints nothing",
+        "It prints `Careful!` once",
+        "It reports an error, because `warn` is never called",
+        "It asks which function to run"
+      ],
+      "answer": 0,
+      "explanation": "Running a definition stores the function, but its body runs only when the function is called (:ref{#calling-runs-body}). Nothing calls `warn`, so nothing is printed, and that's not an error."
+    },
+    {
+      "id": "call-before-def",
+      "stars": 2,
+      "topic": "Defining and calling functions",
+      "question": "The first line of a file calls `setup()`, and the definition of `setup` comes below it. What happens?",
+      "options": [
+        "It works, because Python reads the whole file first",
+        "`SyntaxError`, before anything runs",
+        "`NameError: name 'setup' is not defined`",
+        "The call is skipped"
+      ],
+      "answer": 2,
+      "explanation": "A function has to be defined before the line that calls it runs (:ref{#calling-runs-body}). When the first line runs, the definition hasn't run yet, so Python doesn't know the name."
+    },
+    {
+      "id": "pass-and-docstring",
+      "stars": 2,
+      "topic": "Defining and calling functions",
+      "question": "A function's body is a docstring followed by `pass`. What does calling it print?",
+      "options": [
+        "The docstring",
+        "Nothing",
+        "The word `pass`",
+        "An error, because the body has no instructions"
+      ],
+      "answer": 1,
+      "explanation": "A :ref[docstring]{#docstring} describes the function but isn't printed, and :ref[pass]{#pass-statement} does nothing. So the call runs and prints nothing."
+    },
+    {
+      "id": "parameter-vs-argument",
+      "stars": 1,
+      "topic": "Parameters and arguments",
+      "question": "In `def area(width, height):` and the call `area(3, 5)`, which are the arguments?",
+      "options": [
+        "`width` and `height`",
+        "`area`",
+        "`3` and `5`",
+        "`width=3` and `height=5`, written out in the definition"
+      ],
+      "answer": 2,
+      "explanation": "The names in the definition are parameters, and the values in the call are arguments (:ref{#parameter-argument}). When the call runs, `width` is set to `3` and `height` to `5`."
+    },
+    {
+      "id": "swapped-positional",
+      "stars": 2,
+      "topic": "Parameters and arguments",
+      "question": "`def visit(name, city):` prints `f\"{name} visits {city}.\"`. What does `visit(\"Paris\", \"Sam\")` print?",
+      "options": [
+        "`Sam visits Paris.`",
+        "A `TypeError`, because the arguments are in the wrong order",
+        "A `NameError`",
+        "`Paris visits Sam.`"
+      ],
+      "answer": 3,
+      "explanation": "Positional arguments are matched in order, first to first (:ref{#positional-arguments}). Python can't tell that `\"Paris\"` was meant for `city`, so it sets `name` to `\"Paris\"`."
+    },
+    {
+      "id": "missing-argument",
+      "stars": 2,
+      "topic": "Parameters and arguments",
+      "question": "What happens when you call `visit(\"Sam\")` for `def visit(name, city):`?",
+      "options": [
+        "Python stops with a `TypeError` saying `city` is missing",
+        "`city` is set to `None`",
+        "`city` is set to an empty string",
+        "Python uses `\"Sam\"` for both parameters"
+      ],
+      "answer": 0,
+      "explanation": "Every parameter without a default needs an argument (:ref{#positional-arguments}). `city` has none, so Python reports `TypeError: visit() missing 1 required positional argument: 'city'`."
+    },
+    {
+      "id": "keyword-order",
+      "stars": 3,
+      "topic": "Parameters and arguments",
+      "question": "For `def visit(name, city):`, which call is a syntax error?",
+      "options": [
+        "`visit(\"Sam\", city=\"Paris\")`",
+        "`visit(city=\"Paris\", name=\"Sam\")`",
+        "`visit(name=\"Sam\", \"Paris\")`",
+        "`visit(\"Sam\", \"Paris\")`"
+      ],
+      "answer": 2,
+      "explanation": "A :ref[keyword argument]{#keyword-argument} can follow positional arguments, in any order of names, but a positional argument can't follow a keyword argument. Python reports `positional argument follows keyword argument`."
+    },
+    {
+      "id": "default-value",
+      "stars": 3,
+      "topic": "Parameters and arguments",
+      "question": "`def order(item, count=1):` prints `f\"{count} {item}\"`. What does `order(\"pie\")` print, and why?",
+      "options": [
+        "`0 pie`, because `count` wasn't given",
+        "An error, because `count` is missing",
+        "`pie`, because `count` is skipped",
+        "`1 pie`, because `count` takes its default"
+      ],
+      "answer": 3,
+      "explanation": "`count` has a :ref[default value]{#default-value}, so a call can leave it out, and it takes the value `1`."
+    },
+    {
+      "id": "default-order-in-def",
+      "stars": 3,
+      "topic": "Parameters and arguments",
+      "question": "Why does Python reject `def greet(greeting=\"Hi\", name):`?",
+      "options": [
+        "A function can't have a default and a parameter without one",
+        "A parameter with a default can't come before one without a default",
+        "Default values have to be numbers",
+        "`name` is a reserved word"
+      ],
+      "answer": 1,
+      "explanation": "Parameters with defaults come after the ones without them (:ref{#default-value}). Otherwise a call such as `greet(\"Ada\")` couldn't say which parameter `\"Ada\"` is for."
+    },
+    {
+      "id": "print-vs-return",
+      "stars": 2,
+      "topic": "Returning values",
+      "question": "`def double(n):` has the body `print(n * 2)`. What does `x = double(4)` store in `x`?",
+      "options": [
+        "`None`",
+        "`8`",
+        "`\"8\"`",
+        "Nothing, because the line is an error"
+      ],
+      "answer": 0,
+      "explanation": "`double` prints `8` but has no :ref[return statement]{#return-statement}, so the call gives back :ref[None]{#none} (:ref{#no-return}). That's what `x` holds."
+    },
+    {
+      "id": "return-ends",
+      "stars": 3,
+      "topic": "Returning values",
+      "question": "A function loops over `[3, -1, 4, -5]` and returns the first negative number it finds. How many numbers does the loop look at?",
+      "options": [
+        "All four, then it returns",
+        "One, because `return` runs on the first pass",
+        "Two: `return` stops the loop and the function at `-1`",
+        "Three, because the loop finishes its pass first"
+      ],
+      "answer": 2,
+      "explanation": "A `return` ends the function at once, even inside a loop (:ref{#return-ends}). The loop looks at `3`, then `-1`, and the function returns `-1` without reaching `4`."
+    },
+    {
+      "id": "return-several",
+      "stars": 2,
+      "topic": "Returning values",
+      "question": "A function ends with `return low, high`. What does `print(spread([5, 2, 9]))` show, if `low` is `2` and `high` is `9`?",
+      "options": ["`2 9`", "`2`", "`[2, 9]`", "`(2, 9)`"],
+      "answer": 3,
+      "explanation": "`return low, high` gives back the tuple `(2, 9)` (:ref{#return-several}). Printed without unpacking, it appears in round brackets."
+    },
+    {
+      "id": "local-not-visible",
+      "stars": 2,
+      "topic": "Scope",
+      "question": "A function assigns `result = 10` and returns nothing. After calling it, the main program runs `print(result)`. What happens?",
+      "options": [
+        "It prints `10`",
+        "`NameError: name 'result' is not defined`",
+        "It prints `None`",
+        "It prints `result`"
+      ],
+      "answer": 1,
+      "explanation": "`result` is a :ref[local variable]{#local-global}, so it can be used only inside the function and is gone once the call ends. To use the value outside, the function should return it."
+    },
+    {
+      "id": "same-name",
+      "stars": 3,
+      "topic": "Scope",
+      "question": "`total = 1` at the top of a file. A function's body is `total = 99`. After the function is called, what is the global `total`?",
+      "options": [
+        "`1`, because the function made a local `total`",
+        "`99`, because the function changed it",
+        "`100`",
+        "An error, because the name is used twice"
+      ],
+      "answer": 0,
+      "explanation": "Assigning to a name inside a function makes it local (:ref{#assignment-local}). The function's `total` is a separate variable, so the global `total` stays `1`."
+    },
+    {
+      "id": "unbound-local",
+      "stars": 4,
+      "topic": "Scope",
+      "question": "`count = 0` is global. A function's body is `count = count + 1`. Why does calling it stop with `UnboundLocalError`?",
+      "options": [
+        "Global variables can't be read inside a function",
+        "`count + 1` is a type error",
+        "The assignment makes `count` local, and the local `count` has no value when the right-hand side is worked out",
+        "The function needs to return `count`"
+      ],
+      "answer": 2,
+      "explanation": "Because the function assigns to `count`, every `count` in its body is local (:ref{#assignment-local}). Python reads the local `count` before it has a value. Passing `count` in and returning the new value avoids the :ref[global statement]{#global-statement}."
+    },
+    {
+      "id": "check-false",
+      "stars": 2,
+      "topic": "Designing with functions",
+      "question": "You run `print(area(3, 4) == 12)` and it prints `False`. What does this tell you?",
+      "options": [
+        "The check itself has a syntax error",
+        "`area` printed something instead of returning",
+        "`area` was called with too few arguments",
+        "`area(3, 4)` didn't return `12`"
+      ],
+      "answer": 3,
+      "explanation": "A :ref[check]{#check} compares what the function returns with the answer you worked out. `False` means they differ, so look at what `area` does with `3` and `4`."
+    },
+    {
+      "id": "edge-case",
+      "stars": 3,
+      "topic": "Designing with functions",
+      "question": "A function gives free delivery on orders of £50 or more. Which order values make the best checks?",
+      "options": [
+        "`49`, `50` and `51`",
+        "`10` and `100`",
+        "`50` alone",
+        "Any three random values"
+      ],
+      "answer": 0,
+      "explanation": "Mistakes hide at the boundary between two rules, so the :ref[edge cases]{#edge-case} either side of £50 are the values that catch a `>` written where `>=` is needed."
+    },
+    {
+      "id": "keep-io-out",
+      "stars": 4,
+      "topic": "Designing with functions",
+      "question": "Why should a function that converts miles to kilometres return its answer, rather than ask for the miles with `input()` and print the result?",
+      "options": [
+        "Functions aren't allowed to call `input()`",
+        "So it can be called with any value and checked without anyone typing",
+        "Because `print` inside a function doesn't show anything",
+        "Because returning is faster than printing"
+      ],
+      "answer": 1,
+      "explanation": "A function that takes an argument and returns its answer works with any number, so a :ref[check]{#check} can call it with values whose answer you know. The main program can still ask the question and print the result."
+    }
+  ]
+}

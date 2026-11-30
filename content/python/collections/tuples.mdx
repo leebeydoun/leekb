@@ -1,0 +1,249 @@
+---
+title: Tuples
+description:
+  Writing tuples, why they can't change, unpacking them into variables, and looping over a list of
+  tuples.
+---
+
+A tuple holds items in order, like a list, but it can't be changed once it's made. Use one for a
+fixed group of values that belong together, such as the two coordinates of a point. Tuples also let
+you assign several variables in one line, and they're what fills the two names in an `enumerate`
+loop.
+
+## Writing a tuple
+
+You write a tuple with round brackets around its items and commas between them. Indexing, slicing,
+`len` and `in` all work as they do on a list:
+
+```python run title="point.py"
+point = (3, 4)
+person = ("Ada", 36, "London")
+print(point)
+print(person[0])
+print(person[1:])
+print(len(person))
+print("London" in person)
+```
+
+```text title="Output"
+(3, 4)
+Ada
+(36, 'London')
+3
+True
+```
+
+The commas are what make a tuple, so in an assignment you can leave the brackets out: `point = 3, 4`
+makes the same tuple.
+
+A tuple with one item needs a comma after it, because `("Ada")` is the string `"Ada"` in brackets,
+the way `(2 + 3)` is the number 5. Write `("Ada",)` instead. Empty brackets, `()`, make an empty
+tuple.
+
+:::definition[Tuple]{#tuple}
+
+A **tuple** is a collection that keeps its items in order and can't be changed. Write one with
+commas between the items, inside round brackets, as in `(3, 4)`. A tuple with one item needs a
+trailing comma: `("Ada",)`.
+
+::see-also{src="https://docs.python.org/3/library/stdtypes.html#tuples"}
+
+:::
+
+## Tuples can't change
+
+A tuple is immutable, as defined in :ref[Mutable and immutable]{#mutable}. It has no `append` or
+`remove`, and assigning to an index stops the program. Try to move the point by changing its first
+coordinate:
+
+```python run title="point.py"
+point = (3, 4)
+point[0] = 5
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/point.py", line 2, in <module>
+    point[0] = 5
+    ~~~~~^^^
+TypeError: 'tuple' object does not support item assignment
+```
+
+To move the point, make a new tuple and assign it to the name: `point = (5, 4)`. A tuple suits data
+whose shape is fixed. A point always has two coordinates, so a tuple says that in the code, and no
+line can add a third by mistake. A list suits data that grows, such as guests arriving.
+
+Being immutable also lets a tuple go where a list can't. [Dictionaries](./dictionaries.mdx) and
+[Sets](./sets.mdx) only accept immutable values in some places, and a tuple counts.
+
+## Unpacking
+
+Unpacking assigns each item of a tuple to its own variable in one line. Put the names on the left of
+`=`, separated by commas, in the same order as the items:
+
+```python run title="unpack.py"
+point = (3, 4)
+x, y = point
+print(f"x is {x}, y is {y}")
+name, age, city = ("Ada", 36, "London")
+print(f"{name} lives in {city}")
+```
+
+```text title="Output"
+x is 3, y is 4
+Ada lives in London
+```
+
+The number of names must match the number of items. Give `x, y` a tuple of three items instead:
+
+```python run title="unpack.py"
+x, y = (3, 4, 5)
+```
+
+```text title="Output"
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/unpack.py", line 1, in <module>
+    x, y = (3, 4, 5)
+    ^^^^
+ValueError: too many values to unpack (expected 2, got 3)
+```
+
+Unpacking also swaps two variables. On the right, `b, a` makes a tuple from the current values. Then
+the left side unpacks it, so `a, b = b, a` swaps them without a spare variable.
+
+```python run title="swap.py"
+a = "left"
+b = "right"
+a, b = b, a
+print(a)
+print(b)
+```
+
+```text title="Output"
+right
+left
+```
+
+:::definition[Unpacking]{#unpacking}
+
+**Unpacking** assigns the items of a tuple, list or string to several names at once, in order, as in
+`x, y = point`. The number of names must equal the number of items, or the program stops with a
+`ValueError`.
+
+::see-also{src="https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences"}
+
+:::
+
+## Lists of tuples
+
+A list of tuples holds a table: each tuple is a row, and every row has the same shape. A `for` loop
+over the list can unpack each row into names as it goes:
+
+```python run title="results.py"
+results = [("Ada", 17), ("Ben", 12), ("Cleo", 19)]
+for name, score in results:
+    print(f"{name} scored {score}")
+```
+
+```text title="Output"
+Ada scored 17
+Ben scored 12
+Cleo scored 19
+```
+
+This is how `enumerate` fills two names. It gives a tuple of an index and an item each time round,
+and the loop unpacks it. Print each tuple whole to see them:
+
+```python run title="pairs.py"
+for pair in enumerate(["Ada", "Ben"]):
+    print(pair)
+```
+
+```text title="Output"
+(0, 'Ada')
+(1, 'Ben')
+```
+
+:::remark[Unpacking in a for loop]{#unpack-in-loop}
+
+When each item of a list is a tuple, `for a, b in items:` unpacks each item into `a` and `b` in
+turn. Each item must have as many values as there are names.
+
+::see-also{src="https://docs.python.org/3/tutorial/datastructures.html#looping-techniques"}
+
+:::
+
+## Exercises
+
+:::::accordion[Exercises on tuples, with solutions]
+
+::::exercise{#ex-tuples-receipt file="07-collections/ex09_receipt"}
+
+The starter file has a basket: a list of tuples, each holding an item's name and its price in pence.
+Print a line for each item, then the total:
+
+```text
+Bread: 120p
+Milk: 95p
+Eggs: 210p
+Total: 425p
+```
+
+:::solution
+
+`for name, price in basket:` unpacks each tuple into a name and a price. Print the line, then add
+the price to a running total that starts at 0 before the loop. Print the total after the loop.
+
+:::
+
+::::
+
+::::exercise{#ex-tuples-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="shuffle.py"
+first, second, third = "abc"
+first, third = third, first
+print(first + second + third)
+size = (5,)
+print(len(size))
+print(len((5)))
+```
+
+:::solution
+
+```text title="Output"
+cba
+1
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/shuffle.py", line 6, in <module>
+    print(len((5)))
+          ~~~^^^^^
+TypeError: object of type 'int' has no len()
+```
+
+A string unpacks one character per name. The swap exchanges `first` and `third`, giving `cba`.
+`(5,)` is a tuple with one item, so its length is 1. But `(5)` is the number 5 in brackets, and a
+number has no length, so the last line stops the program with a `TypeError`.
+
+:::
+
+::::
+
+::::exercise{#ex-tuples-explain}
+
+A program stores the opening hours of a shop as `hours = (9, 17)`, and the names of today's
+customers in a list. Explain why each choice suits its data.
+
+:::solution
+
+Opening hours always have two values, a start and an end, so a tuple fits. Its fixed shape matches
+the data, and no line can change it by accident. Customers arrive through the day, so the program
+needs to `append` to that collection, which a list allows and a tuple doesn't.
+
+:::
+
+::::
+
+:::::

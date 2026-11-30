@@ -1,0 +1,202 @@
+---
+title: While loops
+description: Repeating a block of code for as long as a condition stays True.
+---
+
+A `while` loop runs the same lines again and again, for as long as a condition is `True`. It lets a
+three-line program print a hundred lines, or keep asking a question until the answer is right.
+You'll write your first loops and trace them step by step to see when they stop.
+
+## Repeating lines
+
+So far, each line of a program runs at most once. To print the numbers 1 to 5, you'd write five
+`print` calls, and a countdown from 100 would need a hundred. A loop writes the repeated lines once
+and lets Python run them as many times as needed.
+
+:::definition[Loop]{#loop}
+
+A **loop** runs a block of code again and again. Each run through the block is called an
+**iteration**.
+
+::see-also{src="https://docs.python.org/3/tutorial/introduction.html#first-steps-towards-programming"}
+
+:::
+
+Here's a program that prints the numbers 1 to 5 with a `while` loop:
+
+```python run title="count.py"
+number = 1
+while number <= 5:
+    print(number)
+    number = number + 1
+print("Done")
+```
+
+```text title="Output"
+1
+2
+3
+4
+5
+Done
+```
+
+The second line reads "while `number` is at most 5". The two indented lines under it print `number`
+and then add 1 to it. Python repeats those two lines until `number` reaches 6, and then moves on to
+`print("Done")`.
+
+## The parts of a while loop
+
+A `while` loop is written like an `if` statement from
+[`if`, `else` and `elif`](../decisions/if-else-and-elif.mdx): the word `while`, a condition and a
+colon, then an indented block. The difference is what happens after the block. An `if` runs its
+block once, but a `while` goes back and checks its condition again.
+
+:::definition[While loop]{#while-loop}
+
+A **while loop** starts with `while`, a condition and a colon. The indented lines below it form the
+loop's **body**, the lines it repeats. The first line that isn't indented comes after the loop.
+
+::see-also{src="https://docs.python.org/3/reference/compound_stmts.html#the-while-statement"}
+
+:::
+
+Python follows the same steps every time it meets a `while` loop. The condition is checked only at
+the top, before each iteration, so changing a variable halfway through the body doesn't stop the
+loop there.
+
+:::remark[How a while loop runs]{#while-steps}
+
+1. Python checks the condition.
+2. If it's `True`, Python runs the whole body, then goes back to step 1.
+3. If it's `False`, Python skips the body and carries on from the first line after the loop.
+
+::see-also{src="https://docs.python.org/3/reference/compound_stmts.html#the-while-statement"}
+
+:::
+
+## Tracing a loop
+
+To see why a loop stops where it does, write down the value of each variable at every check of the
+condition. This is a trace table, as in
+[Naming and tracing variables](../numbers-and-variables/naming-and-tracing-variables.mdx), with one
+row per check. Here's `count.py` traced:
+
+| Check | `number` | `number <= 5` | What happens                 |
+| ----- | -------- | ------------- | ---------------------------- |
+| 1     | 1        | `True`        | prints 1, `number` becomes 2 |
+| 2     | 2        | `True`        | prints 2, `number` becomes 3 |
+| 3     | 3        | `True`        | prints 3, `number` becomes 4 |
+| 4     | 4        | `True`        | prints 4, `number` becomes 5 |
+| 5     | 5        | `True`        | prints 5, `number` becomes 6 |
+| 6     | 6        | `False`       | leaves the loop              |
+
+The condition is checked six times but the body runs five times. The last check is the one that
+fails, and it's what ends the loop.
+
+The order of the two lines in the body matters too. Swap them, so `number` goes up before it's
+printed:
+
+```python run title="count.py"
+number = 1
+while number <= 5:
+    number = number + 1
+    print(number)
+print("Done")
+```
+
+```text title="Output"
+2
+3
+4
+5
+6
+Done
+```
+
+The body still runs five times, but each `print` now sees the value after the addition. The last
+iteration starts with `number` at 5, adds 1, and prints 6 before the condition is checked again.
+
+## A loop that never runs
+
+The condition is checked before the first iteration as well. If it's `False` straight away, the body
+doesn't run at all:
+
+```python run title="tickets.py"
+tickets_left = 0
+while tickets_left > 0:
+    print(f"Tickets left: {tickets_left}")
+    tickets_left = tickets_left - 1
+print("Sold out")
+```
+
+```text title="Output"
+Sold out
+```
+
+Change the first line to `tickets_left = 3`, and the program prints three lines, counting down from
+`Tickets left: 3`, before `Sold out`. The same loop handles any starting number, including 0.
+
+## Exercises
+
+:::::accordion[Exercises on while loops, with solutions]
+
+::::exercise{#ex-while-loops-doubling file="06-loops/ex01_doubling"}
+
+Write a program that starts at 1 and keeps doubling the number, printing each one while it's less
+than 1000. The last number printed is 512.
+
+:::solution
+
+The condition `number < 1000` is checked before each `print`. After 512, the body sets `number` to
+1024, the condition is `False`, and the loop ends without printing 1024.
+
+:::
+
+::::
+
+::::exercise{#ex-while-loops-predict}
+
+Predict exactly what this program prints. Remember that `//` divides and drops any remainder. Then
+run it to check.
+
+```python run title="halves.py"
+size = 40
+while size > 5:
+    print(size)
+    size = size // 2
+print(f"Stopped at {size}")
+```
+
+:::solution
+
+```text title="Output"
+40
+20
+10
+Stopped at 5
+```
+
+Each iteration halves `size`, so it goes from 40 to 20, 10 and then 5. The check `5 > 5` is `False`,
+so 5 is never printed inside the loop. The line after the loop prints it.
+
+:::
+
+::::
+
+::::exercise{#ex-while-loops-times}
+
+In `count.py`, `number <= 5` is checked six times but the body runs five times. Explain why the
+condition is always checked one more time than the body runs, for any loop that ends.
+
+:::solution
+
+Every iteration starts with a check that gives `True`. The loop then ends at a check that gives
+`False`, and that last check runs no body. So there's one `True` check for each iteration, plus one
+final `False` check.
+
+:::
+
+::::
+
+:::::

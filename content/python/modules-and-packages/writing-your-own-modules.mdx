@@ -1,0 +1,307 @@
+---
+title: Writing your own modules
+description:
+  Importing functions from a file of your own, and keeping a module's checks from running when it is
+  imported.
+---
+
+Every `.py` file you write is a module, so one program can import the functions in another file in
+the same folder. Splitting a long program into files keeps related functions together, and lets
+several programs share them. You'll write a module, import it, and stop its checks from running when
+another program imports it.
+
+## Importing a file of your own
+
+A program with twenty functions gets hard to find your way around. Moving a group of related
+functions into their own file keeps the main program short. Any other program in the folder can then
+import the same file. Save these two files side by side in `python-exercises`. The first holds two
+functions and no other code:
+
+```python title="shapes.py"
+"""Areas of shapes."""
+
+import math
+
+
+def rectangle_area(width, height):
+    """Return the area of a rectangle."""
+    return width * height
+
+
+def circle_area(radius):
+    """Return the area of a circle."""
+    return math.pi * radius**2
+```
+
+The second imports the first by its file name, without the `.py`:
+
+```python title="garden.py"
+import shapes
+
+lawn = shapes.rectangle_area(8, 5)
+pond = shapes.circle_area(1.5)
+print(f"Lawn: {lawn} square metres")
+print(f"Pond: {round(pond, 2)} square metres")
+print(f"Grass: {round(lawn - pond, 2)} square metres")
+```
+
+Run `uv run garden.py`, and it prints:
+
+```text title="Output"
+Lawn: 40 square metres
+Pond: 7.07 square metres
+Grass: 32.93 square metres
+```
+
+`shapes.circle_area` works the same way as `math.sqrt`: `shapes` is the module, and `circle_area` is
+a function inside it. A module can import other modules, so `shapes.py` imports `math` for its value
+of pi.
+
+:::remark[Where Python looks for a module]{#module-search}
+
+`import shapes` looks for a file called `shapes.py`, first in the folder holding the program you
+ran. If it isn't there, Python looks in the standard library and then in the installed packages.
+
+::see-also{src="https://docs.python.org/3/tutorial/modules.html#the-module-search-path"}
+
+:::
+
+Running `garden.py` also creates a folder called `__pycache__` beside it. Python saves a translated
+copy of each module it imports there, so the module loads faster next time. You can ignore the
+folder, and Python makes it again if you delete it.
+
+## Code in a module runs when it's imported
+
+Importing a module runs every line in its file, from top to bottom. A file of functions only defines
+them, which prints nothing, but a `print` call outside the functions shows its output at the moment
+of the import.
+
+To see this, add `print("Loading shapes")` to `shapes.py`, under `import math`. Then save this
+program, which imports the module twice:
+
+```python title="fences.py"
+import shapes
+import shapes
+
+print(shapes.rectangle_area(3, 2))
+```
+
+Run `uv run fences.py`, and it prints:
+
+```text title="Output"
+Loading shapes
+6
+```
+
+`Loading shapes` appears once, although `fences.py` imports the module twice. The second `import`
+finds the module already loaded and reuses it.
+
+:::remark[A module runs once]{#module-runs-once}
+
+The first time a program imports a module, Python runs the module's code from top to bottom. Later
+imports of the same module in that program reuse it without running it again.
+
+::see-also{src="https://docs.python.org/3/tutorial/modules.html#more-on-modules"}
+
+:::
+
+Remove the `print` line from `shapes.py` before going on. A module that prints when it's imported
+fills other programs' output with lines they didn't ask for.
+
+## Running a file or importing it
+
+To check `shapes.py`, you'd call its functions and compare the results with answers you know. These
+are the checks from [Designing with functions](../functions/designing-with-functions.mdx). Those
+checks belong in the module's own file, but importing the module would run them too. Python solves
+this with a variable that tells a file whether it was run or imported.
+
+:::definition[The name `__name__`]{#dunder-name}
+
+Python gives every module a variable called `__name__`, with two underscores on each side. In the
+file you run, `__name__` is the string `"__main__"`. In a module that's imported, it's the module's
+name, such as `"shapes"`.
+
+::see-also{src="https://docs.python.org/3/library/__main__.html#name-main"}
+
+:::
+
+Running a one-line file shows the first case:
+
+```python run title="which.py"
+print(__name__)
+```
+
+```text title="Output"
+__main__
+```
+
+So putting the checks inside `if __name__ == "__main__":` runs them when you run the module's file,
+and skips them when another program imports it. Add the block to the bottom of `shapes.py`:
+
+```python run title="shapes.py"
+"""Areas of shapes."""
+
+import math
+
+
+def rectangle_area(width, height):
+    """Return the area of a rectangle."""
+    return width * height
+
+
+def circle_area(radius):
+    """Return the area of a circle."""
+    return math.pi * radius**2
+
+
+if __name__ == "__main__":
+    print(rectangle_area(8, 5) == 40)
+    print(round(circle_area(1), 5) == 3.14159)
+```
+
+```text title="Output"
+True
+True
+```
+
+That's the output of `uv run shapes.py`. Run `uv run garden.py` again, and its output is the same as
+before: when `garden.py` imports `shapes`, `__name__` in `shapes.py` is `"shapes"`, so the checks
+are skipped.
+
+:::remark[Code that runs only when the file is run]{#main-check}
+
+Code inside `if __name__ == "__main__":` runs when you run the file itself. It's skipped when
+another program imports the file.
+
+::see-also{src="https://docs.python.org/3/library/__main__.html#idiomatic-usage"}
+
+:::
+
+## Naming your modules
+
+A module's name is its file name without `.py`. So the file name must follow the rules for variable
+names: letters, digits and underscores, not starting with a digit. `import shapes-2` is a syntax
+error, because Python reads the hyphen as a minus sign. Call the file `shapes_2.py` instead.
+
+Don't give a file the name of a standard library module. Python looks in your program's folder
+first, so a file called `statistics.py` hides the real `statistics` module from every program in
+that folder. To see this, save a file called `statistics.py` that holds
+`print("My statistics homework")`. Then, in the same folder, run this program:
+
+```python title="marks.py"
+import statistics
+
+print(statistics.mean([60, 75, 90]))
+```
+
+```text title="Output"
+My statistics homework
+Traceback (most recent call last):
+  File "/Users/sam/python-exercises/marks.py", line 3, in <module>
+    print(statistics.mean([60, 75, 90]))
+          ^^^^^^^^^^^^^^^
+AttributeError: module 'statistics' has no attribute 'mean' (consider renaming '/Users/sam/python-exercises/statistics.py' since it has the same name as the standard library module named 'statistics' and prevents importing that standard library module)
+```
+
+`import statistics` found your file and ran it, so `My statistics homework` was printed. Your file
+has no `mean`, which gives the `AttributeError`. The message suggests the fix: rename your file, to
+something like `stats_homework.py`.
+
+## Exercises
+
+These exercises are in `chapters/10-modules-and-packages/exercises`. Exercise 3 imports your module
+from exercise 2, so do them in order.
+
+:::::accordion[Exercises on writing your own modules, with solutions]
+
+::::exercise{#ex-own-modules-temperature file="10-modules-and-packages/ex02_temperature"}
+
+Write a module with two functions that convert between Celsius and Fahrenheit. Add checks at the
+bottom that print when you run the file and stay silent when another program imports it. To check
+the silence, the test writes a one-line program that imports your module and runs it.
+
+:::solution
+
+The two functions each return their formula. The checks go inside `if __name__ == "__main__":`,
+indented under it. When you run `ex02_temperature.py`, `__name__` is `"__main__"` and the three
+checks print. When a program imports it, `__name__` is `"ex02_temperature"`, so nothing prints.
+
+:::
+
+::::
+
+::::exercise{#ex-own-modules-weather file="10-modules-and-packages/ex03_weather_report"}
+
+Import your module from exercise 2 under the name `temperature`, and use it to print a forecast in
+both Celsius and Fahrenheit.
+
+:::solution
+
+Exercise files have numbers in their names, so the module's name is `ex02_temperature`.
+`import ex02_temperature as temperature` gives it a shorter name. The loop goes through the forecast
+with `.items()`, and `temperature.to_fahrenheit` converts each day's value.
+
+:::
+
+::::
+
+::::exercise{#ex-own-modules-predict}
+
+Save these two files in the same folder. Predict what `uv run visit.py` prints, then run it to
+check.
+
+```python title="greet.py"
+print("Loading greet")
+
+
+def hello(name):
+    return f"Hello, {name}!"
+
+
+if __name__ == "__main__":
+    print(hello("tester"))
+```
+
+```python title="visit.py"
+import greet
+import greet
+
+print(greet.hello("Ada"))
+print(__name__)
+print(greet.__name__)
+```
+
+:::solution
+
+```text title="Output"
+Loading greet
+Hello, Ada!
+__main__
+greet
+```
+
+The first import runs `greet.py`, which prints `Loading greet`. The second import reuses the loaded
+module, so nothing more is printed. In `greet.py`, `__name__` is `"greet"`, so the check inside the
+`if` block doesn't run. `visit.py` is the file you ran, so its own `__name__` is `"__main__"`.
+
+:::
+
+::::
+
+::::exercise{#ex-own-modules-random}
+
+A learner writes a dice game in a file called `random.py`, which starts with `import random`. The
+game stops with `AttributeError: module 'random' has no attribute 'randint'`. Explain why, and how
+to fix it.
+
+:::solution
+
+Python looks for a module in the program's own folder first. So `import random` finds the learner's
+file, `random.py`, and not the standard library's `random` module. Their file has no `randint`. To
+fix it, rename the file, for example to `dice_game.py`.
+
+:::
+
+::::
+
+:::::

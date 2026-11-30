@@ -1,0 +1,205 @@
+---
+title: Why functions
+description:
+  The functions you already call, the trouble with repeated code, and writing a block of code once
+  under a name.
+---
+
+A function is a named block of code that runs whenever you call it. You've been calling Python's own
+functions since your first program, and in this chapter you'll write your own. This guide shows what
+a call gives you and why it's worth putting your own code into functions.
+
+## Functions you already use
+
+Python comes with functions ready to use. You call each one by name, put values in the brackets, and
+the function does its job without you seeing how. You don't need to know how `len` counts the
+characters in a string to use it.
+
+:::definition[Built-in function]{#built-in-function}
+
+A **built-in function** is a function that Python provides, ready to call in any program. `print`,
+`input`, `len`, `int`, `round`, `sum`, `max` and `sorted` are all built-in functions.
+
+::see-also{src="https://docs.python.org/3/library/functions.html#built-in-functions"}
+
+:::
+
+Most of these functions give a value back. Each call below works something out, and `print` shows
+the answer:
+
+```python run title="answers.py"
+word = "banana"
+print(len(word))
+print(max([3, 9, 4]))
+print(round(2.718, 1))
+```
+
+```text title="Output"
+6
+9
+2.7
+```
+
+When Python reaches `len(word)`, it calls `len`, and the call's place in the line is taken by the
+value `len` gives back. So `print(len(word))` becomes `print(6)`.
+
+:::remark[A call gives back a value]{#call-result}
+
+Python runs a function call, then uses the value the function gives back in place of the call. This
+value is the call's **result**. You can store it in a variable or use it in a larger expression, as
+you would any other value.
+
+::see-also{src="https://docs.python.org/3/reference/expressions.html#calls"}
+
+:::
+
+Because a call stands for its result, you can do arithmetic with calls and store the answer:
+
+```python run title="letters.py"
+total = len("hello") + len("world")
+print(total)
+```
+
+```text title="Output"
+10
+```
+
+Python works out `len("hello")` as `5` and `len("world")` as `5`, then adds them.
+
+## The trouble with repeated code
+
+A program can need the same steps in more than one place. You can copy the lines each time, but then
+every copy has to be kept the same. This shop prints a heading above each of two receipts:
+
+```python run title="receipts.py"
+print("------------------")
+print("CORNER SHOP")
+print("------------------")
+print("Milk      £1.20")
+
+print("------------------")
+print("CORNER SHOP")
+print("------------------")
+print("Bread     £1.50")
+```
+
+```text title="Output"
+------------------
+CORNER SHOP
+------------------
+Milk      £1.20
+------------------
+CORNER SHOP
+------------------
+Bread     £1.50
+```
+
+Suppose the shop changes its name. You'd have to find and edit every copy of the heading. A missed
+copy would go on printing the old name, with no error to warn you. Ten receipts would mean ten
+copies to keep in step.
+
+## Writing the steps once
+
+A function lets you write the heading once, give it a name, and run it wherever it's needed. Here's
+the same program with a function called `shop_heading`:
+
+```python run title="receipts.py"
+def shop_heading():
+    print("------------------")
+    print("CORNER SHOP")
+    print("------------------")
+
+
+shop_heading()
+print("Milk      £1.20")
+shop_heading()
+print("Bread     £1.50")
+```
+
+```text title="Output"
+------------------
+CORNER SHOP
+------------------
+Milk      £1.20
+------------------
+CORNER SHOP
+------------------
+Bread     £1.50
+```
+
+The output hasn't changed. The line starting `def` names the function `shop_heading`, and the
+indented lines under it are the steps it holds. Each `shop_heading()` call runs those steps, in the
+same way that `print()` calls `print`. [Defining and calling functions](./defining-and-calling.mdx)
+explains each part.
+
+Now the shop's name appears in one place, so changing it is a one-line edit. This is the first of
+several things a function gives you:
+
+- **One copy of the steps**: a change or a fix happens in one place, and every call uses it
+- **A name for a step**: reading `shop_heading()` tells you what happens without reading the lines
+  inside
+- **Pieces you can check on their own**: you can call a function with values whose answer you know
+  and see if it gets them right, as [Designing with functions](./designing-with-functions.mdx) shows
+
+## Exercises
+
+:::::accordion[Exercises on why functions, with solutions]
+
+::::exercise{#ex-why-functions-banner file="09-functions/ex01_banner"}
+
+The program in this exercise prints the same three-line banner above two notices. Put the banner
+lines in a function called `banner`, following the pattern of `shop_heading`. Then replace each copy
+of the lines with the call `banner()`. The output must stay exactly the same.
+
+:::solution
+
+The three `print` calls go into the body of `banner`, indented under the `def` line. Each notice
+then needs one `banner()` call above its own `print` call. The output matches the original
+program's, but the banner's text now appears once in the file.
+
+:::
+
+::::
+
+::::exercise{#ex-why-functions-predict}
+
+Predict exactly what this program prints. Then run it to check.
+
+```python run title="results.py"
+scores = [12, 7, 30]
+best = max(scores)
+print(best + len(scores))
+print(sum(scores))
+```
+
+:::solution
+
+```text title="Output"
+33
+49
+```
+
+`max(scores)` gives back `30`, which is stored in `best`. `len(scores)` gives back `3`, so the first
+`print` shows `30 + 3`, which is `33`. `sum(scores)` gives back `12 + 7 + 30`, which is `49`.
+
+:::
+
+::::
+
+::::exercise{#ex-why-functions-explain}
+
+A program prints the same five-line safety notice in eight places. The notice needs a new phone
+number. Explain how the change differs when the notice is copied out eight times, and when it's in a
+function that's called eight times.
+
+:::solution
+
+With eight copies, you have to find and edit all eight, and Python gives no warning if you miss one.
+That copy would go on printing the old number. With a function, the notice is written once, inside
+its body, so you change the number on one line. All eight calls then print the new number.
+
+:::
+
+::::
+
+:::::
