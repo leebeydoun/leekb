@@ -17,9 +17,9 @@ export function VendingMachine({ caption }: { caption?: string }) {
   const rows = ["A", "B", "C"];
   // a colour for each snack, so the window looks stocked
   const snacks = [
-    ["#ef4444", "#f59e0b", GREEN, BLUE],
-    ["#a855f7", "#14b8a6", "#ec4899", ORANGE],
-    [BLUE, "#ef4444", "#f59e0b", GREEN],
+    ["var(--lkb-d-terracotta)", "var(--lkb-d-ochre)", GREEN, BLUE],
+    ["var(--lkb-d-plum)", "var(--lkb-d-teal)", "var(--lkb-d-plum)", ORANGE],
+    [BLUE, "var(--lkb-d-terracotta)", "var(--lkb-d-ochre)", GREEN],
   ];
   const slot = (r: number, c: number) => ({
     x: left + 22 + c * (slotW + 10),
@@ -42,7 +42,7 @@ export function VendingMachine({ caption }: { caption?: string }) {
           width={360}
           height={270}
           rx={14}
-          fill="var(--color-fd-card)"
+          fill="var(--lkb-d-paper)"
           stroke="currentColor"
           strokeWidth={2.5}
         />

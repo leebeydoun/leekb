@@ -7,8 +7,8 @@ import { BLUE, ORANGE, PURPLE, Svg, Words } from "../illustrations";
  * terms of the harmonic series as bars, grouped in blocks that each add up to at least a half.
  */
 
-const TABLE = "#d4a373";
-const TABLE_DARK = "#8b5e34";
+const TABLE = "var(--lkb-d-ochre)";
+const TABLE_DARK = "var(--lkb-d-ochre)";
 
 /**
  * The opening scene: four books stacked at the edge of a table, each as far out as balance allows.
@@ -85,7 +85,7 @@ export function BookStack({ caption }: { caption?: string }) {
                 x2={r - 12}
                 y1={y + (thick - 2) / 2}
                 y2={y + (thick - 2) / 2}
-                stroke="var(--color-fd-card)"
+                stroke="var(--lkb-d-paper)"
                 strokeWidth={2}
                 strokeOpacity={0.7}
               />

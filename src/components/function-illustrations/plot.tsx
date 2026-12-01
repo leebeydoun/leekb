@@ -10,8 +10,8 @@ import { Svg } from "../illustrations";
  * fast to fit on a square grid (an exponential, say), and say so in the caption.
  */
 
-export const GREEN = "#22c55e";
-export const MUTED = "#9ca3af";
+export const GREEN = "var(--lkb-d-sage)";
+export const MUTED = "var(--lkb-d-muted)";
 
 export type Range = readonly [number, number];
 export type Pt = readonly [number, number];
@@ -174,7 +174,7 @@ export function Plot({
       <g
         fontSize={11}
         className="fill-fd-muted-foreground"
-        stroke="var(--color-fd-card)"
+        stroke="var(--lkb-d-paper)"
         strokeWidth={3}
         paintOrder="stroke"
       >
@@ -217,7 +217,7 @@ export function Spot({ x, y, color }: { x: number; y: number; color: string }) {
       cy={y}
       r={5}
       fill={color}
-      stroke="var(--color-fd-card)"
+      stroke="var(--lkb-d-paper)"
       strokeWidth={2}
     />
   );
@@ -278,7 +278,7 @@ export function OpenSpot({
       cx={x}
       cy={y}
       r={5}
-      fill="var(--color-fd-card)"
+      fill="var(--lkb-d-paper)"
       stroke={color}
       strokeWidth={2.5}
     />

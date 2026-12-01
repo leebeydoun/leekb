@@ -108,7 +108,7 @@ export function ArrowSets({
             cx={inX}
             cy={yIn(i)}
             r={6}
-            fill={flagLeft.includes(i) ? "var(--color-fd-card)" : BLUE}
+            fill={flagLeft.includes(i) ? "var(--lkb-d-paper)" : BLUE}
             stroke={flagLeft.includes(i) ? ORANGE : BLUE}
             strokeWidth={2.5}
           />
@@ -213,7 +213,7 @@ export function CloakroomHooks({ caption }: { caption?: string }) {
           x2={a + 8}
           y1={rail + 60}
           y2={rail + 196}
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeOpacity={0.7}
           strokeWidth={2}
         />
@@ -240,7 +240,7 @@ export function CloakroomHooks({ caption }: { caption?: string }) {
                     y={rail + 44 + d}
                     width={12}
                     height={6}
-                    fill="var(--color-fd-card)"
+                    fill="var(--lkb-d-paper)"
                     fillOpacity={0.8}
                   />
                 ),

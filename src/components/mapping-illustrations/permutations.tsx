@@ -34,7 +34,7 @@ function Card({
         width={60}
         height={84}
         rx={8}
-        fill="var(--color-fd-card)"
+        fill="var(--lkb-d-paper)"
         stroke={color}
         strokeWidth={2.5}
       />
@@ -181,7 +181,7 @@ export function ComposeColumns({ caption }: { caption?: string }) {
                 cx={x}
                 cy={rowY(i)}
                 r={14}
-                fill="var(--color-fd-card)"
+                fill="var(--lkb-d-paper)"
                 stroke="currentColor"
                 strokeWidth={1.5}
               />

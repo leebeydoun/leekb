@@ -3,7 +3,7 @@ import { Figure } from "./figure";
 const UNIT = 120;
 const PAD = 28;
 const SIZE = UNIT * 2;
-const SHADE = "#3b82f6";
+const SHADE = "var(--lkb-d-teal)";
 
 /**
  * A 2 by 2 square split into four unit squares, with the tilted square made by their diagonals

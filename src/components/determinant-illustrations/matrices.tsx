@@ -8,9 +8,9 @@ import { BLUE, ORANGE, PURPLE, Svg, Words } from "../illustrations";
  * as steps along the two columns.
  */
 
-const PAPER = "#fbfaf7";
-const PAPER_EDGE = "#c9c3b8";
-const INK = "#374151";
+const PAPER = "var(--lkb-surface)";
+const PAPER_EDGE = "var(--lkb-d-grid)";
+const INK = "var(--lkb-d-ink)";
 
 /** a square bracket in pixels, opening to the right (side 1) or to the left (side −1) */
 function Bracket({

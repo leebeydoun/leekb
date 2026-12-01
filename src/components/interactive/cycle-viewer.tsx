@@ -22,7 +22,7 @@ const PRESETS: Record<Preset, { name: string; bottom: number[] }> = {
 
 const N = 8;
 const PLACES = Array.from({ length: N }, (_, i) => i + 1);
-const MUTED = "#9ca3af";
+const MUTED = "var(--lkb-d-muted)";
 
 /** sigma as a function of the place, 1 to 8 */
 const goes = (bottom: number[]) => (p: number) => bottom[p - 1]!;
@@ -226,7 +226,7 @@ export function CycleViewer({
               cx={px(p)}
               cy={Y_TOP}
               r={R}
-              fill={isLit(p) ? COLORS.orange : "var(--color-fd-card)"}
+              fill={isLit(p) ? COLORS.orange : "var(--lkb-d-paper)"}
               fillOpacity={isLit(p) ? 0.2 : 1}
               stroke={isLit(p) ? COLORS.orange : "currentColor"}
               strokeWidth={chosen === p ? 3.5 : 2}
@@ -249,7 +249,7 @@ export function CycleViewer({
               cx={px(p)}
               cy={Y_BOTTOM}
               r={R}
-              fill={isLit(p) ? COLORS.orange : "var(--color-fd-card)"}
+              fill={isLit(p) ? COLORS.orange : "var(--lkb-d-paper)"}
               fillOpacity={isLit(p) ? 0.2 : 1}
               stroke={isLit(p) ? COLORS.orange : "currentColor"}
               strokeWidth={2}
@@ -279,7 +279,7 @@ export function CycleViewer({
                 width={44}
                 height={60}
                 rx={6}
-                fill={isLit(c) ? COLORS.orange : "var(--color-fd-card)"}
+                fill={isLit(c) ? COLORS.orange : "var(--lkb-d-paper)"}
                 fillOpacity={isLit(c) ? 0.2 : 1}
                 stroke={atHome ? COLORS.green : "currentColor"}
                 strokeWidth={atHome ? 3.5 : 1.5}

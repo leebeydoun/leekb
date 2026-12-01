@@ -110,7 +110,7 @@ const PAD = 26;
 const WIDTH = SIZE + 2 * PAD;
 
 const halo = {
-  stroke: "var(--color-fd-card)",
+  stroke: "var(--lkb-d-paper)",
   strokeWidth: 4,
   paintOrder: "stroke" as const,
 };
@@ -324,9 +324,9 @@ export function CurveTracer({
               y={py(20)}
               width={px(0) - px(-2)}
               height={py(0) - py(20)}
-              fill="#a8a29e"
+              fill="var(--lkb-d-muted)"
               fillOpacity={0.45}
-              stroke="#78716c"
+              stroke="var(--lkb-d-muted)"
               strokeWidth={1.5}
             />
             <line
@@ -363,7 +363,7 @@ export function CurveTracer({
           cy={py(y)}
           r={7}
           fill={COLORS.orange}
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={2}
         />
       </svg>

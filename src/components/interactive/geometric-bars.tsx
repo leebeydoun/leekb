@@ -170,7 +170,7 @@ export function GeometricBars({
           cy={AXIS}
           r={6}
           fill={COLORS.blue}
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={2}
         />
         <text

@@ -21,13 +21,13 @@ import {
  * long as a straight line to a mirror image.
  */
 
-const WATER = "#7cb9e8";
-const WATER_DARK = "#3b82c4";
-const ROOF = "#b45309";
-const WALL = "#fde68a";
-const CLOTH = "#1f8a5b";
-const CLOTH_DARK = "#14593b";
-const CUSHION = "#0f4a30";
+const WATER = "var(--lkb-d-teal)";
+const WATER_DARK = "var(--lkb-d-teal)";
+const ROOF = "var(--lkb-d-ochre)";
+const WALL = "var(--lkb-d-ochre-tint)";
+const CLOTH = "var(--lkb-d-sage)";
+const CLOTH_DARK = "var(--lkb-d-sage)";
+const CUSHION = "var(--lkb-d-sage)";
 
 /** a dashed line between two points */
 function Dashed({
@@ -70,7 +70,7 @@ function Route({
     <g fill="none" strokeLinecap="round" strokeLinejoin="round">
       <path
         d={d}
-        stroke="#ffffff"
+        stroke="var(--lkb-surface)"
         strokeOpacity={0.7}
         strokeWidth={width + 3}
       />
@@ -185,7 +185,7 @@ export function RiverWalk({ caption }: { caption?: string }) {
         </g>
         {/* ripples on the water */}
         <g
-          stroke="#ffffff"
+          stroke="var(--lkb-surface)"
           strokeOpacity={0.6}
           strokeWidth={1.5}
           fill="none"
@@ -207,7 +207,7 @@ export function RiverWalk({ caption }: { caption?: string }) {
           y={garden[1] - 24}
           width={68}
           height={48}
-          fill="#8b6b45"
+          fill="var(--lkb-d-ochre)"
           stroke={WOOD_DARK}
           strokeWidth={2}
         />
@@ -219,7 +219,7 @@ export function RiverWalk({ caption }: { caption?: string }) {
                 cx={garden[0] + dx}
                 cy={garden[1] + dy}
                 r={4}
-                fill="#4ade80"
+                fill="var(--lkb-d-sage)"
               />
             ))}
           </g>
@@ -228,10 +228,10 @@ export function RiverWalk({ caption }: { caption?: string }) {
         {/* the mirror image of the cottage, under the water */}
         <Cottage at={mirrored} opacity={0.35} />
         <Dashed from={mirrored} to={garden} color={PURPLE} />
-        <Dashed from={home} to={mirrored} color="#ffffff" width={1.5} />
+        <Dashed from={home} to={mirrored} color="var(--lkb-surface)" width={1.5} />
 
         {/* a worse place to stop, and the best one */}
-        <Route points={[home, worse, garden]} color="#9ca3af" width={3} />
+        <Route points={[home, worse, garden]} color="var(--lkb-d-muted)" width={3} />
         <Route points={[home, best, garden]} color={ORANGE} />
         <Cottage at={home} />
         <circle
@@ -300,7 +300,7 @@ function Ball({
         cx={at[0] - 3.5}
         cy={at[1] - 3.5}
         r={3}
-        fill="#ffffff"
+        fill="var(--lkb-surface)"
         fillOpacity={0.7}
       />
       {label}
@@ -376,13 +376,13 @@ export function BilliardBank({ caption }: { caption?: string }) {
           <circle key={x} cx={x} cy={cushion} r={10} fill={CLOTH_DARK} />
         ))}
 
-        <Dashed from={bounce} to={ghost} color="#ffffff" width={2} />
-        <Route points={[white, bounce, red]} color="#fef9c3" width={3} />
+        <Dashed from={bounce} to={ghost} color="var(--lkb-surface)" width={2} />
+        <Route points={[white, bounce, red]} color="var(--lkb-d-ochre-tint)" width={3} />
         <g opacity={0.45}>
-          <Ball at={ghost} color="#ef4444" />
+          <Ball at={ghost} color="var(--lkb-d-terracotta)" />
         </g>
-        <Ball at={white} color="#f8fafc" />
-        <Ball at={red} color="#ef4444" />
+        <Ball at={white} color="var(--lkb-surface)" />
+        <Ball at={red} color="var(--lkb-d-terracotta)" />
 
         <Words x={ghost[0] - 20} y={ghost[1] + 5} anchor="end">
           the red ball's mirror image
@@ -395,8 +395,8 @@ export function BilliardBank({ caption }: { caption?: string }) {
           x={white[0] + 18}
           y={white[1] + 5}
           fontSize={15}
-          fill="#ffffff"
-          stroke="#14532d"
+          fill="var(--lkb-surface)"
+          stroke="var(--lkb-d-sage)"
           strokeWidth={3}
           strokeLinejoin="round"
           paintOrder="stroke"
@@ -466,7 +466,7 @@ export function MirrorLight({ caption }: { caption?: string }) {
           width={8}
           height={height - 80}
           rx={2}
-          fill="#bfdbfe"
+          fill="var(--lkb-d-teal-tint)"
           stroke={BLUE}
           strokeWidth={2}
         />
@@ -477,12 +477,12 @@ export function MirrorLight({ caption }: { caption?: string }) {
             cx={lamp[0]}
             cy={lamp[1]}
             r={26}
-            fill="#fde68a"
+            fill="var(--lkb-d-ochre-tint)"
             fillOpacity={0.45}
           />
           <polygon
             points={`${lamp[0] - 16},${lamp[1] + 6} ${lamp[0] + 16},${lamp[1] + 6} ${lamp[0] + 9},${lamp[1] - 12} ${lamp[0] - 9},${lamp[1] - 12}`}
-            fill="#f59e0b"
+            fill="var(--lkb-d-ochre)"
             stroke={PENCIL}
             strokeWidth={1.5}
           />
@@ -492,12 +492,12 @@ export function MirrorLight({ caption }: { caption?: string }) {
             cx={image[0]}
             cy={image[1]}
             r={26}
-            fill="#fde68a"
+            fill="var(--lkb-d-ochre-tint)"
             fillOpacity={0.45}
           />
           <polygon
             points={`${image[0] - 16},${image[1] + 6} ${image[0] + 16},${image[1] + 6} ${image[0] + 9},${image[1] - 12} ${image[0] - 9},${image[1] - 12}`}
-            fill="#f59e0b"
+            fill="var(--lkb-d-ochre)"
             stroke={PENCIL}
             strokeWidth={1.5}
           />
@@ -510,11 +510,11 @@ export function MirrorLight({ caption }: { caption?: string }) {
             cy={eye[1]}
             rx={18}
             ry={10}
-            fill="#ffffff"
+            fill="var(--lkb-surface)"
             stroke={PENCIL}
             strokeWidth={1.5}
           />
-          <circle cx={eye[0] + 6} cy={eye[1]} r={6} fill="#2563eb" />
+          <circle cx={eye[0] + 6} cy={eye[1]} r={6} fill="var(--lkb-d-teal)" />
           <circle cx={eye[0] + 7} cy={eye[1]} r={2.5} fill={PENCIL} />
         </g>
 

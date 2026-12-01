@@ -118,7 +118,7 @@ function Label({
       textAnchor="middle"
       fontSize={14}
       fill={color}
-      stroke="var(--color-fd-card)"
+      stroke="var(--lkb-d-paper)"
       strokeWidth={4}
       strokeLinejoin="round"
       paintOrder="stroke"
@@ -209,7 +209,7 @@ export function GreatCircles({ tilt: initial = 30 }: { tilt?: number }) {
           cx={far.x}
           cy={far.y}
           r={4}
-          fill="var(--color-fd-card)"
+          fill="var(--lkb-d-paper)"
           stroke={COLORS.orange}
           strokeWidth={2}
         />

@@ -17,10 +17,10 @@ import { BLUE, ORANGE, PURPLE, Svg, Words } from "../illustrations";
  * orders of the columns turning opposite ways, and a slide of one side that keeps the area.
  */
 
-const SKY = "#bae6fd";
-const SUN = "#facc15";
-const HILL = "#4ade80";
-const HILL_DARK = "#15803d";
+const SKY = "var(--lkb-d-teal-tint)";
+const SUN = "var(--lkb-d-ochre)";
+const HILL = "var(--lkb-d-sage)";
+const HILL_DARK = "var(--lkb-d-sage)";
 
 type P = readonly [number, number];
 

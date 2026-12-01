@@ -10,9 +10,9 @@ import { BLUE, PURPLE, Svg, Words } from "../illustrations";
  * focal distances, and two radio stations fixing a ship on one branch.
  */
 
-const ORANGE = "#f97316";
-const GREEN = "#22c55e";
-const MUTED = "#9ca3af";
+const ORANGE = "var(--lkb-d-terracotta)";
+const GREEN = "var(--lkb-d-sage)";
+const MUTED = "var(--lkb-d-muted)";
 
 type Range = readonly [number, number];
 type Pt = readonly [number, number];
@@ -178,7 +178,7 @@ function Dot({ x, y, color }: { x: number; y: number; color: string }) {
       cy={y}
       r={5}
       fill={color}
-      stroke="var(--color-fd-card)"
+      stroke="var(--lkb-d-paper)"
       strokeWidth={2}
     />
   );

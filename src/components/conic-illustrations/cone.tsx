@@ -8,8 +8,8 @@ import { PURPLE, STEEL, Svg, Words, type Pt } from "../illustrations";
  * above, with no perspective shrinking, so equal lengths across the page stay equal.
  */
 
-const LIGHT = "#fde68a";
-const LIGHT_EDGE = "#b45309";
+const LIGHT = "var(--lkb-d-ochre-tint)";
+const LIGHT_EDGE = "var(--lkb-d-terracotta)";
 
 // how far above level we look from, and the height of each half of the cone that is drawn
 const TILT = (22 * Math.PI) / 180;

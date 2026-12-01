@@ -18,12 +18,12 @@ const ANGLE_RADIUS = 0.55;
 
 const COLORS: Record<PlaneColor, string> = {
   ink: "currentColor",
-  blue: "#3b82f6",
-  orange: "#f97316",
-  green: "#22c55e",
-  purple: "#a855f7",
-  red: "#ef4444",
-  muted: "var(--color-fd-muted-foreground)",
+  blue: "var(--lkb-d-teal)",
+  orange: "var(--lkb-d-ochre)",
+  green: "var(--lkb-d-sage)",
+  purple: "var(--lkb-d-plum)",
+  red: "var(--lkb-d-terracotta)",
+  muted: "var(--lkb-d-muted)",
 };
 
 type Vec = { x: number; y: number };
@@ -147,7 +147,7 @@ export function PlaneFigure({ points, items, caption }: PlaneSpec) {
       fontSize={15}
       fill={color === "ink" ? "currentColor" : COLORS[color]}
       // a halo in the card's colour, so a label stays readable where it crosses a line
-      stroke="var(--color-fd-card)"
+      stroke="var(--lkb-d-paper)"
       strokeWidth={4}
       strokeLinejoin="round"
       paintOrder="stroke"

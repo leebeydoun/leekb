@@ -19,7 +19,7 @@ const X: Range = [-5, 5];
 const Y: Range = [-5, 5];
 
 const halo = {
-  stroke: "var(--color-fd-card)",
+  stroke: "var(--lkb-d-paper)",
   strokeWidth: 4,
   paintOrder: "stroke" as const,
 };
@@ -196,7 +196,7 @@ export function VerticalLineTest({
                   cx={px(n + 1)}
                   cy={py(n)}
                   r={4.5}
-                  fill="var(--color-fd-card)"
+                  fill="var(--lkb-d-paper)"
                   stroke={COLORS.blue}
                   strokeWidth={2.25}
                 />
@@ -220,7 +220,7 @@ export function VerticalLineTest({
               cy={py(y)}
               r={6.5}
               fill={bad ? COLORS.red : COLORS.green}
-              stroke="var(--color-fd-card)"
+              stroke="var(--lkb-d-paper)"
               strokeWidth={2}
             />
             <text

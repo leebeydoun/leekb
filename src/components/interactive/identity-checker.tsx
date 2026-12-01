@@ -319,7 +319,7 @@ export function IdentityChecker({
             cy={py(left)}
             r={7}
             fill={COLORS.blue}
-            stroke="var(--color-fd-card)"
+            stroke="var(--lkb-d-paper)"
             strokeWidth={2}
           />
         )}
@@ -329,7 +329,7 @@ export function IdentityChecker({
             cy={py(right)}
             r={4.5}
             fill={COLORS.orange}
-            stroke="var(--color-fd-card)"
+            stroke="var(--lkb-d-paper)"
             strokeWidth={1.5}
           />
         )}

@@ -187,7 +187,7 @@ export function SpaceAxes({ caption }: { caption?: string }) {
                 cy={dy + oy}
                 rx={9}
                 ry={3.5}
-                fill="#cbd5e1"
+                fill="var(--lkb-d-grid)"
               />
             </g>
           ))}
@@ -197,7 +197,7 @@ export function SpaceAxes({ caption }: { caption?: string }) {
             width={14}
             height={10}
             rx={3}
-            fill="#475569"
+            fill="var(--lkb-d-muted)"
           />
         </g>
         <Words size={16} x={dx + 30} y={dy + 5} anchor="start">

@@ -116,7 +116,7 @@ export function CrossingPaths({
       Y_RANGE,
     );
   const halo = {
-    stroke: "var(--color-fd-card)",
+    stroke: "var(--lkb-d-paper)",
     strokeWidth: 5,
     strokeLinejoin: "round" as const,
     paintOrder: "stroke" as const,
@@ -206,7 +206,7 @@ export function CrossingPaths({
                 cx={px(ship.start[0])}
                 cy={py(ship.start[1])}
                 r={3.5}
-                fill="var(--color-fd-card)"
+                fill="var(--lkb-d-paper)"
                 stroke={ship.color}
                 strokeWidth={2}
               />
@@ -256,7 +256,7 @@ export function CrossingPaths({
               cy={py(ship.now[1])}
               r={7}
               fill={ship.color}
-              stroke="var(--color-fd-card)"
+              stroke="var(--lkb-d-paper)"
               strokeWidth={2}
             />
             <text

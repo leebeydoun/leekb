@@ -64,7 +64,7 @@ export function CoordinatePlotter({
       : { x: q === 1 || q === 4 ? 5 : -5, y: q <= 2 ? 5 : -5 };
 
   const halo = {
-    stroke: "var(--color-fd-card)",
+    stroke: "var(--lkb-d-paper)",
     strokeWidth: 5,
     strokeLinejoin: "round" as const,
     paintOrder: "stroke" as const,

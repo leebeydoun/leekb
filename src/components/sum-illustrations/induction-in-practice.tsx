@@ -7,8 +7,8 @@ import { BLUE, ORANGE, Svg, Words } from "../illustrations";
  * where a false induction proof breaks.
  */
 
-const WOOD = "#b7804a";
-const PRIME = "#22c55e";
+const WOOD = "var(--lkb-d-ochre)";
+const PRIME = "var(--lkb-d-sage)";
 
 /** A ladder rising into fog: you can reach the bottom rung, and each rung leads to the next. */
 export function FoggyLadder({ caption }: { caption?: string }) {
@@ -25,14 +25,14 @@ export function FoggyLadder({ caption }: { caption?: string }) {
       >
         <defs>
           <linearGradient id="foggy-ladder-fog" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" style={{ stopColor: "var(--color-fd-card)" }} />
+            <stop offset="0" style={{ stopColor: "var(--lkb-d-paper)" }} />
             <stop
               offset="0.45"
-              style={{ stopColor: "var(--color-fd-card)", stopOpacity: 0.85 }}
+              style={{ stopColor: "var(--lkb-d-paper)", stopOpacity: 0.85 }}
             />
             <stop
               offset="1"
-              style={{ stopColor: "var(--color-fd-card)", stopOpacity: 0 }}
+              style={{ stopColor: "var(--lkb-d-paper)", stopOpacity: 0 }}
             />
           </linearGradient>
         </defs>
@@ -287,7 +287,7 @@ function Crayon({
           textAnchor="middle"
           fontSize={15}
           fontWeight={700}
-          fill="#ffffff"
+          fill="var(--lkb-surface)"
         >
           {letter}
         </text>

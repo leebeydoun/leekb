@@ -89,7 +89,7 @@ export function LengthDirection({
   const U = { x: px(u1), y: py(u2) };
 
   const halo = {
-    stroke: "var(--color-fd-card)",
+    stroke: "var(--lkb-d-paper)",
     strokeWidth: 5,
     strokeLinejoin: "round" as const,
     paintOrder: "stroke" as const,

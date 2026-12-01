@@ -51,7 +51,7 @@ export function CircleEquation({
   const expanded = `x² + y²${term(-2 * a, "x")}${term(-2 * b, "y")}${term(a * a + b * b - r * r)} = 0`;
 
   const halo = {
-    stroke: "var(--color-fd-card)",
+    stroke: "var(--lkb-d-paper)",
     strokeWidth: 4,
     paintOrder: "stroke" as const,
   };

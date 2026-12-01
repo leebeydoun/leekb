@@ -11,28 +11,28 @@ import { ORANGE, PENCIL, Svg, Words } from "../illustrations";
 type Shades = { front: string; top: string; side: string; edge: string };
 
 const WOODEN: Shades = {
-  front: "#e9c99a",
-  top: "#f5e1bf",
-  side: "#d1a874",
-  edge: "#8b5e34",
+  front: "var(--lkb-d-ochre-tint)",
+  top: "var(--lkb-d-ochre-tint)",
+  side: "var(--lkb-d-ochre)",
+  edge: "var(--lkb-d-ochre)",
 };
 const ICE: Shades = {
-  front: "#bae6fd",
-  top: "#e0f2fe",
-  side: "#7dd3fc",
-  edge: "#0369a1",
+  front: "var(--lkb-d-teal-tint)",
+  top: "var(--lkb-d-teal-tint)",
+  side: "var(--lkb-d-teal)",
+  edge: "var(--lkb-d-teal)",
 };
 const STONE: Shades = {
-  front: "#d6d3d1",
-  top: "#e7e5e4",
-  side: "#a8a29e",
-  edge: "#57534e",
+  front: "var(--lkb-d-grid)",
+  top: "var(--lkb-d-grid)",
+  side: "var(--lkb-d-muted)",
+  edge: "var(--lkb-d-muted)",
 };
 const BONE: Shades = {
-  front: "#fef3c7",
-  top: "#fffbeb",
-  side: "#fde68a",
-  edge: "#a16207",
+  front: "var(--lkb-d-ochre-tint)",
+  top: "var(--lkb-surface)",
+  side: "var(--lkb-d-ochre-tint)",
+  edge: "var(--lkb-d-ochre)",
 };
 
 /** how far one unit of depth reaches on the page, across and up, as a share of a unit across */

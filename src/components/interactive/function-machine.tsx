@@ -116,7 +116,7 @@ function Machine({
       {/* the funnel on top */}
       <polygon
         points={`${x + 55},52 ${x + 95},52 ${x + 108},34 ${x + 42},34`}
-        fill="var(--color-fd-card)"
+        fill="var(--lkb-d-paper)"
         stroke={color}
         strokeWidth={2}
       />
@@ -178,7 +178,7 @@ function Carry({
         fontSize={16}
         fontWeight={700}
         fill={color}
-        stroke="var(--color-fd-card)"
+        stroke="var(--lkb-d-paper)"
         strokeWidth={4}
         paintOrder="stroke"
       >
@@ -355,7 +355,7 @@ export function FunctionMachine({
                   fontSize={16}
                   fontWeight={700}
                   fill={g ? color2 : COLORS.blue}
-                  stroke="var(--color-fd-card)"
+                  stroke="var(--lkb-d-paper)"
                   strokeWidth={4}
                   paintOrder="stroke"
                 >

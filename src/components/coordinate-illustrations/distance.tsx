@@ -7,8 +7,8 @@ import { BLUE, ORANGE, Svg, Words } from "../illustrations";
  * straight over the rooftops and covers 5.
  */
 
-const ROOF = "#9ca3af";
-const ROOF_EDGE = "#6b7280";
+const ROOF = "var(--lkb-d-muted)";
+const ROOF_EDGE = "var(--lkb-d-muted)";
 const STREET = 14;
 
 const UNIT = 62;
@@ -35,15 +35,15 @@ function Drone({ x, y }: { x: number; y: number }) {
             y1={y}
             x2={x + a! * 11}
             y2={y + b! * 11}
-            stroke="#374151"
+            stroke="var(--lkb-d-ink)"
             strokeWidth={3}
           />
           <circle
             cx={x + a! * 11}
             cy={y + b! * 11}
             r={6}
-            fill="#e5e7eb"
-            stroke="#374151"
+            fill="var(--lkb-d-grid)"
+            stroke="var(--lkb-d-ink)"
             strokeWidth={1.5}
           />
         </g>

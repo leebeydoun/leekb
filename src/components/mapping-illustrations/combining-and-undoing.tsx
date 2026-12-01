@@ -19,8 +19,8 @@ import { Arrow, GREEN, MUTED } from "../function-illustrations/plot";
  * mapping from coats to tickets beside the same arrows turned round, its inverse.
  */
 
-const MUG = "#60a5fa";
-const MUG_EDGE = "#1d4ed8";
+const MUG = "var(--lkb-d-teal)";
+const MUG_EDGE = "var(--lkb-d-teal)";
 
 /**
  * The opening scene: a mug, the mug in an open box, and the box wrapped in paper with a ribbon.
@@ -93,7 +93,7 @@ export function GiftWrap({ caption }: { caption?: string }) {
           height={parcel.h}
           rx={4}
           fill={ERASER}
-          stroke="#be185d"
+          stroke="var(--lkb-d-plum)"
           strokeWidth={2.5}
         />
         <rect
@@ -113,7 +113,7 @@ export function GiftWrap({ caption }: { caption?: string }) {
         <path
           d={`M ${parcel.cx} ${mid - 12} c -26 -24 -34 4 0 0 c 26 -24 34 4 0 0`}
           fill={PENCIL_YELLOW}
-          stroke="#ca8a04"
+          stroke="var(--lkb-d-ochre)"
           strokeWidth={2}
         />
 

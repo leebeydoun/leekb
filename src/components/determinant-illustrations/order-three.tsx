@@ -142,9 +142,9 @@ export function Arrow3({
   );
 }
 
-const LID = "#7c4a2d";
-const LID_DARK = "#5a3420";
-const LID_SIDE = "#9a5f3b";
+const LID = "var(--lkb-d-ochre)";
+const LID_DARK = "var(--lkb-d-ink)";
+const LID_SIDE = "var(--lkb-d-ochre)";
 
 /** a closed box of chocolates on the edges p, q and r, with a gold ribbon and a bow on its lid */
 function ChocolateBox({
@@ -424,7 +424,7 @@ export function SarrusDiagonals({ caption }: { caption?: string }) {
               size={20}
               x={x(c)}
               y={y(r) + 7}
-              color={c < 3 ? "currentColor" : "#9ca3af"}
+              color={c < 3 ? "currentColor" : "var(--lkb-d-muted)"}
             >
               {minus(SARRUS[r]![c % 3]!)}
             </Words>

@@ -205,7 +205,7 @@ export function CompoundDial({
           cy={py(total)}
           r={6}
           fill={COLORS.blue}
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={2}
         />
         <text

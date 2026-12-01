@@ -9,9 +9,9 @@ import { BLUE, ORANGE, PURPLE, Svg, Words } from "../illustrations";
  * guide Swaps and the sign of a permutation draws its loops with the same `Loops` helper.
  */
 
-const GREEN = "#22c55e";
-const MUTED = "#9ca3af";
-const CARD_FACE = "#fbfaf7";
+const GREEN = "var(--lkb-d-sage)";
+const MUTED = "var(--lkb-d-muted)";
+const CARD_FACE = "var(--lkb-surface)";
 
 /** the colours given to the rings, in order; fixed points are always grey */
 export const RING_COLORS = [BLUE, ORANGE, PURPLE, GREEN];
@@ -119,7 +119,7 @@ function Ring({
               cx={x}
               cy={y}
               r={DOT}
-              fill="var(--color-fd-card)"
+              fill="var(--lkb-d-paper)"
               stroke={color}
               strokeWidth={2.5}
             />

@@ -72,7 +72,7 @@ function ArcHead({
 }
 
 const halo = {
-  stroke: "var(--color-fd-card)",
+  stroke: "var(--lkb-d-paper)",
   strokeWidth: 4,
   paintOrder: "stroke" as const,
 };
@@ -193,7 +193,7 @@ function Dot({
         cy={p.y}
         r={6}
         fill={color}
-        stroke="var(--color-fd-card)"
+        stroke="var(--lkb-d-paper)"
         strokeWidth={2}
       />
       <text

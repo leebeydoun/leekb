@@ -16,9 +16,9 @@ import {
  * between the 3 and the 4 is square.
  */
 
-const ROPE = "#d6b47a";
-const ROPE_DARK = "#8b6b3a";
-const KNOT = "#5b4524";
+const ROPE = "var(--lkb-d-ochre)";
+const ROPE_DARK = "var(--lkb-d-ochre)";
+const KNOT = "var(--lkb-d-ink)";
 
 /** the rope from a to b: a thick tan line with a darker edge */
 function Rope({ a, b }: { a: Pt; b: Pt }) {

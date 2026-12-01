@@ -29,12 +29,12 @@ import {
  */
 
 const BOOKS = [
-  "#2563eb",
-  "#dc2626",
-  "#16a34a",
-  "#9333ea",
-  "#ea580c",
-  "#0d9488",
+  "var(--lkb-d-teal)",
+  "var(--lkb-d-terracotta)",
+  "var(--lkb-d-sage)",
+  "var(--lkb-d-plum)",
+  "var(--lkb-d-ochre)",
+  "var(--lkb-d-teal)",
 ];
 
 /**
@@ -84,7 +84,7 @@ export function ShelfPush({ caption }: { caption?: string }) {
               at(x, h + 7 + t!),
             ])}
             fill={BOOKS[(i + row) % BOOKS.length]}
-            stroke="#1f2937"
+            stroke="var(--lkb-d-ink)"
             strokeWidth={1}
           />
         );
@@ -96,7 +96,7 @@ export function ShelfPush({ caption }: { caption?: string }) {
       <g>
         <polygon
           points={poly([at(0, 0), at(W, 0), at(W, H), at(0, H)])}
-          fill="#f3e3c8"
+          fill="var(--lkb-d-ochre-tint)"
           stroke={WOOD_DARK}
           strokeWidth={2}
         />

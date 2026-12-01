@@ -6,12 +6,12 @@ import { ORANGE, PENCIL, Svg, Words } from "../illustrations";
  * the two steps in the reverse order, shoe first. Two rows of three feet, seen from the side.
  */
 
-const SKIN = "#f2c9a0";
-const SKIN_EDGE = "#b98a5e";
-const SOCK = "#ef4444";
-const SOCK_STRIPE = "#fca5a5";
-const SHOE = "#5b3a29";
-const SOLE = "#2b1a12";
+const SKIN = "var(--lkb-d-ochre-tint)";
+const SKIN_EDGE = "var(--lkb-d-ochre)";
+const SOCK = "var(--lkb-d-terracotta)";
+const SOCK_STRIPE = "var(--lkb-d-terracotta-tint)";
+const SHOE = "var(--lkb-d-ink)";
+const SOLE = "var(--lkb-d-ink)";
 
 // a foot seen from the side, toes to the right, inside a box about 100 wide and 75 high
 const FOOT =
@@ -28,7 +28,7 @@ function Foot({ x, y, wearing }: { x: number; y: number; wearing: 0 | 1 | 2 }) {
       <path d={FOOT} fill={SKIN} stroke={SKIN_EDGE} strokeWidth={1.5} />
       {wearing >= 1 && (
         <g>
-          <path d={SOCK_SHAPE} fill={SOCK} stroke="#991b1b" strokeWidth={1.5} />
+          <path d={SOCK_SHAPE} fill={SOCK} stroke="var(--lkb-d-terracotta)" strokeWidth={1.5} />
           <line
             x1={19}
             y1={20}
@@ -56,7 +56,7 @@ function Foot({ x, y, wearing }: { x: number; y: number; wearing: 0 | 1 | 2 }) {
             y1={36}
             x2={58}
             y2={42}
-            stroke="#d6b48a"
+            stroke="var(--lkb-d-ochre)"
             strokeWidth={2}
           />
         </g>

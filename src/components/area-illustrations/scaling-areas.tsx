@@ -6,10 +6,10 @@ import { Svg, Words } from "../illustrations";
  * scale, so you can see that the single large pizza has more to eat.
  */
 
-const CRUST = "#e9b872";
-const CRUST_EDGE = "#b7791f";
-const CHEESE = "#fcd34d";
-const PEPPERONI = "#b91c1c";
+const CRUST = "var(--lkb-d-ochre)";
+const CRUST_EDGE = "var(--lkb-d-ochre)";
+const CHEESE = "var(--lkb-d-ochre)";
+const PEPPERONI = "var(--lkb-d-terracotta)";
 
 // pepperoni slices, as fractions of the pizza's radius, so every pizza is topped the same way
 const TOPPINGS: [number, number][] = [

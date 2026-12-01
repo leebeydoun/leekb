@@ -220,7 +220,7 @@ export function PolynomialRoots({
                 cy={py(0) - same * 14}
                 r={held === i ? 9 : 7}
                 fill={ROOT_COLORS[i]}
-                stroke="var(--color-fd-card)"
+                stroke="var(--lkb-d-paper)"
                 strokeWidth={2}
               />
             </g>

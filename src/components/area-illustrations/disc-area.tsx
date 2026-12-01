@@ -16,9 +16,9 @@ import {
  * as much.
  */
 
-const WOOL = "#f8fafc";
-const WOOL_EDGE = "#64748b";
-const ROPE = "#a16207";
+const WOOL = "var(--lkb-surface)";
+const WOOL_EDGE = "var(--lkb-d-muted)";
+const ROPE = "var(--lkb-d-ochre)";
 
 /** a goat seen from above, standing at (x, y) and facing right */
 function Goat({ x, y }: { x: number; y: number }) {

@@ -32,7 +32,7 @@ const TIP: Vec = { x: -0.9, y: 1.05 };
 const LOW: Vec = { x: -2.4, y: 0.5 };
 
 const halo = {
-  stroke: "var(--color-fd-card)",
+  stroke: "var(--lkb-d-paper)",
   strokeWidth: 4,
   paintOrder: "stroke" as const,
 };

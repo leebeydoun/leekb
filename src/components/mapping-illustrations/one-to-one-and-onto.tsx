@@ -453,7 +453,7 @@ export function HotelRooms({ caption }: { caption?: string }) {
                 width={w}
                 height={h}
                 rx={4}
-                fill={full ? GREEN : "var(--color-fd-card)"}
+                fill={full ? GREEN : "var(--lkb-d-paper)"}
                 fillOpacity={full ? 0.35 : 1}
                 stroke={full ? GREEN : ORANGE}
                 strokeWidth={full ? 2 : 2.5}

@@ -168,7 +168,7 @@ export function ComplexPlane({
         cy={py(p[1])}
         r={set ? 7 : 6}
         fill={color}
-        stroke="var(--color-fd-card)"
+        stroke="var(--lkb-d-paper)"
         strokeWidth={2}
       />
       <text
@@ -177,7 +177,7 @@ export function ComplexPlane({
         fontSize={14}
         fontWeight={700}
         fill={color}
-        stroke="var(--color-fd-card)"
+        stroke="var(--lkb-d-paper)"
         strokeWidth={4}
         strokeLinejoin="round"
         paintOrder="stroke"

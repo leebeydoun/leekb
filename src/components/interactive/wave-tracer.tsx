@@ -49,7 +49,7 @@ function piName(x: number) {
 const HALVES = ["0", "π/2", "π", "3π/2", "2π"];
 
 const halo = {
-  stroke: "var(--color-fd-card)",
+  stroke: "var(--lkb-d-paper)",
   strokeWidth: 4,
   paintOrder: "stroke" as const,
 };
@@ -392,7 +392,7 @@ export function WaveTracer({
           cy={p.y}
           r={6}
           fill="currentColor"
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={2}
         />
         <circle
@@ -400,7 +400,7 @@ export function WaveTracer({
           cy={on.y}
           r={6}
           fill={color}
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={2}
         />
         <text

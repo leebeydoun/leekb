@@ -91,7 +91,7 @@ function Curve({
 
 // a label with a halo in the card colour, so it stays readable over the grid and the curve
 const halo = {
-  stroke: "var(--color-fd-card)",
+  stroke: "var(--lkb-d-paper)",
   strokeWidth: 4,
   paintOrder: "stroke" as const,
 };

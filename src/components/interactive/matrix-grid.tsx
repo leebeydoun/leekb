@@ -33,7 +33,7 @@ const SQUARE: Vec[] = [
 ];
 
 const halo = {
-  stroke: "var(--color-fd-card)",
+  stroke: "var(--lkb-d-paper)",
   strokeWidth: 4,
   paintOrder: "stroke" as const,
 };

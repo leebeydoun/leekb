@@ -7,9 +7,9 @@ import { BLUE, ORANGE, PURPLE, Svg, Words } from "../illustrations";
  * L-shaped bands of 1, 8, 27 and 64 squares.
  */
 
-const PEEL = "#fb923c";
-const PEEL_EDGE = "#c2410c";
-const GREEN = "#22c55e";
+const PEEL = "var(--lkb-d-terracotta)";
+const PEEL_EDGE = "var(--lkb-d-terracotta)";
+const GREEN = "var(--lkb-d-sage)";
 
 function Orange({ x, y, r }: { x: number; y: number; r: number }) {
   return (
@@ -134,7 +134,7 @@ export function StaircaseRectangle({ caption }: { caption?: string }) {
             height={u}
             fill={c.color}
             fillOpacity={0.55}
-            stroke="var(--color-fd-card)"
+            stroke="var(--lkb-d-paper)"
             strokeWidth={2}
           />
         ))}
@@ -203,7 +203,7 @@ export function CubesSquare({ caption }: { caption?: string }) {
               y={y0}
               width={sides[k]! * u}
               height={sides[k]! * u}
-              fill="var(--color-fd-card)"
+              fill="var(--lkb-d-paper)"
             />
             <rect
               x={x0}
@@ -216,7 +216,7 @@ export function CubesSquare({ caption }: { caption?: string }) {
           </g>
         ))}
         {/* the unit grid */}
-        <g stroke="var(--color-fd-card)" strokeWidth={1}>
+        <g stroke="var(--lkb-d-paper)" strokeWidth={1}>
           {Array.from({ length: 11 }, (_, i) => (
             <g key={i}>
               <line x1={x0 + i * u} x2={x0 + i * u} y1={y0} y2={y0 + 10 * u} />

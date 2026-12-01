@@ -21,7 +21,7 @@ const height = (x: number) => (x * x) / 4;
 const exact = (n: number) => format(n, 4);
 
 const halo = {
-  stroke: "var(--color-fd-card)",
+  stroke: "var(--lkb-d-paper)",
   strokeWidth: 4,
   paintOrder: "stroke" as const,
 };
@@ -176,7 +176,7 @@ export function ParabolaFocus({
           y1={top.y}
           x2={P.x}
           y2={P.y}
-          stroke={COLORS.orange}
+          stroke={COLORS.ochre}
           strokeWidth={2.5}
         />
         <Head
@@ -185,7 +185,7 @@ export function ParabolaFocus({
           x2={P.x}
           y2={P.y}
           t={0.5}
-          color={COLORS.orange}
+          color={COLORS.ochre}
         />
         <line
           x1={P.x}
@@ -202,7 +202,7 @@ export function ParabolaFocus({
           y1={P.y}
           x2={F.x}
           y2={F.y}
-          stroke={COLORS.orange}
+          stroke={COLORS.ochre}
           strokeWidth={2.5}
         />
         <Head
@@ -211,10 +211,10 @@ export function ParabolaFocus({
           x2={F.x}
           y2={F.y}
           t={0.55}
-          color={COLORS.orange}
+          color={COLORS.ochre}
         />
 
-        <circle cx={F.x} cy={F.y} r={5.5} fill={COLORS.orange} />
+        <circle cx={F.x} cy={F.y} r={5.5} fill={COLORS.ochre} />
         <text
           x={F.x - side * 10}
           y={F.y - 8}
@@ -222,7 +222,7 @@ export function ParabolaFocus({
           fontSize={14}
           fontStyle="italic"
           fontWeight={600}
-          fill={COLORS.orange}
+          fill={COLORS.ochre}
           {...halo}
         >
           F
@@ -245,7 +245,7 @@ export function ParabolaFocus({
           cy={P.y}
           r={6}
           fill="currentColor"
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={2}
         />
         <text

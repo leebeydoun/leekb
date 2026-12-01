@@ -31,11 +31,11 @@ const SPRITE = [
 ];
 const PIXEL = 8;
 const PAINT: Record<string, string> = {
-  H: "#dc2626",
-  S: "#fcd9b6",
-  E: "#1f2937",
-  B: "#2563eb",
-  D: "#78350f",
+  H: "var(--lkb-d-terracotta)",
+  S: "var(--lkb-d-ochre-tint)",
+  E: "var(--lkb-d-ink)",
+  B: "var(--lkb-d-teal)",
+  D: "var(--lkb-d-ink)",
 };
 
 // the bottom-left corner of the character in each frame, in tiles: each is (3, 1) on from the last

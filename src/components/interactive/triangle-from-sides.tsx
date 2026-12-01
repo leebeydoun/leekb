@@ -30,7 +30,7 @@ const px = (p: Vec): Vec => ({
 });
 
 const halo = {
-  stroke: "var(--color-fd-card)",
+  stroke: "var(--lkb-d-paper)",
   strokeWidth: 4,
   paintOrder: "stroke" as const,
 };
@@ -181,7 +181,7 @@ export function TriangleFromSides() {
           cx={q.x}
           cy={q.y}
           r={7}
-          fill="var(--color-fd-card)"
+          fill="var(--lkb-d-paper)"
           stroke="currentColor"
           strokeWidth={2.5}
         />

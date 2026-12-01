@@ -196,7 +196,7 @@ export function SlidingPuzzle({
                 width={CELL - 10}
                 height={CELL - 10}
                 rx={10}
-                fill="var(--color-fd-card)"
+                fill="var(--lkb-d-paper)"
                 stroke={swapped ? COLORS.orange : "currentColor"}
                 strokeWidth={movable ? 3.5 : 2}
               />

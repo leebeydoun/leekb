@@ -9,9 +9,9 @@ import { Loops } from "./cycles";
  * which either cuts a loop in two or joins two loops into one.
  */
 
-const TILE_FACE = "#fbfaf7";
-const TILE_EDGE = "#78716c";
-const MUTED = "#9ca3af";
+const TILE_FACE = "var(--lkb-surface)";
+const TILE_EDGE = "var(--lkb-d-muted)";
+const MUTED = "var(--lkb-d-muted)";
 
 /**
  * A 15 puzzle in its wooden frame. The tiles read 1 to 13 along the rows, then 15 and 14 in the
@@ -70,7 +70,7 @@ export function FourteenFifteen({ caption }: { caption?: string }) {
                 textAnchor="middle"
                 fontSize={28}
                 fontWeight={700}
-                fill={odd ? ORANGE : "#1f2937"}
+                fill={odd ? ORANGE : "var(--lkb-d-ink)"}
               >
                 {t}
               </text>
@@ -156,7 +156,7 @@ export function GapColours({ caption }: { caption?: string }) {
           cy={centre(16).y}
           r={9}
           fill={PURPLE}
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={2}
         />
         <Words

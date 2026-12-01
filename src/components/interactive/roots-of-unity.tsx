@@ -21,7 +21,7 @@ const UNIT = SIZE / (R[1] - R[0]);
 const px = (x: number) => PAD + (x - R[0]) * UNIT;
 const py = (y: number) => PAD + (R[1] - y) * UNIT;
 const WIDTH = SIZE + PAD * 2;
-const MUTED = "#9ca3af";
+const MUTED = "var(--lkb-d-muted)";
 const SUB = "₀₁₂₃₄₅₆₇₈₉";
 
 const sub = (k: number) =>
@@ -115,7 +115,7 @@ export function RootsOfUnity({
 
   const zText = complex(re, im);
   const halo = {
-    stroke: "var(--color-fd-card)",
+    stroke: "var(--lkb-d-paper)",
     strokeWidth: 4,
     paintOrder: "stroke" as const,
   };
@@ -272,7 +272,7 @@ export function RootsOfUnity({
                   cy={py(w.b)}
                   r={6}
                   fill={k === 1 ? COLORS.orange : COLORS.blue}
-                  stroke="var(--color-fd-card)"
+                  stroke="var(--lkb-d-paper)"
                   strokeWidth={2}
                 />
                 {n <= 8 && (
@@ -297,7 +297,7 @@ export function RootsOfUnity({
           cy={py(im)}
           r={held ? 9 : 7}
           fill={COLORS.purple}
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={2}
         />
         <text

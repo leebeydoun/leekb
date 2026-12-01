@@ -16,10 +16,10 @@ import {
  * kaleidoscope, where two mirrors at 60° fill a whole circle with turned and flipped copies.
  */
 
-const SAND = "#ecd9b0";
-const SAND_DARK = "#d9bf8c";
-const PRINT = "#b98d55";
-const PRINT_EDGE = "#8f6a3b";
+const SAND = "var(--lkb-d-ochre-tint)";
+const SAND_DARK = "var(--lkb-d-ochre)";
+const PRINT = "var(--lkb-d-ochre)";
+const PRINT_EDGE = "var(--lkb-d-ochre)";
 
 /**
  * One footprint, walking to the right, with its heel at the left. `side` is 1 for a print below the
@@ -172,7 +172,7 @@ export function Kaleidoscope({ caption }: { caption?: string }) {
           cx={c}
           cy={c}
           r={reach + 8}
-          fill="#0f172a"
+          fill="var(--lkb-d-ink)"
           fillOpacity={0.06}
           stroke={STEEL}
           strokeWidth={3}
@@ -206,7 +206,7 @@ export function Kaleidoscope({ caption }: { caption?: string }) {
               cx={px(map(bead))[0]}
               cy={px(map(bead))[1]}
               r={8}
-              fill="#22c55e"
+              fill="var(--lkb-d-sage)"
             />
           </g>
         ))}

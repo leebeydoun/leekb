@@ -25,11 +25,11 @@ const TILT = (20 * Math.PI) / 180;
 const SQUASH = Math.sin(TILT);
 const RISE = Math.cos(TILT);
 
-const BLUE_SIDE = "#93c5fd";
-const BLUE_TOP = "#dbeafe";
-const ORANGE_SIDE = "#fdba74";
-const ORANGE_TOP = "#ffedd5";
-const CARD_TOP = "#f3dfbf";
+const BLUE_SIDE = "var(--lkb-d-teal-tint)";
+const BLUE_TOP = "var(--lkb-d-teal-tint)";
+const ORANGE_SIDE = "var(--lkb-d-terracotta)";
+const ORANGE_TOP = "var(--lkb-d-terracotta-tint)";
+const CARD_TOP = "var(--lkb-d-ochre-tint)";
 
 const muted = "var(--color-fd-muted-foreground)";
 

@@ -9,13 +9,13 @@ import { Figure } from "./figure";
  * do.
  */
 
-export const WOOD = "#d4a373";
-export const WOOD_DARK = "#8b5e34";
-export const STEEL = "#6b7280";
-export const STEEL_LIGHT = "#d1d5db";
-export const BLUE = "#3b82f6";
-export const PURPLE = "#a855f7";
-export const PENCIL = "#1f2937";
+export const WOOD = "var(--lkb-d-ochre)";
+export const WOOD_DARK = "var(--lkb-d-ochre)";
+export const STEEL = "var(--lkb-d-muted)";
+export const STEEL_LIGHT = "var(--lkb-d-grid)";
+export const BLUE = "var(--lkb-d-teal)";
+export const PURPLE = "var(--lkb-d-plum)";
+export const PENCIL = "var(--lkb-d-ink)";
 
 export function Words({
   x,
@@ -39,7 +39,7 @@ export function Words({
       textAnchor={anchor}
       fontSize={size}
       fill={color}
-      stroke="var(--color-fd-card)"
+      stroke="var(--lkb-d-paper)"
       strokeWidth={4}
       strokeLinejoin="round"
       paintOrder="stroke"
@@ -90,9 +90,9 @@ export function Measure({
     <g strokeLinejoin="round">
       {/* drawn twice: first wide in the card's colour, as a halo that lifts it off the wood */}
       <g
-        stroke="var(--color-fd-card)"
+        stroke="var(--lkb-d-paper)"
         strokeWidth={8}
-        fill="var(--color-fd-card)"
+        fill="var(--lkb-d-paper)"
       >
         {shape}
       </g>
@@ -343,10 +343,10 @@ export function CarpenterBoard({ caption }: { caption?: string }) {
         <g
           transform={`translate(${second} ${edge - square.height - 4}) rotate(-35)`}
         >
-          <polygon points="0,0 -6,-14 6,-14" fill="#f2c48d" />
+          <polygon points="0,0 -6,-14 6,-14" fill="var(--lkb-d-terracotta-tint)" />
           <polygon points="0,0 -2,-5 2,-5" fill={PENCIL} />
-          <rect x={-6} y={-70} width={12} height={56} fill="#facc15" />
-          <rect x={-6} y={-80} width={12} height={10} fill="#f472b6" />
+          <rect x={-6} y={-70} width={12} height={56} fill="var(--lkb-d-ochre)" />
+          <rect x={-6} y={-80} width={12} height={10} fill="var(--lkb-d-plum)" />
         </g>
 
         <Words x={first} y={top - 10}>
@@ -369,7 +369,7 @@ export function CarpenterBoard({ caption }: { caption?: string }) {
   );
 }
 
-export const ORANGE = "#f97316";
+export const ORANGE = "var(--lkb-d-terracotta)";
 
 /**
  * A clock at two o'clock. The narrow angle between its hands is shaded, and an arc marks the other
@@ -411,7 +411,7 @@ export function ClockHands({ caption }: { caption?: string }) {
           cx={cx}
           cy={cy}
           r={r}
-          fill="var(--color-fd-card)"
+          fill="var(--lkb-d-paper)"
           stroke="currentColor"
           strokeWidth={3}
         />
@@ -495,10 +495,10 @@ export function ClockHands({ caption }: { caption?: string }) {
   );
 }
 
-export const CARD = "#fcd34d";
-export const CARD_EDGE = "#b45309";
-export const CARD_TWO = "#6ee7b7";
-export const CARD_TWO_EDGE = "#047857";
+export const CARD = "var(--lkb-d-ochre)";
+export const CARD_EDGE = "var(--lkb-d-terracotta)";
+export const CARD_TWO = "var(--lkb-d-sage)";
+export const CARD_TWO_EDGE = "var(--lkb-d-sage)";
 
 export type Pt = readonly [number, number];
 
@@ -645,12 +645,12 @@ export function CardTriangles({ caption }: { caption?: string }) {
   );
 }
 
-export const CARDBOARD = "#e9c99a";
-export const CARDBOARD_EDGE = "#b7804a";
-export const PENCIL_YELLOW = "#facc15";
-export const PENCIL_STRIPE = "#eab308";
-export const ERASER = "#f472b6";
-export const FERRULE = "#cbd5e1";
+export const CARDBOARD = "var(--lkb-d-ochre-tint)";
+export const CARDBOARD_EDGE = "var(--lkb-d-ochre)";
+export const PENCIL_YELLOW = "var(--lkb-d-ochre)";
+export const PENCIL_STRIPE = "var(--lkb-d-ochre)";
+export const ERASER = "var(--lkb-d-plum)";
+export const FERRULE = "var(--lkb-d-grid)";
 
 type Pt3 = readonly [number, number, number];
 
@@ -998,10 +998,10 @@ function FlatTriangle({
   );
 }
 
-export const PAPER = "#fbfaf7";
-export const PAPER_BACK = "#ece6d8";
-export const PAPER_EDGE = "#c9c3b8";
-export const CREASE = "#a8a29e";
+export const PAPER = "var(--lkb-surface)";
+export const PAPER_BACK = "var(--lkb-d-ochre-tint)";
+export const PAPER_EDGE = "var(--lkb-d-grid)";
+export const CREASE = "var(--lkb-d-muted)";
 
 /** a name written on the paper itself: dark ink, since the sheet is light in either theme */
 export function Ink({
@@ -1226,10 +1226,10 @@ export function PaperFold({ caption }: { caption?: string }) {
   );
 }
 
-export const GRASS = "#8cc46f";
-export const GRASS_DARK = "#4d7c3a";
-export const SHIRT = "#2563eb";
-export const HAIR = "#5b3a29";
+export const GRASS = "var(--lkb-d-sage)";
+export const GRASS_DARK = "var(--lkb-d-sage)";
+export const SHIRT = "var(--lkb-d-teal)";
+export const HAIR = "var(--lkb-d-ink)";
 
 /** a word written over the grass: dark, with a pale halo, the same in either theme */
 export function FieldWords({
@@ -1250,7 +1250,7 @@ export function FieldWords({
       textAnchor={anchor}
       fontSize={15}
       fill={PENCIL}
-      stroke="#eef8e6"
+      stroke="var(--lkb-d-sage-tint)"
       strokeWidth={4}
       strokeLinejoin="round"
       paintOrder="stroke"
@@ -1413,7 +1413,7 @@ export function TornCorners({ caption }: { caption?: string }) {
   const corners: { at: Pt; name: string; color: string }[] = [
     { at: [22, 178], name: "A", color: ORANGE },
     { at: [268, 178], name: "B", color: BLUE },
-    { at: [120, 30], name: "C", color: "#22c55e" },
+    { at: [120, 30], name: "C", color: "var(--lkb-d-sage)" },
   ];
   const tear = 46;
   const arc = 24;

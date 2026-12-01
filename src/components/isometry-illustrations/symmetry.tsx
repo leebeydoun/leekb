@@ -15,13 +15,13 @@ import {
  * lines, and a fan beside a hubcap, which share their turns but not their mirrors.
  */
 
-const FABRIC = "#e0e7ff";
-const FABRIC_EDGE = "#6366f1";
-const TAG = "#f43f5e";
-const ICE = "#7dd3fc";
-const ICE_DARK = "#0284c7";
-const METAL = "#cbd5e1";
-const METAL_DARK = "#64748b";
+const FABRIC = "var(--lkb-d-teal-tint)";
+const FABRIC_EDGE = "var(--lkb-d-teal)";
+const TAG = "var(--lkb-d-terracotta)";
+const ICE = "var(--lkb-d-teal)";
+const ICE_DARK = "var(--lkb-d-teal)";
+const METAL = "var(--lkb-d-grid)";
+const METAL_DARK = "var(--lkb-d-muted)";
 
 /**
  * A mattress seen from above, with a tag sewn in one corner. Each of the four pictures shows

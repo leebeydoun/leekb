@@ -15,11 +15,11 @@ import {
  * a shape close to a rectangle half the circumference long and one radius tall.
  */
 
-const TYRE = "#374151";
-const ROAD = "#9ca3af";
-const CHEESE = "#fcd34d";
-const CHEESE_LIGHT = "#fde68a";
-const CRUST = "#b45309";
+const TYRE = "var(--lkb-d-ink)";
+const ROAD = "var(--lkb-d-muted)";
+const CHEESE = "var(--lkb-d-ochre)";
+const CHEESE_LIGHT = "var(--lkb-d-ochre-tint)";
+const CRUST = "var(--lkb-d-ochre)";
 
 /** a horizontal double-headed arrow from x1 to x2 at height y, with a halo */
 function Span({
@@ -49,9 +49,9 @@ function Span({
   return (
     <g strokeLinejoin="round">
       <g
-        stroke="var(--color-fd-card)"
+        stroke="var(--lkb-d-paper)"
         strokeWidth={7}
-        fill="var(--color-fd-card)"
+        fill="var(--lkb-d-paper)"
       >
         {shape}
       </g>
@@ -97,7 +97,7 @@ function Wheel({
         cx={cx + r * Math.cos(m)}
         cy={cy + r * Math.sin(m)}
         r={6}
-        fill="#dc2626"
+        fill="var(--lkb-d-terracotta)"
         stroke={PENCIL}
         strokeWidth={1.5}
       />

@@ -372,12 +372,12 @@ export function FlatColumns({ caption }: { caption?: string }) {
         </Words>
 
         {/* a target in the plane, and one above it */}
-        <Spot x={at(onSheet)[0]} y={at(onSheet)[1]} color="#22c55e" />
+        <Spot x={at(onSheet)[0]} y={at(onSheet)[1]} color="var(--lkb-d-sage)" />
         <Words
           x={at(onSheet)[0] - 10}
           y={at(onSheet)[1] + 18}
           anchor="end"
-          color="#22c55e"
+          color="var(--lkb-d-sage)"
         >
           B in the plane
         </Words>
@@ -386,7 +386,7 @@ export function FlatColumns({ caption }: { caption?: string }) {
           y1={at(above)[1]}
           x2={at(below)[0]}
           y2={at(below)[1]}
-          stroke="#ef4444"
+          stroke="var(--lkb-d-terracotta)"
           strokeWidth={2}
           strokeDasharray="5 4"
         />
@@ -394,15 +394,15 @@ export function FlatColumns({ caption }: { caption?: string }) {
           cx={at(below)[0]}
           cy={at(below)[1]}
           r={3}
-          fill="#ef4444"
+          fill="var(--lkb-d-terracotta)"
           fillOpacity={0.6}
         />
-        <Spot x={at(above)[0]} y={at(above)[1]} color="#ef4444" />
+        <Spot x={at(above)[0]} y={at(above)[1]} color="var(--lkb-d-terracotta)" />
         <Words
           x={at(above)[0] + 12}
           y={at(above)[1] - 8}
           anchor="start"
-          color="#ef4444"
+          color="var(--lkb-d-terracotta)"
         >
           B′ off the plane
         </Words>

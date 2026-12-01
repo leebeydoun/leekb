@@ -174,7 +174,7 @@ export function PowerSpiral() {
             cy={py(p.y)}
             r={m === 0 || m === 1 ? 5 : 3.5}
             fill={COLORS.blue}
-            stroke="var(--color-fd-card)"
+            stroke="var(--lkb-d-paper)"
             strokeWidth={1.5}
           />
         ))}
@@ -183,7 +183,7 @@ export function PowerSpiral() {
           cy={py(zn.y)}
           r={7}
           fill={COLORS.orange}
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={2}
         />
         <text
@@ -193,7 +193,7 @@ export function PowerSpiral() {
           fontSize={15}
           fontWeight={700}
           fill={COLORS.orange}
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={4}
           paintOrder="stroke"
         >

@@ -86,7 +86,7 @@ export function ComplexGrid({
         <g
           fontSize={11}
           className="fill-fd-muted-foreground"
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={3}
           paintOrder="stroke"
         >

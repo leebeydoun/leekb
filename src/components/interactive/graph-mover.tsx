@@ -24,7 +24,7 @@ const REACH = 7;
 
 // a label with a halo in the card colour, so it stays readable over the grid and the curves
 const halo = {
-  stroke: "var(--color-fd-card)",
+  stroke: "var(--lkb-d-paper)",
   strokeWidth: 4,
   paintOrder: "stroke" as const,
 };
@@ -309,7 +309,7 @@ export function GraphMover({
           cx={px(u)}
           cy={py(v)}
           r={5}
-          fill="var(--color-fd-card)"
+          fill="var(--lkb-d-paper)"
           stroke={COLORS.orange}
           strokeWidth={2.5}
         />
@@ -318,7 +318,7 @@ export function GraphMover({
           cy={py(shownImage[1])}
           r={6}
           fill={COLORS.orange}
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={2}
         />
         <text

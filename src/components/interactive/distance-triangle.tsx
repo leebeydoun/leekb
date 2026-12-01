@@ -50,7 +50,7 @@ export function DistanceTriangle({
   const R = { x: px(x2), y: py(y1) };
 
   const halo = {
-    stroke: "var(--color-fd-card)",
+    stroke: "var(--lkb-d-paper)",
     strokeWidth: 5,
     strokeLinejoin: "round" as const,
     paintOrder: "stroke" as const,

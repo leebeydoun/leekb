@@ -345,7 +345,7 @@ export function BacteriaDoubling({ caption }: { caption?: string }) {
               y={py(0) - 24}
               width={16}
               height={18}
-              fill="var(--color-fd-card)"
+              fill="var(--lkb-d-paper)"
             />
             <text
               x={px(64) + 6}

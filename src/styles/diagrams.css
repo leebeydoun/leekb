@@ -1,0 +1,179 @@
+/* Figures and interactive diagrams: warm diagram ink, serif labels, rounded line ends,
+   and the square controls of the diagram kit. Colours come from the --lkb-d-* tokens. */
+
+:is(.lkb-figure-block, .lkb-interactive) {
+  color: var(--lkb-d-ink);
+}
+
+/* the illustration files use Fumadocs' text colours; inside a figure they mean diagram ink */
+:is(.lkb-figure-block, .lkb-interactive) .text-fd-foreground {
+  color: var(--lkb-d-ink);
+}
+:is(.lkb-figure-block, .lkb-interactive) :is(.text-fd-muted-foreground, .text-fd-card-foreground) {
+  color: var(--lkb-d-muted);
+}
+:is(.lkb-figure-block, .lkb-interactive) .fill-fd-muted-foreground {
+  fill: var(--lkb-d-muted);
+}
+:is(.lkb-figure-block, .lkb-interactive) .text-fd-border {
+  color: var(--lkb-d-grid);
+}
+:is(.lkb-figure-block, .lkb-interactive) :is(.fill-fd-primary) {
+  fill: var(--lkb-d-terracotta);
+}
+:is(.lkb-figure-block, .lkb-interactive) :is(.stroke-fd-primary) {
+  stroke: var(--lkb-d-terracotta);
+}
+:is(.lkb-figure-block, .lkb-interactive) .text-fd-primary {
+  color: var(--lkb-d-terracotta);
+}
+:is(.lkb-figure-block, .lkb-interactive) .border-fd-primary {
+  border-color: var(--lkb-d-terracotta);
+}
+:is(.lkb-figure-block, .lkb-interactive) .bg-fd-primary\/10 {
+  background-color: var(--lkb-d-terracotta-tint);
+}
+/* a pressed toggle that still uses Fumadocs' primary: ink, like the kit's toggles */
+:is(.lkb-figure-block, .lkb-interactive) button.bg-fd-primary {
+  background-color: var(--lkb-ink);
+  color: var(--lkb-paper);
+}
+
+/* labels and numbers in the reading serif, so the x in a figure is the x in the text */
+:is(.lkb-figure-block, .lkb-interactive) svg text {
+  font-family: var(--lkb-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* rounded line ends and joins */
+:is(.lkb-figure-block, .lkb-interactive) svg :is(line, path, polyline) {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- interactive figures ---------- */
+
+.lkb-interactive {
+  margin: 40px 0;
+}
+
+.lkb-readout {
+  margin-top: 14px;
+  text-align: center;
+  font: 600 16px/24px var(--lkb-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--lkb-ink);
+}
+
+.lkb-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 14px 28px;
+  margin-top: 18px;
+}
+
+.lkb-control-label {
+  font: 400 14px/20px var(--lkb-sans);
+  color: var(--lkb-ink-2);
+}
+
+/* slider: a 2px ink track, the filled part in terracotta, a square handle */
+.lkb-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 10rem;
+  font: 400 14px/20px var(--lkb-sans);
+}
+.lkb-slider-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--lkb-ink-2);
+}
+.lkb-slider-value {
+  min-width: 5ch;
+  text-align: end;
+  font-family: var(--lkb-mono);
+  font-size: 14px;
+  color: var(--lkb-ink);
+}
+
+.lkb-range {
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  background:
+    linear-gradient(var(--lkb-d-terracotta), var(--lkb-d-terracotta)) 0 50% / var(--p, 0%) 4px
+      no-repeat,
+    linear-gradient(var(--lkb-ink), var(--lkb-ink)) 0 50% / 100% 2px no-repeat;
+  cursor: pointer;
+}
+.lkb-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--lkb-ink);
+  border: 0;
+  border-radius: 0;
+}
+.lkb-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--lkb-ink);
+  border: 0;
+  border-radius: 0;
+}
+.lkb-range:focus-visible {
+  outline: 2px solid var(--lkb-ink);
+  outline-offset: 4px;
+}
+
+/* choices and buttons: square, 2px ink border; the chosen one (or a primary action) is ink */
+.lkb-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lkb-choice-group {
+  display: inline-flex;
+}
+.lkb-choice-group > .lkb-toggle:not(:first-child) {
+  margin-left: -2px;
+}
+
+.lkb-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border: var(--lkb-rule) solid var(--lkb-ink);
+  border-radius: 0;
+  background: var(--lkb-surface);
+  color: var(--lkb-ink);
+  font: 700 14px/20px var(--lkb-sans);
+  cursor: pointer;
+  transition: background-color 120ms ease-out;
+}
+.lkb-toggle:hover {
+  background: var(--lkb-paper);
+}
+.lkb-toggle:is([aria-pressed="true"], [data-primary]) {
+  background: var(--lkb-ink);
+  color: var(--lkb-paper);
+}
+.lkb-toggle:focus-visible {
+  outline: 2px solid var(--lkb-ink);
+  outline-offset: 2px;
+  position: relative;
+}
+.lkb-toggle:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.lkb-interactive .lkb-figcaption {
+  text-align: left;
+}

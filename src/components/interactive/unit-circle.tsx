@@ -113,7 +113,7 @@ export function UnitCircle({
   const pLabel = { x: px(1.13 * c), y: py(1.13 * s) + 5 };
 
   const halo = {
-    stroke: "var(--color-fd-card)",
+    stroke: "var(--lkb-d-paper)",
     strokeWidth: 4,
     strokeLinejoin: "round" as const,
     paintOrder: "stroke" as const,
@@ -302,7 +302,7 @@ export function UnitCircle({
           cx={px(1)}
           cy={o.y}
           r={4}
-          fill="var(--color-fd-card)"
+          fill="var(--lkb-d-paper)"
           stroke="currentColor"
           strokeWidth={2}
         />

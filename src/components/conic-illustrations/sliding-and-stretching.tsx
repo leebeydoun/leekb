@@ -170,7 +170,7 @@ function Spot({ at: [x, y], color }: { at: Pt; color: string }) {
       cy={y}
       r={5}
       fill={color}
-      stroke="var(--color-fd-card)"
+      stroke="var(--lkb-d-paper)"
       strokeWidth={2}
     />
   );

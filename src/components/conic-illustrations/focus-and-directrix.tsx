@@ -9,9 +9,9 @@ import { BLUE, ORANGE, PURPLE, STEEL, Svg, Words } from "../illustrations";
  * focus. Every picture uses the same scale across and up, so the curves have their true shape.
  */
 
-const GREEN = "#22c55e";
-const RED = "#ef4444";
-const MUTED = "#9ca3af";
+const GREEN = "var(--lkb-d-sage)";
+const RED = "var(--lkb-d-terracotta)";
+const MUTED = "var(--lkb-d-muted)";
 
 type Range = readonly [number, number];
 type Pt = readonly [number, number];
@@ -113,7 +113,7 @@ function Spot({ at, s, color }: { at: Pt; s: Layout; color: string }) {
       cy={y}
       r={5}
       fill={color}
-      stroke="var(--color-fd-card)"
+      stroke="var(--lkb-d-paper)"
       strokeWidth={2}
     />
   );

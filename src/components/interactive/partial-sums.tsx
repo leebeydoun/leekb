@@ -206,7 +206,7 @@ export function PartialSums({
             cy={py(y)}
             r={i === n - 1 ? 6 : 3.5}
             fill={i === n - 1 ? COLORS.orange : COLORS.blue}
-            stroke={i === n - 1 ? "var(--color-fd-card)" : "none"}
+            stroke={i === n - 1 ? "var(--lkb-d-paper)" : "none"}
             strokeWidth={2}
           />
         ))}

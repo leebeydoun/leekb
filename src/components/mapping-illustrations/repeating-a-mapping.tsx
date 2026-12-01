@@ -203,7 +203,7 @@ export function DoublingJumps({ caption }: { caption?: string }) {
               cy={base}
               r={5.5}
               fill={i === 0 ? ORANGE : BLUE}
-              stroke="var(--color-fd-card)"
+              stroke="var(--lkb-d-paper)"
               strokeWidth={2}
             />
             <Words
@@ -319,7 +319,7 @@ export function TurnPowers({ caption }: { caption?: string }) {
                 cy={py(p.y)}
                 r={6}
                 fill={k === 0 ? ORANGE : BLUE}
-                stroke="var(--color-fd-card)"
+                stroke="var(--lkb-d-paper)"
                 strokeWidth={2}
               />
               <Words

@@ -14,10 +14,10 @@ import { MUTED, Spot } from "../function-illustrations/plot";
 type Range = readonly [number, number];
 export type Scale = { px: (x: number) => number; py: (y: number) => number };
 
-const CRUST = "#d6a35c";
-const CRUST_EDGE = "#a16207";
-const CHEESE = "#fde68a";
-const PEPPERONI = "#b91c1c";
+const CRUST = "var(--lkb-d-ochre)";
+const CRUST_EDGE = "var(--lkb-d-ochre)";
+const CHEESE = "var(--lkb-d-ochre-tint)";
+const PEPPERONI = "var(--lkb-d-terracotta)";
 
 // a number with a proper minus sign, and a multiple of i for the imaginary axis
 const real = (n: number) => (n < 0 ? `−${-n}` : `${n}`);
@@ -89,7 +89,7 @@ export function ComplexPlot({
       <g
         fontSize={11}
         className="fill-fd-muted-foreground"
-        stroke="var(--color-fd-card)"
+        stroke="var(--lkb-d-paper)"
         strokeWidth={3}
         paintOrder="stroke"
       >

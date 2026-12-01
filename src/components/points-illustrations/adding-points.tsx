@@ -7,13 +7,13 @@ import { ORANGE, PURPLE, Svg, Words } from "../illustrations";
  * along, so the boat ends up at (3, 1) from where it started, whichever step is taken first.
  */
 
-const WATER = "#bfdbfe";
-const WATER_LINE = "#93c5fd";
-const BANK = "#8cc46f";
-const BANK_DARK = "#4d7c3a";
-const HULL = "#b45309";
-const HULL_LIGHT = "#f59e0b";
-const CURRENT = "#1d4ed8";
+const WATER = "var(--lkb-d-teal-tint)";
+const WATER_LINE = "var(--lkb-d-teal-tint)";
+const BANK = "var(--lkb-d-sage)";
+const BANK_DARK = "var(--lkb-d-sage)";
+const HULL = "var(--lkb-d-terracotta)";
+const HULL_LIGHT = "var(--lkb-d-ochre)";
+const CURRENT = "var(--lkb-d-teal)";
 
 const UNIT = 80;
 const START_X = 120;
@@ -54,13 +54,13 @@ function Step({
         y1={y1}
         x2={bx}
         y2={by}
-        stroke="var(--color-fd-card)"
+        stroke="var(--lkb-d-paper)"
         strokeWidth={dashed ? 0 : 9}
       />
       <polygon
         points={tip}
-        fill="var(--color-fd-card)"
-        stroke="var(--color-fd-card)"
+        fill="var(--lkb-d-paper)"
+        stroke="var(--lkb-d-paper)"
         strokeWidth={dashed ? 0 : 5}
       />
       <line

@@ -8,10 +8,10 @@ import { PAPER, PAPER_EDGE, PENCIL, Svg, Words } from "../illustrations";
  * the traced F shows where every point of the page has been sent.
  */
 
-const SHEET = "#dbeafe";
-const SHEET_EDGE = "#60a5fa";
-const TRACED = "#2563eb";
-const PIN = "#dc2626";
+const SHEET = "var(--lkb-d-teal-tint)";
+const SHEET_EDGE = "var(--lkb-d-teal)";
+const TRACED = "var(--lkb-d-teal)";
+const PIN = "var(--lkb-d-terracotta)";
 
 // the letter F in pixels, with its bottom-left corner at (x, y), 36 wide and 48 tall
 const letter = (x: number, y: number) =>
@@ -69,7 +69,7 @@ function Sheet({
     <g transform={transform}>
       <rect
         {...PAGE}
-        fill={back ? "#bfdbfe" : SHEET}
+        fill={back ? "var(--lkb-d-teal-tint)" : SHEET}
         fillOpacity={0.6}
         stroke={SHEET_EDGE}
         strokeWidth={1.5}

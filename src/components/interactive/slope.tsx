@@ -69,7 +69,7 @@ export function SlopeExplorer({
 
   const rise = m > 0 ? COLORS.green : COLORS.red;
   const halo = {
-    stroke: "var(--color-fd-card)",
+    stroke: "var(--lkb-d-paper)",
     strokeWidth: 4,
     paintOrder: "stroke" as const,
   };

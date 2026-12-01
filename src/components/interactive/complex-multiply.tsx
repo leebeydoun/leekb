@@ -225,7 +225,7 @@ export function ComplexMultiply() {
                 cy={py(at.y)}
                 r={name === "zw" ? 6 : 8}
                 fill={color}
-                stroke="var(--color-fd-card)"
+                stroke="var(--lkb-d-paper)"
                 strokeWidth={2}
               />
               <text
@@ -236,7 +236,7 @@ export function ComplexMultiply() {
                 fontWeight={700}
                 fontStyle="italic"
                 fill={color}
-                stroke="var(--color-fd-card)"
+                stroke="var(--lkb-d-paper)"
                 strokeWidth={4}
                 paintOrder="stroke"
               >

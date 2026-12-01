@@ -21,7 +21,7 @@ const WIDTH = LEFT + 4 * UNIT + 150;
 const HEIGHT = BASE + 46;
 
 const halo = {
-  stroke: "var(--color-fd-card)",
+  stroke: "var(--lkb-d-paper)",
   strokeWidth: 5,
   strokeLinejoin: "round" as const,
   paintOrder: "stroke" as const,

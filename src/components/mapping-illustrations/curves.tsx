@@ -9,11 +9,11 @@ import { GREEN, MUTED, Plot, Spot } from "../function-illustrations/plot";
  * lines through O. Every grid uses one scale across and up, so each curve has its true shape.
  */
 
-const NIGHT = "#111827";
-const SPARK = "#fde68a";
-const GLOW = "#f59e0b";
-const ROCK = "#a8a29e";
-const ROCK_EDGE = "#78716c";
+const NIGHT = "var(--lkb-d-ink)";
+const SPARK = "var(--lkb-d-ochre-tint)";
+const GLOW = "var(--lkb-d-ochre)";
+const ROCK = "var(--lkb-d-muted)";
+const ROCK_EDGE = "var(--lkb-d-muted)";
 
 /**
  * The opening scene: on the left, a dark photo with the glowing figure-eight a sparkler left; on
@@ -387,7 +387,7 @@ export function PolarMapPicture({ caption }: { caption?: string }) {
       <g
         fontSize={11}
         className="fill-fd-muted-foreground"
-        stroke="var(--color-fd-card)"
+        stroke="var(--lkb-d-paper)"
         strokeWidth={3}
         paintOrder="stroke"
       >
@@ -497,7 +497,7 @@ export function PolarMapPicture({ caption }: { caption?: string }) {
       <g
         fontSize={11}
         className="fill-fd-muted-foreground"
-        stroke="var(--color-fd-card)"
+        stroke="var(--lkb-d-paper)"
         strokeWidth={3}
         paintOrder="stroke"
       >

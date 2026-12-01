@@ -204,7 +204,7 @@ export function TwoLines({
               fontSize={13}
               fontWeight={600}
               fill="currentColor"
-              stroke="var(--color-fd-card)"
+              stroke="var(--lkb-d-paper)"
               strokeWidth={4}
               paintOrder="stroke"
             >

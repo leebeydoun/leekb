@@ -9,11 +9,11 @@ import { Arrow, GREEN, MUTED, Plot, Spot, graph, type Pt } from "./plot";
  * is square.
  */
 
-const SKY = "#bae6fd";
-const WATER = "#38bdf8";
-const ROCK = "#64748b";
-const SNOW = "#f8fafc";
-const PINE = "#15803d";
+const SKY = "var(--lkb-d-teal-tint)";
+const WATER = "var(--lkb-d-teal)";
+const ROCK = "var(--lkb-d-muted)";
+const SNOW = "var(--lkb-surface)";
+const PINE = "var(--lkb-d-sage)";
 
 /**
  * The opening scene: a mountain with a snowy top and two pine trees on the far shore of a lake,
@@ -111,7 +111,7 @@ export function LakeReflection({ caption }: { caption?: string }) {
           cy={shore - rock[1]}
           r={5}
           fill={ORANGE}
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={2}
         />
         <circle
@@ -119,7 +119,7 @@ export function LakeReflection({ caption }: { caption?: string }) {
           cy={shore + rock[1]}
           r={5}
           fill={ORANGE}
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={2}
         />
         <Words x={rock[0] + 12} y={shore - rock[1] / 2 + 5} anchor="start">

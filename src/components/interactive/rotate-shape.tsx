@@ -197,7 +197,7 @@ export function RotateShape({
               fontSize={16}
               fontStyle="italic"
               fill={COLORS.purple}
-              stroke="var(--color-fd-card)"
+              stroke="var(--lkb-d-paper)"
               strokeWidth={4}
               paintOrder="stroke"
             >

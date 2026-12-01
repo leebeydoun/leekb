@@ -168,7 +168,7 @@ export function RectangleSqueeze({
           y={py(0.62 * 0.62) - 14}
           fontSize={14}
           fill={COLORS.purple}
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={4}
           paintOrder="stroke"
           textAnchor="end"

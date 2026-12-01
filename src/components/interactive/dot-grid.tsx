@@ -274,7 +274,7 @@ function DotBox({
             r={radius}
             fill={s.layer % 2 === 0 ? COLORS.blue : COLORS.orange}
             fillOpacity={1 - (0.45 * s.k) / Math.max(deep, 2)}
-            stroke="var(--color-fd-card)"
+            stroke="var(--lkb-d-paper)"
             strokeWidth={1.5}
           />
         ))}

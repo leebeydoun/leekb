@@ -28,7 +28,7 @@ const PRESETS = {
 type Preset = keyof typeof PRESETS;
 
 const halo = {
-  stroke: "var(--color-fd-card)",
+  stroke: "var(--lkb-d-paper)",
   strokeWidth: 5,
   strokeLinejoin: "round" as const,
   paintOrder: "stroke" as const,
@@ -170,7 +170,7 @@ export function SegmentSlider({
           cx={sX.x}
           cy={sX.y}
           r={7}
-          fill={inside ? COLORS.orange : "var(--color-fd-card)"}
+          fill={inside ? COLORS.orange : "var(--lkb-d-paper)"}
           stroke={COLORS.orange}
           strokeWidth={3}
         />

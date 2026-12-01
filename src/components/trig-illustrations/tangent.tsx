@@ -8,8 +8,8 @@ import { Svg, Words } from "../illustrations";
  * turn.
  */
 
-const GREEN = "#22c55e";
-const PURPLE = "#a855f7";
+const GREEN = "var(--lkb-d-sage)";
+const PURPLE = "var(--lkb-d-plum)";
 
 const WIDTH = 560;
 const HEIGHT = 380;
@@ -112,7 +112,7 @@ export function TangentGraph({ caption }: { caption?: string }) {
             cy={py(1)}
             r={5}
             fill={PURPLE}
-            stroke="var(--color-fd-card)"
+            stroke="var(--lkb-d-paper)"
             strokeWidth={2}
           />
         ))}

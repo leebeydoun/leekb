@@ -11,16 +11,23 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type CSSProperties,
   type ReactNode,
 } from "react";
 
-/** colours that read on light and dark backgrounds, in the order diagrams should use them */
+/**
+ * Diagram colours, in the order diagrams should use them. The keys are the old names; the values
+ * are the warm diagram palette from DESIGN.md: blue draws in teal, orange in terracotta, green in
+ * sage, purple in plum. Red ("fails", "not allowed") shares terracotta, so a diagram that uses red
+ * draws its orange in ochre instead.
+ */
 export const COLORS = {
-  blue: "#3b82f6",
-  orange: "#f97316",
-  green: "#22c55e",
-  purple: "#a855f7",
-  red: "#ef4444",
+  blue: "var(--lkb-d-teal)",
+  orange: "var(--lkb-d-terracotta)",
+  green: "var(--lkb-d-sage)",
+  purple: "var(--lkb-d-plum)",
+  red: "var(--lkb-d-terracotta)",
+  ochre: "var(--lkb-d-ochre)",
 };
 
 /** a number as it should be shown: a proper minus sign, and at most two decimal places */
@@ -97,7 +104,7 @@ export function Interactive({
   const ref = useReadableText();
   const steady = useSteadyHeight();
   return (
-    <figure className="not-prose my-8 rounded-xl border bg-fd-card px-2 py-6 sm:px-4">
+    <figure className="lkb-interactive not-prose">
       <div
         ref={ref}
         className="[&_svg_text]:origin-center [&_svg_text]:[transform-box:fill-box] [&_svg_text]:[scale:var(--text-scale,1)]"
@@ -107,19 +114,19 @@ export function Interactive({
       {readout && (
         <div
           ref={steady}
-          className="mt-3 text-center text-base font-medium tabular-nums"
+          className="lkb-readout"
           aria-live="polite"
         >
           {readout}
         </div>
       )}
       {controls && (
-        <div className="mt-4 flex flex-wrap items-end justify-center gap-x-6 gap-y-3 px-2">
+        <div className="lkb-controls">
           {controls}
         </div>
       )}
       {caption && (
-        <figcaption className="mt-4 text-center text-sm text-fd-muted-foreground">
+        <figcaption className="lkb-figcaption">
           {caption}
         </figcaption>
       )}
@@ -146,11 +153,11 @@ export function Slider({
   show?: (value: number) => string;
 }) {
   return (
-    <label className="flex min-w-40 flex-col gap-1 text-sm">
-      <span className="flex justify-between gap-3 text-fd-muted-foreground">
+    <label className="lkb-slider">
+      <span className="lkb-slider-head">
         <span>{label}</span>
         {/* a minimum width, so the slider beside it does not shift as the value gets longer or shorter */}
-        <span className="min-w-[5ch] text-end font-medium text-fd-foreground tabular-nums">
+        <span className="lkb-slider-value">
           {show(value)}
         </span>
       </span>
@@ -161,7 +168,9 @@ export function Slider({
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full accent-fd-primary"
+        className="lkb-range"
+        // how far along the track is filled, for the coloured part of the track
+        style={{ "--p": `${((value - min) / (max - min || 1)) * 100}%` } as CSSProperties}
       />
     </label>
   );
@@ -180,23 +189,16 @@ export function Choice<T extends string>({
   options: { value: T; label: ReactNode }[];
 }) {
   return (
-    <div className="flex flex-col gap-1 text-sm">
-      {label && <span className="text-fd-muted-foreground">{label}</span>}
-      <div
-        className="inline-flex overflow-hidden rounded-lg border"
-        role="group"
-      >
+    <div className="lkb-choice">
+      {label && <span className="lkb-control-label">{label}</span>}
+      <div className="lkb-choice-group" role="group">
         {options.map((option) => (
           <button
             key={option.value}
             type="button"
             aria-pressed={option.value === value}
             onClick={() => onChange(option.value)}
-            className={`px-3 py-1.5 font-medium transition-colors not-first:border-l ${
-              option.value === value
-                ? "bg-fd-primary text-fd-primary-foreground"
-                : "hover:bg-fd-accent hover:text-fd-accent-foreground"
-            }`}
+            className="lkb-toggle"
           >
             {option.label}
           </button>
@@ -222,11 +224,8 @@ export function Button({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={
-        primary
-          ? "inline-flex items-center rounded-lg bg-fd-primary px-4 py-1.5 text-sm font-medium text-fd-primary-foreground transition-colors hover:bg-fd-primary/85 disabled:pointer-events-none disabled:opacity-50"
-          : "inline-flex items-center rounded-lg border px-4 py-1.5 text-sm font-medium transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground disabled:pointer-events-none disabled:opacity-50"
-      }
+      className="lkb-toggle"
+      data-primary={primary || undefined}
     >
       {children}
     </button>
@@ -452,7 +451,7 @@ export function Dot({
         cx={cx}
         cy={cy}
         r={6}
-        fill={hollow ? "var(--color-fd-card)" : color}
+        fill={hollow ? "var(--lkb-d-paper)" : color}
         stroke={color}
         strokeWidth={2.5}
       />

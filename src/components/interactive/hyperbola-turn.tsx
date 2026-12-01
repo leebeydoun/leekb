@@ -201,7 +201,7 @@ export function HyperbolaTurn() {
           cy={py(vy)}
           r={5}
           fill={COLORS.purple}
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={2}
         />
       </Grid>

@@ -24,7 +24,7 @@ const at = (a: number, r = 1) => ({
 });
 
 const halo = {
-  stroke: "var(--color-fd-card)",
+  stroke: "var(--lkb-d-paper)",
   strokeWidth: 4,
   strokeLinejoin: "round" as const,
   paintOrder: "stroke" as const,
@@ -284,7 +284,7 @@ export function RadianWrap({
           cy={end.y}
           r={7}
           fill={COLORS.orange}
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={2}
         />
       </svg>

@@ -77,7 +77,7 @@ function Stamp({
         stroke={color}
         strokeWidth={2.5}
       />
-      <g fill="var(--color-fd-card)">{bites}</g>
+      <g fill="var(--lkb-d-paper)">{bites}</g>
       <text
         x={x + STAMP_W / 2}
         y={y + STAMP_H / 2 + 6}

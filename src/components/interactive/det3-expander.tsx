@@ -207,7 +207,7 @@ export function Det3Expander() {
           cx={cellX(cj)}
           cy={cellY(ci)}
           r={20}
-          fill="var(--color-fd-card)"
+          fill="var(--lkb-d-paper)"
           stroke={COLORS.orange}
           strokeWidth={3}
         />

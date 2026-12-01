@@ -9,9 +9,9 @@ import { BLUE, ORANGE, PURPLE, Svg, Words } from "../illustrations";
  * thrown ball. Every grid uses one scale across and up, so each curve has its true shape.
  */
 
-const GREEN = "#22c55e";
-const MUTED = "#9ca3af";
-const WATER = "#38bdf8";
+const GREEN = "var(--lkb-d-sage)";
+const MUTED = "var(--lkb-d-muted)";
+const WATER = "var(--lkb-d-teal)";
 
 type Range = readonly [number, number];
 type Pt = readonly [number, number];
@@ -195,7 +195,7 @@ function Spot({ x, y, color }: { x: number; y: number; color: string }) {
       cy={y}
       r={5}
       fill={color}
-      stroke="var(--color-fd-card)"
+      stroke="var(--lkb-d-paper)"
       strokeWidth={2}
     />
   );
@@ -318,7 +318,7 @@ export function FountainJets({ caption }: { caption?: string }) {
           width={18}
           height={18}
           rx={3}
-          fill="var(--color-fd-card)"
+          fill="var(--lkb-d-paper)"
           stroke="currentColor"
           strokeWidth={2.5}
         />

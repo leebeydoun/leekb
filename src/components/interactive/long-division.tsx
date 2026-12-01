@@ -299,7 +299,7 @@ export function LongDivision({
           style={{
             color: cell?.faint ? undefined : color,
             fontWeight: highlight === col ? 700 : undefined,
-            background: highlight === col ? `${COLORS.orange}22` : undefined,
+            background: highlight === col ? "var(--lkb-d-terracotta-tint)" : undefined,
             borderRadius: highlight === col ? 6 : undefined,
           }}
         >

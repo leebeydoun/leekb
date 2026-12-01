@@ -8,9 +8,9 @@ import { BLUE, ORANGE, Svg, WOOD, WOOD_DARK, Words } from "../illustrations";
  * squashed, so the circle becomes an ellipse.
  */
 
-const PLATE = "#f8fafc";
-const PLATE_RIM = "#94a3b8";
-const GLAZE = "#bfdbfe";
+const PLATE = "var(--lkb-surface)";
+const PLATE_RIM = "var(--lkb-d-muted)";
+const GLAZE = "var(--lkb-d-teal-tint)";
 
 function Panel({
   label,
@@ -121,9 +121,9 @@ function Arrow({
   return (
     <g strokeLinejoin="round">
       <g
-        stroke="var(--color-fd-card)"
+        stroke="var(--lkb-d-paper)"
         strokeWidth={7}
-        fill="var(--color-fd-card)"
+        fill="var(--lkb-d-paper)"
       >
         {shape}
       </g>

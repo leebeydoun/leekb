@@ -69,7 +69,7 @@ export const polygonPoints = (corners: Vec[], px: (p: Vec) => Vec) =>
     .join(" ");
 
 const halo = {
-  stroke: "var(--color-fd-card)",
+  stroke: "var(--lkb-d-paper)",
   strokeWidth: 4,
   paintOrder: "stroke" as const,
 };

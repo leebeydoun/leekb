@@ -73,7 +73,7 @@ export function TangentLine({
     note = `That is the height where the ray meets the line x = 1, ${x > 0 ? "above" : "below"} E₁.`;
 
   const halo = {
-    stroke: "var(--color-fd-card)",
+    stroke: "var(--lkb-d-paper)",
     strokeWidth: 4,
     paintOrder: "stroke" as const,
   };
@@ -252,7 +252,7 @@ export function TangentLine({
           cy={py(s)}
           r={5}
           fill={COLORS.orange}
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={2}
         />
         <circle cx={px(1)} cy={py(0)} r={4} fill="currentColor" />
@@ -272,7 +272,7 @@ export function TangentLine({
             cy={py(t)}
             r={5}
             fill={COLORS.green}
-            stroke="var(--color-fd-card)"
+            stroke="var(--lkb-d-paper)"
             strokeWidth={2}
           />
         )}

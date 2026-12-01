@@ -9,8 +9,8 @@ import { BLUE, ORANGE, PURPLE, Svg, Words } from "../illustrations";
  * with an xy term drawn with the turned axes u and v that tidy their equations.
  */
 
-const MUTED = "#9ca3af";
-const GREEN = "#22c55e";
+const MUTED = "var(--lkb-d-muted)";
+const GREEN = "var(--lkb-d-sage)";
 
 type Range = readonly [number, number];
 type Pt = readonly [number, number];
@@ -109,7 +109,7 @@ function Spot({
       cy={s.py(y)}
       r={r}
       fill={color}
-      stroke="var(--color-fd-card)"
+      stroke="var(--lkb-d-paper)"
       strokeWidth={2}
     />
   );

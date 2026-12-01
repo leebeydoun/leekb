@@ -140,7 +140,7 @@ function Bars({
                   ? {
                       color: COLORS.orange,
                       fontWeight: 700,
-                      backgroundColor: `${COLORS.orange}1f`,
+                      backgroundColor: "var(--lkb-d-terracotta-tint)",
                     }
                   : undefined
               }

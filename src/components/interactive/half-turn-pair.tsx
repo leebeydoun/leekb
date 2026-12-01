@@ -24,7 +24,7 @@ const halfTurn = (p: Vec, centre: Vec): Vec => ({
 });
 
 const halo = {
-  stroke: "var(--color-fd-card)",
+  stroke: "var(--lkb-d-paper)",
   strokeWidth: 4,
   paintOrder: "stroke" as const,
 };
@@ -123,9 +123,9 @@ export function HalfTurnPair() {
         />
         <polygon
           points={points(middle)}
-          fill={COLORS.orange}
+          fill={COLORS.ochre}
           fillOpacity={0.12}
-          stroke={COLORS.orange}
+          stroke={COLORS.ochre}
           strokeOpacity={0.6}
           strokeWidth={2}
           strokeLinejoin="round"

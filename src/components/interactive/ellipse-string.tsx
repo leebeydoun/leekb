@@ -18,7 +18,7 @@ const Y: [number, number] = [-6, 6];
 const TWO_PI = 2 * Math.PI;
 
 const halo = {
-  stroke: "var(--color-fd-card)",
+  stroke: "var(--lkb-d-paper)",
   strokeWidth: 4,
   paintOrder: "stroke" as const,
 };
@@ -202,7 +202,7 @@ export function EllipseString({
             cx={f.x}
             cy={f.y}
             r={5.5}
-            fill="var(--color-fd-card)"
+            fill="var(--lkb-d-paper)"
             stroke="currentColor"
             strokeWidth={2.5}
           />

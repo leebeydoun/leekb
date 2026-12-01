@@ -51,7 +51,7 @@ function Change({
     <span className="inline-flex flex-wrap items-baseline justify-center gap-x-2">
       <span>
         <span style={{ color: COLORS.blue }}>{show(a)}</span> &lt;{" "}
-        <span style={{ color: COLORS.orange }}>{show(b)}</span>
+        <span style={{ color: COLORS.ochre }}>{show(b)}</span>
       </span>
       <span className="text-fd-muted-foreground">→ {move} →</span>
       <span>
@@ -65,7 +65,7 @@ function Change({
         >
           {after}
         </span>{" "}
-        <span style={{ color: COLORS.orange }}>{show(q)}</span>
+        <span style={{ color: COLORS.ochre }}>{show(q)}</span>
       </span>
     </span>
   );
@@ -103,7 +103,7 @@ function Points({
   return (
     <>
       <Dot cx={x(a)} cy={y} color={COLORS.blue} hollow />
-      <Dot cx={x(b)} cy={y} color={COLORS.orange} hollow />
+      <Dot cx={x(b)} cy={y} color={COLORS.ochre} hollow />
       <Dot cx={x(p)} cy={y} color={COLORS.blue} label={show(p)} />
       <g transform={close ? "translate(0 -18)" : undefined}>
         <text
@@ -112,12 +112,12 @@ function Points({
           textAnchor="middle"
           fontSize={14}
           fontWeight={600}
-          fill={COLORS.orange}
+          fill={COLORS.ochre}
         >
           {show(q)}
         </text>
       </g>
-      <circle cx={x(q)} cy={y} r={6} fill={COLORS.orange} />
+      <circle cx={x(q)} cy={y} r={6} fill={COLORS.ochre} />
     </>
   );
 }

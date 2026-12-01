@@ -31,7 +31,7 @@ const onCircle = (angle: number): Vec => ({
 const degrees = (angle: number) => Math.round((angle * 180) / Math.PI);
 
 const halo = {
-  stroke: "var(--color-fd-card)",
+  stroke: "var(--lkb-d-paper)",
   strokeWidth: 4,
   paintOrder: "stroke" as const,
 };
@@ -99,7 +99,7 @@ export function ChordTwoWays({
       cy={py(p.y)}
       r={5.5}
       fill={color}
-      stroke="var(--color-fd-card)"
+      stroke="var(--lkb-d-paper)"
       strokeWidth={2}
     />
   );

@@ -151,7 +151,7 @@ export function GridCount() {
       >
         <polygon
           points={shore}
-          fill="#38bdf8"
+          fill="var(--lkb-d-teal)"
           fillOpacity={0.18}
           stroke="none"
         />
@@ -185,7 +185,7 @@ export function GridCount() {
         <polygon
           points={shore}
           fill="none"
-          stroke="#0369a1"
+          stroke="var(--lkb-d-teal)"
           strokeWidth={2.5}
           strokeLinejoin="round"
         />

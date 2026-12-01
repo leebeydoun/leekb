@@ -153,7 +153,7 @@ export function PythagorasSquares() {
           return (
             <g key={i}>
               {/* the card colour first, so the blue underneath is hidden */}
-              <polygon points={points} fill="var(--color-fd-card)" />
+              <polygon points={points} fill="var(--lkb-d-paper)" />
               <polygon
                 points={points}
                 fill={COLORS.orange}

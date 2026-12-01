@@ -15,8 +15,8 @@ type Kind = "integers" | "odd" | "squares";
 
 const WIDTH = 640;
 const HEIGHT = 320;
-const PEEL = "#fb923c";
-const PEEL_EDGE = "#c2410c";
+const PEEL = "var(--lkb-d-terracotta)";
+const PEEL_EDGE = "var(--lkb-d-terracotta)";
 
 /** a sum written out: every term when there are few, otherwise the first three and the last */
 function written(terms: number[]) {
@@ -43,7 +43,7 @@ function Staircases({ n }: { n: number }) {
           height={u}
           fill={h < j ? COLORS.blue : COLORS.orange}
           fillOpacity={0.55}
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={1.5}
         />,
       );
@@ -88,7 +88,7 @@ function OddLayers({ n }: { n: number }) {
           height={u}
           fill={Math.max(i, j) % 2 === 0 ? COLORS.blue : COLORS.orange}
           fillOpacity={0.55}
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={1.5}
         />,
       );

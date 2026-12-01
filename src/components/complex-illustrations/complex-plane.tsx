@@ -19,12 +19,12 @@ import { ComplexGrid } from "./meeting-i";
  * the absolute value as a distance from 0, with the circle of numbers whose absolute value is 5.
  */
 
-const PARCHMENT = "#f1e2c0";
-const PARCHMENT_EDGE = "#b7804a";
-const PARCHMENT_LINE = "#dcc59a";
-const LEAF = "#4d7c3a";
-const LEAF_LIGHT = "#8cc46f";
-const RED = "#dc2626";
+const PARCHMENT = "var(--lkb-d-ochre-tint)";
+const PARCHMENT_EDGE = "var(--lkb-d-ochre)";
+const PARCHMENT_LINE = "var(--lkb-d-ochre)";
+const LEAF = "var(--lkb-d-sage)";
+const LEAF_LIGHT = "var(--lkb-d-sage)";
+const RED = "var(--lkb-d-terracotta)";
 
 /** writing on the map, in ink that stays dark in either theme, with a halo of parchment */
 function Ink({

@@ -325,7 +325,7 @@ export function ArrowDiagram({
                 cx={THINGS_X}
                 cy={y}
                 r={DOT}
-                fill={none ? "var(--color-fd-card)" : COLORS.blue}
+                fill={none ? "var(--lkb-d-paper)" : COLORS.blue}
                 stroke={none ? COLORS.orange : COLORS.blue}
                 strokeWidth={3}
               />
@@ -362,7 +362,7 @@ export function ArrowDiagram({
                 cx={HOOKS_X}
                 cy={y}
                 r={DOT}
-                fill={count === 0 ? "var(--color-fd-card)" : COLORS.green}
+                fill={count === 0 ? "var(--lkb-d-paper)" : COLORS.green}
                 stroke={flag ? COLORS.orange : COLORS.green}
                 strokeWidth={3}
               />

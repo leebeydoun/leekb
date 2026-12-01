@@ -6,12 +6,12 @@ import { BLUE, ORANGE, Svg, Words } from "../illustrations";
  * tent pitched where the line 4 along the bottom meets the line 3 up the side.
  */
 
-const LAND = "#d9ead3";
-const WOOD = "#6aa84f";
-const WOOD_DARK = "#38761d";
-const WATER = "#6fa8dc";
-const PATH = "#a0522d";
-const GRID = "#5b6b5b";
+const LAND = "var(--lkb-d-sage-tint)";
+const WOOD = "var(--lkb-d-sage)";
+const WOOD_DARK = "var(--lkb-d-sage)";
+const WATER = "var(--lkb-d-teal)";
+const PATH = "var(--lkb-d-ochre)";
+const GRID = "var(--lkb-d-muted)";
 
 const UNIT = 66;
 const LEFT = 40;
@@ -42,13 +42,13 @@ function Tent({ x, y }: { x: number; y: number }) {
       <polygon
         points={`${x - 15},${y} ${x},${y - 22} ${x + 15},${y}`}
         fill={ORANGE}
-        stroke="#9a3412"
+        stroke="var(--lkb-d-terracotta)"
         strokeWidth={1.5}
         strokeLinejoin="round"
       />
       <polygon
         points={`${x - 4},${y} ${x},${y - 9} ${x + 4},${y}`}
-        fill="#7c2d12"
+        fill="var(--lkb-d-ink)"
       />
     </g>
   );

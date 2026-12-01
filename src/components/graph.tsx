@@ -23,7 +23,7 @@ type GraphProps = {
 const SIZE = 400;
 const PAD = 24;
 // a different colour for each line, in order; mid-tones that read on light and dark backgrounds
-const COLORS = ["#3b82f6", "#f97316", "#22c55e", "#a855f7"];
+const COLORS = ["var(--lkb-d-teal)", "var(--lkb-d-terracotta)", "var(--lkb-d-sage)", "var(--lkb-d-plum)"];
 
 // proper minus sign instead of a hyphen
 function format(n: number) {
@@ -250,7 +250,7 @@ export function Graph({
               y={py(point.y) - 9}
               fontSize={13}
               fill="currentColor"
-              stroke="var(--color-fd-card)"
+              stroke="var(--lkb-d-paper)"
               strokeWidth={4}
               paintOrder="stroke"
             >

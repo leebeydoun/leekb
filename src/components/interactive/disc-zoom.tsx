@@ -105,7 +105,7 @@ export function DiscZoom() {
           fontSize={16}
           fontStyle="italic"
           fill={COLORS.orange}
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={4}
           paintOrder="stroke"
         >

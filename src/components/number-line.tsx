@@ -44,7 +44,7 @@ type NumberLineProps = {
 
 const PAD_X = 28;
 // the colour of shaded intervals: a mid-tone blue that reads on light and dark backgrounds
-const SHADE = "#3b82f6";
+const SHADE = "var(--lkb-d-teal)";
 // how far the curve control point sits above the line; wider jumps arc higher so nested jumps never cross
 function arcLift(jump: Jump) {
   return 24 + 14 * Math.abs(jump.to - jump.from);
@@ -231,7 +231,7 @@ export function NumberLine({
                       r={6}
                       stroke={SHADE}
                       strokeWidth={2.5}
-                      fill={closed ? SHADE : "var(--color-fd-card)"}
+                      fill={closed ? SHADE : "var(--lkb-d-paper)"}
                     />
                   ),
               )}

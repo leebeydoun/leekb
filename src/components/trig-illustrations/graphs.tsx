@@ -8,7 +8,7 @@ import { BLUE, ORANGE, PURPLE, Svg, Words } from "../illustrations";
  * drawn with the same scale across and up, so its shape is the true one.
  */
 
-const MUTED = "#9ca3af";
+const MUTED = "var(--lkb-d-muted)";
 const PI = Math.PI;
 
 type Range = readonly [number, number];
@@ -176,7 +176,7 @@ function Wave({
           cy={py(d.y)}
           r={5}
           fill={d.color}
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={2}
         />
       ))}
@@ -296,7 +296,7 @@ export function FerrisHeights({ caption }: { caption?: string }) {
               width={16}
               height={13}
               rx={3}
-              fill={marked ? ORANGE : "var(--color-fd-card)"}
+              fill={marked ? ORANGE : "var(--lkb-d-paper)"}
               stroke={marked ? ORANGE : "currentColor"}
               strokeWidth={2}
             />
@@ -354,7 +354,7 @@ export function FerrisHeights({ caption }: { caption?: string }) {
               cy={p.y}
               r={5}
               fill={k === car ? ORANGE : BLUE}
-              stroke="var(--color-fd-card)"
+              stroke="var(--lkb-d-paper)"
               strokeWidth={2}
             />
           );

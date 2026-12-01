@@ -8,9 +8,9 @@ import { BLUE, ORANGE, Svg, Words } from "../illustrations";
  * left, and a daily medicine dose building up towards a steady level.
  */
 
-const BALL = "#d9f99d";
-const BALL_EDGE = "#65a30d";
-const BRICK = "#c2410c";
+const BALL = "var(--lkb-d-sage-tint)";
+const BALL_EDGE = "var(--lkb-d-sage)";
+const BRICK = "var(--lkb-d-terracotta)";
 
 /**
  * The opening scene: a ball dropped from 2 m, drawn moving steadily to the right so that the

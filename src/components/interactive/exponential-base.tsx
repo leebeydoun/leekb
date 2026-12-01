@@ -31,7 +31,7 @@ const snap = (a: number) => SNAPS.find((s) => Math.abs(a - s) < 0.08) ?? a;
 
 // a label with a halo in the card colour, so it stays readable over the grid and the curve
 const halo = {
-  stroke: "var(--color-fd-card)",
+  stroke: "var(--lkb-d-paper)",
   strokeWidth: 4,
   paintOrder: "stroke" as const,
 };
@@ -216,7 +216,7 @@ export function ExponentialBase({ base = 2 }: { base?: number }) {
             cy={py(shown ** n)}
             r={n <= 1 ? 6 : 4.5}
             fill={n <= 1 ? COLORS.orange : COLORS.blue}
-            stroke="var(--color-fd-card)"
+            stroke="var(--lkb-d-paper)"
             strokeWidth={2}
           />
         ))}

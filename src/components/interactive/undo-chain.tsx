@@ -35,7 +35,7 @@ const UNDO: Record<Order, Move[]> = {
 };
 
 const halo = {
-  stroke: "var(--color-fd-card)",
+  stroke: "var(--lkb-d-paper)",
   strokeWidth: 4,
   paintOrder: "stroke" as const,
 };
@@ -199,8 +199,8 @@ export function UndoChain({
             cx={px(p[0])}
             cy={py(p[1])}
             r={i === path.length - 1 ? 7 : 5}
-            fill={i === path.length - 1 ? COLORS.orange : "currentColor"}
-            stroke="var(--color-fd-card)"
+            fill={i === path.length - 1 ? COLORS.ochre : "currentColor"}
+            stroke="var(--lkb-d-paper)"
             strokeWidth={2}
           />
         ))}

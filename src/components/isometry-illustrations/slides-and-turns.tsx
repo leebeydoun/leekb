@@ -147,7 +147,7 @@ export function ConveyorBelt({ caption }: { caption?: string }) {
   );
 }
 
-const RED = "#dc2626";
+const RED = "var(--lkb-d-terracotta)";
 
 /** a playing card's face: the corner marks and a lopsided design, drawn about (0, 0) */
 function CardFace() {
@@ -167,7 +167,7 @@ function CardFace() {
     <g>
       <path
         d="M -26 -10 L -30 -42 L -16 -28 L -4 -50 L 6 -28 L 22 -40 L 16 -10 Z"
-        fill="#fde68a"
+        fill="var(--lkb-d-ochre-tint)"
         stroke={PENCIL}
         strokeWidth={1.5}
         strokeLinejoin="round"

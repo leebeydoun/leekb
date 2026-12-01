@@ -22,7 +22,7 @@ const Y: Range = [-6, 6];
 
 // a label with a halo in the card colour, so it stays readable over the grid and the curves
 const halo = {
-  stroke: "var(--color-fd-card)",
+  stroke: "var(--lkb-d-paper)",
   strokeWidth: 4,
   paintOrder: "stroke" as const,
 };
@@ -356,7 +356,7 @@ export function FunctionMover({
             cx={px(P[0])}
             cy={py(P[1])}
             r={5}
-            fill="var(--color-fd-card)"
+            fill="var(--lkb-d-paper)"
             stroke={COLORS.orange}
             strokeWidth={2.5}
           />
@@ -365,7 +365,7 @@ export function FunctionMover({
             cy={py(shownP1[1])}
             r={6}
             fill={COLORS.orange}
-            stroke="var(--color-fd-card)"
+            stroke="var(--lkb-d-paper)"
             strokeWidth={2}
           />
           {mirror && (
@@ -374,7 +374,7 @@ export function FunctionMover({
               cy={py(shownP1[0])}
               r={6}
               fill={COLORS.purple}
-              stroke="var(--color-fd-card)"
+              stroke="var(--lkb-d-paper)"
               strokeWidth={2}
             />
           )}

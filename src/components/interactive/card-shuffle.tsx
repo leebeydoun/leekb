@@ -118,7 +118,7 @@ function CardRow({
               width={CARD_W}
               height={CARD_H}
               rx={9}
-              fill="var(--color-fd-card)"
+              fill="var(--lkb-d-paper)"
               stroke="currentColor"
               strokeWidth={1.5}
             />

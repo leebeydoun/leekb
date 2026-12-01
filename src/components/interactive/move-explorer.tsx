@@ -228,7 +228,7 @@ export function MoveExplorer({ caption }: { caption?: string }) {
           fontSize={14}
           fontStyle="italic"
           fill={COLORS.purple}
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={4}
           paintOrder="stroke"
         >

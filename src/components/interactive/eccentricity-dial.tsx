@@ -17,7 +17,7 @@ const D = 2; // the distance from F to L
 const { px, py } = gridScale(X, Y);
 
 const halo = {
-  stroke: "var(--color-fd-card)",
+  stroke: "var(--lkb-d-paper)",
   strokeWidth: 4,
   paintOrder: "stroke" as const,
 };
@@ -210,7 +210,7 @@ export function EccentricityDial({
               cy={py(P.y)}
               r={6}
               fill="currentColor"
-              stroke="var(--color-fd-card)"
+              stroke="var(--lkb-d-paper)"
               strokeWidth={2}
             />
             <text
@@ -232,7 +232,7 @@ export function EccentricityDial({
           cy={py(0)}
           r={5}
           fill={COLORS.blue}
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={2}
         />
         <text

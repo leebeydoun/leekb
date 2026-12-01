@@ -455,7 +455,7 @@ function SignTable({
                 textAnchor="middle"
                 fontSize={13}
                 className="fill-fd-muted-foreground"
-                stroke="var(--color-fd-card)"
+                stroke="var(--lkb-d-paper)"
                 strokeWidth={4}
                 paintOrder="stroke"
               >

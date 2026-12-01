@@ -20,8 +20,8 @@ import {
  * scale across and up, so its shape is the true one.
  */
 
-const MUTED = "#9ca3af";
-const GREEN = "#22c55e";
+const MUTED = "var(--lkb-d-muted)";
+const GREEN = "var(--lkb-d-sage)";
 
 type Range = readonly [number, number];
 type Scale = { px: (x: number) => number; py: (y: number) => number };
@@ -180,8 +180,8 @@ function Dot({
       cx={x}
       cy={y}
       r={5}
-      fill={hollow ? "var(--color-fd-card)" : color}
-      stroke={hollow ? color : "var(--color-fd-card)"}
+      fill={hollow ? "var(--lkb-d-paper)" : color}
+      stroke={hollow ? color : "var(--lkb-d-paper)"}
       strokeWidth={hollow ? 2.5 : 2}
     />
   );
@@ -287,7 +287,7 @@ export function GardenerString({ caption }: { caption?: string }) {
           strokeLinecap="round"
         />
         {/* the loop of string: peg to peg, and round the stick */}
-        <g stroke="#f8fafc" strokeWidth={2.5} strokeLinejoin="round">
+        <g stroke="var(--lkb-surface)" strokeWidth={2.5} strokeLinejoin="round">
           <line x1={f1.x} y1={f1.y} x2={f2.x} y2={f2.y} />
           <line x1={f1.x} y1={f1.y} x2={p.x} y2={p.y} />
           <line x1={f2.x} y1={f2.y} x2={p.x} y2={p.y} />

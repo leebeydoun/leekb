@@ -20,7 +20,7 @@ const X: [number, number] = [-5, 5];
 const Y: [number, number] = [-5, 5];
 
 const halo = {
-  stroke: "var(--color-fd-card)",
+  stroke: "var(--lkb-d-paper)",
   strokeWidth: 4,
   paintOrder: "stroke" as const,
 };
@@ -255,7 +255,7 @@ export function IterateMap({
           cy={py(map.start[1])}
           r={7}
           fill={COLORS.orange}
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={2}
         />
         <text
@@ -274,7 +274,7 @@ export function IterateMap({
             cy={py(last[1])}
             r={6}
             fill={COLORS.blue}
-            stroke="var(--color-fd-card)"
+            stroke="var(--lkb-d-paper)"
             strokeWidth={2}
           />
         )}

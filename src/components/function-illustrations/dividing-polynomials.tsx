@@ -9,7 +9,7 @@ import { GREEN, MUTED, OpenSpot, Plot, Spot, graph } from "./plot";
  * with one point missing.
  */
 
-const SWEETS = [BLUE, ORANGE, PURPLE, GREEN, "#ef4444", "#eab308", BLUE];
+const SWEETS = [BLUE, ORANGE, PURPLE, GREEN, "var(--lkb-d-terracotta)", "var(--lkb-d-ochre)", BLUE];
 
 /** seven sweets on a plate: one in the middle and six round it */
 function Plate({ cx, cy }: { cx: number; cy: number }) {
@@ -26,7 +26,7 @@ function Plate({ cx, cy }: { cx: number; cy: number }) {
         cx={cx}
         cy={cy}
         r={34}
-        fill="var(--color-fd-card)"
+        fill="var(--lkb-d-paper)"
         stroke="currentColor"
         strokeOpacity={0.5}
         strokeWidth={2}
@@ -47,7 +47,7 @@ function Plate({ cx, cy }: { cx: number; cy: number }) {
           cy={cy + dy!}
           r={6.5}
           fill={SWEETS[i]}
-          stroke="var(--color-fd-card)"
+          stroke="var(--lkb-d-paper)"
           strokeWidth={1.5}
         />
       ))}
@@ -93,7 +93,7 @@ export function SharingSweets({ caption }: { caption?: string }) {
             cy={y}
             r={6.5}
             fill={SWEETS[i]}
-            stroke="var(--color-fd-card)"
+            stroke="var(--lkb-d-paper)"
             strokeWidth={1.5}
           />
         ))}

@@ -118,7 +118,7 @@ function Box({
         width={w}
         height={h}
         rx={10}
-        fill={node.starter ? BLUE : "var(--color-fd-card)"}
+        fill={node.starter ? BLUE : "var(--lkb-d-paper)"}
         fillOpacity={node.starter ? 0.12 : 1}
         stroke={node.starter ? BLUE : "currentColor"}
         strokeOpacity={node.starter ? 1 : 0.35}

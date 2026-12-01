@@ -15,10 +15,10 @@ import {
  * where each size is the one above cut in half and is the same shape.
  */
 
-const BULB = "#fde047";
-const BULB_EDGE = "#ca8a04";
-const WALL = "#e7e5e4";
-const WALL_EDGE = "#a8a29e";
+const BULB = "var(--lkb-d-ochre)";
+const BULB_EDGE = "var(--lkb-d-ochre)";
+const WALL = "var(--lkb-d-grid)";
+const WALL_EDGE = "var(--lkb-d-muted)";
 
 /** a horizontal measuring line with an arrow head at each end and a word above it */
 function Span({
@@ -245,8 +245,8 @@ export function PaperSizes({ caption }: { caption?: string }) {
   );
 }
 
-const ROAD = "#a8a29e";
-const CHORD = "#2563eb";
+const ROAD = "var(--lkb-d-muted)";
+const CHORD = "var(--lkb-d-teal)";
 
 /** the centre line of the road: a gentle wave across the picture */
 const road = (x: number) =>

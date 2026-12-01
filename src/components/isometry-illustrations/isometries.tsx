@@ -186,8 +186,8 @@ function Pin({ at }: { at: Pt }) {
         cx={at[0]}
         cy={at[1]}
         r={8}
-        fill="#ef4444"
-        stroke="#991b1b"
+        fill="var(--lkb-d-terracotta)"
+        stroke="var(--lkb-d-terracotta)"
         strokeWidth={1.5}
       />
       <circle
@@ -274,8 +274,8 @@ export function PinnedSheet({ caption }: { caption?: string }) {
               strokeWidth={2}
               strokeDasharray="7 5"
             />
-            {flag(flagAt, flip, "#3b82f6", true)}
-            {flag(flagAt, same, "#3b82f6")}
+            {flag(flagAt, flip, "var(--lkb-d-teal)", true)}
+            {flag(flagAt, same, "var(--lkb-d-teal)")}
             <path
               d="M 168 74 C 150 40, 100 60, 106 104"
               fill="none"
@@ -297,7 +297,7 @@ export function PinnedSheet({ caption }: { caption?: string }) {
           "Tracing paper held by three drawing pins that are not on one line, with a flag drawn on it. The sheet cannot slide, turn or flip.",
           "Three pins: nothing moves",
           <>
-            {flag(flagAt, same, "#3b82f6")}
+            {flag(flagAt, same, "var(--lkb-d-teal)")}
             <Pin at={A} />
             <Pin at={B} />
             <Pin at={[196, 50]} />
