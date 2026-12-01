@@ -1,0 +1,350 @@
+/* The home page: hero, "continue where you left off", the guides by subject, footer.
+   Same grid world as the lesson masthead: 40px margins, 2px ink rules, column lines. */
+
+.lkb-home-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--lkb-paper);
+  color: var(--lkb-ink);
+  font-family: var(--lkb-sans);
+}
+
+.lkb-home {
+  flex: 1;
+}
+
+/* ---------- hero ---------- */
+
+.lkb-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto;
+  align-items: center;
+  gap: 40px;
+  min-height: 250px;
+  padding: 30px var(--lkb-margin) 36px;
+  border-bottom: var(--lkb-rule) solid var(--lkb-ink);
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--lkb-grid) 0 1px,
+    transparent 1px 100px
+  );
+  background-position: var(--lkb-margin) 0;
+}
+
+.lkb-hero-name {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.lkb-hero-title {
+  margin: 48px 0 0 -0.05em;
+  font: 700 clamp(64px, 8vw, 120px) / 1 var(--lkb-sans);
+  letter-spacing: -0.045em;
+}
+
+.lkb-hero-intro {
+  max-width: 34rem;
+}
+.lkb-hero-intro p {
+  margin: 0;
+  font: 500 21px/30px var(--lkb-sans);
+  text-wrap: pretty;
+}
+
+.lkb-hero-figure {
+  width: 240px;
+  height: 180px;
+}
+
+/* ---------- continue where you left off ---------- */
+
+.lkb-continue {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 40px;
+  padding: 26px var(--lkb-margin) 28px;
+  border-bottom: var(--lkb-rule) solid var(--lkb-ink);
+}
+
+.lkb-continue-title {
+  margin: 0;
+  font: 700 14px/20px var(--lkb-sans);
+}
+.lkb-continue-note {
+  margin: 4px 0 0;
+  font: 400 13px/18px var(--lkb-sans);
+  color: var(--lkb-ink-2);
+}
+
+.lkb-continue-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 20px 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lkb-continue-item {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: start;
+}
+
+.lkb-continue-guide {
+  margin: 0;
+  font: 600 16px/22px var(--lkb-sans);
+}
+.lkb-continue-where {
+  margin: 2px 0 10px;
+  font: 400 13px/18px var(--lkb-sans);
+  color: var(--lkb-ink-2);
+}
+
+.lkb-continue-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.lkb-continue-marks i {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--lkb-mark-empty);
+}
+.lkb-continue-marks i[data-state="read"] {
+  background: var(--lkb-ink);
+  border-color: var(--lkb-ink);
+}
+.lkb-continue-marks i[data-state="here"] {
+  background: var(--lkb-accent);
+  border-color: var(--lkb-accent);
+}
+
+.lkb-arrow-link {
+  font: 700 14px/22px var(--lkb-sans);
+  color: var(--lkb-accent-text);
+  text-decoration-line: none;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+  white-space: nowrap;
+}
+.lkb-arrow-link:hover {
+  text-decoration-line: underline;
+}
+
+/* ---------- sections ---------- */
+
+.lkb-section {
+  padding: 56px var(--lkb-margin) 72px;
+}
+
+.lkb-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 28px;
+  padding-bottom: 16px;
+  border-bottom: var(--lkb-rule) solid var(--lkb-ink);
+}
+
+.lkb-section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font: 700 32px/36px var(--lkb-sans);
+  letter-spacing: -0.02em;
+}
+.lkb-section-mark {
+  width: 12px;
+  height: 12px;
+  background: var(--lkb-accent);
+}
+
+.lkb-section-note {
+  margin: 0;
+  font: 400 14px/20px var(--lkb-sans);
+  color: var(--lkb-ink-2);
+}
+
+/* ---------- guides by subject ---------- */
+
+.lkb-subjects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px 32px;
+  margin-top: 32px;
+}
+
+.lkb-subject-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: var(--lkb-rule) solid var(--lkb-ink);
+  font: 400 13px/18px var(--lkb-sans);
+  color: var(--lkb-ink-2);
+}
+.lkb-subject-head h3 {
+  margin: 0;
+  font: 700 14px/18px var(--lkb-sans);
+  color: var(--lkb-ink);
+}
+
+.lkb-guide-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lkb-guide-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--lkb-grid);
+}
+
+.lkb-emblem {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+.lkb-guide-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lkb-guide-name {
+  font: 600 16px/22px var(--lkb-sans);
+  color: var(--lkb-ink);
+  text-decoration-line: none;
+  text-decoration-color: var(--lkb-accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+/* the whole row is the link's target */
+a.lkb-guide-name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+a.lkb-guide-name:focus-visible {
+  outline: none;
+}
+a.lkb-guide-name:focus-visible::after {
+  outline: 2px solid var(--lkb-ink);
+  outline-offset: 2px;
+}
+.lkb-guide-row:hover a.lkb-guide-name {
+  text-decoration-line: underline;
+}
+
+.lkb-guide-meta {
+  font: 400 13px/18px var(--lkb-sans);
+  color: var(--lkb-ink-2);
+}
+
+.lkb-guide-open {
+  font: 700 14px/22px var(--lkb-sans);
+  color: var(--lkb-accent-text);
+  white-space: nowrap;
+}
+
+/* ---------- footer ---------- */
+
+.lkb-footer {
+  padding: 32px var(--lkb-margin) 48px;
+  border-top: var(--lkb-rule) solid var(--lkb-ink);
+}
+.lkb-footer-name {
+  margin: 0;
+  font: 700 17px/20px var(--lkb-sans);
+}
+.lkb-footer-note {
+  margin: 10px 0 0;
+  font: 400 16px/26px var(--lkb-serif);
+  color: var(--lkb-ink-2);
+}
+
+/* ---------- smaller screens ---------- */
+
+@media (max-width: 1023px) {
+  .lkb-hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .lkb-hero-intro {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .lkb-hero-name {
+    align-self: start;
+  }
+  .lkb-hero-figure {
+    width: 180px;
+    height: 135px;
+  }
+}
+
+@media (max-width: 767px) {
+  .lkb-hero {
+    gap: 24px;
+    padding: 22px 20px 28px;
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--lkb-grid) 0 1px,
+      transparent 1px 87.5px
+    );
+    background-position: 20px 0;
+  }
+  .lkb-hero-title {
+    margin-top: 40px;
+    font-size: 60px;
+  }
+  .lkb-hero-intro p {
+    font-size: 18px;
+    line-height: 27px;
+  }
+  .lkb-hero-figure {
+    width: 108px;
+    height: 81px;
+  }
+
+  .lkb-continue {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 22px 20px 24px;
+  }
+  .lkb-continue-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* under the entry, so the chapter marks keep the full width */
+  .lkb-continue-item {
+    grid-template-columns: 32px minmax(0, 1fr);
+    row-gap: 8px;
+  }
+  .lkb-continue-item .lkb-arrow-link {
+    grid-column: 2;
+  }
+
+  .lkb-section {
+    padding: 40px 20px 56px;
+  }
+  .lkb-section-title {
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .lkb-footer {
+    padding: 28px 20px 40px;
+  }
+}

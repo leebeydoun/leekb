@@ -1,4 +1,4 @@
-import { defineConfig } from "fumapress";
+import { defineConfig, getPressContext } from "fumapress";
 import { fumadocsMdx } from "fumapress/adapters/mdx";
 import { metaSchema, pageSchema } from "fumapress/adapters/mdx/schema";
 import { defineDocs } from "fumadocs-mdx/macro";
@@ -15,6 +15,8 @@ import { searchPlugin } from "./src/lib/search-plugin";
 import { SiteHeader } from "./src/components/site-header";
 import { PageGrid } from "./src/components/page-grid";
 import { ContentsItem } from "./src/components/contents-item";
+import { HomePage } from "./src/components/home/home-page";
+import { readCatalogue } from "./src/lib/catalogue";
 
 const NotebookLayout = createNotebookLayoutPage<typeof config.$context>({
   render: () => ({
@@ -64,7 +66,21 @@ const config = defineConfig({
     baseUrl: "https://leebeydoun.github.io/leekb",
   },
   mode: "static",
-  renderPage: (props) => <NotebookLayout {...props} />,
+  async renderPage(props) {
+    // the root page is the home page; every other page is a lesson
+    if (props.slugs.length === 0) {
+      const press = getPressContext();
+      const source = await press.getLoader();
+      const body = await press.getPageBody(props.page);
+      return (
+        <HomePage
+          subjects={readCatalogue(source.getPageTree(props.lang))}
+          intro={body?.node}
+        />
+      );
+    }
+    return <NotebookLayout {...props} />;
+  },
 }).adapters(
   fumadocsMdx({
     // the defaults, plus our components so content files can use them without importing

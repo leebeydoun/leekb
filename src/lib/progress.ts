@@ -56,6 +56,16 @@ export function useRead(url: string): boolean {
   );
 }
 
+const empty: Store = {};
+
+/** Every lesson read in this browser, keyed by URL. Empty while rendering on the server. */
+export function useProgress(): Readonly<Store> {
+  return useSyncExternalStore(subscribe, read, () => empty);
+}
+
+export const isRead = (store: Readonly<Store>, url: string) =>
+  Boolean(store[normalise(url)]);
+
 /** Marks the lesson at `url` as read once the end of the reading column comes into view. */
 export function useMarkReadAtEnd(url: string | undefined) {
   useEffect(() => {
