@@ -1,0 +1,116 @@
+/* Site chrome: the top bar and the Fumadocs sidebar, restyled to the poster grid.
+   Plain (unlayered) CSS, so it wins over Fumadocs' utility classes without !important. */
+
+/* ---------- top bar ---------- */
+
+.lkb-bar {
+  background: var(--lkb-paper);
+  border-bottom: var(--lkb-rule) solid var(--lkb-ink);
+}
+
+.lkb-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  height: 54px;
+  padding: 0 var(--lkb-margin);
+}
+
+.lkb-wordmark {
+  font: 700 17px/20px var(--lkb-sans);
+  letter-spacing: -0.01em;
+  color: var(--lkb-ink);
+}
+
+.lkb-rooms {
+  display: flex;
+  gap: 32px;
+}
+
+.lkb-room {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 15px/20px var(--lkb-sans);
+  color: var(--lkb-ink);
+  text-decoration-line: none;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--lkb-accent);
+}
+.lkb-room:hover {
+  text-decoration-line: underline;
+}
+.lkb-room-mark {
+  display: none;
+  width: 10px;
+  height: 10px;
+  background: var(--lkb-accent);
+}
+.lkb-room[data-active="true"] {
+  font-weight: 700;
+}
+.lkb-room[data-active="true"] .lkb-room-mark {
+  display: block;
+}
+
+.lkb-bar-end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lkb-search {
+  width: 240px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1.5px solid var(--lkb-ink);
+  border-radius: 0;
+  background: var(--lkb-surface);
+  color: var(--lkb-ink-2);
+  font: 400 14px/19px var(--lkb-sans);
+  transition: border-color 120ms ease-out;
+}
+.lkb-search:hover {
+  background: var(--lkb-surface);
+  color: var(--lkb-ink);
+}
+.lkb-search kbd {
+  border-radius: 0;
+  font-family: var(--lkb-sans);
+}
+
+.lkb-theme {
+  border-radius: 0;
+  border-color: var(--lkb-grid);
+}
+.lkb-theme > * {
+  border-radius: 0;
+}
+
+.lkb-menu {
+  font: 700 14px/20px var(--lkb-sans);
+  color: var(--lkb-ink);
+  padding: 6px 0;
+}
+
+.lkb-icon-button {
+  color: var(--lkb-ink);
+  padding: 8px;
+}
+
+@media (max-width: 767px) {
+  .lkb-bar-inner {
+    gap: 24px;
+    padding: 0 20px;
+  }
+}
+
+/* ---------- sidebar (contents) ---------- */
+
+#nd-sidebar {
+  background: var(--lkb-paper);
+  border-color: var(--lkb-grid);
+  font-family: var(--lkb-sans);
+}

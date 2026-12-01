@@ -1,0 +1,126 @@
+/* Base styles: page ground, reading type and the browser surfaces (selection, focus,
+   scrollbars) that ship with defaults unless we theme them. */
+
+html {
+  background: var(--lkb-paper);
+  color: var(--lkb-ink);
+  font-family: var(--lkb-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scrollbar-color: var(--lkb-mark-empty) transparent;
+}
+
+/* ink on paper reversed: readable in every room and both themes */
+::selection {
+  background: var(--lkb-ink);
+  color: var(--lkb-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--lkb-ink);
+  outline-offset: 2px;
+}
+
+/* ---------- the reading column ---------- */
+
+#nd-page .prose {
+  max-width: var(--lkb-measure);
+  font-family: var(--lkb-serif);
+  font-size: 18px;
+  line-height: 30px;
+  color: var(--lkb-ink);
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  hanging-punctuation: first;
+  --tw-prose-body: var(--lkb-ink);
+  --tw-prose-headings: var(--lkb-ink);
+  --tw-prose-bold: var(--lkb-ink);
+  --tw-prose-links: var(--lkb-ink);
+  --tw-prose-counters: var(--lkb-accent-text);
+  --tw-prose-bullets: var(--lkb-accent);
+  --tw-prose-hr: var(--lkb-ink);
+  --tw-prose-quotes: var(--lkb-ink);
+  --tw-prose-captions: var(--lkb-ink-2);
+  --tw-prose-code: var(--lkb-ink);
+  --tw-prose-th-borders: var(--lkb-ink);
+  --tw-prose-td-borders: var(--lkb-grid);
+}
+
+#nd-page .prose :where(p, ul, ol) {
+  margin-block: 0 18px;
+}
+
+#nd-page .prose :where(h2, h3, h4) {
+  font-family: var(--lkb-sans);
+  color: var(--lkb-ink);
+  font-variant-numeric: lining-nums;
+  text-wrap: balance;
+}
+#nd-page .prose :where(h2) {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 48px 0 16px;
+}
+#nd-page .prose :where(h3) {
+  font-size: 21px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 36px 0 12px;
+}
+#nd-page .prose :where(h4) {
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 600;
+  margin: 28px 0 8px;
+}
+
+#nd-page .prose :where(strong) {
+  font-weight: 600;
+}
+
+/* links: ink text with an underline in the room's colour */
+#nd-page .prose :where(a:not(.no-underline)) {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--lkb-accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: color 120ms ease-out;
+}
+#nd-page .prose :where(a:not(.no-underline)):hover {
+  color: var(--lkb-accent-text);
+}
+
+/* lists: square bullets and Archivo numbers, both in the room's colour */
+#nd-page .prose :where(ul) {
+  list-style-type: square;
+}
+#nd-page .prose :where(ol > li)::marker {
+  font-family: var(--lkb-sans);
+  font-weight: 700;
+  font-size: 15px;
+  font-variant-numeric: lining-nums;
+}
+
+/* inline code: a flat ground patch, no border or rounding */
+#nd-page .prose :where(:not(pre) > code) {
+  font-family: var(--lkb-mono);
+  font-size: 0.89em;
+  background: var(--lkb-code);
+  border: 0;
+  padding: 1px 4px;
+}
+
+#nd-page .prose :where(hr) {
+  border-top: var(--lkb-rule) solid var(--lkb-ink);
+  margin-block: 48px;
+}
+
+/* KaTeX sits a little smaller than its default so it matches the serif */
+#nd-page .prose .katex {
+  font-size: 1.08em;
+}

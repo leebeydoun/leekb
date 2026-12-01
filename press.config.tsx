@@ -12,8 +12,14 @@ import { remarkStatements } from "./src/lib/remark-statements";
 import { mdxComponents } from "./src/components/mdx";
 import { createNotebookLayoutPage } from "fumapress/layouts/notebook";
 import { searchPlugin } from "./src/lib/search-plugin";
+import { SiteHeader } from "./src/components/site-header";
 
-const NotebookLayout = createNotebookLayoutPage<typeof config.$context>();
+const NotebookLayout = createNotebookLayoutPage<typeof config.$context>({
+  render: () => ({
+    // our own top bar across the full width, above the contents sidebar
+    layoutProps: { nav: { mode: "top" }, slots: { header: SiteHeader } },
+  }),
+});
 
 const docs = defineDocs({
   dir: "content",
@@ -48,24 +54,6 @@ const config = defineConfig({
   },
   mode: "static",
   renderPage: (props) => <NotebookLayout {...props} />,
-  meta: {
-    root() {
-      return (
-        <>
-          <link rel="preconnect" href="https://fonts.googleapis.com" />
-          <link
-            rel="preconnect"
-            href="https://fonts.gstatic.com"
-            crossOrigin=""
-          />
-          <link
-            href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
-            rel="stylesheet"
-          />
-        </>
-      );
-    },
-  },
 }).adapters(
   fumadocsMdx({
     // the defaults, plus our components so content files can use them without importing

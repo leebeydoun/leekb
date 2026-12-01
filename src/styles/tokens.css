@@ -1,0 +1,113 @@
+/* LeeKB design tokens. Values come from DESIGN.md (the Figma file is the source).
+   Everything else in the site should use these variables, not raw colours. */
+
+:root {
+  /* ground and ink */
+  --lkb-paper: #f2f2f0;
+  --lkb-surface: #ffffff;
+  --lkb-code: #e6e6e3;
+  --lkb-ink: #0a0a0a;
+  --lkb-ink-2: #555553;
+  --lkb-grid: #ddddda;
+  --lkb-mark-empty: #858581;
+
+  /* room signals: a colour for marks and one safe for text */
+  --lkb-guides: #e30613;
+  --lkb-guides-text: #c1040f;
+  --lkb-blog: #0050b4;
+  --lkb-blog-text: #0050b4;
+
+  /* the current room's accent; Guides is the default room */
+  --lkb-accent: var(--lkb-guides);
+  --lkb-accent-text: var(--lkb-guides-text);
+
+  /* diagrams: warm ink and five hues, each with a tint for areas */
+  --lkb-d-ink: #2b2521;
+  --lkb-d-muted: #7a6d62;
+  --lkb-d-grid: #e2d9ce;
+  --lkb-d-paper: var(--lkb-paper);
+  --lkb-d-terracotta: #c2421f;
+  --lkb-d-terracotta-tint: #f5d5c6;
+  --lkb-d-teal: #2f6f78;
+  --lkb-d-teal-tint: #cfe2e3;
+  --lkb-d-ochre: #b9770e;
+  --lkb-d-ochre-tint: #f4e2bf;
+  --lkb-d-sage: #557033;
+  --lkb-d-sage-tint: #dce5cc;
+  --lkb-d-plum: #8a3e6b;
+  --lkb-d-plum-tint: #ebd3e0;
+
+  /* rules and layout */
+  --lkb-rule: 2px;
+  --lkb-hairline: 1px;
+  --lkb-margin: 40px;
+  --lkb-measure: 600px;
+
+  /* type */
+  --lkb-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --lkb-serif: "Source Serif 4", Georgia, serif;
+  --lkb-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+.dark {
+  --lkb-paper: #121211;
+  --lkb-surface: #1c1c1a;
+  --lkb-code: #1c1c1a;
+  --lkb-ink: #ededea;
+  --lkb-ink-2: #a3a39e;
+  --lkb-grid: #2c2c2a;
+  --lkb-mark-empty: #6e6e6a;
+
+  --lkb-guides-text: #ff6159;
+  --lkb-blog: #6ea6ff;
+  --lkb-blog-text: #6ea6ff;
+
+  --lkb-d-ink: #efe6da;
+  --lkb-d-muted: #a99c8f;
+  --lkb-d-grid: #3a322b;
+  --lkb-d-terracotta: #f08562;
+  --lkb-d-terracotta-tint: #4a2418;
+  --lkb-d-teal: #7fc0c6;
+  --lkb-d-teal-tint: #15302f;
+  --lkb-d-ochre: #e8b866;
+  --lkb-d-ochre-tint: #3d2e14;
+  --lkb-d-sage: #a8c383;
+  --lkb-d-sage-tint: #26301a;
+  --lkb-d-plum: #d88db6;
+  --lkb-d-plum-tint: #3a1a2c;
+}
+
+/* each room switches the accent; set data-room on any element. Variables that read the
+   accent (like --color-fd-primary) are resolved where they are declared, so they are
+   declared again here. */
+[data-room="blog"] {
+  --lkb-accent: var(--lkb-blog);
+  --lkb-accent-text: var(--lkb-blog-text);
+  --color-fd-primary: var(--lkb-blog-text);
+}
+[data-room="projects"] {
+  --lkb-accent: var(--lkb-ink);
+  --lkb-accent-text: var(--lkb-ink);
+  --color-fd-primary: var(--lkb-ink);
+}
+
+/* map Fumadocs' theme onto ours, so its sidebar, search and popovers match */
+:root,
+.dark {
+  --color-fd-background: var(--lkb-paper);
+  --color-fd-foreground: var(--lkb-ink);
+  --color-fd-muted: var(--lkb-code);
+  --color-fd-muted-foreground: var(--lkb-ink-2);
+  --color-fd-popover: var(--lkb-surface);
+  --color-fd-popover-foreground: var(--lkb-ink);
+  --color-fd-card: var(--lkb-surface);
+  --color-fd-card-foreground: var(--lkb-ink);
+  --color-fd-border: var(--lkb-grid);
+  --color-fd-primary: var(--lkb-accent-text);
+  --color-fd-primary-foreground: var(--lkb-paper);
+  --color-fd-secondary: var(--lkb-code);
+  --color-fd-secondary-foreground: var(--lkb-ink);
+  --color-fd-accent: var(--lkb-code);
+  --color-fd-accent-foreground: var(--lkb-ink);
+  --color-fd-ring: var(--lkb-ink);
+}
