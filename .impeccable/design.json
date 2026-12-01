@@ -1,0 +1,245 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-12-01T18:19:20.191426+00:00",
+ "title": "Design System: LeeKB",
+ "extensions": {
+  "colorMeta": {
+   "guides-red": {
+    "role": "primary",
+    "displayName": "Guides Red"
+   },
+   "guides-red-text": {
+    "role": "primary",
+    "displayName": "Guides Red Text"
+   },
+   "blog-blue": {
+    "role": "secondary",
+    "displayName": "Blog Blue"
+   },
+   "paper": {
+    "role": "neutral",
+    "displayName": "Poster Paper"
+   },
+   "surface": {
+    "role": "neutral",
+    "displayName": "White Card"
+   },
+   "code-ground": {
+    "role": "neutral",
+    "displayName": "Code Ground"
+   },
+   "ink": {
+    "role": "neutral",
+    "displayName": "Ink"
+   },
+   "ink-secondary": {
+    "role": "neutral",
+    "displayName": "Secondary Ink"
+   },
+   "grid-line": {
+    "role": "neutral",
+    "displayName": "Grid Line"
+   },
+   "mark-empty": {
+    "role": "neutral",
+    "displayName": "Empty Mark"
+   },
+   "diagram-ink": {
+    "role": "diagram",
+    "displayName": "Diagram Ink"
+   },
+   "terracotta": {
+    "role": "diagram",
+    "displayName": "Terracotta"
+   },
+   "teal": {
+    "role": "diagram",
+    "displayName": "Teal"
+   },
+   "ochre": {
+    "role": "diagram",
+    "displayName": "Ochre"
+   },
+   "sage": {
+    "role": "diagram",
+    "displayName": "Sage"
+   },
+   "plum": {
+    "role": "diagram",
+    "displayName": "Plum"
+   }
+  },
+  "typographyMeta": {
+   "display": {
+    "displayName": "Display",
+    "purpose": "Masthead title, one per page."
+   },
+   "body": {
+    "displayName": "Reading",
+    "purpose": "All long-form reading text, about 65 characters per line."
+   }
+  },
+  "shadows": [],
+  "motion": [],
+  "breakpoints": [
+   {
+    "name": "phone",
+    "value": "390px"
+   },
+   {
+    "name": "desktop",
+    "value": "1280px"
+   }
+  ],
+  "rooms": {
+   "Guides": {
+    "accentText": "guides-red-text",
+    "accentMark": "guides-red"
+   },
+   "Blog": {
+    "accentText": "blog-blue",
+    "accentMark": "blog-blue"
+   },
+   "Projects": {
+    "accentText": "ink",
+    "accentMark": "ink"
+   }
+  },
+  "source": "Figma file vAluWxzgrP5AQmiSbKIHVP (Documentation Shape)"
+ },
+ "components": [
+  {
+   "name": "Top bar",
+   "kind": "nav",
+   "refersTo": "nav-link",
+   "description": "Wordmark, the three rooms with the current one marked, and search.",
+   "html": "<nav class=\"ds-bar\"><b class=\"ds-wm\">LeeKB</b><a class=\"ds-room ds-on\" href=\"#\"><i></i>Guides</a><a class=\"ds-room\" href=\"#\">Blog</a><a class=\"ds-room\" href=\"#\">Projects</a><span class=\"ds-search\">Search<kbd>⌘K</kbd></span></nav>",
+   "css": ":host{--paper:#F2F2F0;--surface:#FFFFFF;--ink:#0A0A0A;--ink2:#555553;--grid:#DDDDDA;--red:#E30613;--red-text:#C1040F;--blue:#0050B4;}.ds-bar{display:flex;align-items:center;gap:32px;padding:0 40px;height:54px;background:var(--paper);border-bottom:2px solid var(--ink);font:400 15px/20px Archivo,Arial,sans-serif;color:var(--ink)}.ds-wm{font:700 17px/20px Archivo,Arial,sans-serif;margin-right:8px}.ds-room{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}.ds-room:hover{text-decoration:underline;text-underline-offset:4px}.ds-room:focus-visible{outline:2px solid var(--ink);outline-offset:3px}.ds-on{font-weight:700}.ds-on i{width:10px;height:10px;background:var(--red)}.ds-search{margin-left:auto;display:flex;justify-content:space-between;width:240px;padding:7px 12px;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink2);font-size:14px}.ds-search kbd{font:inherit}"
+  },
+  {
+   "name": "Statement block",
+   "kind": "card",
+   "refersTo": "statement-block",
+   "description": "Definitions, theorems, examples and proofs.",
+   "html": "<div class=\"ds-stmt\"><div class=\"ds-stmt-h\"><i></i><b>Definition 1.1</b><span>Statement</span></div><p>A statement is a sentence that is either true or false.</p></div>",
+   "css": ":host{--paper:#F2F2F0;--surface:#FFFFFF;--ink:#0A0A0A;--ink2:#555553;--grid:#DDDDDA;--red:#E30613;--red-text:#C1040F;--blue:#0050B4;}.ds-stmt{background:var(--surface);border:2px solid var(--ink);padding:16px 20px 18px;max-width:600px}.ds-stmt-h{display:flex;align-items:center;gap:10px;font:700 14px/20px Archivo,Arial,sans-serif;color:var(--ink)}.ds-stmt-h i{width:10px;height:10px;background:var(--red)}.ds-stmt-h span{font-weight:400}.ds-stmt p{margin:8px 0 0;font:400 16px/26px 'Source Serif 4',Georgia,serif;color:var(--ink)}"
+  },
+  {
+   "name": "Code block",
+   "kind": "custom",
+   "refersTo": "code-block",
+   "description": "Code with a filename header and Copy action.",
+   "html": "<div class=\"ds-code\"><div class=\"ds-code-h\"><b>hello.py</b><button>Copy</button></div><pre>print(\"Hello, world!\")</pre></div>",
+   "css": ":host{--paper:#F2F2F0;--surface:#FFFFFF;--ink:#0A0A0A;--ink2:#555553;--grid:#DDDDDA;--red:#E30613;--red-text:#C1040F;--blue:#0050B4;}.ds-code{background:#E6E6E3;border:2px solid var(--ink);max-width:600px}.ds-code-h{display:flex;justify-content:space-between;padding:8px 16px;border-bottom:2px solid var(--ink);font:700 14px/20px Archivo,Arial,sans-serif}.ds-code-h button{all:unset;cursor:pointer;color:var(--red-text);font:700 14px/20px Archivo,Arial,sans-serif}.ds-code-h button:hover{text-decoration:underline}.ds-code-h button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.ds-code pre{margin:0;padding:14px 16px 16px;font:400 15px/24px 'Geist Mono',ui-monospace,monospace}"
+  },
+  {
+   "name": "Progress marks",
+   "kind": "custom",
+   "description": "Done, here and to do, for lessons and chapters.",
+   "html": "<div class=\"ds-marks\"><i class=\"d\"></i><i class=\"d\"></i><i class=\"h\"></i><i></i><i></i><i></i></div>",
+   "css": ":host{--paper:#F2F2F0;--surface:#FFFFFF;--ink:#0A0A0A;--ink2:#555553;--grid:#DDDDDA;--red:#E30613;--red-text:#C1040F;--blue:#0050B4;}.ds-marks{display:flex;gap:6px}.ds-marks i{width:12px;height:12px;box-sizing:border-box;border:1.5px solid #858581}.ds-marks .d{background:var(--ink);border-color:var(--ink)}.ds-marks .h{background:var(--red);border-color:var(--red)}"
+  },
+  {
+   "name": "Guide card",
+   "kind": "card",
+   "refersTo": "guide-spine",
+   "description": "A guide on the home page, with spine, facts, progress and an action.",
+   "html": "<article class=\"ds-gc\"><div class=\"ds-gc-s\">1</div><div class=\"ds-gc-b\"><small>Guide</small><h3>Basic Mathematics</h3><p>From basic proofs to matrices and determinants.</p><a href=\"#\">Continue with 3 Linear equations →</a></div></article>",
+   "css": ":host{--paper:#F2F2F0;--surface:#FFFFFF;--ink:#0A0A0A;--ink2:#555553;--grid:#DDDDDA;--red:#E30613;--red-text:#C1040F;--blue:#0050B4;}.ds-gc{display:flex;background:var(--surface);border:2px solid var(--ink);max-width:590px}.ds-gc-s{width:72px;background:var(--red);color:#fff;font:700 64px/68px Archivo,Arial,sans-serif;text-align:center;padding-top:14px}.ds-gc-b{padding:26px 28px}.ds-gc-b small{font:700 14px/20px Archivo,Arial,sans-serif;color:var(--red-text)}.ds-gc-b h3{margin:4px 0 10px;font:700 36px/40px Archivo,Arial,sans-serif;letter-spacing:-0.02em}.ds-gc-b p{font:400 16px/26px 'Source Serif 4',Georgia,serif;color:var(--ink2);margin:0 0 18px}.ds-gc-b a{font:700 14px/20px Archivo,Arial,sans-serif;color:var(--ink);text-decoration:none}.ds-gc-b a:hover{text-decoration:underline}.ds-gc-b a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}"
+  },
+  {
+   "name": "Search field",
+   "kind": "input",
+   "refersTo": "search-field",
+   "description": "Site and blog search.",
+   "html": "<label class=\"ds-in\"><input placeholder=\"Search posts\"><kbd>/</kbd></label>",
+   "css": ":host{--paper:#F2F2F0;--surface:#FFFFFF;--ink:#0A0A0A;--ink2:#555553;--grid:#DDDDDA;--red:#E30613;--red-text:#C1040F;--blue:#0050B4;}.ds-in{display:flex;align-items:center;width:380px;height:40px;padding:0 14px;border:1.5px solid var(--ink);background:var(--surface)}.ds-in input{all:unset;flex:1;font:400 14px/19px Archivo,Arial,sans-serif;color:var(--ink)}.ds-in input::placeholder{color:var(--ink2)}.ds-in:focus-within{outline:2px solid var(--blue);outline-offset:2px}.ds-in kbd{font:400 14px Archivo,Arial,sans-serif;color:var(--ink2)}"
+  },
+  {
+   "name": "Topic chip",
+   "kind": "chip",
+   "refersTo": "topic-chip",
+   "description": "Blog topic filter.",
+   "html": "<button class=\"ds-chip\">Mathematics</button><button class=\"ds-chip ds-chip-on\">Python</button>",
+   "css": ":host{--paper:#F2F2F0;--surface:#FFFFFF;--ink:#0A0A0A;--ink2:#555553;--grid:#DDDDDA;--red:#E30613;--red-text:#C1040F;--blue:#0050B4;}.ds-chip{all:unset;cursor:pointer;height:30px;padding:0 12px;margin-right:8px;border:1px solid var(--grid);font:400 14px/30px Archivo,Arial,sans-serif;color:var(--ink)}.ds-chip:hover{border-color:var(--ink)}.ds-chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.ds-chip-on{background:var(--ink);color:var(--paper);border-color:var(--ink)}"
+  },
+  {
+   "name": "Toggle button",
+   "kind": "button",
+   "refersTo": "toggle-selected",
+   "description": "Square buttons for figure controls and solutions.",
+   "html": "<button class=\"ds-tg ds-tg-on\">Reflect</button><button class=\"ds-tg\">Reflect</button>",
+   "css": ":host{--paper:#F2F2F0;--surface:#FFFFFF;--ink:#0A0A0A;--ink2:#555553;--grid:#DDDDDA;--red:#E30613;--red-text:#C1040F;--blue:#0050B4;}.ds-tg{cursor:pointer;margin-right:8px;padding:7px 14px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);font:700 14px/20px Archivo,Arial,sans-serif;border-radius:0}.ds-tg:hover{background:var(--paper)}.ds-tg:focus-visible{outline:2px solid var(--ink);outline-offset:3px}.ds-tg-on,.ds-tg-on:hover{background:var(--ink);color:var(--paper)}"
+  }
+ ],
+ "narrative": {
+  "northStar": "The Gridded Study",
+  "keyCharacteristics": [
+   "A visible 12-column grid in every masthead, closed by a 2px ink rule.",
+   "Square corners everywhere. Squares are the interface's mark; circles belong to maths.",
+   "One signal colour per room: red for Guides, blue for Blog, ink for Projects.",
+   "Serif reading text, grotesque interface text, mono code.",
+   "Warm, five-hue diagrams that sit straight on the page with no card.",
+   "Progress marks (done, here, to do) wherever a reader moves through a guide."
+  ],
+  "rules": [
+   {
+    "name": "The One Room, One Signal Rule",
+    "section": "colors",
+    "body": "Inside a room, accents use only that room's colour. A blog page never shows Guides Red. A page that spans rooms, such as the home page, switches accent per section."
+   },
+   {
+    "name": "The Accent Is a Signal Rule",
+    "section": "colors",
+    "body": "Room colour marks position and action: the current room, where you are in a guide, links that move you on. It is never a background wash or decoration."
+   },
+   {
+    "name": "The Three Hues Rule",
+    "section": "colors",
+    "body": "A diagram uses at most three hues. Terracotta is always the focus, then teal, ochre, sage and plum in that order. Every colour also gets a text label, so nothing depends on colour alone."
+   },
+   {
+    "name": "The Ochre Label Rule",
+    "section": "colors",
+    "body": "Ochre is bright enough for lines and areas but not for small text. An ochre thing gets its label in diagram ink."
+   },
+   {
+    "name": "The Two Voices Rule",
+    "section": "typography",
+    "body": "Archivo for the interface, Source Serif for reading. A paragraph a reader should settle into is always serif; a thing they click or scan is always Archivo."
+   },
+   {
+    "name": "The Same x Rule",
+    "section": "typography",
+    "body": "Maths in figures is set in the reading serif, italic for letters, so it matches the KaTeX in the text."
+   },
+   {
+    "name": "The Rule, Not Shadow Rule",
+    "section": "elevation",
+    "body": "If something needs separating, draw a rule or a border. Never a shadow, blur or gradient."
+   },
+   {
+    "name": "The Square Interface Rule",
+    "section": "shapes",
+    "body": "If it is interface, it is square. If it is maths, it may be round."
+   }
+  ],
+  "overview": "LeeKB is a study wall built on a Swiss poster grid. One visible master grid governs every page: the\n12-column lines show through the masthead, a 2px ink rule closes it, and everything below hangs from\nthe same columns. The grid never changes from page to page. What changes is the masthead figure,\na small flat geometric composition that gives each guide, chapter, post or project its own face.\n\nUnderneath the poster is a reading room. The reading text is a calm serif column of about 65\ncharacters, with generous leading and more space above headings than below, because the guides\nand the blog are long and should be a pleasure to stay in. Interface text, labels and titles are a\ntight grotesque. Maths figures are warmer than the interface: brown-black ink and five muted hues,\ndrawn like a careful textbook, not a dashboard.\n\nThe site has three rooms, Guides, Blog and Projects, and each one has its own signal colour.\nEverything else is shared: one grid, one type system, one set of components.",
+  "dos": [
+   "**Do** show the 12-column grid in every masthead and close it with a 2px ink rule.",
+   "**Do** keep reading text at 18px with 30px leading in a column of about 600px.",
+   "**Do** use only the current room's colour for accents, switching per section on mixed pages.",
+   "**Do** give each guide, chapter, post and project its own flat geometric figure from squares, bars,",
+   "**Do** draw diagrams in diagram ink first and add at most three hues, with terracotta as the focus",
+   "**Do** mark placeholders as placeholders. Never invent posts, projects, dates or counts."
+  ],
+  "donts": [
+   "**Don't** round corners on any interface element.",
+   "**Don't** use shadows, gradients or blur.",
+   "**Don't** put Guides Red on a Blog page, or Blog Blue in Guides.",
+   "**Don't** put diagrams in cards or rounded boxes.",
+   "**Don't** set small text in ochre.",
+   "**Don't** copy Anthropic's typefaces, signature colours or branding. claude.com/resources is a"
+  ]
+ }
+}
