@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
 
 type StatementProps = {
@@ -11,38 +11,35 @@ type StatementProps = {
   children: ReactNode;
 };
 
-// the accent colour down the left edge, by kind
-const colors = {
-  Definition: "var(--color-fd-info)",
-  Theorem: "var(--color-fd-primary)",
-  Lemma: "var(--color-fd-primary)",
-  Proposition: "var(--color-fd-primary)",
-  Corollary: "var(--color-fd-primary)",
-  Conjecture: "var(--color-fd-warning)",
-  Example: "var(--color-fd-success)",
-  Remark: "var(--color-fd-muted-foreground)",
-  Exercise: "var(--color-fd-foreground)",
-};
+// every kind of statement shares one box; the kind and number are its label
+const kinds = [
+  "Definition",
+  "Theorem",
+  "Lemma",
+  "Proposition",
+  "Corollary",
+  "Conjecture",
+  "Example",
+  "Remark",
+  "Exercise",
+] as const;
 
-function createStatement(kind: keyof typeof colors) {
+function createStatement(kind: (typeof kinds)[number]) {
   function Statement({ id, title, number, children }: StatementProps) {
     // number is missing if the remark plugin didn't run, e.g. a dev server started before it was added
     const label = number ? `${kind} ${number}` : kind;
     return (
-      <div
-        id={id}
-        className="my-6 scroll-mt-24 rounded-lg border border-s-4 border-s-(--statement-color) bg-fd-card px-4 py-3 *:first:mt-0 *:last:mb-0"
-        style={{ "--statement-color": colors[kind] } as CSSProperties}
-      >
-        <p className="font-semibold">
+      <div id={id} className="lkb-statement" data-kind={kind.toLowerCase()}>
+        <p className="lkb-statement-head">
+          <span className="lkb-statement-mark" aria-hidden />
           {id ? (
-            <a href={`#${id}`} className="no-underline! font-semibold!">
+            <a href={`#${id}`} className="lkb-statement-label no-underline">
               {label}
             </a>
           ) : (
-            label
+            <span className="lkb-statement-label">{label}</span>
           )}
-          {title && <span className="font-normal"> ({title})</span>}.
+          {title && <span className="lkb-statement-title">{title}</span>}
         </p>
         {children}
       </div>
@@ -71,7 +68,7 @@ export function SeeAlso({
   sourceTitle?: string;
 }) {
   return (
-    <p className="text-sm text-fd-muted-foreground">
+    <p className="lkb-see-also">
       See also:{" "}
       <a href={source} target="_blank" rel="noreferrer">
         {sourceTitle ?? source}
@@ -80,7 +77,7 @@ export function SeeAlso({
   );
 }
 
-/** An unnumbered proof, ending with a ∎ and a link to an outside source for it. */
+/** An unnumbered proof, ending with a filled square (∎) and a link to an outside source for it. */
 export function Proof({
   source,
   sourceTitle,
@@ -92,13 +89,11 @@ export function Proof({
   children: ReactNode;
 }) {
   return (
-    <div className="relative my-4 border-s-2 ps-4 pe-6 *:last:mb-0">
-      <p className="italic">Proof.</p>
+    <div className="lkb-proof">
+      <p className="lkb-proof-label">Proof</p>
       {children}
       {source && <SeeAlso source={source} sourceTitle={sourceTitle} />}
-      <span className="absolute inset-e-0 bottom-0" aria-label="end of proof">
-        ∎
-      </span>
+      <span className="lkb-proof-end" role="img" aria-label="end of proof" />
     </div>
   );
 }

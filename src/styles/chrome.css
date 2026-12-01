@@ -114,3 +114,302 @@
   border-color: var(--lkb-grid);
   font-family: var(--lkb-sans);
 }
+
+/* ---------- masthead ---------- */
+
+/* full width, with the grid's column lines showing through, closed by a 2px rule */
+.lkb-masthead {
+  grid-area: masthead;
+  /* it spans every grid column; without this its minimum width would widen the outer
+     columns and squeeze the reading column */
+  min-width: 0;
+  contain: inline-size;
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 250px;
+  padding: 30px var(--lkb-margin) 36px;
+  border-bottom: var(--lkb-rule) solid var(--lkb-ink);
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--lkb-grid) 0 1px,
+    transparent 1px 100px
+  );
+  background-position: var(--lkb-margin) 0;
+}
+
+.lkb-masthead-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  min-width: 0;
+}
+
+.lkb-path {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 0;
+  font: 700 14px/20px var(--lkb-sans);
+  color: var(--lkb-ink);
+}
+.lkb-path-muted {
+  color: var(--lkb-ink-2);
+}
+
+.lkb-title {
+  margin: 48px 0 0 -0.05em;
+  font: 700 clamp(56px, 7.2vw, 104px) / 1 var(--lkb-sans);
+  letter-spacing: -0.04em;
+  color: var(--lkb-ink);
+  text-wrap: balance;
+}
+
+.lkb-figure {
+  flex: none;
+  align-self: center;
+  width: 300px;
+  height: 210px;
+}
+
+@media (max-width: 1279px) {
+  .lkb-figure {
+    width: 220px;
+    height: 154px;
+  }
+}
+
+@media (max-width: 767px) {
+  .lkb-masthead {
+    position: relative;
+    min-height: 0;
+    padding: 22px 20px 28px;
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--lkb-grid) 0 1px,
+      transparent 1px 87.5px
+    );
+    background-position: 20px 0;
+  }
+  .lkb-path {
+    flex-direction: column;
+    gap: 2px;
+    padding-right: 128px;
+  }
+  .lkb-title {
+    margin-top: 40px;
+    font-size: 52px;
+    line-height: 56px;
+  }
+  .lkb-figure {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 108px;
+    height: 76px;
+  }
+}
+
+/* the masthead carries the page title, so Fumadocs' own heading is hidden */
+#nd-page > h1 {
+  display: none;
+}
+
+/* the page description becomes the lesson's lead paragraph */
+#nd-page > h1 + p {
+  max-width: var(--lkb-measure);
+  margin: 0;
+  font: 500 21px/30px var(--lkb-sans);
+  color: var(--lkb-ink);
+}
+
+/* ---------- contents items and progress marks ---------- */
+
+#nd-sidebar :is(button, a) {
+  border-radius: 0;
+}
+#nd-sidebar :is(button, a):hover,
+#nd-sidebar :is(button, a)[data-active="true"] {
+  background: transparent;
+}
+/* guide and chapter folders */
+#nd-sidebar button,
+#nd-sidebar a:not(.lkb-item) {
+  color: var(--lkb-ink);
+  font: 600 15px/20px var(--lkb-sans);
+}
+
+.lkb-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-block: 6px;
+  padding-inline-end: 8px;
+  font: 400 15px/20px var(--lkb-sans);
+  color: var(--lkb-ink-2);
+  text-decoration-line: none;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--lkb-accent);
+  overflow-wrap: anywhere;
+}
+.lkb-item:hover {
+  color: var(--lkb-ink);
+  text-decoration-line: underline;
+}
+.lkb-item[data-active="true"] {
+  color: var(--lkb-ink);
+  font-weight: 700;
+}
+
+.lkb-mark {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin-top: 4px;
+}
+.lkb-mark-box {
+  fill: none;
+  stroke: var(--lkb-mark-empty);
+  stroke-width: 1.5;
+}
+.lkb-mark[data-state="read"] .lkb-mark-box {
+  fill: var(--lkb-ink);
+  stroke: var(--lkb-ink);
+}
+.lkb-mark[data-state="here"] .lkb-mark-box {
+  fill: var(--lkb-accent);
+  stroke: var(--lkb-accent);
+}
+.lkb-mark-tick {
+  fill: none;
+  stroke: var(--lkb-paper);
+  stroke-width: 1.6;
+  stroke-linecap: square;
+}
+
+/* ---------- on this page ---------- */
+
+#nd-toc {
+  font-family: var(--lkb-sans);
+}
+#nd-toc h3,
+#nd-toc > p,
+#nd-toc [id="toc-title"] {
+  font: 700 14px/20px var(--lkb-sans);
+  color: var(--lkb-ink);
+}
+#nd-toc a {
+  font: 400 14px/19px var(--lkb-sans);
+  color: var(--lkb-ink-2);
+}
+#nd-toc a:hover,
+#nd-toc a[data-active="true"] {
+  color: var(--lkb-ink);
+}
+
+/* ---------- code blocks ---------- */
+
+#nd-page figure.shiki {
+  margin-block: 24px;
+  background: var(--lkb-code);
+  border: var(--lkb-rule) solid var(--lkb-ink);
+  border-radius: 0;
+}
+/* header row: file name (or "Output") and the copy button, closed by a 2px rule */
+#nd-page figure.shiki > div:first-child:not(:only-child) {
+  height: 38px;
+  border-bottom: var(--lkb-rule) solid var(--lkb-ink);
+  font: 700 14px/20px var(--lkb-sans);
+  color: var(--lkb-ink);
+}
+#nd-page figure.shiki pre,
+#nd-page figure.shiki code {
+  font-family: var(--lkb-mono);
+  font-size: 15px;
+  line-height: 24px;
+}
+#nd-page figure.shiki button {
+  border-radius: 0;
+  color: var(--lkb-accent-text);
+}
+
+/* ---------- accordions (exercise sets, solutions, summaries) ---------- */
+
+/* a toggle between two rules, not a box: exercise boxes sit inside it */
+#nd-page [data-orientation="vertical"]:not([data-orientation] [data-orientation]) {
+  margin-block: 24px;
+  background: transparent;
+  border: 0;
+  border-block: var(--lkb-rule) solid var(--lkb-ink);
+  border-radius: 0;
+}
+#nd-page h3[data-accordion-value] {
+  font: 600 17px/24px var(--lkb-sans);
+  color: var(--lkb-ink);
+}
+#nd-page h3[data-accordion-value] button {
+  padding-inline: 0;
+}
+/* a solution inside an exercise: a lighter hairline toggle */
+#nd-page .lkb-statement [data-orientation="vertical"]:not([data-orientation] [data-orientation]) {
+  margin-block: 16px 0;
+  border-block: var(--lkb-hairline) solid var(--lkb-grid);
+}
+#nd-page .lkb-statement h3[data-accordion-value] {
+  font: 700 14px/20px var(--lkb-sans);
+}
+
+/* ---------- end of the lesson: last updated, previous and next ---------- */
+
+#nd-page > p.text-sm {
+  max-width: var(--lkb-measure);
+  margin-top: 40px;
+  font: 400 13px/18px var(--lkb-sans);
+  color: var(--lkb-ink-2);
+}
+
+#nd-page > .\@container {
+  max-width: var(--lkb-measure);
+  gap: 24px;
+}
+#nd-page > .\@container > a {
+  gap: 4px;
+  padding: 12px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: var(--lkb-rule) solid var(--lkb-ink);
+  border-radius: 0;
+}
+#nd-page > .\@container > a::before {
+  content: "Previous";
+  font: 700 13px/18px var(--lkb-sans);
+  color: var(--lkb-ink-2);
+}
+#nd-page > .\@container > a.text-end::before {
+  content: "Next";
+}
+#nd-page > .\@container > a svg {
+  display: none;
+}
+#nd-page > .\@container > a > div {
+  font: 700 21px/28px var(--lkb-sans);
+  letter-spacing: -0.01em;
+  color: var(--lkb-ink);
+}
+#nd-page > .\@container > a.text-end > div {
+  color: var(--lkb-accent-text);
+}
+#nd-page > .\@container > a > p {
+  font: 400 14px/19px var(--lkb-sans);
+}
+#nd-page > .\@container > a:hover {
+  background: transparent;
+}
+#nd-page > .\@container > a:hover > div {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--lkb-accent);
+}

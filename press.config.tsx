@@ -13,12 +13,23 @@ import { mdxComponents } from "./src/components/mdx";
 import { createNotebookLayoutPage } from "fumapress/layouts/notebook";
 import { searchPlugin } from "./src/lib/search-plugin";
 import { SiteHeader } from "./src/components/site-header";
+import { PageGrid } from "./src/components/page-grid";
+import { ContentsItem } from "./src/components/contents-item";
 
 const NotebookLayout = createNotebookLayoutPage<typeof config.$context>({
   render: () => ({
-    // our own top bar across the full width, above the contents sidebar
-    layoutProps: { nav: { mode: "top" }, slots: { header: SiteHeader } },
+    // our own top bar and masthead across the full width, above the three columns
+    layoutProps: {
+      nav: { mode: "top" },
+      slots: { header: SiteHeader, container: PageGrid },
+      // contents entries with progress marks
+      sidebar: { components: { Item: ContentsItem } },
+    },
+    // the masthead already says where you are
+    pageProps: { breadcrumb: { enabled: false } },
   }),
+  // no "Copy Markdown / Open" row above the lesson
+  renderPageActions: () => null,
 });
 
 const docs = defineDocs({

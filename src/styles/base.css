@@ -124,3 +124,101 @@ html {
 #nd-page .prose .katex {
   font-size: 1.08em;
 }
+
+/* heading anchors are links too, but they shouldn't look like them */
+#nd-page .prose :is(h1, h2, h3, h4) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- statements: definitions, theorems, examples, exercises ---------- */
+
+.lkb-statement {
+  margin-block: 28px;
+  padding: 16px 20px 18px;
+  background: var(--lkb-surface);
+  border: var(--lkb-rule) solid var(--lkb-ink);
+  font-size: 17px;
+  line-height: 28px;
+  scroll-margin-top: 96px;
+}
+#nd-page .lkb-statement > :last-child {
+  margin-bottom: 0;
+}
+
+/* the header is styled on its own, so hover previews (which copy the box's insides) match */
+.lkb-statement-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+  margin: 0 0 8px;
+  font: 700 14px/20px var(--lkb-sans);
+  color: var(--lkb-ink);
+}
+.lkb-statement-mark {
+  align-self: center;
+  width: 10px;
+  height: 10px;
+  background: var(--lkb-accent);
+}
+#nd-page .prose a.lkb-statement-label,
+.lkb-statement-label {
+  color: var(--lkb-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.lkb-statement-title {
+  font-weight: 400;
+}
+
+/* ---------- proofs ---------- */
+
+.lkb-proof {
+  position: relative;
+  margin-block: 20px 28px;
+  padding-bottom: 4px;
+}
+#nd-page .lkb-proof > :last-child {
+  margin-bottom: 0;
+}
+.lkb-proof-label {
+  margin: 0 0 6px !important;
+  font: 700 14px/20px var(--lkb-sans);
+}
+/* the end of a proof: a small filled square, set at the end of the last line */
+.lkb-proof-end {
+  display: block;
+  width: 9px;
+  height: 9px;
+  margin: -16px 0 0 auto;
+  background: var(--lkb-ink);
+}
+
+.lkb-see-also {
+  font: 400 14px/20px var(--lkb-sans);
+  color: var(--lkb-ink-2);
+}
+
+/* ---------- figures ---------- */
+
+.lkb-figure-block {
+  margin: 40px 0;
+}
+.lkb-figcaption {
+  max-width: var(--lkb-measure);
+  margin-top: 16px;
+  font: 400 16px/26px var(--lkb-serif);
+  color: var(--lkb-ink-2);
+}
+
+/* wide maths and figures scroll inside the column instead of widening the page on phones */
+#nd-page .prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 2px;
+}
+.lkb-figure-block {
+  max-width: 100%;
+  overflow-x: auto;
+}

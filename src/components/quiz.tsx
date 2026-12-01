@@ -223,7 +223,7 @@ export function Quiz({
   }, [src, storageKey]);
 
   const frame =
-    "not-prose my-8 rounded-xl border bg-fd-card p-5 text-fd-card-foreground sm:p-6";
+    "not-prose my-8 border-2 border-(--lkb-ink) bg-fd-card p-5 font-sans text-fd-card-foreground sm:p-6";
 
   if (failed) {
     return (
@@ -274,10 +274,7 @@ export function Quiz({
   if (view === "start") {
     return (
       <div className={frame} data-quiz={src}>
-        <p className="text-xs font-medium tracking-wide text-fd-muted-foreground uppercase">
-          Test yourself
-        </p>
-        <h3 className="mt-1 text-lg font-semibold">{data.title}</h3>
+        <h3 className="text-lg font-semibold">{data.title}</h3>
         {data.description && (
           <p className="mt-2 text-sm text-fd-muted-foreground">
             {data.description}
@@ -351,10 +348,7 @@ export function Quiz({
       .filter(({ q }) => progress.answers[q.id] !== q.answer);
     return (
       <div className={frame} data-quiz={src}>
-        <p className="text-xs font-medium tracking-wide text-fd-muted-foreground uppercase">
-          Results
-        </p>
-        <h3 className="mt-1 text-lg font-semibold">
+        <h3 className="text-lg font-semibold">
           {correctCount} out of {questions.length} correct
         </h3>
         <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
