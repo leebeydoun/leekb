@@ -24,7 +24,7 @@ html {
 
 /* ---------- the reading column ---------- */
 
-#nd-page .prose {
+:is(#nd-page, .lkb-article) .prose {
   max-width: var(--lkb-measure);
   font-family: var(--lkb-serif);
   font-size: 18px;
@@ -46,43 +46,43 @@ html {
   --tw-prose-td-borders: var(--lkb-grid);
 }
 
-#nd-page .prose :where(p, ul, ol) {
+:is(#nd-page, .lkb-article) .prose :where(p, ul, ol) {
   margin-block: 0 18px;
 }
 
-#nd-page .prose :where(h2, h3, h4) {
+:is(#nd-page, .lkb-article) .prose :where(h2, h3, h4) {
   font-family: var(--lkb-sans);
   color: var(--lkb-ink);
   font-variant-numeric: lining-nums;
   text-wrap: balance;
 }
-#nd-page .prose :where(h2) {
+:is(#nd-page, .lkb-article) .prose :where(h2) {
   font-size: 28px;
   line-height: 34px;
   font-weight: 700;
   letter-spacing: -0.02em;
   margin: 48px 0 16px;
 }
-#nd-page .prose :where(h3) {
+:is(#nd-page, .lkb-article) .prose :where(h3) {
   font-size: 21px;
   line-height: 28px;
   font-weight: 700;
   letter-spacing: -0.01em;
   margin: 36px 0 12px;
 }
-#nd-page .prose :where(h4) {
+:is(#nd-page, .lkb-article) .prose :where(h4) {
   font-size: 17px;
   line-height: 24px;
   font-weight: 600;
   margin: 28px 0 8px;
 }
 
-#nd-page .prose :where(strong) {
+:is(#nd-page, .lkb-article) .prose :where(strong) {
   font-weight: 600;
 }
 
 /* links: ink text with an underline in the room's colour */
-#nd-page .prose :where(a:not(.no-underline)) {
+:is(#nd-page, .lkb-article) .prose :where(a:not(.no-underline)) {
   color: inherit;
   font-weight: inherit;
   text-decoration-line: underline;
@@ -91,15 +91,15 @@ html {
   text-underline-offset: 3px;
   transition: color 120ms ease-out;
 }
-#nd-page .prose :where(a:not(.no-underline)):hover {
+:is(#nd-page, .lkb-article) .prose :where(a:not(.no-underline)):hover {
   color: var(--lkb-accent-text);
 }
 
 /* lists: square bullets and Archivo numbers, both in the room's colour */
-#nd-page .prose :where(ul) {
+:is(#nd-page, .lkb-article) .prose :where(ul) {
   list-style-type: square;
 }
-#nd-page .prose :where(ol > li)::marker {
+:is(#nd-page, .lkb-article) .prose :where(ol > li)::marker {
   font-family: var(--lkb-sans);
   font-weight: 700;
   font-size: 15px;
@@ -107,7 +107,7 @@ html {
 }
 
 /* inline code: a flat ground patch, no border or rounding */
-#nd-page .prose :where(:not(pre) > code) {
+:is(#nd-page, .lkb-article) .prose :where(:not(pre) > code) {
   font-family: var(--lkb-mono);
   font-size: 0.89em;
   background: var(--lkb-code);
@@ -115,18 +115,18 @@ html {
   padding: 1px 4px;
 }
 
-#nd-page .prose :where(hr) {
+:is(#nd-page, .lkb-article) .prose :where(hr) {
   border-top: var(--lkb-rule) solid var(--lkb-ink);
   margin-block: 48px;
 }
 
 /* KaTeX sits a little smaller than its default so it matches the serif */
-#nd-page .prose .katex {
+:is(#nd-page, .lkb-article) .prose .katex {
   font-size: 1.08em;
 }
 
 /* heading anchors are links too, but they shouldn't look like them */
-#nd-page .prose :is(h1, h2, h3, h4) a {
+:is(#nd-page, .lkb-article) .prose :is(h1, h2, h3, h4) a {
   color: inherit;
   text-decoration: none;
 }
@@ -142,7 +142,7 @@ html {
   line-height: 28px;
   scroll-margin-top: 96px;
 }
-#nd-page .lkb-statement > :last-child {
+:is(#nd-page, .lkb-article) .lkb-statement > :last-child {
   margin-bottom: 0;
 }
 
@@ -162,7 +162,7 @@ html {
   height: 10px;
   background: var(--lkb-accent);
 }
-#nd-page .prose a.lkb-statement-label,
+:is(#nd-page, .lkb-article) .prose a.lkb-statement-label,
 .lkb-statement-label {
   color: var(--lkb-ink);
   font-weight: 700;
@@ -179,7 +179,7 @@ html {
   margin-block: 20px 28px;
   padding-bottom: 4px;
 }
-#nd-page .lkb-proof > :last-child {
+:is(#nd-page, .lkb-article) .lkb-proof > :last-child {
   margin-bottom: 0;
 }
 .lkb-proof-label {
@@ -213,7 +213,7 @@ html {
 }
 
 /* wide maths and figures scroll inside the column instead of widening the page on phones */
-#nd-page .prose .katex-display {
+:is(#nd-page, .lkb-article) .prose .katex-display {
   overflow-x: auto;
   overflow-y: hidden;
   padding-block: 2px;

@@ -67,7 +67,12 @@ export function GuideEmblem({
     ? ["var(--lkb-accent)", "var(--lkb-ink)"]
     : ["var(--lkb-planned)", "var(--lkb-planned-2)"];
   return (
-    <svg className="lkb-emblem" viewBox="0 0 32 32" aria-hidden focusable="false">
+    <svg
+      className="lkb-emblem"
+      viewBox="0 0 32 32"
+      aria-hidden
+      focusable="false"
+    >
       {shapes[emblem](a, b)}
     </svg>
   );

@@ -20,7 +20,7 @@ export function PageGrid(props: ComponentProps<"div">) {
       {...props}
       style={
         {
-          gridTemplate: `". header header header ."
+          gridTemplate: `"header header header header header"
 "masthead masthead masthead masthead masthead"
 "sidebar sidebar toc-popover toc-popover ."
 "sidebar sidebar main toc ." 1fr / minmax(min-content, 1fr) var(--fd-sidebar-col) minmax(0, ${pageCol}) var(--fd-toc-col) minmax(min-content, 1fr)`,

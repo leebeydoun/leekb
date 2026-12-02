@@ -1,0 +1,373 @@
+/* The Blog and Projects rooms: an article page (details down the left, the reading column),
+   the post archive, topics and project cards. Same grid world as the lessons. */
+
+/* ---------- article pages ---------- */
+
+.lkb-article-grid {
+  display: grid;
+  grid-template-columns: 200px minmax(0, var(--lkb-measure));
+  gap: 40px;
+  padding: 48px var(--lkb-margin) 96px;
+}
+
+.lkb-article-meta dl {
+  position: sticky;
+  top: 88px;
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  font-family: var(--lkb-sans);
+}
+.lkb-article-meta dt {
+  font: 400 13px/18px var(--lkb-sans);
+  color: var(--lkb-ink-2);
+}
+.lkb-article-meta dd {
+  margin: 2px 0 0;
+  font: 600 14px/20px var(--lkb-sans);
+}
+
+.lkb-topic-list {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lkb-topic-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lkb-topic-list li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--lkb-accent);
+}
+.lkb-topic-list a,
+.lkb-year-links a,
+.lkb-footer-links a,
+.lkb-topic-index a {
+  color: var(--lkb-ink);
+  text-decoration-line: none;
+  text-decoration-color: var(--lkb-accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.lkb-topic-list a:hover,
+.lkb-year-links a:hover,
+.lkb-footer-links a:hover,
+.lkb-topic-index a:hover {
+  text-decoration-line: underline;
+}
+
+.lkb-article {
+  min-width: 0;
+}
+.lkb-lead {
+  margin: 0 0 28px;
+  font: 500 21px/30px var(--lkb-sans);
+  text-wrap: pretty;
+}
+.lkb-article-end {
+  margin: 56px 0 0;
+  padding-top: 18px;
+  border-top: var(--lkb-rule) solid var(--lkb-ink);
+}
+
+/* ---------- post archive ---------- */
+
+.lkb-archive {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 56px;
+  padding: 48px var(--lkb-margin) 96px;
+}
+
+.lkb-year + .lkb-year {
+  margin-top: 48px;
+}
+.lkb-year-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: var(--lkb-rule) solid var(--lkb-ink);
+  font: 700 28px/32px var(--lkb-sans);
+  letter-spacing: -0.02em;
+  scroll-margin-top: 80px;
+}
+.lkb-year-head span {
+  font: 400 13px/18px var(--lkb-sans);
+  letter-spacing: 0;
+  color: var(--lkb-ink-2);
+}
+
+.lkb-post-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lkb-post-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--lkb-grid);
+}
+.lkb-post-date,
+.lkb-post-topic {
+  font: 400 13px/18px var(--lkb-sans);
+  color: var(--lkb-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.lkb-post-topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.lkb-post-topic::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--lkb-accent);
+}
+.lkb-post-title {
+  font: 600 17px/24px var(--lkb-sans);
+  color: var(--lkb-ink);
+  text-decoration-line: none;
+  text-decoration-color: var(--lkb-accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  text-wrap: pretty;
+}
+/* the whole row opens the post */
+.lkb-post-title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.lkb-post-row:hover .lkb-post-title {
+  text-decoration-line: underline;
+}
+.lkb-post-title:focus-visible {
+  outline: none;
+}
+.lkb-post-title:focus-visible::after {
+  outline: 2px solid var(--lkb-ink);
+  outline-offset: 2px;
+}
+
+.lkb-archive-side {
+  align-self: start;
+  position: sticky;
+  top: 88px;
+}
+.lkb-side-title {
+  margin: 0 0 10px;
+  font: 700 14px/20px var(--lkb-sans);
+}
+.lkb-side-title:not(:first-child) {
+  margin-top: 28px;
+}
+.lkb-side-note {
+  margin: 28px 0 0;
+  font: 400 13px/18px var(--lkb-sans);
+  color: var(--lkb-ink-2);
+}
+
+.lkb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lkb-chip {
+  display: inline-block;
+  padding: 5px 10px;
+  border: 1px solid var(--lkb-grid);
+  background: var(--lkb-surface);
+  font: 400 13px/18px var(--lkb-sans);
+  color: var(--lkb-ink);
+  text-decoration: none;
+  transition: border-color 120ms ease-out;
+}
+.lkb-chip:hover {
+  border-color: var(--lkb-ink);
+}
+.lkb-chip[aria-current="page"] {
+  border-color: var(--lkb-ink);
+  background: var(--lkb-ink);
+  color: var(--lkb-paper);
+}
+
+.lkb-year-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 400 14px/20px var(--lkb-sans);
+}
+.lkb-year-links li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--lkb-grid);
+}
+.lkb-year-links span {
+  color: var(--lkb-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.lkb-topic-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lkb-topic-index li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--lkb-grid);
+  font: 600 16px/22px var(--lkb-sans);
+}
+.lkb-topic-index span {
+  font: 400 13px/18px var(--lkb-sans);
+  color: var(--lkb-ink-2);
+}
+
+/* ---------- project cards ---------- */
+
+.lkb-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lkb-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: var(--lkb-rule) solid var(--lkb-ink);
+  background: var(--lkb-surface);
+}
+/* an ink panel with the project's figure in paper and grey */
+.lkb-card-art {
+  display: grid;
+  place-items: center;
+  height: 140px;
+  padding: 20px;
+  background: var(--lkb-ink);
+  border-bottom: var(--lkb-rule) solid var(--lkb-ink);
+}
+.lkb-card-art .lkb-figure {
+  --lkb-accent: var(--lkb-paper);
+  --lkb-ink: var(--lkb-planned);
+  width: 140px;
+  height: 98px;
+}
+.lkb-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px 14px 14px;
+}
+.lkb-card-title {
+  font: 700 18px/24px var(--lkb-sans);
+  color: var(--lkb-ink);
+  text-decoration-line: none;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+.lkb-card-title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.lkb-card:hover .lkb-card-title {
+  text-decoration-line: underline;
+}
+.lkb-card-title:focus-visible {
+  outline: none;
+}
+.lkb-card-title:focus-visible::after {
+  outline: 2px solid var(--lkb-ink);
+  outline-offset: 3px;
+}
+.lkb-card-text {
+  margin: 6px 0 0;
+  font: 400 15px/24px var(--lkb-serif);
+  color: var(--lkb-ink-2);
+}
+.lkb-card-meta {
+  margin: auto 0 0;
+  padding-top: 14px;
+  font: 400 12px/16px var(--lkb-sans);
+  color: var(--lkb-ink-2);
+}
+
+/* ---------- footer links ---------- */
+
+.lkb-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px 40px;
+}
+.lkb-footer-links {
+  display: flex;
+  gap: 28px;
+  font: 400 15px/20px var(--lkb-sans);
+}
+
+/* ---------- smaller screens ---------- */
+
+@media (max-width: 1023px) {
+  .lkb-archive {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .lkb-archive-side {
+    position: static;
+  }
+}
+
+@media (max-width: 899px) {
+  .lkb-article-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .lkb-article-meta dl {
+    position: static;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .lkb-article-grid,
+  .lkb-archive {
+    padding: 32px 20px 64px;
+  }
+  .lkb-lead {
+    font-size: 19px;
+    line-height: 28px;
+  }
+  .lkb-post-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .lkb-post-date {
+    order: -1;
+  }
+}

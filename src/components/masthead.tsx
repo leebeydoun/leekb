@@ -143,7 +143,7 @@ const compositions: (() => ReactNode)[] = [
   ),
 ];
 
-function ChapterFigure({ seed }: { seed: number }) {
+export function ChapterFigure({ seed }: { seed: number }) {
   const n = compositions.length;
   const draw = compositions[(((seed - 1) % n) + n) % n];
   return (

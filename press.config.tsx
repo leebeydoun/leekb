@@ -17,6 +17,19 @@ import { PageGrid } from "./src/components/page-grid";
 import { ContentsItem } from "./src/components/contents-item";
 import { HomePage } from "./src/components/home/home-page";
 import { readCatalogue } from "./src/lib/catalogue";
+import { blogPlugin } from "fumapress/plugins/blog";
+import { z } from "zod";
+import { RoomLayout } from "./src/components/room-layout";
+import { BlogPostPage } from "./src/components/blog/post-page";
+import {
+  BlogIndex,
+  BlogTopic,
+  BlogTopics,
+} from "./src/components/blog/blog-index";
+import { isPost, readPosts } from "./src/lib/posts";
+import { readProjects } from "./src/lib/projects";
+import { projectsPlugin } from "./src/lib/projects-plugin";
+import { rooms } from "./src/lib/rooms-fs";
 
 const NotebookLayout = createNotebookLayoutPage<typeof config.$context>({
   render: () => ({
@@ -38,7 +51,15 @@ const docs = defineDocs({
   dir: "content",
   docs: {
     async: true,
-    schema: pageSchema,
+    // posts add a date and topics; project write-ups a kind, a year and links
+    schema: pageSchema.extend({
+      date: z.union([z.string(), z.date()]).optional(),
+      tags: z.array(z.string()).optional(),
+      kind: z.string().optional(),
+      year: z.union([z.string(), z.number()]).optional(),
+      repo: z.url().optional(),
+      site: z.url().optional(),
+    }),
     lastModified: true,
     mdxOptions: applyMdxPreset({
       remarkPlugins: [
@@ -76,22 +97,43 @@ const config = defineConfig({
         <HomePage
           subjects={readCatalogue(source.getPageTree(props.lang))}
           intro={body?.node}
+          posts={rooms.blog ? (await readPosts()).slice(0, 6) : []}
+          projects={rooms.projects ? await readProjects() : []}
         />
       );
     }
     return <NotebookLayout {...props} />;
   },
-}).adapters(
-  fumadocsMdx({
-    // the defaults, plus our components so content files can use them without importing
-    async getMdxComponents(page) {
-      return {
-        ...defaultMdxComponents,
-        a: createRelativeLink(await this.getLoader(), page),
-        ...mdxComponents,
-      };
-    },
-  }),
-).plugins(searchPlugin());
+})
+  .adapters(
+    fumadocsMdx({
+      // the defaults, plus our components so content files can use them without importing
+      async getMdxComponents(page) {
+        return {
+          ...defaultMdxComponents,
+          a: createRelativeLink(await this.getLoader(), page),
+          ...mdxComponents,
+        };
+      },
+    }),
+  )
+  .plugins(
+    searchPlugin(),
+    // the Blog and Projects rooms only exist once they have a page
+    rooms.blog &&
+      blogPlugin({
+        isBlog: (page) => isPost(page as { slugs: string[] }),
+        layouts: {
+          layout: ({ children }) => (
+            <RoomLayout room="blog">{children}</RoomLayout>
+          ),
+          page: ({ page }) => <BlogPostPage page={page} />,
+          index: BlogIndex,
+          tags: BlogTopics,
+          tag: BlogTopic,
+        },
+      }),
+    rooms.projects && projectsPlugin(),
+  );
 
 export default config;

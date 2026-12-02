@@ -14,7 +14,10 @@ type Resume = {
 };
 
 /** Where to pick a guide up: the first unread lesson after the last one read. */
-function resumeOf(guide: Guide, read: (url: string) => boolean): Resume | undefined {
+function resumeOf(
+  guide: Guide,
+  read: (url: string) => boolean,
+): Resume | undefined {
   const lessons = guide.chapters.flatMap((chapter, c) =>
     chapter.lessons.map((url) => ({ url, c })),
   );
@@ -30,11 +33,7 @@ function resumeOf(guide: Guide, read: (url: string) => boolean): Resume | undefi
     chapter: next.c,
     href: next.url,
     marks: guide.chapters.map((chapter, c) =>
-      c === next.c
-        ? "here"
-        : chapter.lessons.every(read)
-          ? "read"
-          : "todo",
+      c === next.c ? "here" : chapter.lessons.every(read) ? "read" : "todo",
     ),
   };
 }

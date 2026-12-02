@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 import { useHomeLayout } from "fumadocs-ui/layouts/home";
 import { TopBar } from "../top-bar";
 
-/** The top bar on the home page, with search and theme from Fumadocs' home layout. */
+/** The top bar outside the guides, with search and theme from Fumadocs' home layout. */
 export function HomeHeader(props: ComponentProps<"header">) {
   const { slots } = useHomeLayout();
   return (
@@ -16,7 +16,14 @@ export function HomeHeader(props: ComponentProps<"header">) {
   );
 }
 
-/** The home page's outer box: the top bar and the page, full width. */
-export function HomeShell({ children }: ComponentProps<"main">) {
-  return <div className="lkb-home-shell">{children}</div>;
+/** The outer box of the home, blog and project pages: the top bar and the page, full width. */
+export function HomeShell({
+  children,
+  "data-room": room,
+}: ComponentProps<"main"> & { "data-room"?: string }) {
+  return (
+    <div data-room={room} className="lkb-home-shell">
+      {children}
+    </div>
+  );
 }

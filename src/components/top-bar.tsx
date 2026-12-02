@@ -9,14 +9,33 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const withoutBase = (path: string) =>
   base && path.startsWith(base) ? path.slice(base.length) || "/" : path;
 
-// The rooms shown in the top bar. Blog and Projects join this list once they exist,
-// so the bar never links to a page that isn't there.
+// The rooms shown in the top bar. Blog and Projects join once they have a page, so the
+// bar never links to a page that isn't there.
 const rooms = [
   {
     name: "Guides",
     href: "/maths/basic-proofs/introduction",
-    match: (path: string) => /^\/(maths|python)(\/|$)/.test(path),
+    // every guide: anything that isn't home, the blog or projects
+    match: (path: string) => !/^\/((blog|projects)(\/|$)|$)/.test(path),
   },
+  ...(__LKB_ROOMS__.blog
+    ? [
+        {
+          name: "Blog",
+          href: "/blog",
+          match: (path: string) => /^\/blog(\/|$)/.test(path),
+        },
+      ]
+    : []),
+  ...(__LKB_ROOMS__.projects
+    ? [
+        {
+          name: "Projects",
+          href: "/projects",
+          match: (path: string) => /^\/projects(\/|$)/.test(path),
+        },
+      ]
+    : []),
 ];
 
 type SearchTriggers =
@@ -79,10 +98,8 @@ export function TopBar({
               className="lkb-icon-button md:hidden"
             />
           )}
-          {ThemeSwitch && (
-            // on phones the theme switch lives in the contents menu, when there is one
-            <ThemeSwitch className={menu ? "lkb-theme max-md:hidden" : "lkb-theme"} />
-          )}
+          {/* no room for it on phones: there it lives in the contents menu, or follows the system */}
+          {ThemeSwitch && <ThemeSwitch className="lkb-theme max-md:hidden" />}
           {menu}
         </div>
       </div>

@@ -8,6 +8,13 @@
   border-bottom: var(--lkb-rule) solid var(--lkb-ink);
 }
 
+/* on lesson pages the bar spans every grid column; like the masthead, it must not widen the
+   outer columns and squeeze the reading column */
+#nd-subnav {
+  min-width: 0;
+  contain: inline-size;
+}
+
 .lkb-bar-inner {
   display: flex;
   align-items: center;
@@ -100,10 +107,38 @@
   padding: 8px;
 }
 
+.lkb-bar-end {
+  flex: none;
+}
+
 @media (max-width: 767px) {
   .lkb-bar-inner {
-    gap: 24px;
+    gap: 14px;
     padding: 0 20px;
+  }
+  /* the rooms shrink, and scroll sideways on the narrowest phones, so search and the
+     contents menu always stay on screen */
+  .lkb-rooms {
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .lkb-room {
+    flex: none;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .lkb-room-mark {
+    width: 8px;
+    height: 8px;
+  }
+  .lkb-bar-end {
+    gap: 8px;
+  }
+  .lkb-icon-button {
+    padding: 6px;
   }
 }
 
@@ -311,26 +346,26 @@
 
 /* ---------- code blocks ---------- */
 
-#nd-page figure.shiki {
+:is(#nd-page, .lkb-article) figure.shiki {
   margin-block: 24px;
   background: var(--lkb-code);
   border: var(--lkb-rule) solid var(--lkb-ink);
   border-radius: 0;
 }
 /* header row: file name (or "Output") and the copy button, closed by a 2px rule */
-#nd-page figure.shiki > div:first-child:not(:only-child) {
+:is(#nd-page, .lkb-article) figure.shiki > div:first-child:not(:only-child) {
   height: 38px;
   border-bottom: var(--lkb-rule) solid var(--lkb-ink);
   font: 700 14px/20px var(--lkb-sans);
   color: var(--lkb-ink);
 }
-#nd-page figure.shiki pre,
-#nd-page figure.shiki code {
+:is(#nd-page, .lkb-article) figure.shiki pre,
+:is(#nd-page, .lkb-article) figure.shiki code {
   font-family: var(--lkb-mono);
   font-size: 15px;
   line-height: 24px;
 }
-#nd-page figure.shiki button {
+:is(#nd-page, .lkb-article) figure.shiki button {
   border-radius: 0;
   color: var(--lkb-accent-text);
 }
@@ -338,26 +373,26 @@
 /* ---------- accordions (exercise sets, solutions, summaries) ---------- */
 
 /* a toggle between two rules, not a box: exercise boxes sit inside it */
-#nd-page [data-orientation="vertical"]:not([data-orientation] [data-orientation]) {
+:is(#nd-page, .lkb-article) [data-orientation="vertical"]:not([data-orientation] [data-orientation]) {
   margin-block: 24px;
   background: transparent;
   border: 0;
   border-block: var(--lkb-rule) solid var(--lkb-ink);
   border-radius: 0;
 }
-#nd-page h3[data-accordion-value] {
+:is(#nd-page, .lkb-article) h3[data-accordion-value] {
   font: 600 17px/24px var(--lkb-sans);
   color: var(--lkb-ink);
 }
-#nd-page h3[data-accordion-value] button {
+:is(#nd-page, .lkb-article) h3[data-accordion-value] button {
   padding-inline: 0;
 }
 /* a solution inside an exercise: a lighter hairline toggle */
-#nd-page .lkb-statement [data-orientation="vertical"]:not([data-orientation] [data-orientation]) {
+:is(#nd-page, .lkb-article) .lkb-statement [data-orientation="vertical"]:not([data-orientation] [data-orientation]) {
   margin-block: 16px 0;
   border-block: var(--lkb-hairline) solid var(--lkb-grid);
 }
-#nd-page .lkb-statement h3[data-accordion-value] {
+:is(#nd-page, .lkb-article) .lkb-statement h3[data-accordion-value] {
   font: 700 14px/20px var(--lkb-sans);
 }
 

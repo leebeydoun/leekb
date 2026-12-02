@@ -104,7 +104,8 @@ export function readCatalogue(tree: PageTree.Root): Subject[] {
   const toGuide = (entry: Entry): Guide => {
     const folder = entry.folder ? folders.get(entry.folder) : undefined;
     if (entry.folder) folders.delete(entry.folder);
-    if (!folder) return { name: entry.name, emblem: entry.emblem, chapters: [] };
+    if (!folder)
+      return { name: entry.name, emblem: entry.emblem, chapters: [] };
     return {
       name: text(folder.name) || entry.name,
       emblem: entry.emblem,
@@ -119,7 +120,11 @@ export function readCatalogue(tree: PageTree.Root): Subject[] {
   }));
 
   const unlisted = [...folders.values()].map((folder) =>
-    toGuide({ name: text(folder.name), emblem: "square", folder: folder.$ref?.folder ?? text(folder.name) }),
+    toGuide({
+      name: text(folder.name),
+      emblem: "square",
+      folder: folder.$ref?.folder ?? text(folder.name),
+    }),
   );
   return unlisted.length
     ? [...listed, { name: "More guides", guides: unlisted }]
@@ -132,6 +137,7 @@ export function describeGuide(guide: Guide): string {
   const chapters = guide.chapters.length - projects;
   if (!guide.chapters.length) return "";
   const parts = [`${chapters} ${chapters === 1 ? "chapter" : "chapters"}`];
-  if (projects) parts.push(`${projects} ${projects === 1 ? "project" : "projects"}`);
+  if (projects)
+    parts.push(`${projects} ${projects === 1 ? "project" : "projects"}`);
   return parts.join(", ");
 }
