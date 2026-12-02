@@ -246,6 +246,15 @@
   }
 }
 
+/* the reading column sits in the middle of the space between contents and "On this page" */
+#nd-page {
+  align-items: center;
+}
+#nd-page > * {
+  width: 100%;
+  max-width: var(--lkb-measure);
+}
+
 /* the masthead carries the page title, so Fumadocs' own heading is hidden */
 #nd-page > h1 {
   display: none;
@@ -296,6 +305,59 @@
 .lkb-item[data-active="true"] {
   color: var(--lkb-ink);
   font-weight: 700;
+}
+
+/* chapter and lesson numbers, in a column of their own */
+.lkb-number {
+  display: inline-block;
+  flex: none;
+  min-width: 2.1em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  color: var(--lkb-ink-2);
+}
+
+/* chapters: "2  Numbers", bold for the chapter you're in, no chevron */
+.lkb-chapter-trigger {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 0;
+  text-align: start;
+  padding-block: 6px;
+  font: 400 15px/20px var(--lkb-sans);
+}
+.lkb-chapter-trigger > svg {
+  display: none;
+}
+.lkb-chapter-trigger .lkb-number {
+  min-width: 22px;
+  color: var(--lkb-ink-2);
+}
+.lkb-chapter[data-active="true"] > .lkb-chapter-trigger {
+  font-weight: 700;
+}
+.lkb-chapter[data-active="true"] > .lkb-chapter-trigger .lkb-number {
+  font-weight: 700;
+  color: var(--lkb-ink);
+}
+/* the open chapter's lessons sit under it without Fumadocs' indent rule */
+.lkb-chapter [data-state] > :is(div, ul)::before,
+.lkb-chapter .lkb-item::before {
+  display: none;
+}
+.lkb-chapter[data-active="true"] {
+  margin-bottom: 14px;
+}
+/* a separator in a guide, such as "Volume I": a small heading over its chapters */
+.lkb-separator:first-child {
+  margin-top: 0;
+}
+.lkb-separator {
+  margin: 18px 0 4px;
+  padding-inline: 0;
+  font: 700 13px/18px var(--lkb-sans);
+  color: var(--lkb-ink-2);
 }
 
 .lkb-mark {

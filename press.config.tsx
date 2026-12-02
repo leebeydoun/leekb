@@ -14,7 +14,11 @@ import { createNotebookLayoutPage } from "fumapress/layouts/notebook";
 import { searchPlugin } from "./src/lib/search-plugin";
 import { SiteHeader } from "./src/components/site-header";
 import { PageGrid } from "./src/components/page-grid";
-import { ContentsItem } from "./src/components/contents-item";
+import {
+  ContentsFolder,
+  ContentsItem,
+  ContentsSeparator,
+} from "./src/components/contents-item";
 import { HomePage } from "./src/components/home/home-page";
 import { readCatalogue } from "./src/lib/catalogue";
 import { blogPlugin } from "fumapress/plugins/blog";
@@ -37,8 +41,14 @@ const NotebookLayout = createNotebookLayoutPage<typeof config.$context>({
     layoutProps: {
       nav: { mode: "top" },
       slots: { header: SiteHeader, container: PageGrid },
-      // contents entries with progress marks
-      sidebar: { components: { Item: ContentsItem } },
+      // the contents: numbered chapters and lessons, with progress marks
+      sidebar: {
+        components: {
+          Item: ContentsItem,
+          Folder: ContentsFolder,
+          Separator: ContentsSeparator,
+        },
+      },
     },
     // the masthead already says where you are
     pageProps: { breadcrumb: { enabled: false } },
