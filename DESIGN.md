@@ -84,15 +84,15 @@ typography:
     fontWeight: 500
     lineHeight: 1.429
   body:
-    fontFamily: "Source Serif 4, Georgia, serif"
-    fontSize: "18px"
-    fontWeight: 400
-    lineHeight: 1.667
+    fontFamily: "Source Sans 3, Helvetica Neue, Arial, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 450
+    lineHeight: 1.65
   body-small:
-    fontFamily: "Source Serif 4, Georgia, serif"
-    fontSize: "16px"
+    fontFamily: "Source Sans 3, Helvetica Neue, Arial, sans-serif"
+    fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.625
+    lineHeight: 1.6
   label:
     fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
     fontSize: "14px"
@@ -155,7 +155,7 @@ spacing:
   7xl: "96px"
   page-margin: "40px"
   grid-column: "100px"
-  measure: "600px"
+  measure: "36rem"
   sidebar: "300px"
   toc: "260px"
   rule: "2px"
@@ -291,12 +291,13 @@ ochre thing gets its label in diagram ink.
 ## Typography
 
 **Display Font:** Archivo (with Helvetica Neue, Arial)
-**Body Font:** Source Serif 4 (with Georgia)
+**Body Font:** Source Sans 3 (with Helvetica Neue, Arial)
+**Maths Font:** Source Serif 4 in figures; KaTeX in text
 **Label/Mono Font:** Archivo for labels; Geist Mono for code
 
-**Character:** A tight poster grotesque for everything you navigate by, a warm book serif for
-everything you read, and a plain mono for code. Maths in figures uses the serif, so the x in a
-diagram is the same x as in the sentence.
+**Character:** A tight poster grotesque for everything you navigate by, an open humanist sans for
+everything you read, and a plain mono for code. Maths is set in a serif, in figures and in the
+text, so the x in a diagram is the same x as in the sentence and maths stands apart from words.
 
 ### Hierarchy
 - **Display** (700, 104px, line-height 1, tracking -4%): the masthead title of a lesson, post,
@@ -307,8 +308,11 @@ diagram is the same x as in the sentence.
 - **Title** (700, 21px, 28px): H3, list titles, project names.
 - **Title Small** (600, 17px, 24px): H4, guide names in lists.
 - **Lead** (500, 21px, 30px): the opening paragraph of a lesson or post, in Archivo.
-- **Body** (400, 18px, 30px): all reading text. Measure about 65 characters (600px column).
-- **Body Small** (400, 16px, 26px): definitions inside statement blocks, card descriptions.
+- **Body** (Source Sans 3; 450 in light, 400 in dark; 1.125rem, line-height 1.65): all reading
+  text. Measure about 65 to 70 characters (a 36rem column). Sizes are in rem so the text follows
+  the reader's browser text size. Paragraphs use `text-wrap: pretty`; list items are spaced like
+  short paragraphs.
+- **Body Small** (Source Sans 3 400, 1rem, 1.6): figure captions, card descriptions.
 - **Label** (700, 14px, 20px): statement labels, section labels, link actions such as "Resume →".
 - **Nav / Small / Caption** (400; 15/20, 14/19, 13/18): navigation, metadata, captions and sidenotes.
 - **Code** (Geist Mono 400, 15px, 24px) and **Code Inline** (16px, 24px).
@@ -316,17 +320,17 @@ diagram is the same x as in the sentence.
   15/18): letters and expressions, numbers on axes, names of objects.
 
 ### Named Rules
-**The Two Voices Rule.** Archivo for the interface, Source Serif for reading. A paragraph a reader
-should settle into is always serif; a thing they click or scan is always Archivo.
+**The Two Voices Rule.** Archivo for the interface, Source Sans for reading. A paragraph a reader
+should settle into is always Source Sans; a thing they click or scan is always Archivo.
 
-**The Same x Rule.** Maths in figures is set in the reading serif, italic for letters, so it matches
-the KaTeX in the text.
+**The Same x Rule.** Maths in figures is set in Source Serif, italic for letters, so it matches
+the KaTeX in the text. Inline KaTeX is sized to the reading text's height.
 
 ## Layout
 
 A 1280px canvas with 40px page margins and a visible 12-column grid of 100px columns. The masthead
 shows the grid lines; below its 2px rule, a reading page has three columns: contents with progress
-marks on the left (300px), the reading column in the middle (600px) and "On this page" plus
+marks on the left (300px), the reading column in the middle (36rem, 576px at the default text size) and "On this page" plus
 sidenotes on the right (260px).
 
 Vertical rhythm comes from the spacing scale (2 to 96px). Headings take more space above than below
@@ -428,7 +432,7 @@ compositions of squares, bars, circles, quarter circles and triangles in the roo
 
 ### Do:
 - **Do** show the 12-column grid in every masthead and close it with a 2px ink rule.
-- **Do** keep reading text at 18px with 30px leading in a column of about 600px.
+- **Do** keep reading text at 1.125rem with 1.65 leading in a column of about 36rem, in rem so it follows the reader's text size.
 - **Do** use only the current room's colour for accents, switching per section on mixed pages.
 - **Do** give each guide, chapter, post and project its own flat geometric figure from squares, bars,
   circles, quarter circles and triangles.

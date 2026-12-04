@@ -26,11 +26,13 @@ html {
 
 :is(#nd-page, .lkb-article) .prose {
   max-width: var(--lkb-measure);
-  font-family: var(--lkb-serif);
-  font-size: 18px;
-  line-height: 30px;
+  font-family: var(--lkb-read);
+  /* rem, so the text follows the reader's browser text size */
+  font-size: 1.125rem;
+  font-weight: var(--lkb-read-weight);
+  line-height: 1.65;
   color: var(--lkb-text);
-  font-variant-numeric: oldstyle-nums proportional-nums;
+  font-variant-numeric: lining-nums proportional-nums;
   hanging-punctuation: first;
   --tw-prose-body: var(--lkb-text);
   --tw-prose-headings: var(--lkb-ink);
@@ -47,7 +49,18 @@ html {
 }
 
 :is(#nd-page, .lkb-article) .prose :where(p, ul, ol) {
-  margin-block: 0 18px;
+  margin-block: 0 1.1em;
+}
+/* no single word left alone on a paragraph's last line */
+:is(#nd-page, .lkb-article) .prose :where(p, li, figcaption) {
+  text-wrap: pretty;
+}
+/* list items spaced like short paragraphs, so numbered steps read as separate thoughts */
+:is(#nd-page, .lkb-article) .prose :where(li) {
+  margin-block: 0 0.6em;
+}
+:is(#nd-page, .lkb-article) .prose :where(li > p) {
+  margin-block: 0;
 }
 
 :is(#nd-page, .lkb-article) .prose :where(h2, h3, h4) {
@@ -86,13 +99,17 @@ html {
   color: inherit;
   font-weight: inherit;
   text-decoration-line: underline;
-  text-decoration-color: var(--lkb-accent);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
-  transition: color 120ms ease-out;
+  text-decoration-color: color-mix(in srgb, var(--lkb-accent) 55%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-skip-ink: auto;
+  transition:
+    color 120ms ease-out,
+    text-decoration-color 120ms ease-out;
 }
 :is(#nd-page, .lkb-article) .prose :where(a:not(.no-underline)):hover {
   color: var(--lkb-accent-text);
+  text-decoration-color: var(--lkb-accent);
 }
 
 /* lists: square bullets and Archivo numbers, both in the room's colour */
@@ -120,9 +137,9 @@ html {
   margin-block: 48px;
 }
 
-/* KaTeX sits a little smaller than its default so it matches the serif */
+/* KaTeX's serif runs large; this brings inline maths to the reading text's height */
 :is(#nd-page, .lkb-article) .prose .katex {
-  font-size: 1.08em;
+  font-size: 1.02em;
 }
 
 /* heading anchors are links too, but they shouldn't look like them */
@@ -138,8 +155,8 @@ html {
   padding: 16px 20px 18px;
   background: var(--lkb-surface);
   border: var(--lkb-rule) solid var(--lkb-ink);
-  font-size: 17px;
-  line-height: 28px;
+  font-size: 1.0625rem;
+  line-height: 1.65;
   scroll-margin-top: 96px;
 }
 :is(#nd-page, .lkb-article) .lkb-statement > :last-child {
@@ -208,8 +225,9 @@ html {
 .lkb-figcaption {
   max-width: var(--lkb-measure);
   margin-top: 16px;
-  font: 400 16px/26px var(--lkb-serif);
+  font: 400 1rem/1.6 var(--lkb-read);
   color: var(--lkb-ink-2);
+  text-wrap: pretty;
 }
 
 /* wide maths and figures scroll inside the column instead of widening the page on phones */
