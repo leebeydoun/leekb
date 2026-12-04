@@ -55,6 +55,14 @@ html {
 :is(#nd-page, .lkb-article) .prose :where(p, li, figcaption) {
   text-wrap: pretty;
 }
+/* justified on desktop, where the column is wide enough to absorb the extra spacing; narrower
+   screens stay left-aligned, since short lines stretch into wide gaps */
+@media (min-width: 1024px) {
+  :is(#nd-page, .lkb-article) .prose :where(p, li) {
+    text-align: justify;
+    hyphens: auto;
+  }
+}
 /* list items spaced like short paragraphs, so numbered steps read as separate thoughts */
 :is(#nd-page, .lkb-article) .prose :where(li) {
   margin-block: 0 0.6em;
@@ -155,11 +163,12 @@ html {
   margin-block: 48px;
 }
 
-/* KaTeX's font is smaller and lighter than the reading text: scale it to the same letter height,
-   and thicken its strokes a touch (KaTeX has no in-between weights) so thin marks like = don't
-   look faded next to the words */
+/* KaTeX's font is smaller and lighter than the reading text. Scale it to the same letter height,
+   set it in the ink colour, and thicken its strokes to a semibold (KaTeX has no in-between weights),
+   so maths stands out from the words around it without competing with bold key terms */
 :is(#nd-page, .lkb-article) .prose .katex {
   font-size: 1.1em;
+  color: var(--lkb-math);
   -webkit-text-stroke: var(--lkb-math-stroke) currentColor;
 }
 
@@ -224,10 +233,13 @@ html {
 
 /* ---------- proofs ---------- */
 
+/* a proof sits on a tinted panel with no border: the working, set apart from the text, without
+   competing with the statement box it proves */
 .lkb-proof {
   position: relative;
   margin-block: 20px 28px;
-  padding-bottom: 4px;
+  padding: 16px 20px 18px;
+  background: var(--lkb-proof);
 }
 :is(#nd-page, .lkb-article) .lkb-proof > :last-child {
   margin-bottom: 0;

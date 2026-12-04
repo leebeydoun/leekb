@@ -311,7 +311,8 @@ text, so the x in a diagram is the same x as in the sentence and maths stands ap
 - **Body** (Noto Sans; 460 in light, 420 in dark, bold 150 heavier; 1.03125rem (16.5px),
   line-height 1.65; chosen for its roomy letter and word spacing and clear full stops): all reading
   text. Measure about 65 to 70 characters (a 36rem column). Sizes are in rem so the text follows
-  the reader's browser text size. Paragraphs use `text-wrap: pretty`; list items are spaced like
+  the reader's browser text size. Paragraphs use `text-wrap: pretty`, and on screens 1024px and
+  wider they are justified with hyphenation (narrower screens stay left-aligned); list items are spaced like
   short paragraphs.
 - **Body Small** (Noto Sans 400, 1rem, 1.6): figure captions, card descriptions.
 - **Label** (700, 14px, 20px): statement labels, section labels, link actions such as "Resume →".
@@ -325,7 +326,9 @@ text, so the x in a diagram is the same x as in the sentence and maths stands ap
 should settle into is always Noto Sans; a thing they click or scan is always Archivo.
 
 **The Same x Rule.** Maths in figures is set in Source Serif, italic for letters, so it matches
-the KaTeX in the text. Inline KaTeX is sized to the reading text's height.
+the KaTeX in the text. Inline KaTeX is sized to the reading text's height, set in ink (a step
+stronger than the running text) and thickened to a semibold, so maths stands out from the words
+without competing with bold key terms.
 
 ## Layout
 
