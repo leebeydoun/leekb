@@ -149,13 +149,13 @@ Prove that the sum of two odd numbers is even.
 
 :::solution
 
-**Assume.** Let $$a$$ and $$b$$ be arbitrary odd integers. Then $$a=2k+1$$ and $$b=2l+1$$ for some
+**Given.** Let $$a$$ and $$b$$ be arbitrary odd integers. Then $$a=2k+1$$ and $$b=2l+1$$ for some
 integers $$k$$ and $$l$$ (:ref{#numbers/even-odd}). We need two witnesses because $$a$$ and $$b$$
 need not be equal.
 
-**Goal.** Show that $$a+b$$ is even by writing it as $$2$$ times an integer.
+**Want.** Show that $$a+b$$ is even by writing it as $$2$$ times an integer.
 
-**Reasoning.** Substitute the two expressions and factor out $$2$$:
+**Bridge.** Substitute the two expressions and factor out $$2$$:
 
 ```math
 \begin{aligned}
@@ -177,12 +177,12 @@ Prove that the product of two odd numbers is odd.
 
 :::solution
 
-**Assume.** Let $$a$$ and $$b$$ be arbitrary odd integers. Then $$a=2k+1$$ and $$b=2l+1$$ for some
+**Given.** Let $$a$$ and $$b$$ be arbitrary odd integers. Then $$a=2k+1$$ and $$b=2l+1$$ for some
 integers $$k$$ and $$l$$.
 
-**Goal.** Show that $$ab$$ is odd by writing it as $$2$$ times an integer, plus $$1$$.
+**Want.** Show that $$ab$$ is odd by writing it as $$2$$ times an integer, plus $$1$$.
 
-**Reasoning.** Multiply and then collect the even terms:
+**Bridge.** Multiply and then collect the even terms:
 
 ```math
 ab = (2k + 1)(2l + 1) = 4kl + 2k + 2l + 1 = 2(2kl + k + l) + 1
@@ -224,7 +224,7 @@ Prove by contradiction that there is no smallest positive fraction.
 
 :::solution
 
-**Goal.** Show that no positive fraction can be smaller than every other positive fraction.
+**Want.** Show that no positive fraction can be smaller than every other positive fraction.
 
 **Assume the opposite.** Suppose, for a contradiction, that a smallest positive fraction exists.
 Call it $$q$$. By assumption, no positive fraction can be smaller than $$q$$.
@@ -348,11 +348,11 @@ contrapositive.)
 **Choose the method.** The contrapositive is: if $$n$$ is odd, then $$n^2$$ is odd. Proving this
 equivalent statement gives us a usable expression for $$n$$.
 
-**Assume.** Let $$n$$ be odd, so $$n=2k+1$$ for some integer $$k$$.
+**Given.** Let $$n$$ be odd, so $$n=2k+1$$ for some integer $$k$$.
 
-**Goal.** Show that $$n^2$$ is odd by writing it as $$2$$ times an integer, plus $$1$$.
+**Want.** Show that $$n^2$$ is odd by writing it as $$2$$ times an integer, plus $$1$$.
 
-**Reasoning.** Square the expression for $$n$$ and collect the even terms:
+**Bridge.** Square the expression for $$n$$ and collect the even terms:
 
 ```math
 n^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1
@@ -424,8 +424,8 @@ Let $$P(n)$$ be the statement $$1 + 3 + \cdots + (2n - 1) = n^2$$.
 
 **Inductive step.** Let $$k$$ be an arbitrary positive integer.
 
-- **Assume:** $$P(k)$$ is true, so $$1+3+\cdots+(2k-1)=k^2$$.
-- **Goal:** prove $$P(k+1)$$, namely $$1+3+\cdots+(2k-1)+(2k+1)=(k+1)^2$$. The added term is
+- **Given:** $$P(k)$$ is true, so $$1+3+\cdots+(2k-1)=k^2$$.
+- **Want:** prove $$P(k+1)$$, namely $$1+3+\cdots+(2k-1)+(2k+1)=(k+1)^2$$. The added term is
   $$2k+1$$ because it is the next odd number after $$2k-1$$.
 
 Use the inductive hypothesis to replace the known part of the new sum:
@@ -459,8 +459,8 @@ Let $$P(n)$$ be the statement “$$5$$ divides $$6^n-1$$.”
 
 **Inductive step.** Let $$k$$ be an arbitrary positive integer.
 
-- **Assume:** $$P(k)$$ is true, so $$6^k-1=5m$$ for some integer $$m$$.
-- **Goal:** write $$6^{k+1}-1$$ as $$5$$ times an integer.
+- **Given:** $$P(k)$$ is true, so $$6^k-1=5m$$ for some integer $$m$$.
+- **Want:** write $$6^{k+1}-1$$ as $$5$$ times an integer.
 
 Rewrite the next case so that the known expression $$6^k-1$$ appears:
 
@@ -494,8 +494,8 @@ Let $$P(n)$$ be the inequality $$3^n\ge2n+1$$.
 
 **Inductive step.** Let $$k$$ be an arbitrary positive integer.
 
-- **Assume:** $$3^k\ge2k+1$$.
-- **Goal:** prove $$3^{k+1}\ge2(k+1)+1=2k+3$$.
+- **Given:** $$3^k\ge2k+1$$.
+- **Want:** prove $$3^{k+1}\ge2(k+1)+1=2k+3$$.
 
 Going from $$3^k$$ to $$3^{k+1}$$ means multiplying by $$3$$. Multiply the assumed inequality by
 this positive number:
@@ -555,8 +555,8 @@ $$n = 4$$ on, which the induction shows.
 
 **Inductive step.** Let $$k\ge4$$ be arbitrary.
 
-- **Assume:** $$3^k>k^3$$.
-- **Goal:** prove $$3^{k+1}>(k+1)^3$$.
+- **Given:** $$3^k>k^3$$.
+- **Want:** prove $$3^{k+1}>(k+1)^3$$.
 
 Multiplying the assumed inequality by $$3$$ gives
 
@@ -627,9 +627,9 @@ Prove that $$A \subseteq B$$, and show that $$B$$ is not a subset of $$A$$.
 
 **First, prove that $$A\subseteq B$$.**
 
-- **Assume:** take an arbitrary $$n\in A$$. Then $$n=6k$$ for some integer $$k$$.
-- **Goal:** show that $$n\in B$$, meaning that $$n$$ is even.
-- **Reasoning:** rewrite $$n=6k=2(3k)$$. Since $$3k$$ is an integer, $$n$$ is even and therefore
+- **Given:** take an arbitrary $$n\in A$$. Then $$n=6k$$ for some integer $$k$$.
+- **Want:** show that $$n\in B$$, meaning that $$n$$ is even.
+- **Bridge:** rewrite $$n=6k=2(3k)$$. Since $$3k$$ is an integer, $$n$$ is even and therefore
   belongs to $$B$$.
 
 This proves $$A\subseteq B$$.
@@ -653,17 +653,17 @@ directions.
 
 **First direction: prove that $$B\subseteq A$$.**
 
-- **Assume:** take an arbitrary $$n\in B$$. Then $$n$$ is one of $$-2,-1,0,1,2$$.
-- **Goal:** show that $$n^2<5$$, so that $$n\in A$$.
-- **Reasoning:** the possible squares are $$(-2)^2=2^2=4$$, $$(-1)^2=1^2=1$$ and $$0^2=0$$. All are
+- **Given:** take an arbitrary $$n\in B$$. Then $$n$$ is one of $$-2,-1,0,1,2$$.
+- **Want:** show that $$n^2<5$$, so that $$n\in A$$.
+- **Bridge:** the possible squares are $$(-2)^2=2^2=4$$, $$(-1)^2=1^2=1$$ and $$0^2=0$$. All are
   less than $$5$$. Therefore every element of $$B$$ belongs to $$A$$.
 
 **Second direction: prove that $$A\subseteq B$$.** Directly, this would mean starting from $$n^2<5$$
 and locating $$n$$ in the list. We instead prove the contrapositive.
 
-- **Assume:** let the integer $$n$$ not belong to $$B$$. Then $$n\ge3$$ or $$n\le-3$$.
-- **Goal:** show that $$n\notin A$$ by proving $$n^2\ge5$$.
-- **Reasoning:** if $$n\ge3$$, then $$n^2\ge9$$. If $$n\le-3$$, then $$-n\ge3$$ and
+- **Given:** let the integer $$n$$ not belong to $$B$$. Then $$n\ge3$$ or $$n\le-3$$.
+- **Want:** show that $$n\notin A$$ by proving $$n^2\ge5$$.
+- **Bridge:** if $$n\ge3$$, then $$n^2\ge9$$. If $$n\le-3$$, then $$-n\ge3$$ and
   $$n^2=(-n)^2\ge9$$. Thus in either case $$n^2\ge9\ge5$$, so $$n\notin A$$.
 
 This proves the contrapositive and hence $$A\subseteq B$$.
@@ -706,11 +706,11 @@ Prove that if $$A \subseteq B$$ and $$B \subseteq C$$, then $$A \subseteq C$$.
 
 :::solution
 
-**Assume.** Let $$A\subseteq B$$ and $$B\subseteq C$$.
+**Given.** Let $$A\subseteq B$$ and $$B\subseteq C$$.
 
-**Goal.** Prove that every element of $$A$$ belongs to $$C$$.
+**Want.** Prove that every element of $$A$$ belongs to $$C$$.
 
-**Reasoning.** Take an arbitrary $$x\in A$$. Since $$A\subseteq B$$, this gives $$x\in B$$. Since
+**Bridge.** Take an arbitrary $$x\in A$$. Since $$A\subseteq B$$, this gives $$x\in B$$. Since
 $$B\subseteq C$$, it then gives $$x\in C$$.
 
 **Conclusion.** The argument works for every element of $$A$$, so $$A\subseteq C$$ (:ref{#subset}).
@@ -871,8 +871,8 @@ $$\frac{1\cdot2\cdot3}{6}=1$$. Thus $$P(1)$$ is true.
 
 **Inductive step.** Let $$k$$ be an arbitrary positive integer.
 
-- **Assume:** $$P(k)$$ is true, so $$\sum_{i=1}^k i^2=\frac{k(k+1)(2k+1)}6$$.
-- **Goal:** prove $$\sum_{i=1}^{k+1}i^2=\frac{(k+1)(k+2)(2k+3)}6$$, which is $$P(k+1)$$.
+- **Given:** $$P(k)$$ is true, so $$\sum_{i=1}^k i^2=\frac{k(k+1)(2k+1)}6$$.
+- **Want:** prove $$\sum_{i=1}^{k+1}i^2=\frac{(k+1)(k+2)(2k+3)}6$$, which is $$P(k+1)$$.
 
 The sum up to $$k+1$$ is the known sum plus the new term $$(k+1)^2$$:
 
@@ -943,12 +943,12 @@ Identify the gap, then repair the proof.
 The same witness $$k$$ was used for both odd numbers, which silently assumes $$a=b$$. Different
 letters may take equal values, but two arbitrary odd integers need independent witnesses.
 
-**Assume.** Let $$a$$ and $$b$$ be arbitrary odd integers. Write $$a=2k+1$$ and $$b=2l+1$$ for
+**Given.** Let $$a$$ and $$b$$ be arbitrary odd integers. Write $$a=2k+1$$ and $$b=2l+1$$ for
 integers $$k$$ and $$l$$.
 
-**Goal.** Show that $$ab$$ has the form $$2\times(\text{an integer})+1$$.
+**Want.** Show that $$ab$$ has the form $$2\times(\text{an integer})+1$$.
 
-**Reasoning.**
+**Bridge.**
 
 ```math
 ab=(2k+1)(2l+1)=4kl+2k+2l+1=2(2kl+k+l)+1.
@@ -978,17 +978,17 @@ To prove that the sets are equal, we prove both subset directions (:ref{#set-equ
 
 **First direction: prove that $$A\subseteq B$$.**
 
-- **Assume:** take an arbitrary $$n\in A$$. Then $$n=6k$$ for some integer $$k$$.
-- **Goal:** show that $$n$$ is both even and a multiple of $$3$$, so that $$n\in B$$.
-- **Reasoning:** since $$n=6k=2(3k)$$, it is even. Since $$n=6k=3(2k)$$, it is also a multiple of
+- **Given:** take an arbitrary $$n\in A$$. Then $$n=6k$$ for some integer $$k$$.
+- **Want:** show that $$n$$ is both even and a multiple of $$3$$, so that $$n\in B$$.
+- **Bridge:** since $$n=6k=2(3k)$$, it is even. Since $$n=6k=3(2k)$$, it is also a multiple of
   $$3$$. Therefore $$n\in B$$ and $$A\subseteq B$$.
 
 **Second direction: prove that $$B\subseteq A$$.**
 
-- **Assume:** take an arbitrary $$n\in B$$. Then $$n$$ is even and is a multiple of $$3$$. Write
+- **Given:** take an arbitrary $$n\in B$$. Then $$n$$ is even and is a multiple of $$3$$. Write
   $$n=3s$$ for some integer $$s$$.
-- **Goal:** show that $$n$$ is a multiple of $$6$$, so that $$n\in A$$.
-- **Reasoning:** we first show that $$s$$ is even. If $$s$$ were odd, then $$3s$$ would be a product
+- **Want:** show that $$n$$ is a multiple of $$6$$, so that $$n\in A$$.
+- **Bridge:** we first show that $$s$$ is even. If $$s$$ were odd, then $$3s$$ would be a product
   of two odd integers and would therefore be odd. But $$3s=n$$, and our assumption says that $$n$$
   is even. This contradiction shows that $$s$$ must be even. Write $$s=2k$$. Then
 

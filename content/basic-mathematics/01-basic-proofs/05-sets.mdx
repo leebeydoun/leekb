@@ -116,9 +116,9 @@ Let $$A = \{x \in \mathbb{R} : x > 5\}$$ and $$B = \{x \in \mathbb{R} : x > 2\}$
 
 **Prove that $$A\subseteq B$$.**
 
-- **Assume:** take an arbitrary element $$x\in A$$. By the definition of $$A$$, this means $$x>5$$.
-- **Goal:** show that the same $$x$$ belongs to $$B$$, which means showing $$x>2$$.
-- **Reasoning:** since $$x>5$$ and $$5>2$$, transitivity gives $$x>2$$. Therefore $$x\in B$$.
+- **Given:** take an arbitrary element $$x\in A$$. By the definition of $$A$$, this means $$x>5$$.
+- **Want:** show that the same $$x$$ belongs to $$B$$, which means showing $$x>2$$.
+- **Bridge:** since $$x>5$$ and $$5>2$$, transitivity gives $$x>2$$. Therefore $$x\in B$$.
 
 The argument works for any element of $$A$$, so $$A\subseteq B$$.
 
@@ -180,7 +180,7 @@ For every set $$A$$, $$\varnothing \subseteq A$$.
 
 :::proof{source="https://en.wikipedia.org/wiki/Set_(mathematics)#Properties_of_containment"}
 
-**Goal.** Prove that every element of $$\varnothing$$ belongs to $$A$$.
+**Want.** Prove that every element of $$\varnothing$$ belongs to $$A$$.
 
 **Assume the opposite.** Suppose, for a contradiction, that $$\varnothing$$ is not a subset of
 $$A$$. By the definition of “not a subset”, there would then be some object $$x$$ such that
@@ -247,9 +247,9 @@ To prove that two sets are equal, we show that each is a subset of the other.
 
 **First direction: prove that $$A\subseteq B$$.**
 
-- **Assume:** take an arbitrary $$n\in A$$. By the definition of $$A$$, $$n^2=n$$.
-- **Goal:** prove that $$n\in B$$, which means proving that $$n=0$$ or $$n=1$$.
-- **Reasoning:** rearrange and factor the equation:
+- **Given:** take an arbitrary $$n\in A$$. By the definition of $$A$$, $$n^2=n$$.
+- **Want:** prove that $$n\in B$$, which means proving that $$n=0$$ or $$n=1$$.
+- **Bridge:** rearrange and factor the equation:
 
   ```math
   n^2=n \quad\Longrightarrow\quad n^2-n=0 \quad\Longrightarrow\quad n(n-1)=0.
@@ -261,9 +261,9 @@ To prove that two sets are equal, we show that each is a subset of the other.
 
 **Second direction: prove that $$B\subseteq A$$.**
 
-- **Assume:** take an arbitrary $$n\in B$$. Since $$B=\{0,1\}$$, either $$n=0$$ or $$n=1$$.
-- **Goal:** prove that $$n\in A$$, which means checking that $$n^2=n$$.
-- **Reasoning:** if $$n=0$$, then $$0^2=0$$; if $$n=1$$, then $$1^2=1$$. Thus either possible
+- **Given:** take an arbitrary $$n\in B$$. Since $$B=\{0,1\}$$, either $$n=0$$ or $$n=1$$.
+- **Want:** prove that $$n\in A$$, which means checking that $$n^2=n$$.
+- **Bridge:** if $$n=0$$, then $$0^2=0$$; if $$n=1$$, then $$1^2=1$$. Thus either possible
   element of $$B$$ satisfies the defining equation for $$A$$. Therefore $$B\subseteq A$$.
 
 **Conclusion.** Both subset directions hold, so $$A=B$$ by :ref{#set-equality}.
@@ -366,18 +366,18 @@ There are two subset statements, so we prove each by following an arbitrary elem
 
 **First statement: prove that $$A\cap B\subseteq A$$.**
 
-- **Assume:** take an arbitrary $$x\in A\cap B$$.
-- **Goal:** show that $$x\in A$$.
-- **Reasoning:** membership in $$A\cap B$$ means that $$x$$ is in both $$A$$ and $$B$$. In
+- **Given:** take an arbitrary $$x\in A\cap B$$.
+- **Want:** show that $$x\in A$$.
+- **Bridge:** membership in $$A\cap B$$ means that $$x$$ is in both $$A$$ and $$B$$. In
   particular, $$x\in A$$.
 
 Therefore every element of $$A\cap B$$ belongs to $$A$$, so $$A\cap B\subseteq A$$.
 
 **Second statement: prove that $$B\subseteq A\cup B$$.**
 
-- **Assume:** take an arbitrary $$x\in B$$.
-- **Goal:** show that $$x\in A\cup B$$.
-- **Reasoning:** an object belongs to the union when it belongs to at least one of the sets. We
+- **Given:** take an arbitrary $$x\in B$$.
+- **Want:** show that $$x\in A\cup B$$.
+- **Bridge:** an object belongs to the union when it belongs to at least one of the sets. We
   already know that $$x\in B$$, so $$x\in A\cup B$$.
 
 Therefore every element of $$B$$ belongs to $$A\cup B$$, so $$B\subseteq A\cup B$$. The other two
@@ -578,9 +578,9 @@ $$A \subseteq B$$, and show that $$B$$ is not a subset of $$A$$.
 
 **First, prove that $$A\subseteq B$$.**
 
-- **Assume:** take an arbitrary $$x\in A$$. Then $$x>3$$.
-- **Goal:** show that $$x\in B$$, which means proving $$x^2>9$$.
-- **Reasoning:** because $$x>3>0$$, both $$x$$ and $$3$$ are positive. Multiplying $$x>3$$ by $$x$$
+- **Given:** take an arbitrary $$x\in A$$. Then $$x>3$$.
+- **Want:** show that $$x\in B$$, which means proving $$x^2>9$$.
+- **Bridge:** because $$x>3>0$$, both $$x$$ and $$3$$ are positive. Multiplying $$x>3$$ by $$x$$
   gives $$x^2>3x$$, while multiplying it by $$3$$ gives $$3x>9$$ (part 4 of
   :ref{#real-numbers/inequality-rules}). Hence $$x^2>3x>9$$, so $$x\in B$$.
 
@@ -626,9 +626,9 @@ directions.
 
 **First direction: prove that $$A\subseteq B$$.**
 
-- **Assume:** take an arbitrary $$x\in A$$, so $$x(x-2)=3$$.
-- **Goal:** show that $$x\in B$$, meaning $$x=-1$$ or $$x=3$$.
-- **Reasoning:** rearrange and factor:
+- **Given:** take an arbitrary $$x\in A$$, so $$x(x-2)=3$$.
+- **Want:** show that $$x\in B$$, meaning $$x=-1$$ or $$x=3$$.
+- **Bridge:** rearrange and factor:
 
   ```math
   x(x-2)=3
@@ -643,9 +643,9 @@ directions.
 
 **Second direction: prove that $$B\subseteq A$$.**
 
-- **Assume:** take an arbitrary $$x\in B$$. Then $$x=-1$$ or $$x=3$$.
-- **Goal:** show that $$x(x-2)=3$$, which will place $$x$$ in $$A$$.
-- **Reasoning:** check both possibilities:
+- **Given:** take an arbitrary $$x\in B$$. Then $$x=-1$$ or $$x=3$$.
+- **Want:** show that $$x(x-2)=3$$, which will place $$x$$ in $$A$$.
+- **Bridge:** check both possibilities:
 
   ```math
   (-1)(-1-2)=(-1)(-3)=3,
@@ -675,9 +675,9 @@ By :ref{#set-equality}, we prove each set is a subset of the other.
 
 **First direction: prove that $$A\subseteq B$$.**
 
-- **Assume:** take an arbitrary $$n\in A$$. Then $$n=4k$$ for some integer $$k$$.
-- **Goal:** show that $$n^2$$ is a multiple of $$8$$, so that $$n\in B$$.
-- **Reasoning:**
+- **Given:** take an arbitrary $$n\in A$$. Then $$n=4k$$ for some integer $$k$$.
+- **Want:** show that $$n^2$$ is a multiple of $$8$$, so that $$n\in B$$.
+- **Bridge:**
 
   ```math
   n^2=(4k)^2=16k^2=8(2k^2).
@@ -688,9 +688,9 @@ By :ref{#set-equality}, we prove each set is a subset of the other.
 
 **Second direction: prove that $$B\subseteq A$$.**
 
-- **Assume:** take an arbitrary $$n\in B$$. Then $$n^2=8j$$ for some integer $$j$$.
-- **Goal:** show that $$n$$ is a multiple of $$4$$, so that $$n\in A$$.
-- **Reasoning:** the equation $$n^2=8j$$ shows first that $$n^2$$ is even. By the stated fact, $$n$$
+- **Given:** take an arbitrary $$n\in B$$. Then $$n^2=8j$$ for some integer $$j$$.
+- **Want:** show that $$n$$ is a multiple of $$4$$, so that $$n\in A$$.
+- **Bridge:** the equation $$n^2=8j$$ shows first that $$n^2$$ is even. By the stated fact, $$n$$
   is therefore even, so $$n=2m$$ for some integer $$m$$. Substitute this:
 
   ```math

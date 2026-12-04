@@ -97,13 +97,13 @@ answer must take, the algebra usually tells you what to do.
 
 **Claim.** If $$a$$ and $$b$$ are even, then $$a + b$$ is even.
 
-**Assume.** Let $$a$$ and $$b$$ be even integers. By the definition of even, there are integers
+**Given.** Let $$a$$ and $$b$$ be even integers. By the definition of even, there are integers
 $$k$$ and $$l$$ such that $$a = 2k$$ and $$b = 2l$$. We use two different letters because $$a$$ and
 $$b$$ need not be equal.
 
-**Goal.** Show that $$a+b$$ is even. In other words, write $$a+b$$ as $$2$$ times an integer.
+**Want.** Show that $$a+b$$ is even. In other words, write $$a+b$$ as $$2$$ times an integer.
 
-**Reasoning.** Substitute the expressions supplied by the assumption, then factor out $$2$$:
+**Bridge.** Substitute the expressions supplied by the assumption, then factor out $$2$$:
 
 ```math
 \begin{aligned}
@@ -121,11 +121,11 @@ even number. Therefore $$a+b$$ is even, as required.
 
 **Claim.** If $$n$$ is a multiple of $$6$$, then $$n$$ is a multiple of $$3$$.
 
-**Assume.** Let $$n$$ be a multiple of $$6$$. This means that $$n=6k$$ for some integer $$k$$.
+**Given.** Let $$n$$ be a multiple of $$6$$. This means that $$n=6k$$ for some integer $$k$$.
 
-**Goal.** Show that $$n$$ is a multiple of $$3$$, so we need to write it as $$3$$ times an integer.
+**Want.** Show that $$n$$ is a multiple of $$3$$, so we need to write it as $$3$$ times an integer.
 
-**Reasoning.** Rewrite the factor $$6$$ as $$3\cdot2$$:
+**Bridge.** Rewrite the factor $$6$$ as $$3\cdot2$$:
 
 ```math
 n=6k=3(2k).
@@ -150,12 +150,12 @@ Before reading on, complete the frame:
 - **Want:** $$ab = 2 \times \underline{\hspace{1.5cm}}$$.
 - **Bridge:** substitute the expression for $$a$$ and factor out $$2$$.
 
-**Assume.** Let $$a$$ be even and let $$b$$ be an integer. Because $$a$$ is even, $$a=2k$$ for some
+**Given.** Let $$a$$ be even and let $$b$$ be an integer. Because $$a$$ is even, $$a=2k$$ for some
 integer $$k$$.
 
-**Goal.** Show that $$ab$$ is even, so we must write $$ab$$ as $$2$$ times an integer.
+**Want.** Show that $$ab$$ is even, so we must write $$ab$$ as $$2$$ times an integer.
 
-**Reasoning.** Substitute $$a=2k$$:
+**Bridge.** Substitute $$a=2k$$:
 
 ```math
 ab=(2k)b=2(kb).
@@ -252,7 +252,7 @@ point in doubt was the supposition that $$S$$ is false.
 
 **Claim.** There is no largest integer.
 
-**Goal.** Show that no integer can be larger than every other integer.
+**Want.** Show that no integer can be larger than every other integer.
 
 **Assume the opposite.** Suppose, for a contradiction, that a largest integer exists. Call it $$N$$.
 Saying that $$N$$ is largest means that no integer can be greater than $$N$$.
@@ -275,7 +275,7 @@ largest integer.
 
 **Claim.** There are no integers $$m$$ and $$n$$ with $$2m + 4n = 7$$.
 
-**Goal.** Show that no pair of integers can satisfy the equation.
+**Want.** Show that no pair of integers can satisfy the equation.
 
 **Assume the opposite.** Suppose, for a contradiction, that integers $$m$$ and $$n$$ do satisfy
 $$2m+4n=7$$.
@@ -389,12 +389,12 @@ Prove that if $$a$$ is an even integer and $$b$$ is any integer, then $$ab$$ is 
 
 :::solution
 
-**Assume.** Let $$a$$ be even and let $$b$$ be an integer. By the definition of even, $$a=2k$$ for
+**Given.** Let $$a$$ be even and let $$b$$ be an integer. By the definition of even, $$a=2k$$ for
 some integer $$k$$ (:ref{#numbers/even-odd}).
 
-**Goal.** Show that $$ab$$ is even by writing it as $$2$$ times an integer.
+**Want.** Show that $$ab$$ is even by writing it as $$2$$ times an integer.
 
-**Reasoning.** Substitute $$a=2k$$:
+**Bridge.** Substitute $$a=2k$$:
 
 ```math
 ab=(2k)b=2(kb).
@@ -413,12 +413,12 @@ Prove that the sum of any three consecutive integers is a multiple of $$3$$.
 
 :::solution
 
-**Assume.** Take any three consecutive integers. If the smallest is $$n$$, the three numbers are
+**Given.** Take any three consecutive integers. If the smallest is $$n$$, the three numbers are
 $$n$$, $$n+1$$ and $$n+2$$.
 
-**Goal.** Show that their sum is $$3$$ times an integer.
+**Want.** Show that their sum is $$3$$ times an integer.
 
-**Reasoning.** Add the three expressions and factor out $$3$$:
+**Bridge.** Add the three expressions and factor out $$3$$:
 
 ```math
 n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1),
@@ -487,7 +487,7 @@ Prove by contradiction that there are no integers $$m$$ and $$n$$ with $$6m + 9n
 
 :::solution
 
-**Goal.** Show that no pair of integers satisfies the equation.
+**Want.** Show that no pair of integers satisfies the equation.
 
 **Assume the opposite.** Suppose, for a contradiction, that integers $$m,n$$ satisfy $$6m+9n=100$$.
 
@@ -515,11 +515,11 @@ $$k^2 + k$$ is even for every integer $$k$$.
 
 :::solution
 
-**Assume.** Let $$n$$ be an arbitrary odd integer. Then $$n=2k+1$$ for some integer $$k$$.
+**Given.** Let $$n$$ be an arbitrary odd integer. Then $$n=2k+1$$ for some integer $$k$$.
 
-**Goal.** Show that $$n^2$$ can be written as $$8m+1$$ for some integer $$m$$.
+**Want.** Show that $$n^2$$ can be written as $$8m+1$$ for some integer $$m$$.
 
-**Reasoning.** First square the expression for $$n$$:
+**Bridge.** First square the expression for $$n$$:
 
 ```math
 n^2 = 4k^2 + 4k + 1 = 4(k^2 + k) + 1.
