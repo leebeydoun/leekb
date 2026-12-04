@@ -3,42 +3,45 @@ title: If, Then and Exactly When
 description: Implications, converses, contrapositives, and statements that go both ways.
 ---
 
-Suppose a friend tells you, "If it rains, the match is off." Later you hear that the match was
-called off. It might have rained, but the referee could have been ill instead, because your friend
-only said what happens when it rains.
+A friend texts you, "If it rains, the match is off." Later you hear that the match was called off.
+So did it rain? Maybe, but the referee might have been ill instead. Your friend only told you what
+happens when it rains, and said nothing about the other reasons a match gets called off.
 
-Statements of the form "if this, then that" run all through mathematics, and mixing one up with the
-statement that runs the other way is a common slip. In this guide we'll see which versions of an
-"if, then" say the same thing, and how to handle statements that work in both directions.
+Most mistakes with "if, then" come from that gap. It's tempting to read a statement backwards, as if
+"the match is off" meant "it rained". The fix is to know exactly what an "if, then" promises, and
+what it leaves open.
 
 ## If, Then, and Turning Statements Around
 
 An "if, then" statement is a promise. "If you score over $$90$$, you get an A" promises an A to
-anyone scoring over $$90$$. It doesn't promise anything to someone scoring $$85$$: they might still
-get an A, or they might not, and the promise isn't broken either way. The only way to break it is a
-score over $$90$$ without an A.
+anyone who scores over $$90$$. It promises nothing to someone who scores $$85$$. They might still
+get an A, or they might not, and the promise holds either way. The only way to break it is to score
+over $$90$$ and not get an A.
 
-Many statements have the form "**if** $$P$$, **then** $$Q$$". Here $$P$$ is called the
-**hypothesis** (what you assume) and $$Q$$ the **conclusion** (what follows from it). Such a
-statement promises only one thing: whenever $$P$$ is true, $$Q$$ is true too. It says nothing about
-what happens when $$P$$ is false.
+In general, a statement "**if** $$P$$, **then** $$Q$$" has two parts. $$P$$ is the **hypothesis**,
+what you assume, and $$Q$$ is the **conclusion**, what follows from it. The statement promises one
+thing only. Whenever $$P$$ is true, $$Q$$ is true too. When $$P$$ is false, it says nothing at all.
 
-There are four possible situations. Only one breaks the promise:
+That leaves four possible situations, and only one of them breaks the promise:
 
-| Hypothesis $$P$$ | Conclusion $$Q$$ | Does this break “if $$P$$, then $$Q$$”? |
+| Hypothesis $$P$$ | Conclusion $$Q$$ | Does this break "if $$P$$, then $$Q$$"? |
 | ---------------- | ---------------- | --------------------------------------- |
 | true             | true             | no                                      |
 | true             | false            | **yes**                                 |
 | false            | true             | no promise was made                     |
 | false            | false            | no promise was made                     |
 
-This table is the safest way to interpret a conditional: first ask whether the hypothesis occurred;
-only then ask whether the promised conclusion followed.
+So to check an "if, then" statement in a particular case, start with the hypothesis. If it didn't
+happen, the statement has nothing to answer for. If it did, ask whether the conclusion followed.
 
-Two other statements are built from the same parts, and it is important to keep them apart. The
-converse swaps the two parts round. The contrapositive swaps them and also denies both: if the
-promise is "score over $$90$$ means an A", the contrapositive is "no A means you didn't score over
-$$90$$", which is the same promise looked at from the other end.
+An "if, then" statement is true when nothing breaks it. When it has a letter in it, like "if $$n$$
+is a multiple of $$4$$, then $$n$$ is even", there's a hidden "for every integer $$n$$" in front, as
+in Statements. It's true when no integer breaks it, and one integer that breaks it makes it false.
+
+You can build two more statements from the same two parts, and only one of them keeps the original
+promise. The **converse** swaps the parts around. The **contrapositive** swaps them and also turns
+each one into its opposite. For "score over $$90$$ means an A", the contrapositive is "no A means
+you didn't score over $$90$$". That's the same promise, looked at from the other end.
 
 :::definition[Converse and contrapositive]{#contrapositive}
 
@@ -49,19 +52,21 @@ For a statement "if $$P$$, then $$Q$$":
 
 :::
 
-Keep the transformations separate:
+I keep the three apart by writing them side by side. The arrow $$\longrightarrow$$ is read
+"implies", and is short for "if …, then …":
 
 ```math
 \begin{array}{rcl}
 \text{original}      &:& P \longrightarrow Q \\
 \text{converse}      &:& Q \longrightarrow P \qquad \text{(swap)} \\
 \text{contrapositive}&:& \text{not }Q \longrightarrow \text{not }P
-                         \qquad \text{(swap and negate)}
+                         \qquad \text{(swap and take opposites)}
 \end{array}
 ```
 
-The converse is a new claim. The contrapositive is the original promise described from the other
-end: both fail in exactly the situation where $$P$$ is true and $$Q$$ is false.
+The two look alike, but they're different kinds of thing. The converse is a **new claim**, which may
+or may not be true. The contrapositive is the **original promise** in different words. Both break in
+exactly the same situation, where $$P$$ is true and $$Q$$ is false.
 
 Take the true statement "if $$n$$ is a multiple of $$4$$, then $$n$$ is even".
 
@@ -71,31 +76,32 @@ Take the true statement "if $$n$$ is a multiple of $$4$$, then $$n$$ is even".
 | Converse       | if $$n$$ is even, then $$n$$ is a multiple of $$4$$         | no    |
 | Contrapositive | if $$n$$ is not even, then $$n$$ is not a multiple of $$4$$ | yes   |
 
-The converse fails, with $$6$$ as a counterexample: it is even but not a multiple of $$4$$. A
-statement and its converse are genuinely different claims, and one can be true while the other is
-false. "If it is raining, the ground is wet" is true, but "if the ground is wet, it is raining" is
-not: someone might have watered the garden.
+The converse fails, and $$6$$ shows it. It's even but not a multiple of $$4$$. So a statement and
+its converse are different claims, and one can be true while the other is false. "If it's raining,
+the ground is wet" is true. "If the ground is wet, it's raining" isn't, because someone might have
+watered the garden.
 
-Mathematics has plenty of these too. For every number $$x$$, "if $$x > 2$$, then $$x^2 > 4$$" is
-true. Its converse, "if $$x^2 > 4$$, then $$x > 2$$", is false: $$x = -3$$ has $$x^2 = 9 > 4$$ but
-is not greater than $$2$$. So knowing a statement is true tells you nothing about its converse; the
-converse needs its own proof, or its own counterexample.
+The same thing happens with numbers. For every real number $$x$$, "if $$x > 2$$, then $$x^2 > 4$$"
+is true. Its converse, "if $$x^2 > 4$$, then $$x > 2$$", is false, because $$x = -3$$ has
+$$x^2 = 9 > 4$$ but isn't greater than $$2$$. So knowing a statement is true tells you nothing about
+its converse. The converse needs a proof of its own, or a counterexample.
 
 :::example[Pause and transform]
 
-For “if an integer is divisible by $$6$$, then it is even”:
+For "if an integer is divisible by $$6$$, then it is even":
 
-- the hypothesis is “divisible by $$6$$”;
-- the conclusion is “even”;
-- the converse is “if it is even, then it is divisible by $$6$$”;
-- the contrapositive is “if it is not even, then it is not divisible by $$6$$”.
+- the hypothesis is "divisible by $$6$$"
+- the conclusion is "even"
+- the converse is "if it is even, then it is divisible by $$6$$"
+- the contrapositive is "if it is not even, then it is not divisible by $$6$$"
 
-The converse is false because $$4$$ is even but not divisible by $$6$$. The contrapositive is true
-with the original.
+The converse is false, because $$4$$ is even but not divisible by $$6$$. The contrapositive is true,
+like the original.
 
 :::
 
-The contrapositive is always true or false along with the original.
+That last point isn't a coincidence. A statement and its contrapositive always stand or fall
+together.
 
 :::proposition[A statement agrees with its contrapositive]{#contrapositive-equivalent}
 
@@ -106,60 +112,63 @@ both true or both false.
 
 :::proof{source="https://en.wikipedia.org/wiki/Contraposition#Simple_proof_by_contradiction"}
 
-**Plan.** The proposition says that the two statements always have the same truth value. We must
-therefore prove two directions: the original implies the contrapositive, and the contrapositive
-implies the original.
+**Plan.** The proposition says that the two statements are always both true or both false. So there
+are two things to prove. The original implies the contrapositive, and the contrapositive implies the
+original.
 
-**First direction: assume the original is true.** Our goal is to prove the contrapositive: if $$Q$$
-is false, then $$P$$ is false.
+**First direction.** Assume the original is true. We want the contrapositive, which says that if
+$$Q$$ is false, then $$P$$ is false.
 
-Suppose $$Q$$ is false. If $$P$$ were true, the original statement “if $$P$$, then $$Q$$” would
-force $$Q$$ to be true. That contradicts our assumption that $$Q$$ is false. Therefore $$P$$ must be
-false. We started with “not $$Q$$” and reached “not $$P$$”, so the contrapositive is true.
+Suppose $$Q$$ is false. If $$P$$ were true, the original statement would force $$Q$$ to be true,
+which contradicts what we supposed. So $$P$$ must be false. (This is an argument by contradiction,
+which What a Proof Is covers properly.) We started with "not $$Q$$" and reached "not $$P$$", so the
+contrapositive is true.
 
-**Second direction: assume the contrapositive is true.** Our goal is to prove the original. The
-contrapositive of “if not $$Q$$, then not $$P$$” is
+**Second direction.** Assume the contrapositive is true. We want the original. Take the
+contrapositive of "if not $$Q$$, then not $$P$$". It is
 
 ```math
 \text{if not-not }P,\text{ then not-not }Q.
 ```
 
-Saying “not” twice cancels out, so this is “if $$P$$, then $$Q$$”, the original statement. The first
-direction already showed that a true statement has a true contrapositive. Apply it now to the
-assumed statement “if not $$Q$$, then not $$P$$”: its contrapositive, the original statement, must
-also be true.
+Saying "not" twice cancels out, so this is "if $$P$$, then $$Q$$", the original statement. The first
+direction showed that a true statement has a true contrapositive. Applied to "if not $$Q$$, then not
+$$P$$", it makes the original true as well.
 
 **Conclusion.** Each statement implies the other, so an implication and its contrapositive are
 always true or false together.
 
 :::
 
-This gives a second way to prove an "if, then" statement: prove its contrapositive instead. It helps
-whenever "not $$Q$$" gives more to work with than $$P$$.
+The proofs from here on use what even and odd mean in symbols. An integer is **even** when it's
+$$2k$$ for some integer $$k$$, and **odd** when it's $$2k + 1$$. So $$6 = 2 \cdot 3$$ is even and
+$$7 = 2 \cdot 3 + 1$$ is odd. The Numbers chapter defines them properly (:ref{#numbers/even-odd}).
 
-Use the same routine each time:
+This gives you a second way to prove an "if, then" statement. Prove its contrapositive instead. It's
+worth doing whenever "not $$Q$$" gives you more to work with than $$P$$ does. The routine is the
+same each time:
 
-1. Name the hypothesis $$P$$ and conclusion $$Q$$.
-2. Write “not $$Q$$” carefully, including its domain and quantifiers.
-3. Write “not $$P$$”. This is the target.
-4. Prove the direct statement “if not $$Q$$, then not $$P$$”.
-5. State that the original follows because it is equivalent to its contrapositive.
+1. Name the hypothesis $$P$$ and the conclusion $$Q$$.
+2. Write "not $$Q$$" carefully, including its domain and quantifiers.
+3. Write "not $$P$$". This is the target.
+4. Prove the direct statement "if not $$Q$$, then not $$P$$".
+5. Say that the original follows, because it agrees with its contrapositive.
 
 :::example[Proving the contrapositive]
 
 **Claim.** If $$3n + 2$$ is odd, then $$n$$ is odd.
 
-Trying this directly is awkward: knowing $$3n + 2 = 2k + 1$$ gives $$3n = 2k - 1$$, and there is no
+Trying this directly gets stuck. Knowing $$3n + 2 = 2k + 1$$ gives $$3n = 2k - 1$$, and there's no
 clear route from there to $$n$$. The contrapositive takes one line.
 
-**Choose the method.** A direct proof does not give an obvious route to the goal. We instead prove
-the equivalent contrapositive: if $$n$$ is even, then $$3n+2$$ is even.
+**Choose the method.** Prove the contrapositive instead. It says that if $$n$$ is even, then
+$$3n + 2$$ is even.
 
-**Assume.** Let $$n$$ be even. Then $$n=2k$$ for some integer $$k$$.
+**Given.** Let $$n$$ be even. Then $$n=2k$$ for some integer $$k$$.
 
-**Goal.** Show that $$3n+2$$ is even, so we need to write it as $$2$$ times an integer.
+**Want.** Show that $$3n+2$$ is even, so we need to write it as $$2$$ times an integer.
 
-**Reasoning.** Substitute $$n=2k$$ and factor out $$2$$:
+**Bridge.** Substitute $$n=2k$$ and factor out $$2$$:
 
 ```math
 3n+2=3(2k)+2=6k+2=2(3k+1).
@@ -170,22 +179,25 @@ Since $$3k+1$$ is an integer, $$3n+2$$ is even. This proves the contrapositive. 
 
 :::
 
-The Numbers chapter uses this method to show that if $$3$$ divides $$a^2$$ then $$3$$ divides $$a$$
-(:ref{#numbers/squares-three}). A number that is **not** a multiple of $$3$$ leaves remainder $$1$$
-or $$2$$ when divided by $$3$$, and that remainder gives the proof something to square.
+The Numbers chapter uses this method to show that if $$a^2$$ is a multiple of $$3$$, then so is
+$$a$$ (:ref{#numbers/squares-three}). The contrapositive starts from an $$a$$ that is **not** a
+multiple of $$3$$. That means $$a$$ is $$3k + 1$$ or $$3k + 2$$, and squaring either form shows that
+$$a^2$$ isn't a multiple of $$3$$ either.
 
 ## "Only If"
 
-There is one more way of writing "if $$P$$, then $$Q$$", and it is the one most often misread:
-"$$P$$ **only if** $$Q$$". It says that $$P$$ can't happen without $$Q$$. "You can vote only if you
-are registered" means that anyone voting is registered, that is, "if you vote, then you are
+There's one more way to write "if $$P$$, then $$Q$$", and it's the one people misread most. "$$P$$
+**only if** $$Q$$" says that $$P$$ can't happen without $$Q$$. "You can vote only if you're
+registered" means that anyone who votes is registered. In other words, "if you vote, then you're
 registered". It does **not** say that everyone registered votes.
 
-The trouble is that the word "if" sits next to $$Q$$, so it is tempting to read "$$P$$ only if
-$$Q$$" as "if $$Q$$, then $$P$$", which is the converse, a different claim. Take a number $$n$$:
-"$$n$$ is a multiple of $$4$$ only if $$n$$ is even" is true, because every multiple of $$4$$ is
-even. Read the wrong way round, it would say that every even number is a multiple of $$4$$, which is
-false.
+The trap is that the word "if" sits next to $$Q$$, so it's tempting to read "$$P$$ only if $$Q$$" as
+"if $$Q$$, then $$P$$". That's the converse, a different claim. Take a number $$n$$. "$$n$$ is a
+multiple of $$4$$ only if $$n$$ is even" is true, because every multiple of $$4$$ is even. Read the
+wrong way around, it would say every even number is a multiple of $$4$$, which is false.
+
+Drop the "only" and the direction flips back. "$$P$$ if $$Q$$" means "if $$Q$$, then $$P$$". So "the
+match is off if it rains" is your friend's text again, with its two parts swapped.
 
 | Written                    | Means                |
 | -------------------------- | -------------------- |
@@ -194,15 +206,16 @@ false.
 | $$P$$ if $$Q$$             | if $$Q$$, then $$P$$ |
 | $$P$$ if and only if $$Q$$ | both directions      |
 
-To avoid the confusion, these notes never use "only if" on its own. It appears only inside "if and
-only if", which is the subject of the next section.
+Outside this section and its exercises, I never write "only if" on its own. When I mean both
+directions, I write "exactly when", which comes next. Other books write "if and only if" for the
+same thing.
 
 ## "Exactly When"
 
-Some tests work in both directions. A whole number is even when its last digit is $$0$$, $$2$$,
-$$4$$, $$6$$ or $$8$$, and a number whose last digit is one of those is even. Each fact gives you
-the other, so the two descriptions pick out exactly the same numbers. That is a much stronger link
-than a one-way "if, then".
+Some tests work in both directions. Every even whole number ends in $$0$$, $$2$$, $$4$$, $$6$$ or
+$$8$$, and every whole number that ends in one of those digits is even. Each fact gives you the
+other, so the two descriptions pick out exactly the same numbers. That's a much stronger link than a
+one-way "if, then".
 
 When a statement and its converse are both true, one phrase says both at once.
 
@@ -213,21 +226,21 @@ then $$Q$$" and "if $$Q$$, then $$P$$".
 
 :::
 
-So $$P$$ and $$Q$$ are true in exactly the same situations: they are two ways of saying the same
-thing. Proving an "exactly when" statement therefore takes **two** proofs, one in each direction,
-and a proof that only does one of them is only half finished. It helps to label the two halves
-clearly.
+So $$P$$ and $$Q$$ are true in exactly the same situations, which makes them two ways of saying the
+same thing. That's why proving an "exactly when" statement takes **two** proofs, one in each
+direction. A proof that does only one of them is half finished, so label the two halves clearly.
 
 :::example[The last-digit test, proved both ways]
 
 **Claim.** A whole number $$n$$ is even exactly when its last digit is one of $$0,2,4,6,8$$.
 
-The words **exactly when** ask us to prove two separate promises:
+The words "exactly when" ask for **two** proofs, one in each direction:
 
-1. starting with an even number, we can show that its last digit is in the list; and
-2. starting with a number whose last digit is in the list, we can show that the number is even.
+1. Starting from an even number, show that its last digit is in the list.
+2. Starting from a number whose last digit is in the list, show that the number is even.
 
-We will use the fact that every whole number can be written as
+We'll take one fact as given here, and the Numbers chapter proves it
+(:ref{#numbers/division-remainder}). Every whole number can be written as
 
 ```math
 n=10q+r,
@@ -237,10 +250,9 @@ where $$q$$ is a whole number and $$r$$ is the last digit. For example, $$246=10
 $$q=24$$ and its last digit is $$r=6$$. Because $$r$$ is a digit, it must be one of
 $$0,1,2,3,4,5,6,7,8,9$$.
 
-**First direction: start by assuming that $$n$$ is even.**
+**First direction.** Start by assuming that $$n$$ is even.
 
-Our goal in this direction is to prove that the last digit $$r$$ is one of $$0,2,4,6,8$$. This is
-the result we are trying to reach, not something we are assuming.
+Now the last digit is what we have to prove, not something we get to assume.
 
 Because $$n$$ is even, we can write $$n=2k$$ for some whole number $$k$$. We also know that
 $$n=10q+r$$. Therefore,
@@ -254,12 +266,12 @@ $$n=10q+r$$. Therefore,
 ```
 
 This shows that $$r$$ is divisible by $$2$$, so the last digit is even. The only even digits are
-$$0,2,4,6,8$$. We have reached our goal for the first direction.
+$$0,2,4,6,8$$, so the last digit is one of them.
 
-**Second direction: start by assuming that the last digit is one of $$0,2,4,6,8$$.**
+**Second direction.** Start by assuming that the last digit is one of $$0,2,4,6,8$$.
 
-Our goal is now to prove that $$n$$ is even. Every digit in the list is even, so its last digit
-$$r$$ can be written as $$r=2s$$ for some whole number $$s$$. Substitute this into $$n=10q+r$$:
+Now we have to prove that $$n$$ is even. Every digit in the list is even, so the last digit $$r$$ of
+$$n$$ can be written as $$r=2s$$ for some whole number $$s$$. Substitute this into $$n=10q+r$$:
 
 ```math
 \begin{aligned}
@@ -270,7 +282,7 @@ $$r$$ can be written as $$r=2s$$ for some whole number $$s$$. Substitute this in
 ```
 
 This writes $$n$$ as $$2$$ times a whole number, which is exactly what it means for $$n$$ to be
-even. We have reached our goal for the second direction.
+even.
 
 We assumed a different fact in each direction and derived the other one. Both implications have now
 been proved, so the two descriptions pick out exactly the same whole numbers.
@@ -281,9 +293,9 @@ been proved, so the two descriptions pick out exactly the same whole numbers.
 
 **Claim.** An integer $$n$$ is even exactly when $$n + 1$$ is odd.
 
-The words **exactly when** require two directions.
+The words "exactly when" require two directions.
 
-**First direction: assume that $$n$$ is even.** Our goal is to show that $$n+1$$ is odd. Since $$n$$
+**First direction.** Assume that $$n$$ is even. Our goal is to show that $$n+1$$ is odd. Since $$n$$
 is even, $$n=2k$$ for some integer $$k$$. Therefore
 
 ```math
@@ -292,7 +304,7 @@ n+1=2k+1.
 
 This has the form $$2\times(\text{an integer})+1$$, so $$n+1$$ is odd.
 
-**Second direction: assume that $$n+1$$ is odd.** Our goal is to show that $$n$$ is even. Since
+**Second direction.** Assume that $$n+1$$ is odd. Our goal is to show that $$n$$ is even. Since
 $$n+1$$ is odd, $$n+1=2k+1$$ for some integer $$k$$. Subtract $$1$$ from both sides:
 
 ```math
@@ -306,7 +318,7 @@ is odd.
 
 :::
 
-Either direction can be proved by any method: one half might be direct and the other by
+Either direction can be proved by any method. One half might be direct and the other by
 contrapositive.
 
 ## Exercises
@@ -340,20 +352,21 @@ The statement is true. An integer with $$n > 5$$ has $$n \ge 6$$, so $$n^2 \ge 3
 
 For each statement, write its converse and its contrapositive, and say which of the three are true.
 
-1. For a real number $$x$$: if $$x = 2$$, then $$x^2 = 2x$$.
-2. For an integer $$n$$: if $$n$$ is odd, then $$n + 4$$ is odd.
+1. For a real number $$x$$, if $$x = 2$$, then $$x^2 = 2x$$.
+2. For an integer $$n$$, if $$n$$ is odd, then $$n + 4$$ is odd.
 
 :::solution
 
 Using :ref{#contrapositive}:
 
-1. - Converse: if $$x^2 = 2x$$, then $$x = 2$$. False: $$x = 0$$ gives $$0 = 0$$.
-   - Contrapositive: if $$x^2 \neq 2x$$, then $$x \neq 2$$. True, like the original, since
-     $$2^2 = 4 = 2 \cdot 2$$.
+1. - **Converse:** if $$x^2 = 2x$$, then $$x = 2$$. False, because $$x = 0$$ gives $$0 = 0$$.
+   - **Contrapositive:** if $$x^2 \neq 2x$$, then $$x \neq 2$$. True. The original holds, since
+     $$2^2 = 4 = 2 \cdot 2$$, and a statement agrees with its contrapositive
+     (:ref{#contrapositive-equivalent}).
 
-2. - Converse: if $$n + 4$$ is odd, then $$n$$ is odd. True: if $$n + 4 = 2k + 1$$, then
+2. - **Converse:** if $$n + 4$$ is odd, then $$n$$ is odd. True, because if $$n + 4 = 2k + 1$$, then
      $$n = 2(k - 2) + 1$$.
-   - Contrapositive: if $$n + 4$$ is even, then $$n$$ is even. True, like the original.
+   - **Contrapositive:** if $$n + 4$$ is even, then $$n$$ is even. True, like the original.
 
    All three are true here, so "$$n$$ is odd exactly when $$n + 4$$ is odd".
 
@@ -366,18 +379,18 @@ converse is true in the second part and false in the first.
 
 ::::exercise{#ex-implications-odd-sum}
 
-Prove that if $$n^2 + 2n$$ is odd, then $$n$$ is odd. (Hint: a direct proof is awkward.)
+Prove that if $$n^2 + 2n$$ is odd, then $$n$$ is odd. (A direct proof is awkward here.)
 
 :::solution
 
-**Choose the method.** We prove the equivalent contrapositive: if $$n$$ is even, then $$n^2+2n$$ is
-even.
+**Choose the method.** Prove the contrapositive instead. It says that if $$n$$ is even, then
+$$n^2+2n$$ is even.
 
-**Assume.** Let $$n$$ be even, so $$n=2k$$ for some integer $$k$$.
+**Given.** Let $$n$$ be even, so $$n=2k$$ for some integer $$k$$.
 
-**Goal.** Write $$n^2+2n$$ as $$2$$ times an integer.
+**Want.** Write $$n^2+2n$$ as $$2$$ times an integer.
 
-**Reasoning.** Substitute $$n=2k$$ and factor out $$2$$:
+**Bridge.** Substitute $$n=2k$$ and factor out $$2$$:
 
 ```math
 n^2+2n=(2k)^2+2(2k)=4k^2+4k=2(2k^2+2k).
@@ -396,17 +409,17 @@ Prove that if $$ab$$ is odd, then $$a$$ and $$b$$ are both odd, for integers $$a
 
 :::solution
 
-**Choose the method.** The conclusion is “$$a$$ and $$b$$ are both odd.” Its negation is “at least
-one of $$a$$ and $$b$$ is even.” Therefore the contrapositive is:
+**Choose the method.** The conclusion is "$$a$$ and $$b$$ are both odd." Its opposite is "at least
+one of $$a$$ and $$b$$ is even." Therefore the contrapositive is:
 
 > If at least one of $$a$$ and $$b$$ is even, then $$ab$$ is even.
 
 We prove this statement by considering which factor is even.
 
-**Case 1: assume that $$a$$ is even.** Then $$a=2k$$ for some integer $$k$$, so $$ab=2(kb)$$. Since
+**Case 1.** Assume that $$a$$ is even. Then $$a=2k$$ for some integer $$k$$, so $$ab=2(kb)$$. Since
 $$kb$$ is an integer, $$ab$$ is even.
 
-**Case 2: assume that $$b$$ is even.** Then $$b=2l$$ for some integer $$l$$, so $$ab=2(al)$$. Since
+**Case 2.** Assume that $$b$$ is even. Then $$b=2l$$ for some integer $$l$$, so $$ab=2(al)$$. Since
 $$al$$ is an integer, $$ab$$ is even.
 
 In either possible case, the product is even. Thus the contrapositive is true, and therefore the
@@ -421,8 +434,8 @@ original claim is true by :ref{#contrapositive-equivalent}.
 A sign says "you may enter only if you have a ticket".
 
 1. Write the rule in the form "if …, then …".
-2. Which of these people break the rule: someone with a ticket who stays outside, someone without a
-   ticket who goes in, someone with a ticket who goes in?
+2. Three people come to the door. One has a ticket and stays outside, one has no ticket and goes in,
+   and one has a ticket and goes in. Which of them break the rule?
 3. For a real number $$x$$, rewrite "$$x > 0$$ if $$x^2 > 0$$" in the form "if …, then …" and say
    whether it is true.
 
@@ -432,7 +445,7 @@ A sign says "you may enter only if you have a ticket".
 2. Only the person without a ticket who goes in breaks it. The rule promises nothing about people
    who stay outside, and someone with a ticket who goes in keeps it.
 3. "$$P$$ if $$Q$$" means "if $$Q$$, then $$P$$", so this says "if $$x^2 > 0$$, then $$x > 0$$". It
-   is false: $$x = -1$$ has $$x^2 = 1 > 0$$ but is not positive.
+   is false, because $$x = -1$$ has $$x^2 = 1 > 0$$ but is not positive.
 
 :::
 
@@ -444,9 +457,9 @@ Prove that for an integer $$n$$, the number $$5n + 3$$ is even exactly when $$n$
 
 :::solution
 
-The words **exactly when** require two directions (:ref{#exactly-when}).
+The words "exactly when" require two directions (:ref{#exactly-when}).
 
-**First direction: assume that $$n$$ is odd.** Our goal is to show that $$5n+3$$ is even. Since
+**First direction.** Assume that $$n$$ is odd. Our goal is to show that $$5n+3$$ is even. Since
 $$n=2k+1$$ for some integer $$k$$,
 
 ```math
@@ -455,8 +468,8 @@ $$n=2k+1$$ for some integer $$k$$,
 
 Because $$5k+4$$ is an integer, $$5n+3$$ is even.
 
-**Second direction: assume that $$5n+3$$ is even.** Our goal is to prove that $$n$$ is odd. We prove
-this implication by its contrapositive: assume that $$n$$ is even and show that $$5n+3$$ is odd.
+**Second direction.** Assume that $$5n+3$$ is even. Our goal is to prove that $$n$$ is odd. We prove
+this implication by its contrapositive. Assume that $$n$$ is even and show that $$5n+3$$ is odd.
 Write $$n=2k$$. Then
 
 ```math
@@ -474,7 +487,7 @@ which is odd. This proves the contrapositive and hence the second direction.
 ::::exercise{#ex-implications-half-proof}
 
 A student claims "an integer $$n$$ is a multiple of $$4$$ exactly when $$n^2$$ is a multiple of
-$$16$$", and proves it like this: "if $$n = 4k$$, then $$n^2 = 16k^2$$." What is missing? Supply it.
+$$16$$", and proves it by writing "if $$n = 4k$$, then $$n^2 = 16k^2$$." What is missing? Supply it.
 
 :::solution
 
@@ -484,7 +497,7 @@ The student proved only the direction
 n\text{ is a multiple of }4 \quad\Longrightarrow\quad n^2\text{ is a multiple of }16.
 ```
 
-An “exactly when” statement also needs the reverse direction
+An "exactly when" statement also needs the reverse direction
 
 ```math
 n^2\text{ is a multiple of }16 \quad\Longrightarrow\quad n\text{ is a multiple of }4.
@@ -492,20 +505,21 @@ n^2\text{ is a multiple of }16 \quad\Longrightarrow\quad n\text{ is a multiple o
 
 We now prove this missing direction by its contrapositive.
 
-**Assume.** Let $$n$$ not be a multiple of $$4$$.
+**Given.** Let $$n$$ not be a multiple of $$4$$.
 
-**Goal.** Show that $$n^2$$ is not a multiple of $$16$$.
+**Want.** Show that $$n^2$$ is not a multiple of $$16$$.
 
 When divided by $$4$$, the number $$n$$ must leave remainder $$1$$, $$2$$ or $$3$$
-(:ref{#numbers/division-remainder}). We check these exhaustive cases:
+(:ref{#numbers/division-remainder}). Those three remainders cover every possibility, so we check
+each one:
 
 - **If $$n=4k+1$$ or $$n=4k+3$$,** then $$n$$ is odd. Write $$n=2m+1$$. Its square has the form
-  $$n^2=2(2m^2+2m)+1$$, so it is odd; an odd number cannot be a multiple of $$16$$.
+  $$n^2=2(2m^2+2m)+1$$, so it is odd. An odd number can't be a multiple of $$16$$.
 - **If $$n=4k+2$$,** then $$n^2=16k^2+16k+4=16(k^2+k)+4$$, which leaves remainder $$4$$ when divided
   by $$16$$ and is therefore not a multiple of $$16$$.
 
 In every possible case, $$n^2$$ is not a multiple of $$16$$. This proves the contrapositive and
-therefore the missing reverse direction. Both directions now hold, so the original “exactly when”
+therefore the missing reverse direction. Both directions now hold, so the original "exactly when"
 claim is proved.
 
 :::
