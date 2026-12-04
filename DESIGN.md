@@ -84,12 +84,12 @@ typography:
     fontWeight: 500
     lineHeight: 1.429
   body:
-    fontFamily: "Source Sans 3, Helvetica Neue, Arial, sans-serif"
-    fontSize: "1.125rem"
-    fontWeight: 450
+    fontFamily: "Noto Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "1.03125rem"
+    fontWeight: 460
     lineHeight: 1.65
   body-small:
-    fontFamily: "Source Sans 3, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Noto Sans, Helvetica Neue, Arial, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.6
@@ -291,7 +291,7 @@ ochre thing gets its label in diagram ink.
 ## Typography
 
 **Display Font:** Archivo (with Helvetica Neue, Arial)
-**Body Font:** Source Sans 3 (with Helvetica Neue, Arial)
+**Body Font:** Noto Sans (with Helvetica Neue, Arial)
 **Maths Font:** Source Serif 4 in figures; KaTeX in text
 **Label/Mono Font:** Archivo for labels; Geist Mono for code
 
@@ -308,11 +308,12 @@ text, so the x in a diagram is the same x as in the sentence and maths stands ap
 - **Title** (700, 21px, 28px): H3, list titles, project names.
 - **Title Small** (600, 17px, 24px): H4, guide names in lists.
 - **Lead** (500, 21px, 30px): the opening paragraph of a lesson or post, in Archivo.
-- **Body** (Source Sans 3; 450 in light, 400 in dark; 1.125rem, line-height 1.65): all reading
+- **Body** (Noto Sans; 460 in light, 420 in dark, bold 150 heavier; 1.03125rem (16.5px),
+  line-height 1.65; chosen for its roomy letter and word spacing and clear full stops): all reading
   text. Measure about 65 to 70 characters (a 36rem column). Sizes are in rem so the text follows
   the reader's browser text size. Paragraphs use `text-wrap: pretty`; list items are spaced like
   short paragraphs.
-- **Body Small** (Source Sans 3 400, 1rem, 1.6): figure captions, card descriptions.
+- **Body Small** (Noto Sans 400, 1rem, 1.6): figure captions, card descriptions.
 - **Label** (700, 14px, 20px): statement labels, section labels, link actions such as "Resume →".
 - **Nav / Small / Caption** (400; 15/20, 14/19, 13/18): navigation, metadata, captions and sidenotes.
 - **Code** (Geist Mono 400, 15px, 24px) and **Code Inline** (16px, 24px).
@@ -320,8 +321,8 @@ text, so the x in a diagram is the same x as in the sentence and maths stands ap
   15/18): letters and expressions, numbers on axes, names of objects.
 
 ### Named Rules
-**The Two Voices Rule.** Archivo for the interface, Source Sans for reading. A paragraph a reader
-should settle into is always Source Sans; a thing they click or scan is always Archivo.
+**The Two Voices Rule.** Archivo for the interface, Noto Sans for reading. A paragraph a reader
+should settle into is always Noto Sans; a thing they click or scan is always Archivo.
 
 **The Same x Rule.** Maths in figures is set in Source Serif, italic for letters, so it matches
 the KaTeX in the text. Inline KaTeX is sized to the reading text's height.

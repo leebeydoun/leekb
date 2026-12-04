@@ -28,7 +28,7 @@ html {
   max-width: var(--lkb-measure);
   font-family: var(--lkb-read);
   /* rem, so the text follows the reader's browser text size */
-  font-size: 1.125rem;
+  font-size: 1.03125rem;
   font-weight: var(--lkb-read-weight);
   line-height: 1.65;
   color: var(--lkb-text);
@@ -91,7 +91,8 @@ html {
 }
 
 :is(#nd-page, .lkb-article) .prose :where(strong) {
-  font-weight: 600;
+  /* always a clear step above the reading weight, which differs by theme */
+  font-weight: calc(var(--lkb-read-weight) + 150);
 }
 
 /* links: ink text with an underline in the room's colour */
@@ -154,9 +155,12 @@ html {
   margin-block: 48px;
 }
 
-/* KaTeX's serif runs large; this brings inline maths to the reading text's height */
+/* KaTeX's font is smaller and lighter than the reading text: scale it to the same letter height,
+   and thicken its strokes a touch (KaTeX has no in-between weights) so thin marks like = don't
+   look faded next to the words */
 :is(#nd-page, .lkb-article) .prose .katex {
-  font-size: 1.02em;
+  font-size: 1.1em;
+  -webkit-text-stroke: var(--lkb-math-stroke) currentColor;
 }
 
 /* heading anchors are links too, but they shouldn't look like them */
@@ -178,6 +182,18 @@ html {
 }
 :is(#nd-page, .lkb-article) .lkb-statement > :last-child {
   margin-bottom: 0;
+}
+
+/* an example is an illustration, not a rule: an open frame with a bar down the left in the
+   room's colour, instead of the closed box, so definitions and results stand out from it */
+:is(#nd-page, .lkb-article) .lkb-statement[data-kind="example"] {
+  padding: 2px 0 4px 20px;
+  background: transparent;
+  border: 0;
+  border-inline-start: var(--lkb-rule) solid var(--lkb-accent);
+}
+.lkb-statement[data-kind="example"] .lkb-statement-mark {
+  display: none;
 }
 
 /* the header is styled on its own, so hover previews (which copy the box's insides) match */
