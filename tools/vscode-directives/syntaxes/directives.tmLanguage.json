@@ -1,0 +1,150 @@
+{
+  "$comment": "Injected into MDX and Markdown. Colours the site's directives (see src/site/lib/remark-components.ts) and $$maths$$. Scopes are common ones, so any colour theme styles them.",
+  "scopeName": "leekb.directives.injection",
+  "injectionSelector": "L:source.mdx -markup.fenced_code -markup.raw -comment, L:text.html.markdown -markup.fenced_code -markup.raw -comment",
+  "patterns": [
+    {
+      "include": "#block-open"
+    },
+    {
+      "include": "#block-close"
+    },
+    {
+      "include": "#inline"
+    },
+    {
+      "include": "#maths"
+    }
+  ],
+  "repository": {
+    "block-open": {
+      "comment": ":::definition[Statement]{#statement}  or  ::quiz{src=\"numbers\"}",
+      "match": "^\\s*(:{2,})([A-Za-z][\\w-]*)(\\[[^\\]]*\\])?(\\{[^}]*\\})?\\s*$",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.tag.directive"
+        },
+        "2": {
+          "name": "entity.name.tag.directive"
+        },
+        "3": {
+          "patterns": [
+            {
+              "include": "#label"
+            }
+          ]
+        },
+        "4": {
+          "patterns": [
+            {
+              "include": "#attributes"
+            }
+          ]
+        }
+      }
+    },
+    "block-close": {
+      "match": "^\\s*(:{3,})\\s*$",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.tag.directive"
+        }
+      }
+    },
+    "inline": {
+      "comment": ":ref{#id} or :ref[text]{#id}; needs braces so times like 3:30 are left alone",
+      "match": "(?<![:\\w])(:)([A-Za-z][\\w-]*)(\\[[^\\]]*\\])?(\\{[^}]*\\})",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.tag.directive"
+        },
+        "2": {
+          "name": "entity.name.tag.directive"
+        },
+        "3": {
+          "patterns": [
+            {
+              "include": "#label"
+            }
+          ]
+        },
+        "4": {
+          "patterns": [
+            {
+              "include": "#attributes"
+            }
+          ]
+        }
+      }
+    },
+    "label": {
+      "match": "(\\[)([^\\]]*)(\\])",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.string.begin.directive"
+        },
+        "2": {
+          "name": "string.quoted.other.label.directive"
+        },
+        "3": {
+          "name": "punctuation.definition.string.end.directive"
+        }
+      }
+    },
+    "attributes": {
+      "begin": "\\{",
+      "end": "\\}",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.attributes.begin.directive"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.attributes.end.directive"
+        }
+      },
+      "patterns": [
+        {
+          "match": "(#)([\\w/-]+)",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.entity.id.directive"
+            },
+            "2": {
+              "name": "entity.other.attribute-name.id.directive"
+            }
+          }
+        },
+        {
+          "match": "([A-Za-z][\\w-]*)(=)(\"[^\"]*\"|'[^']*'|[^\\s}]+)",
+          "captures": {
+            "1": {
+              "name": "entity.other.attribute-name.directive"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.directive"
+            },
+            "3": {
+              "name": "string.quoted.directive"
+            }
+          }
+        }
+      ]
+    },
+    "maths": {
+      "match": "(\\$\\$)(.+?)(\\$\\$)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.math.begin.directive"
+        },
+        "2": {
+          "name": "markup.inline.raw.math.directive"
+        },
+        "3": {
+          "name": "punctuation.definition.math.end.directive"
+        }
+      }
+    }
+  }
+}

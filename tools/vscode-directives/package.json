@@ -1,0 +1,19 @@
+{
+  "name": "leekb-directives",
+  "displayName": "LeeKB directives",
+  "description": "Highlights the site's markdown directives (:::example[...]{#id}, ::quiz{...}, :ref{#...}) and $$maths$$ in MDX files.",
+  "version": "0.1.0",
+  "publisher": "leekb",
+  "private": true,
+  "engines": { "vscode": "^1.70.0" },
+  "categories": ["Programming Languages"],
+  "contributes": {
+    "grammars": [
+      {
+        "scopeName": "leekb.directives.injection",
+        "path": "./syntaxes/directives.tmLanguage.json",
+        "injectTo": ["source.mdx", "text.html.markdown"]
+      }
+    ]
+  }
+}
