@@ -11,6 +11,7 @@ import {
   useFolderDepth,
 } from "fumadocs-ui/components/sidebar/base";
 import { useRead } from "../lib/progress";
+import { sidebarLabel } from "../lib/sidebar-titles";
 
 type MarkState = "read" | "here" | "todo";
 
@@ -89,7 +90,7 @@ export function ContentsFolder({
             {number}
           </span>
         )}
-        <span>{item.name}</span>
+        <span>{sidebarLabel(item)}</span>
       </SidebarFolderTrigger>
       <SidebarFolderContent>{children}</SidebarFolderContent>
     </SidebarFolder>
@@ -126,7 +127,7 @@ export function ContentsItem({ item }: { item: PageTree.Item }) {
           {number}
         </span>
       )}
-      <span>{item.name}</span>
+      <span>{sidebarLabel(item)}</span>
       {isLesson && state === "read" && <span className="sr-only"> (read)</span>}
     </SidebarItem>
   );

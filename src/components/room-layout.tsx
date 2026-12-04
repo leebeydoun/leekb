@@ -29,7 +29,7 @@ export function RoomLayout({
 
 function SiteFooter() {
   const links = [
-    { name: "Guides", href: "/maths/basic-proofs/introduction" },
+    { name: "Guides", href: "/basic-mathematics/basic-proofs/introduction" },
     ...(__LKB_ROOMS__.blog ? [{ name: "Blog", href: "/blog" }] : []),
     ...(__LKB_ROOMS__.projects
       ? [{ name: "Projects", href: "/projects" }]

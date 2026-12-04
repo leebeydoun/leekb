@@ -122,7 +122,7 @@ print("3" * 4)
 
 `"3" + "4"` puts the two characters side by side, giving the string `"34"`. `"3" * 4` writes the
 string `"3"` four times. You'll use both of these on purpose in
-[Joining and measuring strings](./joining-and-measuring-strings.mdx).
+[Joining and measuring strings](./06-joining-and-measuring-strings.mdx).
 
 Some operations make no sense for a pair of types. Python can't add a string to a number, so it
 stops with a runtime error. To see it, change the second line of `operations.py` to
@@ -144,7 +144,7 @@ TypeError: can only concatenate str (not "int") to str
 
 A `TypeError` means a value has the wrong type for what you asked. "Concatenate" means join, so the
 last line says that `+` can only join a string to another string, not to an `int`. The `^` points at
-the `+` that failed. [Converting between types](./converting-between-types.mdx) shows how to turn
+the `+` that failed. [Converting between types](./03-converting-between-types.mdx) shows how to turn
 the string `"3"` into the number `3`, or the number into a string.
 
 :::remark[The type decides the operation]{#type-decides}
@@ -160,12 +160,12 @@ strings. If an operation doesn't work for those types, Python stops with a `Type
 
 The `bool` type has two values, `True` and `False`. They answer yes-or-no questions, such as whether
 one number is bigger than another or whether some text ends in `.pdf`. You'll meet them again in
-[String methods](./string-methods.mdx), and you'll use them to make decisions in chapter 5.
+[String methods](./07-string-methods.mdx), and you'll use them to make decisions in chapter 5.
 
 Write them with a capital first letter and no quotation marks. `True` is a value of type `bool`, but
 `"True"` is a string of four characters. Written with a small t, `true` is a name Python doesn't
 know, so it gives the same `NameError` as `print(two)` in
-[Reading error messages](../getting-started/error-messages.mdx).
+[Reading error messages](../01-getting-started/07-error-messages.mdx).
 
 ## Exercises
 

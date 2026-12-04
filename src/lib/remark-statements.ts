@@ -9,15 +9,17 @@
  * for distance", so a reader sees what is used without looking up a number. An exercise has no
  * name, so its link reads e.g. "Exercise 12".
  *
- * A statement in another guide next to this one is referenced by that guide's folder name, as in
- * `:ref{#numbers/cancel-product}`, which renders as e.g. "Cancelling a product in Numbers".
+ * A statement in another guide next to this one is referenced by that guide's folder name without
+ * its number, as in `:ref{#numbers/cancel-product}` for 02-numbers, which renders as e.g.
+ * "Cancelling a product in Numbers".
  *
  * A page outside such a folder is numbered "section.n" instead, where section counts its `##`
  * headings, and its refs can only point within the page or to other guides.
  */
 
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { basename, dirname, join, relative } from "node:path";
+import { stripOrder } from "./content-order";
 
 export const STATEMENT_KINDS = [
   "Definition",
@@ -42,7 +44,7 @@ type Node = {
 
 /**
  * where a statement lives and what it is called: its number, e.g. "Definition 3.1", and the label a
- * link to it shows, e.g. "Integers", on /maths/numbers/addition
+ * link to it shows, e.g. "Integers", on /basic-mathematics/numbers/addition
  */
 type Target = { number: string; label: string; href: string };
 
@@ -69,12 +71,16 @@ function walk(node: Node, visit: (node: Node) => void) {
   for (const child of node.children ?? []) walk(child, visit);
 }
 
-/** the site path of a content file, e.g. content/maths/numbers/index.mdx -> /maths/numbers */
+/**
+ * the site path of a content file, without the order prefixes, e.g.
+ * content/basic-mathematics/02-numbers/03-divisibility.mdx -> /basic-mathematics/numbers/divisibility
+ */
 function pagePath(file: string) {
-  const path = relative(join(process.cwd(), "content"), file).replace(
-    /\.mdx?$/,
-    "",
-  );
+  const path = relative(join(process.cwd(), "content"), file)
+    .replace(/\.mdx?$/, "")
+    .split("/")
+    .map(stripOrder)
+    .join("/");
   return "/" + path.replace(/(^|\/)index$/, "");
 }
 
@@ -108,7 +114,7 @@ function readFolder(dir: string) {
   if (!pages) return undefined;
 
   const chapters = pages.filter(
-    (page) => page !== "index" && page !== "introduction",
+    (page) => !["index", "introduction"].includes(stripOrder(page)),
   );
   // a folder's index page is usually left out of meta.json, but its links still need resolving
   if (!pages.includes("index")) pages.unshift("index");
@@ -148,8 +154,13 @@ function readFolder(dir: string) {
 function findInOtherGuide(id: string, file: string): Target | undefined {
   const slash = id.lastIndexOf("/");
   const folder = id.slice(0, slash);
-  // guides sit side by side, so look next to the folder this page's guide lives in
-  const guide = readFolder(join(dirname(dirname(file)), folder));
+  // guides sit side by side, so look next to the folder this page's guide lives in, matching
+  // the name without its number ("numbers" finds 02-numbers)
+  const parent = dirname(dirname(file));
+  const match = existsSync(parent)
+    ? readdirSync(parent).find((name) => stripOrder(name) === folder)
+    : undefined;
+  const guide = match ? readFolder(join(parent, match)) : undefined;
   const target = guide?.targets.get(id.slice(slash + 1));
   return target && { ...target, label: `${target.label} in ${guide!.title}` };
 }

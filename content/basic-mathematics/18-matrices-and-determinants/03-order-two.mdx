@@ -21,7 +21,7 @@ rules.
 
 ## The determinant of a 2 by 2 matrix
 
-You met the determinant in [No solution, or infinitely many](../linear-equations/special-cases.mdx)
+You met the determinant in [No solution, or infinitely many](../03-linear-equations/06-special-cases.mdx)
 as a number worked out from the coefficients of two equations (:ref{#linear-equations/determinant}).
 Written for a matrix, it is top-left times bottom-right, minus top-right times bottom-left:
 
@@ -64,7 +64,7 @@ Cutting up a rectangle works well for numbers, but the pieces change shape from 
 next. The proof uses a turn instead. Turning the plane about $$O$$ keeps every area, and a
 well-chosen turn lays $$A^1$$ along the $$x$$-axis, where the area is a base times a height.
 
-The proof leans on the turns and the sine from [Trigonometry](../trigonometry/rotations.mdx). If
+The proof leans on the turns and the sine from [Trigonometry](../13-trigonometry/11-rotations.mdx). If
 those still feel shaky, read the worked numbers after the proof first: they show the same idea for
 the columns $$(3, 1)$$ and $$(1, 2)$$, and the details can wait.
 
@@ -210,11 +210,11 @@ sides $$h$$ and one corner at $$P$$ goes to a parallelogram on $$hA^1$$ and $$hA
 at $$AP$$. The parallelogram on $$hA^1$$ and $$hA^2$$ has determinant
 $$(ha)(hd) - (hb)(hc) = h^2(ad - bc)$$, so by the theorem its area is $$h^2|\det A|$$, and a slide
 doesn't change area. That is $$|\det A|$$ times the area of the small square. Covering a shape with
-a fine grid of squares, as in [Measuring area with a grid](../area-and-scaling/grids.mdx), then
+a fine grid of squares, as in [Measuring area with a grid](../08-area-and-scaling/03-grids.mdx), then
 shows that its area is multiplied by $$|\det A|$$ too. We won't write out the grid argument here, so
 for shapes other than parallelograms this is taken from the picture.
 
-Two cases from [Area and scaling](../area-and-scaling/introduction.mdx) agree with it. The matrix
+Two cases from [Area and scaling](../08-area-and-scaling/01-introduction.mdx) agree with it. The matrix
 with rows $$(k, 0)$$ and $$(0, 1)$$, for $$k > 0$$, stretches the plane by $$k$$ away from the
 $$y$$-axis, and its determinant is $$k$$, as :ref{#area-and-scaling/stretch-area} says it should be.
 The zoom by $$k$$ has rows $$(k, 0)$$ and $$(0, k)$$, and its determinant is $$k^2$$, as in
@@ -491,7 +491,7 @@ x = \frac{\begin{vmatrix} 7 & 1 \\ 9 & 2 \end{vmatrix}}{5} = \frac{14 - 9}{5} = 
 As a check, $$3 \cdot 1 + 4 = 7$$ and $$1 + 2 \cdot 4 = 9$$. The rule needs $$\det A \ne 0$$: with a
 zero determinant there is nothing to divide by, and the system has no solution or infinitely many
 (:ref{#linear-equations/determinant-zero}). The same idea, with three columns, is
-[Cramer's rule](./cramers-rule.mdx) for three unknowns.
+[Cramer's rule](./06-cramers-rule.mdx) for three unknowns.
 
 ## Exercises
 

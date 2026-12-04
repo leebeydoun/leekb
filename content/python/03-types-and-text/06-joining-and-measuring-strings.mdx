@@ -1,5 +1,6 @@
 ---
 title: Joining and measuring strings
+sidebarTitle: Working with strings
 description:
   Building strings with + and *, printing several values in one call, and counting characters with
   len.
@@ -60,7 +61,7 @@ Hip hip hooray!
 ## Joining text and numbers
 
 `+` only joins a string to another string. If one side is a number, Python stops with the
-`TypeError` from [Types of value](./types-of-value.mdx). In this program, `age` holds an `int`:
+`TypeError` from [Types of value](./02-types-of-value.mdx). In this program, `age` holds an `int`:
 
 ```python run title="age.py"
 age = 36
@@ -76,7 +77,7 @@ TypeError: can only concatenate str (not "int") to str
 ```
 
 To fix it, convert the number to a string first with `str`, from
-[Converting between types](./converting-between-types.mdx). Then both sides of `+` are strings:
+[Converting between types](./03-converting-between-types.mdx). Then both sides of `+` are strings:
 
 ```python run title="age.py"
 age = 36

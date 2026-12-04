@@ -1,5 +1,6 @@
 ---
 title: Swaps and the sign of a permutation
+sidebarTitle: Sign of a permutation
 description:
   Building every permutation from swaps of two numbers, why the number of swaps is always even or
   always odd, the sign of a permutation, and why the 15 puzzle can't swap two tiles.
@@ -38,7 +39,7 @@ $$\tau^2 = I$$: the first $$\tau$$ sends $$a$$ to $$b$$ and the second sends it 
 happens to $$b$$, and every other number never moves. So a swap undoes itself, and
 $$\tau^{-1} = \tau$$ by :ref{#inverse-mapping}.
 
-As in [Permutations](./permutations.mdx), a product $$\sigma\tau$$ means $$\sigma \circ \tau$$, with
+As in [Permutations](./07-permutations.mdx), a product $$\sigma\tau$$ means $$\sigma \circ \tau$$, with
 $$\tau$$ done first. That matters here, because a chain of swaps is read from the right.
 
 ## Every permutation is a chain of swaps
@@ -125,7 +126,7 @@ in its own orbit, so the lengths add up to $$n$$.
 
 :::
 
-For example, the permutation $$[1, 6, 2][3, 5]$$ of $$\{1, \dots, 7\}$$ from [Cycles](./cycles.mdx)
+For example, the permutation $$[1, 6, 2][3, 5]$$ of $$\{1, \dots, 7\}$$ from [Cycles](./08-cycles.mdx)
 has the four orbits $$\{1, 6, 2\}$$, $$\{3, 5\}$$, $$\{4\}$$ and $$\{7\}$$. So it should take
 $$7 - 4 = 3$$ swaps, and it does: $$[1, 6, 2] = [1, 2][1, 6]$$ by the lemma, so
 
@@ -517,7 +518,7 @@ Use :ref{#sign-from-cycles}: find the orbits, then $$\operatorname{sgn}\sigma = 
 
 ::::exercise{#ex-swaps-and-sign-shuffles}
 
-In [Cycles](./cycles.mdx), the perfect out-shuffle of 8 cards has cycles
+In [Cycles](./08-cycles.mdx), the perfect out-shuffle of 8 cards has cycles
 $$[1][2, 3, 5][4, 7, 6][8]$$, and the perfect out-shuffle of 52 cards has two fixed cards, one cycle
 of length 2 and six cycles of length 8. Decide whether each shuffle is even or odd.
 

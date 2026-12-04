@@ -6,7 +6,7 @@ description:
 ---
 
 In this stage the stock manager learns to sell, and to report what needs ordering. You'll add two
-choices to the menu from [The stock menu](./stage-1-stock-menu.mdx), and a total to the stock list.
+choices to the menu from [The stock menu](./02-stage-1-stock-menu.mdx), and a total to the stock list.
 
 ## What the finished stage does
 
@@ -109,7 +109,7 @@ With no stock, `sum` of no values gives 0, so the total line works for an empty 
 The low stock report filters and sorts. A list comprehension keeps the items with fewer than 5 in
 stock, as `(count, item)` tuples. Tuples sort by their first item, so `sorted` puts the lowest count
 first and breaks ties by name, as in
-[Counting, sorting and summarising](../working-with-data/counting-sorting-and-summarising.mdx). A
+[Counting, sorting and summarising](../10-working-with-data/04-counting-sorting-and-summarising.mdx). A
 `for` loop then unpacks each tuple and prints the item and its count.
 
 ## Exercise

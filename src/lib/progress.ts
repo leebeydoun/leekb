@@ -6,6 +6,19 @@ const KEY = "lkb:progress";
 
 type Store = Record<string, true>;
 
+// The maths guide moved from /maths/ to /basic-mathematics/; carry its progress across.
+function migrate(store: Store): Store {
+  const moved = Object.keys(store).filter((key) => key.includes("/maths/"));
+  if (!moved.length) return store;
+  const next: Store = { ...store };
+  for (const key of moved) {
+    delete next[key];
+    next[key.replace("/maths/", "/basic-mathematics/")] = true;
+  }
+  localStorage.setItem(KEY, JSON.stringify(next));
+  return next;
+}
+
 const listeners = new Set<() => void>();
 let cachedRaw: string | null = null;
 let cached: Store = {};
@@ -15,7 +28,9 @@ function read(): Store {
   if (raw !== cachedRaw) {
     cachedRaw = raw;
     try {
-      cached = raw ? (JSON.parse(raw) as Store) : {};
+      cached = raw ? migrate(JSON.parse(raw) as Store) : {};
+      // a migration rewrites the stored value; remember that, so it isn't parsed again
+      cachedRaw = localStorage.getItem(KEY);
     } catch {
       cached = {};
     }

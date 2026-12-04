@@ -53,7 +53,7 @@ These are the explanations Lee wanted when first meeting the material, written w
 
 ## Evidence on Hand
 
-- `content/maths/` (18 chapters) and `content/python/` (Volume I chapters and projects) contain real, finished content to design against.
+- `content/basic-mathematics/` (18 chapters) and `content/python/` (Volume I chapters and projects) contain real, finished content to design against.
 - Quizzes are in `public/quizzes/` and exercise downloads in `public/downloads/`.
 - The project names above are real, but there are no project descriptions yet. There are no blog posts, project write-ups, testimonials, reader counts or portraits yet. Design must not invent any of these. Use clearly marked placeholders.
 

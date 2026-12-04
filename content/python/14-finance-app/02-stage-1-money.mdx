@@ -12,7 +12,7 @@ stages import this module, so every amount in the app goes through these two fun
 ## The plan
 
 The app stores every amount as a whole number of pence. Adding decimals can give a tiny error, as
-[Rounding and its limits](../numbers-and-variables/rounding-and-its-limits.mdx) showed with
+[Rounding and its limits](../02-numbers-and-variables/04-rounding-and-its-limits.mdx) showed with
 `0.1 + 0.2`. Adding integers is exact, so a total in pence is always right to the penny.
 
 The user types amounts in pounds, and the report shows them in pounds. So the module converts in
@@ -34,7 +34,7 @@ nearest whole number fixes it, giving `435`. `round` with one argument returns a
 what the app needs.
 
 `format_money(123456)` divides by 100 to give `1234.56`, then writes it with `,.2f`, as in
-[Formatting output with f-strings](../input-output-and-planning/f-strings.mdx). That gives
+[Formatting output with f-strings](../04-input-output-and-planning/04-f-strings.mdx). That gives
 `£1,234.56`. For a negative amount, write the minus sign yourself and format the amount without it:
 `format_money(-300)` gives `-£3.00`, not `£-3.00`.
 

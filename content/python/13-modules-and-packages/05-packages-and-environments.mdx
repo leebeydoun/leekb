@@ -1,5 +1,6 @@
 ---
 title: Packages and environments
+sidebarTitle: Packages
 description:
   Grouping modules into a package, installing other people's packages with uv, and how a uv project
   keeps them in its own environment.
@@ -91,7 +92,7 @@ read "pie pea eye", at [pypi.org](https://pypi.org).
 
 A package from PyPI isn't part of Python, so it has to be installed before a program can import it.
 Until then, importing it gives the `ModuleNotFoundError` from
-[Importing modules](./importing-modules.mdx#when-an-import-goes-wrong). uv installs packages for
+[Importing modules](./02-importing-modules.mdx#when-an-import-goes-wrong). uv installs packages for
 you, but first it needs somewhere to put them.
 
 ## Environments
@@ -201,7 +202,7 @@ if __name__ == "__main__":
 
 It prints `1,234,567` and then `seven`. `uv init` wrote `main.py` in this shape, with the program in
 a function called `main` and the check from
-[Writing your own modules](./writing-your-own-modules.mdx#running-a-file-or-importing-it) at the
+[Writing your own modules](./03-writing-your-own-modules.mdx#running-a-file-or-importing-it) at the
 bottom.
 
 `import humanize` works the same way as `import math`. The difference is where Python finds the

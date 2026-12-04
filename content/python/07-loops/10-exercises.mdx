@@ -39,7 +39,7 @@ answer is the sentinel and reaches `break`. An answer that fails `isdigit` gets 
 `continue`, so it's never counted. Three accumulators collect the count, the total and the largest.
 
 `largest` can start at 0 here, unlike in
-[Adding things up](./adding-things-up.mdx#keeping-the-largest), because `isdigit` lets through only
+[Adding things up](./05-adding-things-up.mdx#keeping-the-largest), because `isdigit` lets through only
 whole numbers of 0 or more. The count decides which message to print at the end, so `largest` is
 never shown when nothing was typed.
 

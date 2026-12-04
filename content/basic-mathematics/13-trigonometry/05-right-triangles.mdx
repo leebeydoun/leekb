@@ -1,5 +1,6 @@
 ---
 title: Sine and cosine in right triangles
+sidebarTitle: Right triangles
 description:
   Sine and cosine as ratios of sides in a right triangle, finding sides and angles, inverse sine and
   cosine, and the side of a regular polygon.
@@ -10,7 +11,7 @@ out and the top slides down. Now take a ladder half as long and lean it at the s
 top reaches half as high, so the height is the same fraction of the ladder's length as before. That
 fraction depends on the angle alone, and it is the **sine** of the angle.
 
-It is the same sine as in [Sine and cosine](./sine-and-cosine.mdx), the height of the point on the
+It is the same sine as in [Sine and cosine](./03-sine-and-cosine.mdx), the height of the point on the
 unit circle, because every right triangle is a copy of a triangle inside the unit circle. In this
 guide we'll see why, and use it to find lengths and angles you can't measure directly.
 
@@ -184,7 +185,7 @@ ray meets the unit circle at $$U = (0.8, 0.6)$$. As a check, $$0.8^2 + 0.6^2 = 0
 
 If you learned trigonometry as "SOH CAH TOA", this theorem is the first two parts. **S**ine is
 **O**pposite over **H**ypotenuse, and **C**osine is **A**djacent over **H**ypotenuse. The third
-part, for the tangent, comes in [The tangent](./tangent.mdx). The rhyme is a memory aid, and the
+part, for the tangent, comes in [The tangent](./08-tangent.mdx). The rhyme is a memory aid, and the
 reason behind it is the triangle inside the unit circle.
 
 ## The other angle
@@ -352,7 +353,7 @@ with range $$[-1, 1]$$. So $$\sin^{-1}$$ is the inverse function of the sine on 
 on $$[0, \pi]$$. It undoes the sine for angles in the stretch, and gives a different angle for the
 rest: $$\sin^{-1}(\sin\frac{5\pi}{6}) = \sin^{-1}\frac12 = \frac{\pi}{6}$$.
 
-As [Sine and cosine](./sine-and-cosine.mdx) warned, the little $$-1$$ in $$\sin^{-1}$$ is not a
+As [Sine and cosine](./03-sine-and-cosine.mdx) warned, the little $$-1$$ in $$\sin^{-1}$$ is not a
 power. It means "the angle whose sine is", so $$\sin^{-1} c$$ is not $$\frac{1}{\sin c}$$. With
 $$c = \frac12$$, the angle $$\sin^{-1}\frac12$$ is about $$0.52$$, but $$\frac{1}{\sin(0.5)}$$ is
 about $$2.09$$. When you mean the fraction, write $$\frac{1}{\sin x}$$ or $$(\sin x)^{-1}$$.
@@ -469,7 +470,7 @@ so $$\sin(\pi - x) = \sin x$$.
 
 Comparing the first coordinates in the same way gives $$\cos(\pi - x) = -\cos x$$: the mirror image
 is as far across as $$P$$, on the other side. Both equations hold for every number $$x$$, not only
-between $$0$$ and $$\pi$$. The guide [Identities you can see](./symmetries.mdx) proves them for
+between $$0$$ and $$\pi$$. The guide [Identities you can see](./06-symmetries.mdx) proves them for
 every $$x$$ (:ref{#supplement-identities}), by a different route that doesn't use this proposition.
 
 So an equation $$\sin x = c$$ with $$-1 < c < 1$$ has two answers in each full turn, and the
@@ -477,7 +478,7 @@ calculator gives only one of them, $$\sin^{-1} c$$. The other is $$\pi - \sin^{-
 :ref{#supplement-identities}, which covers negative $$c$$ too. In a right triangle that second
 answer is never needed, since it is bigger than $$\frac{\pi}{2}$$ ($$90^\circ$$) when the first is
 smaller. But when you solve an equation round the whole circle, remember to look for it. The guide
-[Working with identities](./working-with-identities.mdx) finds every solution
+[Working with identities](./10-working-with-identities.mdx) finds every solution
 (:ref{#sine-solutions}).
 
 ## The side of a regular polygon
@@ -542,11 +543,11 @@ $$n$$ equal sides make the perimeter $$2nr\sin\frac{\pi}{n}$$.
 
 For the hexagon, $$n = 6$$, and the angle $$\frac{\pi}{6}$$ ($$30^\circ$$) has sine $$\frac12$$, so
 each side is $$2r \cdot \frac12 = r$$. That matches the hexagon in
-[Around the circle](../area-and-scaling/circumference.mdx), whose slices are equilateral.
+[Around the circle](../08-area-and-scaling/06-circumference.mdx), whose slices are equilateral.
 
 Dividing the perimeter by the diameter $$2r$$ leaves $$n\sin\frac{\pi}{n}$$, with no $$r$$ in it.
 These are the numbers in the table under
-[Pinning down pi](../area-and-scaling/circumference.mdx#pinning-down-pi), which creep up towards
+[Pinning down pi](../08-area-and-scaling/06-circumference.mdx#pinning-down-pi), which creep up towards
 $$\pi$$ as the polygon hugs the circle:
 
 | Sides $$n$$ | $$n \sin\frac{\pi}{n}$$ |

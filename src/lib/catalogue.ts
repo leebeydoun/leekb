@@ -26,7 +26,7 @@ const subjects: { name: string; guides: Entry[] }[] = [
   {
     name: "Mathematics",
     guides: [
-      { name: "Basic Mathematics", emblem: "square", folder: "maths" },
+      { name: "Basic Mathematics", emblem: "square", folder: "basic-mathematics" },
       { name: "Proofs", emblem: "half-disc" },
       { name: "Linear Algebra", emblem: "bars" },
       { name: "Calculus", emblem: "stack" },

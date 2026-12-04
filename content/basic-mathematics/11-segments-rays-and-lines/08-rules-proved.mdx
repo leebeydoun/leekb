@@ -1,5 +1,6 @@
 ---
 title: The rules for lines, proved
+sidebarTitle: Line rules, proved
 description:
   Proving from the formulas that lines, segments, rays, parallels and perpendiculars obey every rule
   the picture gave us.
@@ -20,7 +21,7 @@ every rule for lines and segments that ruler and pencil gave us.
 On paper, a line was something you could draw, and facts about it were read off the drawing. In
 $$\mathbb{R}^2$$ a line is a set of points given by a formula, so nothing can be read off. Every
 fact has to come from the formula, the same way the rules for distance came from the distance
-formula in [Geometry from numbers](../coordinates/geometry-from-numbers.mdx).
+formula in [Geometry from numbers](../09-coordinates/04-geometry-from-numbers.mdx).
 
 In this guide, these are the meanings of the words, all from earlier guides of this chapter:
 
@@ -261,7 +262,7 @@ $$d(P, Q) = u\,d(P, M)$$ and $$d(Q, M) = (1 - u)\,d(P, M)$$. These add up to $$d
 
 **Equal distances.** Suppose $$d(P, M) = d(P, Q) + d(Q, M)$$. If $$Q = P$$, then $$Q$$ is on the
 segment, with $$u = 0$$. Otherwise, write the steps as in
-[Trips as steps](../coordinates/geometry-from-numbers.mdx#trips-as-steps): $$(a, b) = Q - P$$, which
+[Trips as steps](../09-coordinates/04-geometry-from-numbers.mdx#trips-as-steps): $$(a, b) = Q - P$$, which
 is not $$O$$, and $$(s, t) = M - Q$$. The proof of :ref{#coordinates/triangle-inequality-plane}
 worked out
 
@@ -381,7 +382,7 @@ So exactly one of the three points, $$X_s$$, lies between the other two.
 
 ## Rays
 
-A torch beam starts at the torch and runs on in one direction. The [Rays and direction](./rays.mdx)
+A torch beam starts at the torch and runs on in one direction. The [Rays and direction](./03-rays.mdx)
 guide wrote that as $$P + tA$$ with $$t \ge 0$$. The picture described the same beam another way:
 take the whole line, and throw away the points on the far side of $$P$$ from $$Q$$, the points where
 $$P$$ sits between them and $$Q$$. On the line, those are the points with negative parameters.
@@ -540,7 +541,7 @@ direction.
 :::theorem[Moves send lines to lines]{#moves-keep-lines}
 
 Let $$F$$ be one of the moves of
-[Moves as formulas](../adding-and-scaling-points/moves-as-formulas.mdx): a slide $$T_A$$, a half
+[Moves as formulas](../10-adding-and-scaling-points/05-moves-as-formulas.mdx): a slide $$T_A$$, a half
 turn $$H_Q$$, a zoom $$Z_{r,Q}$$ with $$r > 0$$, a flip $$R_1$$, $$R_2$$ or $$S$$, or the quarter
 turn $$G_{90}$$. For every point $$P$$ and direction $$B$$ there is a direction $$B'$$ with
 
@@ -602,7 +603,7 @@ which the Isometries chapter proved from the picture's rules for any isometry.
 
 Rule 3 of the same remark, that a zoom keeps the size of every angle, is still taken as given. Angle
 sizes in coordinates need more than right angles. They wait for the
-[Trigonometry](../trigonometry/introduction.mdx) chapter, which proves this rule
+[Trigonometry](../13-trigonometry/01-introduction.mdx) chapter, which proves this rule
 (:ref{#trigonometry/zoom-angles}).
 
 ## What is proved now
@@ -611,7 +612,7 @@ Every rule about lines and segments that Distance and angles took from the pictu
 in $$\mathbb{R}^2$$:
 
 - **Distance**: the three rules of :ref{#distance-and-angles/distance-rules}, from
-  [Geometry from numbers](../coordinates/geometry-from-numbers.mdx)
+  [Geometry from numbers](../09-coordinates/04-geometry-from-numbers.mdx)
 - **Segments**: the three rules of :ref{#distance-and-angles/segment-rules}, by
   :ref{#segment-rules-proved}
 - **Lines**: both rules of :ref{#distance-and-angles/line-rules}, by :ref{#line-rule-two-points} and

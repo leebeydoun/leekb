@@ -53,7 +53,7 @@ name `..` means the folder one level up, so `../hello.py` is a file in the folde
 
 The **current folder** of a program is the terminal's current folder when you run it, the one you
 change with `cd`.
-[Files, folders and the terminal](../getting-started/files-folders-and-the-terminal.mdx) shows how
+[Files, folders and the terminal](../01-getting-started/03-files-folders-and-the-terminal.mdx) shows how
 to see and change it. A program that opens `notes.txt` looks for it there, not in the folder that
 holds the program.
 
@@ -75,7 +75,7 @@ there.
 You could write a path as a string, such as `"notes/monday.txt"`, but then joining folder and file
 names means gluing strings with the right separator. The `pathlib` module in the standard library
 does that job. Import its `Path` type as in
-[Importing modules](../modules-and-packages/importing-modules.mdx), then make a path by calling
+[Importing modules](../13-modules-and-packages/02-importing-modules.mdx), then make a path by calling
 `Path` with a string:
 
 ```python run title="paths.py"
@@ -186,7 +186,7 @@ Each of these calls has a keyword argument, written as `name=value`:
 - **`exist_ok=True`**: tells `.mkdir()` that the folder may already be there. Without it, running
   the program a second time stops with an error, because `notes` exists by then.
 - **`encoding="utf-8"`**: names the way the file's characters are stored.
-  [Reading and writing text files](./reading-and-writing-text-files.mdx) explains it. Write it every
+  [Reading and writing text files](./03-reading-and-writing-text-files.mdx) explains it. Write it every
   time you read or write text.
 
 `.write_text` replaces whatever the file held before, and creates the file if it's missing. The

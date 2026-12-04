@@ -31,7 +31,7 @@ ValueError: invalid literal for int() with base 10: 'ten'
 
 The last line names the error, `ValueError`, and quotes what was typed: `'ten'`. A **literal** is a
 value written out in full, like the string literals in
-[Reading error messages](../getting-started/error-messages.mdx). "Base 10" means the ordinary digits
+[Reading error messages](../01-getting-started/07-error-messages.mdx). "Base 10" means the ordinary digits
 0 to 9. So the message says `'ten'` isn't a whole number written in digits.
 
 :::definition[ValueError]{#value-error}
@@ -115,7 +115,7 @@ than a `ValueError`, because the program finishes and the output looks normal at
 ## Tidying an answer before converting
 
 Some answers are almost right: a price typed as `£1,250.00` holds a good number with a `£` sign and
-a comma around it. The string methods from [String methods](../types-and-text/string-methods.mdx)
+a comma around it. The string methods from [String methods](../03-types-and-text/07-string-methods.mdx)
 can remove those characters before the conversion. `replace` with an empty string `""` as its second
 value removes every copy of the first.
 

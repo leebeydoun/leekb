@@ -1,5 +1,6 @@
 ---
 title: JSON files and checking loaded data
+sidebarTitle: JSON files
 description:
   Saving lists and dictionaries as JSON, loading them back, and checking the loaded data before
   using it.
@@ -220,7 +221,7 @@ Volume: 5
 The order of the checks matters. `and` looks at its right side only when its left side is `True`. So
 the program reads `settings["volume"]` only after it knows `settings` is a dictionary with that key.
 With the checks the other way round, a file without `volume` would stop the program with a
-`KeyError`. [Combining conditions](../decisions/combining-conditions.mdx) explains this rule for
+`KeyError`. [Combining conditions](../06-decisions/04-combining-conditions.mdx) explains this rule for
 `and`.
 
 :::remark[Check loaded data before using it]{#check-loaded}

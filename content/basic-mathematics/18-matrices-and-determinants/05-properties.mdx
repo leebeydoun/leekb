@@ -1,5 +1,6 @@
 ---
 title: Properties and faster calculation
+sidebarTitle: Determinant properties
 description:
   Six rules for 3 by 3 determinants, calculating by making zeros, the determinant as a signed
   volume, when it is zero, and the determinant of a product.
@@ -19,7 +20,7 @@ determinant is the signed volume of the box on the columns.
 
 ## Six rules, seen on numbers first
 
-Start with the matrix from [Determinants of order 3](./order-three.mdx), whose determinant is
+Start with the matrix from [Determinants of order 3](./04-order-three.mdx), whose determinant is
 $$-14$$:
 
 ```math
@@ -216,7 +217,7 @@ there are two columns to take it out of.
 
 ## The determinant is a signed volume
 
-[Determinants of order 3](./order-three.mdx) promised that the determinant measures volume. A box
+[Determinants of order 3](./04-order-three.mdx) promised that the determinant measures volume. A box
 with edges along the axes has volume length times width times height, and the determinant of its
 matrix is the same product. The rules D5 and D6 turn any box into one of those without changing its
 volume, and without changing the determinant except for its sign. So the two must agree for every
@@ -239,7 +240,7 @@ faces are parallelograms, and opposite faces are copies of each other.
 The order of $$P$$, $$Q$$ and $$R$$ doesn't matter: listing them in another order gives the same set
 of points. The box on the columns of a matrix $$A$$ is the image of the unit cube under
 $$X \mapsto AX$$, as in
-[From the unit square to the unit cube](./order-three.mdx#from-the-unit-square-to-the-unit-cube).
+[From the unit square to the unit cube](./04-order-three.mdx#from-the-unit-square-to-the-unit-cube).
 
 The shelf unit is the one fact about volume we need beyond :ref{#area-and-scaling/volume-rules}. Cut
 a box into thin layers parallel to one face, and slide each layer along that face without turning
@@ -426,7 +427,7 @@ not both $$0$$.
 Turned around, the theorem says that when $$\det A \ne 0$$, the only solution of $$AX = 0$$ is
 $$X = 0$$, and no column is a combination of the other two. What a zero determinant means for
 $$AX = B$$ with other right-hand sides is the subject of :ref{#cramer-converse}, in the guide on
-[Cramer's rule](./cramers-rule.mdx).
+[Cramer's rule](./06-cramers-rule.mdx).
 
 ## The determinant of a product
 

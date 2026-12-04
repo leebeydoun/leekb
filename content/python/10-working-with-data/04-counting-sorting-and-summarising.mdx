@@ -1,5 +1,6 @@
 ---
 title: Counting, sorting and summarising
+sidebarTitle: Counting and sorting
 description:
   Counting with a dictionary, sorting with sorted and its key and reverse options, and summarising
   numbers with sum, len, min and max.
@@ -11,7 +12,7 @@ the largest value, or the total. You'll count with a dictionary and put the resu
 
 ## Counting with a dictionary
 
-[Dictionaries](../collections/dictionaries.mdx) counted votes with a dictionary: each value is a
+[Dictionaries](../09-collections/07-dictionaries.mdx) counted votes with a dictionary: each value is a
 key, and its count is stored under it. The loop below adds 1 to an item's count each time it meets
 the item, using `get` in place of an `if`. The first time an item appears it has no count yet, so
 `get` with a default of 0 starts it from 0:
@@ -137,7 +138,7 @@ print(sorted(fruit, key=len))
 ['fig', 'pear', 'kiwi', 'apple', 'Banana']
 ```
 
-`str.lower` is the `lower` method from [String methods](../types-and-text/string-methods.mdx), named
+`str.lower` is the `lower` method from [String methods](../03-types-and-text/07-string-methods.mdx), named
 through the type `str` so that it can be handed over. `str.lower("Banana")` gives `"banana"`, the
 same as `"Banana".lower()`. Write the function's name without brackets after `key=`: you're handing
 `sorted` the function, and `sorted` calls it once per item. Chapter 9 shows how to write your own

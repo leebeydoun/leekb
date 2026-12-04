@@ -20,20 +20,20 @@ stages import the earlier ones instead of copying their code.
 
 The project uses the chapters up to and including chapter 10:
 
-- [Collections](../collections/introduction.mdx): lists and dictionaries to hold the transactions
-- [Working with data](../working-with-data/introduction.mdx): comprehensions, totals and sorting
-- [Functions](../functions/introduction.mdx): one function per job, each checked by calling it
-- [Modules and packages](../modules-and-packages/introduction.mdx): importing your own modules,
+- [Collections](../09-collections/01-introduction.mdx): lists and dictionaries to hold the transactions
+- [Working with data](../10-working-with-data/01-introduction.mdx): comprehensions, totals and sorting
+- [Functions](../12-functions/01-introduction.mdx): one function per job, each checked by calling it
+- [Modules and packages](../13-modules-and-packages/01-introduction.mdx): importing your own modules,
   `datetime`, `statistics` and `Counter`, and `if __name__ == "__main__":`
 
 ## The stages
 
 You'll build the app in three stages. Each one is a file of its own:
 
-1. [Money](./stage-1-money.mdx): `stage1_money.py`, a module that reads and prints amounts of money
-2. [The ledger](./stage-2-ledger.mdx): `stage2_ledger.py`, a module that makes transactions and
+1. [Money](./02-stage-1-money.mdx): `stage1_money.py`, a module that reads and prints amounts of money
+2. [The ledger](./03-stage-2-ledger.mdx): `stage2_ledger.py`, a module that makes transactions and
    totals them
-3. [The app](./stage-3-app.mdx): `stage3_app.py`, the program you run, which asks the questions and
+3. [The app](./04-stage-3-app.mdx): `stage3_app.py`, the program you run, which asks the questions and
    prints the report
 
 The three files import each other in a chain. `stage3_app.py` imports `stage2_ledger`, and
@@ -42,7 +42,7 @@ them in order.
 
 Every stage guide starts with a plan, then a worked example, and ends with the stage's exercise. The
 two modules each finish with checks under `if __name__ == "__main__":`, as in
-[Writing your own modules](../modules-and-packages/writing-your-own-modules.mdx). Run a module's
+[Writing your own modules](../13-modules-and-packages/03-writing-your-own-modules.mdx). Run a module's
 file to see its checks print `True`.
 
 ## Running and checking the stages

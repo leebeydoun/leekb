@@ -62,7 +62,7 @@ The stock is a dictionary that maps each item's name to the number in stock, suc
 name appears once.
 
 Adding stock works like a tally from
-[Counting, sorting and summarising](../working-with-data/counting-sorting-and-summarising.mdx). An
+[Counting, sorting and summarising](../10-working-with-data/04-counting-sorting-and-summarising.mdx). An
 item that isn't in the dictionary yet starts from 0. So `stock.get(item, 0) + amount` gives the new
 amount for a new item and an existing one alike. Showing the stock loops over `sorted(stock)`, which
 gives the names in alphabetical order.
@@ -118,7 +118,7 @@ dictionary, so a bad answer leaves the stock as it was:
 
 1. Tidy the name with `strip()` and `lower()`. If nothing is left, the name is empty.
 2. Check that the amount is made of digits with `isdigit()`, as in
-   [Spotting bad input](../input-output-and-planning/spotting-bad-input.mdx). Only then turn it into
+   [Spotting bad input](../04-input-output-and-planning/05-spotting-bad-input.mdx). Only then turn it into
    a number with `int`.
 3. If both answers pass, add the amount and print the new total.
 

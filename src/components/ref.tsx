@@ -8,7 +8,7 @@ type RefProps = {
   /** filled in at build time by remark-statements: the statement's name, e.g. "Rules for distance" */
   label?: string;
   /**
-   * filled in at build time: "#id" for a statement on this page, or "/maths/numbers/addition#id"
+   * filled in at build time: "#id" for a statement on this page, or "/basic-mathematics/numbers/addition#id"
    * for one on another page of the guide
    */
   href?: string;

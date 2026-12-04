@@ -1,5 +1,6 @@
 ---
 title: Reading and writing text files
+sidebarTitle: Text files
 description:
   Opening a file in a with block, writing lines, reading them back, adding to the end, and the error
   a missing file gives.
@@ -224,7 +225,7 @@ With `"w"` in place of `"a"`, the second `with` block would empty the file first
 
 ## The whole file at once with `Path`
 
-When you want all of a file's text in one go, the `Path` methods from [Paths](./paths.mdx) are
+When you want all of a file's text in one go, the `Path` methods from [Paths](./02-paths.mdx) are
 shorter than a `with` block. They open the file, read or write, and close it, all in one call:
 
 ```python run title="whole.py"

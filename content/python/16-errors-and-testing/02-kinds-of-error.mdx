@@ -1,5 +1,6 @@
 ---
 title: Kinds of error and full tracebacks
+sidebarTitle: Errors and tracebacks
 description:
   The common types of exception, what each one means, and reading a traceback that runs through
   several function calls.
@@ -15,10 +16,10 @@ to find the line that needs fixing.
 When Python can't carry out an instruction, it stops and creates a record of what went wrong. That
 record is called an exception. If nothing in the program deals with it, Python prints a traceback
 and the program ends. You've already met three: `NameError` in
-[Reading error messages](../getting-started/error-messages.mdx), `ValueError` from `int("ten")` in
-[Numbers from the keyboard](../input-output-and-planning/numbers-from-the-keyboard.mdx), and
+[Reading error messages](../01-getting-started/07-error-messages.mdx), `ValueError` from `int("ten")` in
+[Numbers from the keyboard](../04-input-output-and-planning/03-numbers-from-the-keyboard.mdx), and
 `FileNotFoundError` in
-[Reading and writing text files](../files/reading-and-writing-text-files.mdx).
+[Reading and writing text files](../15-files/03-reading-and-writing-text-files.mdx).
 
 :::definition[Exception]{#exception}
 
@@ -230,7 +231,7 @@ each call passed down, until you find where the wrong value came from.
 :::
 
 The fix depends on what the program should do. A group of zero people makes no sense, so here the
-fix is to remove the `0` from the list on line 10. [`try` and `except`](./try-and-except.mdx) shows
+fix is to remove the `0` from the list on line 10. [`try` and `except`](./03-try-and-except.mdx) shows
 how to deal with a bad value when you can't stop it arriving.
 
 ## Exercises

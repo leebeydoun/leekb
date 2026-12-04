@@ -14,7 +14,7 @@ rung after.
 <FoggyLadder caption="A ladder whose top is lost in fog. The bottom rung is the base case, and the arrows are the step: from any rung you can reach the next, so every rung gets reached." />
 
 That way of reaching every rung is **induction**. The guide
-[Proof by induction](../basic-proofs/induction.mdx) set it out as :ref{#basic-proofs/induction},
+[Proof by induction](../01-basic-proofs/07-induction.mdx) set it out as :ref{#basic-proofs/induction},
 with the bottom rung as the base case and the climb from one rung to the next as the inductive step.
 It proved the formula for $$1 + 2 + \cdots + n$$, a fact about divisibility, and an inequality that
 only starts at $$n = 5$$. In this guide we'll use induction on harder statements, including ones
@@ -64,7 +64,7 @@ $$P(n)$$ is true for every $$n$$.
 
 For a start at $$n_0$$, let $$Q(n)$$ say "$$P(n_0)$$, …, $$P(n)$$ are all true" and run the same
 argument as an induction that starts at $$n_0$$, as in
-[Starting somewhere else](../basic-proofs/induction.mdx#starting-somewhere-else).
+[Starting somewhere else](../01-basic-proofs/07-induction.mdx#starting-somewhere-else).
 
 :::
 
@@ -198,7 +198,7 @@ savings have grown by at least $$n\%$$, and $$1.01^n \ge 1 + 0.01n$$.
 
 The same holds for any growth rate $$h$$, and even for a loss, as long as you never lose more than
 everything. In the inequality below, $$h$$ is the fraction gained each year, and a negative $$h$$ is
-a fraction lost. The guide [Geometric series](./geometric-series.mdx) uses it to show that the
+a fraction lost. The guide [Geometric series](./05-geometric-series.mdx) uses it to show that the
 powers of a number between $$0$$ and $$1$$ shrink to $$0$$.
 
 :::proposition[Bernoulli's inequality]{#bernoulli}

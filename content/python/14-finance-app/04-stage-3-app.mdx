@@ -21,7 +21,7 @@ The program has two jobs, so it has two functions, plus a `main` function that r
 
 At the bottom, `if __name__ == "__main__":` calls `main()`. This is the shape `uv init` gives a new
 project's `main.py`, as in
-[Packages and environments](../modules-and-packages/packages-and-environments.mdx#starting-a-project-of-your-own).
+[Packages and environments](../13-modules-and-packages/05-packages-and-environments.mdx#starting-a-project-of-your-own).
 
 The report has four parts, separated by empty lines:
 
@@ -37,7 +37,7 @@ The report has four parts, separated by empty lines:
 
 ## A worked example
 
-With the five transactions from [stage 2](./stage-2-ledger.mdx#a-worked-example), the whole run
+With the five transactions from [stage 2](./03-stage-2-ledger.mdx#a-worked-example), the whole run
 looks like this:
 
 ```text
@@ -82,7 +82,7 @@ The balance is 150000 − 75545 = 74455 pence, or £744.55. The four amounts spe
 
 The starter imports both modules under short names, `money` and `ledger`, and imports `statistics`.
 `ask_transactions` is a `while True` loop that breaks on an empty date, as in
-[Stopping a loop](../loops/stopping-a-loop.mdx). Each time round, it passes the three answers to
+[Stopping a loop](../07-loops/03-stopping-a-loop.mdx). Each time round, it passes the three answers to
 `ledger.make_transaction` and appends the result to a list.
 
 `print_report` calls the ledger's functions and shows each amount with `money.format_money`. The

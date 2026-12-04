@@ -34,6 +34,8 @@ import { isPost, readPosts } from "./src/lib/posts";
 import { readProjects } from "./src/lib/projects";
 import { projectsPlugin } from "./src/lib/projects-plugin";
 import { rooms } from "./src/lib/rooms-fs";
+import { sidebarTitlesPlugin } from "./src/lib/sidebar-titles";
+import { stripOrder } from "./src/lib/content-order";
 
 const NotebookLayout = createNotebookLayoutPage<typeof config.$context>({
   render: () => ({
@@ -69,6 +71,8 @@ const docs = defineDocs({
       year: z.union([z.string(), z.number()]).optional(),
       repo: z.url().optional(),
       site: z.url().optional(),
+      // a shorter name for the sidebar, so every entry fits on one line
+      sidebarTitle: z.string().optional(),
     }),
     lastModified: true,
     mdxOptions: applyMdxPreset({
@@ -85,7 +89,7 @@ const docs = defineDocs({
     },
   },
   meta: {
-    schema: metaSchema,
+    schema: metaSchema.extend({ sidebarTitle: z.string().optional() }),
   },
 });
 
@@ -97,6 +101,11 @@ const config = defineConfig({
     baseUrl: "https://leebeydoun.github.io/leekb",
   },
   mode: "static",
+  loaderOptions: {
+    plugins: [sidebarTitlesPlugin()],
+    // folders and files are numbered for reading order; the numbers stay out of URLs
+    slugs: (_file, next) => next().map(stripOrder),
+  },
   async renderPage(props) {
     // the root page is the home page; every other page is a lesson
     if (props.slugs.length === 0) {

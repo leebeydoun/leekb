@@ -62,7 +62,7 @@ For `money_in`, a comprehension keeps the positive amounts and `sum` adds them u
 the same with the negative amounts, then turns the total positive.
 
 The two `Counter` functions follow the pattern from
-[Counting with Counter](../modules-and-packages/the-standard-library.mdx#counting-with-counter).
+[Counting with Counter](../13-modules-and-packages/04-the-standard-library.mdx#counting-with-counter).
 Start with an empty `Counter()`, then loop over the transactions, adding each amount spent to the
 count for its key. For months, the key is `t["date"].strftime("%Y-%m")`, which gives a string such
 as `"2026-03"`. A key like this sorts into date order, which stage 3 uses.

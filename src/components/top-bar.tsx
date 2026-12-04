@@ -14,7 +14,7 @@ const withoutBase = (path: string) =>
 const rooms = [
   {
     name: "Guides",
-    href: "/maths/basic-proofs/introduction",
+    href: "/basic-mathematics/basic-proofs/introduction",
     // every guide: anything that isn't home, the blog or projects
     match: (path: string) => !/^\/((blog|projects)(\/|$)|$)/.test(path),
   },

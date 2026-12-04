@@ -1,5 +1,6 @@
 ---
 title: Polar coordinates and rotations
+sidebarTitle: Polar coordinates
 description:
   Points given by a distance and a direction, the formula for a turn by any angle, turns about any
   point, and the matrix of a turn.
@@ -120,7 +121,7 @@ $$r\sin\theta$$. For example, the polar coordinates $$3, \frac{3\pi}{4}$$ give
 \Big(3\cos\tfrac{3\pi}{4},\ 3\sin\tfrac{3\pi}{4}\Big) = \Big({-\tfrac{3\sqrt2}{2}},\ \tfrac{3\sqrt2}{2}\Big) \approx (-2.12,\ 2.12)
 ```
 
-using the values at $$\frac{3\pi}{4}$$ from [Identities you can see](./symmetries.mdx).
+using the values at $$\frac{3\pi}{4}$$ from [Identities you can see](./06-symmetries.mdx).
 
 Going back takes three steps. The distance comes from the distance formula. Dividing the point by
 its distance gives the point on the unit circle in the same direction, and that point is
@@ -342,10 +343,10 @@ two turns together.
 ## The formula for a turn
 
 Now we can keep a promise from
-[Moves as formulas](../adding-and-scaling-points/moves-as-formulas.mdx). That guide found the
+[Moves as formulas](../10-adding-and-scaling-points/05-moves-as-formulas.mdx). That guide found the
 quarter turn $$G_{90}(x, y) = (-y, x)$$ and said that turns by other angles need trigonometry. The
 plan is to write the point in polar coordinates, turn it by adding to its angle, and then unpack the
-cosine and sine of a sum with the [addition formulas](./addition-formulas.mdx).
+cosine and sine of a sum with the [addition formulas](./09-addition-formulas.mdx).
 
 Try it first with numbers. Turn $$(2\sqrt3, 2)$$ by $$\frac{\pi}{6}$$. In polar coordinates it is
 $$4, \frac{\pi}{6}$$, so the turn gives $$4, \frac{\pi}{3}$$, which is
@@ -466,7 +467,7 @@ $$\varphi = \frac{\pi}{6}$$ the formula sends it to about $$(2.10, 2.37)$$.
 ## Turning about another point
 
 A door turns about its hinge, not about the origin. In
-[Combining and undoing moves](../adding-and-scaling-points/combining-moves.mdx), a zoom about a
+[Combining and undoing moves](../10-adding-and-scaling-points/06-combining-moves.mdx), a zoom about a
 point $$Q$$ was built from three moves: slide $$Q$$ to the origin, zoom there, and slide back
 (:ref{#adding-and-scaling-points/zoom-composite}). The same three moves turn about $$Q$$. The hinge
 goes to $$O$$, stays put while everything turns, and comes back.
@@ -618,7 +619,7 @@ $$E_2$$ lands, and it is the first column turned a further quarter turn. For exa
 M_{\pi/6} = \begin{pmatrix} \frac{\sqrt3}{2} & -\frac12 \\ \frac12 & \frac{\sqrt3}{2} \end{pmatrix} \approx \begin{pmatrix} 0.87 & -0.50 \\ 0.50 & 0.87 \end{pmatrix}
 ```
 
-The moves about $$O$$ from [Moves as formulas](../adding-and-scaling-points/moves-as-formulas.mdx)
+The moves about $$O$$ from [Moves as formulas](../10-adding-and-scaling-points/05-moves-as-formulas.mdx)
 each have a matrix too. Read each one off the formula, or from where $$E_1$$ and $$E_2$$ go.
 
 | Move                              | Formula      | Matrix                                             |

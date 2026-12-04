@@ -7,7 +7,7 @@ description:
 
 The last stage turns the guessing game into one you could hand to a friend. It allows seven guesses,
 asks again when an answer isn't a number from 1 to 100, and offers another round at the end. Each
-change uses a loop pattern from [Loops](../loops/introduction.mdx), and the finished program puts
+change uses a loop pattern from [Loops](../07-loops/01-introduction.mdx), and the finished program puts
 three loops inside one another.
 
 ## Seven guesses
@@ -59,7 +59,7 @@ most 50, then 25, 12, 6, 3 and 1, so after six wrong guesses the seventh can't m
 
 `int(input(...))` stops the program with an error if the user types `ten`, and the game should also
 refuse 0 and 150, which can't be the secret. That's two checks in order, like `rating.py` in
-[Searching and asking again](../loops/searching-and-asking-again.mdx). A `while True:` loop asks
+[Searching and asking again](../07-loops/08-searching-and-asking-again.mdx). A `while True:` loop asks
 until an answer passes both:
 
 ```python run title="one_guess.py" input="ten\n150\n42"
@@ -118,7 +118,7 @@ The finished game has three loops, each inside the last:
 3. `while True:` asks for one guess until it's a number from 1 to 100.
 
 Each `break` ends only the loop it's in, as in
-[Loops inside loops](../loops/loops-inside-loops.mdx), so check which loop each one belongs to by
+[Loops inside loops](../07-loops/07-loops-inside-loops.mdx), so check which loop each one belongs to by
 its indentation.
 
 ## Stage 3

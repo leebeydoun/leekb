@@ -11,7 +11,7 @@ cases, and a loop with `append` handles the rest.
 
 ## Totals, smallest and largest
 
-The total pattern from [Adding things up](../loops/adding-things-up.mdx) works on a list, but three
+The total pattern from [Adding things up](../07-loops/05-adding-things-up.mdx) works on a list, but three
 built-in functions do the common jobs in one call. `sum` adds the numbers in a list, and `min` and
 `max` find the smallest and largest items:
 
@@ -126,7 +126,7 @@ print(scores.index(45))
 
 ## Numbering items with enumerate
 
-[Looping with positions](./indexing-and-slicing.mdx#looping-with-positions) used `range(len(items))`
+[Looping with positions](./04-indexing-and-slicing.mdx#looping-with-positions) used `range(len(items))`
 to get each index. The built-in function `enumerate` gives each index and item together. Write two
 names after `for`, separated by a comma. The first receives the number and the second the item:
 
@@ -142,7 +142,7 @@ for place, name in enumerate(podium, start=1):
 3. Cleo
 ```
 
-Without `start=1`, the numbering begins at 0, like the indexes. [Tuples](./tuples.mdx) explains how
+Without `start=1`, the numbering begins at 0, like the indexes. [Tuples](./06-tuples.mdx) explains how
 one loop fills two names.
 
 :::remark[enumerate]{#enumerate}
