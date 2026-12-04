@@ -1,6 +1,6 @@
 ---
-title: Counting, sorting and summarising
-sidebarTitle: Counting and sorting
+title: Counting, Sorting and Summarising
+sidebarTitle: Counting and Sorting
 description:
   Counting with a dictionary, sorting with sorted and its key and reverse options, and summarising
   numbers with sum, len, min and max.
@@ -10,7 +10,7 @@ Once your data is in a list, a few numbers can describe it. You might want the c
 the largest value, or the total. You'll count with a dictionary and put the results in order with
 `sorted`. Then you'll summarise numbers with `sum`, `len`, `min` and `max`.
 
-## Counting with a dictionary
+## Counting with a Dictionary
 
 [Dictionaries](../09-collections/07-dictionaries.mdx) counted votes with a dictionary: each value is a
 key, and its count is stored under it. The loop below adds 1 to an item's count each time it meets
@@ -73,7 +73,7 @@ KeyError: 'tea'
 library has a ready-made counter called `Counter`. Using it takes an `import` line, which chapter 10
 explains, so this chapter counts with a dictionary.
 
-## Sorting values and keys
+## Sorting Values and Keys
 
 `sorted` gives a new list with the items in order, smallest first, and leaves the original as it
 was. `reverse=True` puts the largest first. Passing a dictionary to `sorted` gives its keys in
@@ -120,7 +120,7 @@ smaller number than every small letter. If one string runs out first, the shorte
 
 :::
 
-## Sorting by something else with `key`
+## Sorting by Something Else with `key`
 
 To sort the fruit while ignoring capitals, or by length, `sorted` needs to compare something other
 than the strings themselves. Give it `key=` and the name of a function. `sorted` calls that function
@@ -138,7 +138,7 @@ print(sorted(fruit, key=len))
 ['fig', 'pear', 'kiwi', 'apple', 'Banana']
 ```
 
-`str.lower` is the `lower` method from [String methods](../03-types-and-text/07-string-methods.mdx), named
+`str.lower` is the `lower` method from [String Methods](../03-types-and-text/07-string-methods.mdx), named
 through the type `str` so that it can be handed over. `str.lower("Banana")` gives `"banana"`, the
 same as `"Banana".lower()`. Write the function's name without brackets after `key=`: you're handing
 `sorted` the function, and `sorted` calls it once per item. Chapter 9 shows how to write your own
@@ -157,7 +157,7 @@ Items whose results are equal keep the order they had before sorting, which make
 
 :::
 
-## Sorting a tally by count
+## Sorting a Tally by Count
 
 To list the drinks from most to fewest votes, the counts have to be sorted, not the drink names. A
 comprehension can turn the tally into a list of `(count, drink)` tuples. Tuples are compared by
@@ -213,7 +213,7 @@ juice: 2
 
 The slice `ranking[:3]` keeps the first three tuples, which gives the top three drinks.
 
-## Summarising numbers
+## Summarising Numbers
 
 A summary turns a list of numbers into a few values that describe it. `sum` adds the numbers up,
 `len` counts them, and `min` and `max` give the smallest and largest. The average is the sum divided
@@ -281,7 +281,7 @@ summarise it, as in `if len(takings) > 0:`.
 
 :::
 
-## Totals for each group
+## Totals for Each Group
 
 Counting and summing combine with grouping. To total a field for each group, keep a dictionary that
 goes from each group to its running total. It works like a tally, except that each record adds its

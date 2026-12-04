@@ -1,6 +1,6 @@
 ---
-title: Polar coordinates and rotations
-sidebarTitle: Polar coordinates
+title: Polar Coordinates and Rotations
+sidebarTitle: Polar Coordinates
 description:
   Points given by a distance and a direction, the formula for a turn by any angle, turns about any
   point, and the matrix of a turn.
@@ -17,7 +17,7 @@ record keeps its distance from the spindle and adds the same angle to its direct
 we'll describe points by distance and direction, and use them to find the formula for a turn by any
 angle.
 
-## Distance and direction
+## Distance and Direction
 
 Stand at the origin and face along the positive $$x$$-axis. To reach any other point, you can turn
 until you face it and then walk straight to it. The turn is an angle and the walk is a distance. By
@@ -112,7 +112,7 @@ $$2\pi n \le \theta'$$, and write $$w = \theta' - 2\pi n$$, so that $$0 \le w < 
 
 :::
 
-## Converting between the two
+## Converting Between the Two
 
 Going from polar coordinates to Cartesian ones means putting the numbers into $$r\cos\theta$$ and
 $$r\sin\theta$$. For example, the polar coordinates $$3, \frac{3\pi}{4}$$ give
@@ -121,7 +121,7 @@ $$r\sin\theta$$. For example, the polar coordinates $$3, \frac{3\pi}{4}$$ give
 \Big(3\cos\tfrac{3\pi}{4},\ 3\sin\tfrac{3\pi}{4}\Big) = \Big({-\tfrac{3\sqrt2}{2}},\ \tfrac{3\sqrt2}{2}\Big) \approx (-2.12,\ 2.12)
 ```
 
-using the values at $$\frac{3\pi}{4}$$ from [Identities you can see](./06-symmetries.mdx).
+using the values at $$\frac{3\pi}{4}$$ from [Identities You Can See](./06-symmetries.mdx).
 
 Going back takes three steps. The distance comes from the distance formula. Dividing the point by
 its distance gives the point on the unit circle in the same direction, and that point is
@@ -168,7 +168,7 @@ $$2, \frac{5\pi}{3}$$ work too.
 
 :::
 
-### Finding the angle with a calculator
+### Finding the Angle with a Calculator
 
 Most points don't sit at a special angle, and then a calculator finds $$\theta$$ with the
 $$\tan^{-1}$$ button. The ratio $$\frac{y}{x}$$ is the slope of the line from $$O$$ through the
@@ -269,7 +269,7 @@ $$5\sin 2.498 \approx 3.00$$.
 Spreadsheets and most programming languages have a function, usually called `atan2`, that takes
 $$y$$ and $$x$$ separately and makes this check for you.
 
-## Turning in polar coordinates
+## Turning in Polar Coordinates
 
 Back to the turntable. A turn about $$O$$ keeps every point's distance from $$O$$ and adds the same
 angle to its direction. In polar coordinates that is the whole story: the distance stays the same,
@@ -340,13 +340,13 @@ This is where defining sine and cosine by a turn pays off. A point in direction 
 $$E_1$$ turned by $$\theta$$ and then zoomed by $$r$$, so turning it again by $$\varphi$$ adds the
 two turns together.
 
-## The formula for a turn
+## The Formula for a Turn
 
 Now we can keep a promise from
-[Moves as formulas](../10-adding-and-scaling-points/05-moves-as-formulas.mdx). That guide found the
+[Moves as Formulas](../10-adding-and-scaling-points/05-moves-as-formulas.mdx). That guide found the
 quarter turn $$G_{90}(x, y) = (-y, x)$$ and said that turns by other angles need trigonometry. The
 plan is to write the point in polar coordinates, turn it by adding to its angle, and then unpack the
-cosine and sine of a sum with the [addition formulas](./09-addition-formulas.mdx).
+cosine and sine of a sum with the [Addition Formulas](./09-addition-formulas.mdx).
 
 Try it first with numbers. Turn $$(2\sqrt3, 2)$$ by $$\frac{\pi}{6}$$. In polar coordinates it is
 $$4, \frac{\pi}{6}$$, so the turn gives $$4, \frac{\pi}{3}$$, which is
@@ -464,10 +464,10 @@ $$\varphi = \frac{\pi}{6}$$ the formula sends it to about $$(2.10, 2.37)$$.
 
 <RotateShape />
 
-## Turning about another point
+## Turning About Another Point
 
 A door turns about its hinge, not about the origin. In
-[Combining and undoing moves](../10-adding-and-scaling-points/06-combining-moves.mdx), a zoom about a
+[Combining and Undoing Moves](../10-adding-and-scaling-points/06-combining-moves.mdx), a zoom about a
 point $$Q$$ was built from three moves: slide $$Q$$ to the origin, zoom there, and slide back
 (:ref{#adding-and-scaling-points/zoom-composite}). The same three moves turn about $$Q$$. The hinge
 goes to $$O$$, stays put while everything turns, and comes back.
@@ -619,7 +619,7 @@ $$E_2$$ lands, and it is the first column turned a further quarter turn. For exa
 M_{\pi/6} = \begin{pmatrix} \frac{\sqrt3}{2} & -\frac12 \\ \frac12 & \frac{\sqrt3}{2} \end{pmatrix} \approx \begin{pmatrix} 0.87 & -0.50 \\ 0.50 & 0.87 \end{pmatrix}
 ```
 
-The moves about $$O$$ from [Moves as formulas](../10-adding-and-scaling-points/05-moves-as-formulas.mdx)
+The moves about $$O$$ from [Moves as Formulas](../10-adding-and-scaling-points/05-moves-as-formulas.mdx)
 each have a matrix too. Read each one off the formula, or from where $$E_1$$ and $$E_2$$ go.
 
 | Move                              | Formula      | Matrix                                             |
@@ -636,7 +636,7 @@ Slides are missing from the table, and they have to be. Every matrix sends $$O$$
 $$a \cdot 0 + b \cdot 0 = 0$$ and $$c \cdot 0 + d \cdot 0 = 0$$. But a slide by $$A \ne O$$ sends
 $$O$$ to $$A$$ (:ref{#adding-and-scaling-points/slide-formula}).
 
-## Two turns, two matrices
+## Two Turns, Two Matrices
 
 Turning by $$\frac{\pi}{6}$$ and then by $$\frac{\pi}{6}$$ again is turning by $$\frac{\pi}{3}$$,
 because turns add (:ref{#radian-turns}). Doing one move after another should combine their two

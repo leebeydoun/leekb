@@ -1,5 +1,5 @@
 ---
-title: Perpendicular lines
+title: Perpendicular Lines
 description:
   The dot product, a test for right angles with numbers alone, the closest point of a line, and
   tangents to circles.
@@ -7,7 +7,7 @@ description:
 
 Imagine a builder checking that the corner of a new patio is square. Her set square is far too small
 for the job, so she uses the knotted rope from
-[Whole-number right triangles](../09-coordinates/06-pythagorean-triples.mdx). She pegs out $$3$$ lengths
+[Whole-Number Right Triangles](../09-coordinates/06-pythagorean-triples.mdx). She pegs out $$3$$ lengths
 along one edge and $$4$$ along the other, and if the far ends are $$5$$ lengths apart, the corner is
 square. Now suppose the patio exists only on a site plan, with each corner written as a pair of
 coordinates. There is no rope to stretch, but the numbers alone should still settle the question.
@@ -17,7 +17,7 @@ perpendicular exactly when the dot product of their directions is $$0$$. In this
 that test from the Pythagoras theorem, and then use it to find the closest point of a line and the
 tangent to a circle.
 
-## The number behind the rope test
+## The Number Behind the Rope Test
 
 On the site plan, put the corner of the patio at $$Q = (2, 1)$$, in metres, with the edges running
 to $$P = (6, 4)$$ and $$M = (-1, 5)$$. The rope test compares the squares of the two edges with the
@@ -64,7 +64,7 @@ $$(3, 1) \cdot (-2, 5) = -6 + 5 = -1$$, and $$(4, 3) \cdot (4, 3) = 16 + 9 = 25$
 number before without its name: :ref{#coordinates/product-bound} showed that
 $$A \cdot B \le \lvert A \rvert\,\lvert B \rvert$$, which is how the triangle inequality was proved.
 
-## How the dot product works
+## How the Dot Product Works
 
 The dot product multiplies matching coordinates and adds. So it follows the same rules as ordinary
 multiplication of numbers: the order doesn't matter, it shares out over a sum, and a number can be
@@ -125,7 +125,7 @@ using part 1 to see that $$B \cdot A = A \cdot B$$, and part 4 for the two squar
 
 :::
 
-## A right angle from the dot product
+## A Right Angle from the Dot Product
 
 The rope test works on a triangle, with two edges leaving one corner. Put that corner at the origin,
 so the edges are the steps $$A$$ and $$B$$. They make a triangle as long as the second step doesn't
@@ -191,7 +191,7 @@ So for $$A \ne O$$, the point $$G_{90}(A)$$ is not a multiple of $$A$$, by part 
 :ref{#perpendicular-dot}, and the angle at $$O$$ between $$OA$$ and $$OG_{90}(A)$$ is a right angle,
 by part 2. That proves part 2 of :ref{#adding-and-scaling-points/quarter-turn} a second way.
 
-## Perpendicular lines in coordinates
+## Perpendicular Lines in Coordinates
 
 Two lines are perpendicular when they cross square on. A line in $$\mathbb{R}^2$$ is given by a
 point and a direction (:ref{#line-formula}), and the direction says which way the line runs. So
@@ -223,7 +223,7 @@ $$A$$, so it is not on the line through $$O$$ and $$A$$ (:ref{#multiples-line}).
 three points lies on the segment joining the other two, and by :ref{#triangle-equality} no distance
 between them is the sum of the other two: they make a true triangle. By part 2, the triangle $$O$$,
 $$A$$, $$B$$ has a right angle at $$O$$, so the two lines cross at $$O$$ square on. The guide
-[The rules for lines, proved](./08-rules-proved.mdx) shows that the rules for perpendicular lines hold
+[The Rules for Lines, Proved](./08-rules-proved.mdx) shows that the rules for perpendicular lines hold
 for this definition (:ref{#perpendicular-rules-proved}).
 
 For example, the horizontal line $$y = 2$$ has direction $$(1, 0)$$ and the vertical line $$x = 5$$
@@ -232,7 +232,7 @@ to every vertical line, as rule 3 of :ref{#coordinates/coordinate-rules} takes f
 quarter turn gives a perpendicular to any line: the line $$P + tA$$ is perpendicular to every line
 with direction $$G_{90}(A)$$.
 
-## Perpendicular lines from their equations
+## Perpendicular Lines from Their Equations
 
 In an equation $$ax + by = c$$, the pair $$(a, b)$$ points straight across the line. The line runs
 in the direction $$(-b, a)$$ (:ref{#equation-line}), and swapping the coordinates and changing one
@@ -298,7 +298,7 @@ $$\frac{1}{2}$$ for each step right: $$2 \cdot \left(-\frac{1}{2}\right) = -1$$.
 has slope $$0$$, and no number times $$0$$ is $$-1$$, so its perpendiculars have no slope: they are
 the vertical lines.
 
-## The closest point on a line
+## The Closest Point on a Line
 
 Stand next to a long straight fence and walk to it by the shortest route. You walk at it square on,
 and you reach it at the foot of the perpendicular, as :ref{#distance-and-angles/shortest-distance}
@@ -371,7 +371,7 @@ $$X$$ to $$L$$ (:ref{#distance-and-angles/point-line-distance}) is $$|X - F|$$.
 In the example, with $$Y = P = (1, 2)$$, the theorem says $$|X - P|^2 = 5 + 5$$. The step from $$P$$
 to $$X$$ is $$(1, 3)$$, and $$1 + 9 = 10$$.
 
-### Distance from a point to an equation
+### Distance from a Point to an Equation
 
 When the line comes as an equation $$ax + by = c$$, its normal $$(a, b)$$ points straight across it.
 So the step from the foot to the point is a multiple of $$(a, b)$$, and finding the distance comes
@@ -433,14 +433,14 @@ squares from the house.
 
 :::
 
-## Tangents meet the radius square on
+## Tangents Meet the Radius Square On
 
 Swing a stone round on a string and let go. The stone flies off along the tangent to its circle,
 square on to the string at the moment you let go. The string runs along a radius, so the tangent at
 each point of a circle should be perpendicular to the radius there. The dot product turns that into
 a short calculation.
 
-The guide [Lines and circles](./06-lines-and-circles.mdx) found where the line $$Q + tA$$ meets the
+The guide [Lines and Circles](./06-lines-and-circles.mdx) found where the line $$Q + tA$$ meets the
 circle with centre $$C$$ and radius $$r$$ (:ref{#line-circle}). The number $$k$$ there is
 $$a_1(q_1 - c_1) + a_2(q_2 - c_2)$$, which is the dot product $$A \cdot (Q - C)$$. When $$Q$$ is on
 the circle, :ref{#on-circle-line} says the line is tangent exactly when $$k = 0$$.

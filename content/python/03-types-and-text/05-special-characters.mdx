@@ -1,5 +1,5 @@
 ---
-title: Special characters
+title: Special Characters
 description:
   Writing line breaks, tabs, quotation marks and backslashes inside a string with escape sequences,
   and keeping backslashes with raw strings.
@@ -10,7 +10,7 @@ quotation mark of the same kind as the ones around the string would end the stri
 write each of them as a backslash, `\`, followed by one more character. You'll use these to lay out
 output, and see why Windows file paths need extra care.
 
-## Escape sequences
+## Escape Sequences
 
 A backslash inside a string changes the meaning of the character after it. `\n` is a line break, so
 one string can print on several lines without three quotation marks at each end:
@@ -78,7 +78,7 @@ The three scores start in the same column, although `Ada` is shorter than `Grace
 character, however wide it looks. Text longer than 7 characters pushes the next column along a stop,
 so tabs only line up short pieces.
 
-## Backslashes in file paths
+## Backslashes in File Paths
 
 Windows writes file paths with backslashes, such as `C:\new\test.txt`. Inside a string, Python reads
 `\n` and `\t` in that path as escape sequences. Here's what happens when you print it:
@@ -120,7 +120,7 @@ written. Python still warns about it when the program runs, with a `SyntaxWarnin
 `"\d" is an invalid escape sequence`. The program carries on, but the warning means you should
 double the backslash or use a raw string.
 
-## Characters beyond the keyboard
+## Characters Beyond the Keyboard
 
 A string can hold letters from any language, symbols and emoji, as well as the characters on your
 keyboard. Type them, or paste them, between the quotation marks as usual:

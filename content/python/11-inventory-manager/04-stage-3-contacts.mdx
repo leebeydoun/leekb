@@ -1,5 +1,5 @@
 ---
-title: The contacts book
+title: The Contacts Book
 description:
   A second menu program that keeps contacts as records in a list, searches them by name and groups
   them by city.
@@ -9,9 +9,9 @@ The shop also needs to keep track of people: suppliers, delivery drivers and reg
 this stage you'll write a second program, a contacts book, with the same menu shape as the stock
 manager. This time the data is a list of records, so searching and listing use the filtering and
 grouping from
-[Filtering and grouping records](../10-working-with-data/03-filtering-and-grouping-records.mdx).
+[Filtering and Grouping Records](../10-working-with-data/03-filtering-and-grouping-records.mdx).
 
-## What the finished stage does
+## What the Finished Stage Does
 
 In this run the user has already added three contacts. They search for names containing `os`, then
 list the contacts by city:
@@ -43,7 +43,7 @@ Choose 1 to 4: 4
 Goodbye.
 ```
 
-## A list of records
+## A List of Records
 
 Each contact is a record with three fields, such as
 `{"name": "Cy Moss", "phone": "01632 960003", "city": "Leeds"}`, and the contacts book is a list of
@@ -54,7 +54,7 @@ its leading 0.
 Cities are stored with `.title()`, so `leeds` and `LEEDS` both become `Leeds`. That matters when
 grouping, because `"leeds"` and `"Leeds"` are different keys.
 
-## Refusing a repeated name
+## Refusing a Repeated Name
 
 Before adding a contact, the program checks that no one has the name already, ignoring capitals. A
 list comprehension gives every stored name in lowercase, and `in` checks the new name against them:
@@ -77,7 +77,7 @@ True
 The new name is lowercased too, so `ada king` matches `Ada King`. The record itself keeps the name
 as the user typed it.
 
-## Searching and grouping
+## Searching and Grouping
 
 The search is a filter. A list comprehension keeps every record whose lowercased name contains the
 lowercased search text, so the results stay in the order the contacts were added.

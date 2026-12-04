@@ -1,6 +1,6 @@
 ---
-title: Combining and undoing mappings
-sidebarTitle: Combining and undoing
+title: Combining and Undoing Mappings
+sidebarTitle: Combining and Undoing
 description:
   Doing one mapping after another, the identity, which mappings can be undone and why their inverses
   come in reverse order, cancelling, and undoing a mapping of the plane by solving equations.
@@ -16,7 +16,7 @@ Doing one mapping and then another is called **composing** them, and undoing a m
 its **inverse**. In this guide we'll compose mappings of every kind, find out exactly which mappings
 can be undone, and see why a chain of them comes undone in the reverse order.
 
-## One mapping after another
+## One Mapping After Another
 
 A school cloakroom has four numbered pegs, and each child hangs their coat on their own peg. Pegs
 $$1$$ and $$2$$ are painted red, and pegs $$3$$ and $$4$$ blue. To find the colour of Ana's peg you
@@ -72,7 +72,7 @@ numbers. Then $$(g \circ f)(x) = 2(x + 3) = 2x + 6$$, while $$(f \circ g)(x) = 2
 $$x = 1$$ the first gives $$8$$ and the second $$5$$. For the cloakroom, the other order doesn't
 even make sense: $$g$$ gives colours, and $$f$$ only accepts children.
 
-## Doing nothing, and grouping
+## Doing Nothing, and Grouping
 
 A step that leaves everything where it is changes nothing when you put it into a chain, before or
 after the other steps. And in a chain of three steps, it doesn't matter which two you think of as
@@ -122,7 +122,7 @@ Both sides give $$h(g(f(x)))$$.
 So we can write $$h \circ g \circ f$$ without brackets: first $$f$$, then $$g$$, then $$h$$. This is
 :ref{#isometries/composite-associative} again, with any sets in place of the plane.
 
-## Undoing a mapping
+## Undoing a Mapping
 
 At a theatre cloakroom you hand over a coat, a hat and a scarf, and get tickets $$1$$, $$2$$ and
 $$3$$ back. At the end of the evening you hand the tickets in, and each one leads to exactly one of
@@ -196,7 +196,7 @@ mapping $$f$$, even one with no inverse. When $$f$$ does have an inverse, the tw
 element $$x$$ has $$f(x)$$ in $$B$$ exactly when $$x = f^{-1}(z)$$ for some $$z$$ in $$B$$, namely
 $$z = f(x)$$.
 
-## Which mappings can be undone
+## Which Mappings Can Be Undone
 
 The cloakroom shows the two ways undoing can fail. If two things got the same ticket, that ticket
 couldn't say which one to hand back. If some ticket belonged to nothing, handing it in would get you
@@ -237,7 +237,7 @@ inverse. Sending each child in a class of $$30$$ to their birth month can't be u
 month has at least two children (:ref{#pigeonhole}), and $$x \mapsto x^2$$ from all numbers to all
 numbers can't be undone either: it sends $$3$$ and $$-3$$ both to $$9$$.
 
-## Undoing in reverse order
+## Undoing in Reverse Order
 
 The present came off in the reverse order of going on, and so did the socks and shoes of
 :ref{#isometries/inverse-composite}. The same is true of any chain of mappings that can each be
@@ -337,7 +337,7 @@ The inverse is needed. Let $$h(x) = x^2$$, $$f(x) = x$$ and $$g(x) = -x$$ on all
 $$h(f(x)) = x^2$$ and $$h(g(x)) = (-x)^2 = x^2$$, so $$h \circ f = h \circ g$$, but $$f(1) = 1$$ and
 $$g(1) = -1$$.
 
-## Undoing a mapping of the plane
+## Undoing a Mapping of the Plane
 
 Some mappings of the plane come as formulas, and undoing one means solving equations. Take
 

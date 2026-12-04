@@ -1,6 +1,6 @@
 ---
-title: Naming and tracing variables
-sidebarTitle: Naming and tracing
+title: Naming and Tracing Variables
+sidebarTitle: Naming and Tracing
 description:
   The rules for variable names, how to choose names that explain a program, and following a
   program's variables line by line with a trace table.
@@ -11,7 +11,7 @@ what its value means, so someone reading the program can follow it. When a progr
 variables several times, a trace table follows every value line by line. Then you can predict what
 the program prints.
 
-## Rules for names
+## Rules for Names
 
 Python only accepts names built from certain characters. A name that breaks a rule is a syntax
 error, so Python stops before running anything.
@@ -88,7 +88,7 @@ SyntaxError: invalid syntax
 `class` starts a part of Python taught in a later volume, so it can't be a variable name. A name
 such as `class_size` is fine, because a keyword inside a longer name doesn't count.
 
-## Names that are allowed but cause trouble
+## Names That Are Allowed but Cause Trouble
 
 The names of Python's functions, such as `print` and `round`, aren't keywords. So Python lets you
 assign to them, but then the name no longer refers to the function. Here `print` is assigned the
@@ -111,7 +111,7 @@ After the first line, `print` refers to the integer 5. "Not callable" means a va
 like a function, so `print("hi")` fails. Choose names that aren't already in use, such as `total` or
 `message`.
 
-## Choosing good names
+## Choosing Good Names
 
 A name that passes the rules can still be hard to understand. These two programs print the same
 answer, but only the second says what it works out:
@@ -147,7 +147,7 @@ Make each name say what its value means, such as `total_cost` rather than `c`. A
 long as well as too short: `the_total_cost_of_all_the_apples` makes every line that uses it harder
 to read.
 
-## Tracing a program
+## Tracing a Program
 
 When a program changes its variables, it can be hard to see what each one holds by reading the code.
 A trace table follows the program one line at a time and records each variable's value as it

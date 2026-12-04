@@ -1,5 +1,5 @@
 ---
-title: "Stage 3: The app"
+title: "Stage 3: The App"
 description:
   Writing the program the user runs, which asks for transactions and prints a report using the two
   modules from earlier stages.
@@ -9,7 +9,7 @@ The last stage is the program a person runs. It asks for transactions until the 
 on an empty date, then prints the report. The calculations already live in the two modules, so this
 file handles the questions and the printing, and leaves the sums to `stage2_ledger`.
 
-## The plan
+## The Plan
 
 The program has two jobs, so it has two functions, plus a `main` function that runs them in order:
 
@@ -21,7 +21,7 @@ The program has two jobs, so it has two functions, plus a `main` function that r
 
 At the bottom, `if __name__ == "__main__":` calls `main()`. This is the shape `uv init` gives a new
 project's `main.py`, as in
-[Packages and environments](../13-modules-and-packages/05-packages-and-environments.mdx#starting-a-project-of-your-own).
+[Packages and Environments](../13-modules-and-packages/05-packages-and-environments.mdx#starting-a-project-of-your-own).
 
 The report has four parts, separated by empty lines:
 
@@ -35,7 +35,7 @@ The report has four parts, separated by empty lines:
   penny. With no spending, the list is empty and `statistics.mean` would stop the program, so print
   `Average spend: nothing spent` instead.
 
-## A worked example
+## A Worked Example
 
 With the five transactions from [stage 2](./03-stage-2-ledger.mdx#a-worked-example), the whole run
 looks like this:
@@ -78,11 +78,11 @@ Average spend: £188.86
 The balance is 150000 − 75545 = 74455 pence, or £744.55. The four amounts spent have a mean of 75545
 ÷ 4 = 18886.25 pence, which rounds to 18886, or £188.86.
 
-## Writing the code
+## Writing the Code
 
 The starter imports both modules under short names, `money` and `ledger`, and imports `statistics`.
 `ask_transactions` is a `while True` loop that breaks on an empty date, as in
-[Stopping a loop](../07-loops/03-stopping-a-loop.mdx). Each time round, it passes the three answers to
+[Stopping a Loop](../07-loops/03-stopping-a-loop.mdx). Each time round, it passes the three answers to
 `ledger.make_transaction` and appends the result to a list.
 
 `print_report` calls the ledger's functions and shows each amount with `money.format_money`. The

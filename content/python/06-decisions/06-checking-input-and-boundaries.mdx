@@ -1,6 +1,6 @@
 ---
-title: Checking input and boundaries
-sidebarTitle: Checking input
+title: Checking Input and Boundaries
+sidebarTitle: Checking Input
 description:
   Checking typed answers before converting them, rejecting values out of range, and testing at the
   edges.
@@ -11,9 +11,9 @@ reply with a helpful message instead of stopping with an error. In this guide yo
 answer is a whole number and that it's in range. Then you'll test the values where a decision
 changes.
 
-## Checking before converting
+## Checking Before Converting
 
-In [Spotting bad input](../04-input-output-and-planning/05-spotting-bad-input.mdx), you saw that `int`
+In [Spotting Bad Input](../04-input-output-and-planning/05-spotting-bad-input.mdx), you saw that `int`
 stops the program when the text isn't a whole number. This program asks for a month, and someone
 types its name:
 
@@ -84,7 +84,7 @@ Please type the month as a number, such as 3.
 which are always whole and never negative. Checking a decimal like `4.5` before converting it needs
 `try`, from chapter 12, Errors, debugging and testing.
 
-## Checking the range
+## Checking the Range
 
 A whole number can still be wrong. `13` passes `isdigit`, but there is no 13th month. So once the
 answer is converted, check that it lies in the range the program can use:
@@ -140,7 +140,7 @@ You can't vote yet.
 The program works for 17 and for 19, so trying one young age and one old age would never show the
 mistake. Only 18 does.
 
-## Testing at the boundaries
+## Testing at the Boundaries
 
 To test a decision, try the values on each side of every boundary. For a condition that changes
 between 17 and 18, try 17 and 18; for the month check, try 0, 1, 12 and 13. Then add an answer that

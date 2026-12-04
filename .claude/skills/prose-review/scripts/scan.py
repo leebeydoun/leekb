@@ -13,6 +13,7 @@ Always exits 0: the findings are advice for a reviewer, not a build gate.
 import json
 import re
 import subprocess
+from titlecase import title_case
 import sys
 from pathlib import Path
 
@@ -36,8 +37,6 @@ TEXTBOOK = [
 WEASELS = ["often", "many", "generally", "a lot", "usually", "various"]
 VAGUE = [r"\bas before\b", r"\b(built|works|done) like this\b", r"\bin this way\b", r"\bthis way\b", r"\b(figure|diagram|example|table|code|shown|see) (above|below)\b", r"\bthe (one|line|picture) above\b"]
 LONG_SENTENCE = 25
-# capitalised words a sentence-case heading may still contain
-PROPER_NOUNS = {"Python", "PowerShell", "Windows", "Linux", "Visual", "Studio", "Code", "Enter", "I"}  # prose-check C2 aims for under 20; flag clear overshoots only
 
 
 def changed_files() -> list[Path]:
@@ -183,14 +182,8 @@ def scan(path: Path) -> list[str]:
         if not is_quiz and re.search(r"\?\s*$", line) and not line.lstrip().startswith(("|", "-", "1", "*")):
             add(number, "V2", "question: fine if the reader would really ask it and it is answered next", line)
         heading = re.match(r"#{2,6}\s+(.*)", line)
-        if heading:
-            caps = [
-                w
-                for w in heading.group(1).split()[1:]
-                if re.match(r"[A-Z][a-z]", w) and w.strip(",.:") not in PROPER_NOUNS
-            ]
-            if caps:
-                add(number, "S4", f"heading may not be sentence case ({', '.join(caps)})", line)
+        if heading and title_case(heading.group(1)) != heading.group(1):
+            add(number, "S4", f"heading not in title case: {title_case(heading.group(1))!r}", line)
 
     if path.suffix != ".json":
         findings += paragraph_checks(lines, add)

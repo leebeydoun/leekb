@@ -1,5 +1,5 @@
 ---
-title: Building it in stages
+title: Building It in Stages
 description:
   Building the reading log one module at a time, raising errors where problems are found and
   catching them in the menu.
@@ -9,7 +9,7 @@ You'll build the reading log one module at a time, in the order the plan gives. 
 complete file with its own test, and the later stages import the earlier ones. If a test fails, the
 mistake is in the stage you're working on, because the stages it imports already pass.
 
-## Working in the capstone folder
+## Working in the Capstone Folder
 
 The stages are exercises 2 to 6 in `chapters/13-capstone/exercises`. Each starter file is a
 skeleton: the plan's functions are there with their descriptions, and you fill them in. Some of them
@@ -26,7 +26,7 @@ each stage on a fresh copy of the folder, so they never change your `books.json`
 Finish the stages in order. Exercise 3 imports your `ex02_books.py`, so a function you haven't
 written yet in exercise 2 makes exercise 3 fail too.
 
-## Stage 1: book records
+## Stage 1: Book Records
 
 Every other module relies on the rules for a book, so `ex02_books.py` comes first. Its functions
 don't ask or print. When one finds a problem, it raises `ValueError` with a message saying what's
@@ -69,7 +69,7 @@ an f-string, or printing it, gives the message that was passed to `ValueError`.
 `finish_book` changes the dictionary it's given. It returns nothing, because the caller already has
 the book: in the program, it's the same dictionary that's in the log's list.
 
-## Importing your own stages
+## Importing Your Own Stages
 
 From stage 2 on, each module imports earlier ones. `ex03_storage.py` starts with
 `from ex02_books import check_book`, and Python finds `ex02_books.py` because it's in the same
@@ -125,7 +125,7 @@ is imported. So code under `if __name__ == "__main__":` runs only when you run t
 
 :::
 
-## Stage 2: saving and loading
+## Stage 2: Saving and Loading
 
 `ex03_storage.py` keeps the log in `books.json` between runs. The plan decided two edge cases. A
 missing file means this is the first run, so `load_books` returns an empty list. A damaged file must
@@ -162,7 +162,7 @@ Valid JSON can still break the log's rules, such as a book with 0 pages that som
 file by hand. So `load_books` passes each book it loads to `check_book` from stage 1, which raises
 `ValueError` for those too. Then the menu needs to catch only one kind of error.
 
-## Stage 3: importing a CSV file
+## Stage 3: Importing a CSV File
 
 `ex04_importer.py` reads books from a CSV file. Every value in a CSV row is a string, so the pages
 and the rating must be turned into numbers. `int("lots")` raises a `ValueError` whose message
@@ -193,7 +193,7 @@ One bad row mustn't stop the import, so `read_csv` puts the `try` inside its loo
 `ValueError` is left out, and its line number and message go in a list of problems. Then the loop
 carries on with the next row. The header is line 1 of the file, so the first book is on line 2.
 
-## Stage 4: the report
+## Stage 4: The Report
 
 `ex05_report.py` is the most straightforward stage to test, because it imports nothing and touches
 no files. Each function takes the list of books and returns a number, a dictionary or a list. The
@@ -225,7 +225,7 @@ same first item are in order of their second.
 
 :::
 
-## Stage 5: the menu
+## Stage 5: The Menu
 
 `ex06_reading_log.py` is the only module that asks questions and prints. `main` loads the log, then
 shows the menu until the user types 6. Each command follows the same pattern:

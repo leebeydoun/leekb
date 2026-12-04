@@ -1,5 +1,5 @@
 ---
-title: Repeating a mapping
+title: Repeating a Mapping
 description:
   Doing a mapping again and again, the rules for powers of a mapping, negative powers for mappings
   that can be undone, and mappings that come back to where they started.
@@ -17,7 +17,7 @@ again, and doing a mapping $$k$$ times in a row is called its $$k$$th **power**.
 define powers of a mapping, prove that they follow the rules you know for powers of numbers, and see
 which mappings come back to where they started.
 
-## Doing a mapping again
+## Doing a Mapping Again
 
 To press a button twice, whatever comes out of the first press has to be something the button
 accepts. The next button takes a song and gives a song, so you can press it as often as you like. So
@@ -58,7 +58,7 @@ One slip is worth naming. Here $$f^2(x)$$ means $$f(f(x))$$, which is not the sq
 With $$d(x) = 2x$$, $$d^2(3) = d(6) = 12$$, while $$(d(3))^2 = 36$$. The one place where the habit
 differs is trigonometry, where $$\sin^2 x$$ means $$(\sin x)^2$$.
 
-## Powers you can work out
+## Powers You Can Work Out
 
 Each of the next mappings has a formula for $$f^k$$. You find it by doing $$f$$ a few times and
 spotting the pattern, and then induction (:ref{#basic-proofs/induction}) proves the pattern holds
@@ -105,7 +105,7 @@ other than $$O$$ visits the five corners of a regular pentagon and comes home.
 
 <TurnPowers caption="The powers of the turn G by 2π/5 about O, applied to X = (3, 0). The five points are a fifth of a turn apart on the circle of radius 3, and the fifth turn brings X home." />
 
-## Adding and multiplying exponents
+## Adding and Multiplying Exponents
 
 Pressing next three times and then twice more is pressing it five times. In symbols that should be
 $$N^2 \circ N^3 = N^5$$, with $$N^3$$ first since it is on the right. The rule
@@ -186,7 +186,7 @@ The third step is :ref{#powers-add}.
 For squaring, $$s^2(x) = x^4$$, and doing $$s^2$$ three times gives $$((x^4)^4)^4 = x^{64}$$. The
 rule agrees: $$(s^2)^3 = s^6$$, and $$s^6(x) = x^{2^6} = x^{64}$$.
 
-## Going backwards
+## Going Backwards
 
 A playlist usually has a "previous" button too, and it undoes "next". Pressing previous three times
 is pressing the inverse of $$N$$ three times, and it is natural to write it $$N^{-3}$$. Negative
@@ -334,7 +334,7 @@ $$-m$$ proves the rule for every $$m \le 0$$. Together with step 3, that is ever
 
 Check with $$a(x) = x + 5$$: $$a^{-5}(a^2(x)) = (x + 10) - 25 = x - 15$$, which is $$a^{-3}(x)$$.
 
-## Coming back to the start
+## Coming Back to the Start
 
 The playlist has $$N^5 = I$$: five presses leave every song where it was. So four presses of next do
 the same as one press of previous, because four more after the one already made complete the round
@@ -403,7 +403,7 @@ Following one element as a mapping repeats, as we followed song $$2$$, traces ou
 visits. For permutations those places are called the orbit of the element. Orbits are the subject of
 the guide [Cycles](./08-cycles.mdx).
 
-## Following a point
+## Following a Point
 
 The plane iterator applies one mapping repeatedly, and each press of "apply again" adds the next
 point $$f^k(X)$$ to the trail. The turn by $$\frac{2\pi}{5}$$ and the mapping

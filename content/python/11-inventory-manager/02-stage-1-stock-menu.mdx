@@ -1,5 +1,5 @@
 ---
-title: The stock menu
+title: The Stock Menu
 description:
   Keeping a shop's stock in a dictionary, behind a menu that repeats until the user quits.
 ---
@@ -7,7 +7,7 @@ description:
 The stock manager starts with two jobs: adding stock and showing what's there. You'll keep the stock
 in a dictionary and put a menu in front of it, so the user can add several items before quitting.
 
-## What the finished stage does
+## What the Finished Stage Does
 
 Here's a run of the finished program. The user adds 5 bolts and 12 nuts, shows the stock, then types
 `three` instead of a number:
@@ -55,19 +55,19 @@ Goodbye.
 The user typed `Bolts` with a capital B, but the program stored `bolts`. Storing every name in
 lowercase means `Bolts` and `bolts` add to the same item.
 
-## Storing the stock
+## Storing the Stock
 
 The stock is a dictionary that maps each item's name to the number in stock, such as
 `{"bolts": 5, "nuts": 12}`. A dictionary fits because the program looks items up by name, and each
 name appears once.
 
 Adding stock works like a tally from
-[Counting, sorting and summarising](../10-working-with-data/04-counting-sorting-and-summarising.mdx). An
+[Counting, Sorting and Summarising](../10-working-with-data/04-counting-sorting-and-summarising.mdx). An
 item that isn't in the dictionary yet starts from 0. So `stock.get(item, 0) + amount` gives the new
 amount for a new item and an existing one alike. Showing the stock loops over `sorted(stock)`, which
 gives the names in alphabetical order.
 
-## A menu that repeats
+## A Menu That Repeats
 
 A menu program is a `while True` loop. Each time round, it prints the choices, asks for one, and
 uses `if` and `elif` to carry it out. The quit choice ends the loop with `break`, and a final `else`
@@ -111,14 +111,14 @@ strings means any answer, even `four`, reaches the `else` instead of stopping th
 error. The `print()` at the top of the loop puts an empty line before each menu, which keeps the
 runs apart.
 
-## Checking each answer
+## Checking Each Answer
 
 The add choice asks two questions, and either answer can be wrong. Check them before changing the
 dictionary, so a bad answer leaves the stock as it was:
 
 1. Tidy the name with `strip()` and `lower()`. If nothing is left, the name is empty.
 2. Check that the amount is made of digits with `isdigit()`, as in
-   [Spotting bad input](../04-input-output-and-planning/05-spotting-bad-input.mdx). Only then turn it into
+   [Spotting Bad Input](../04-input-output-and-planning/05-spotting-bad-input.mdx). Only then turn it into
    a number with `int`.
 3. If both answers pass, add the amount and print the new total.
 

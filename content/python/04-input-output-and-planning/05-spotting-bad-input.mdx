@@ -1,5 +1,5 @@
 ---
-title: Spotting bad input
+title: Spotting Bad Input
 description:
   What happens when a user types something a program doesn't expect, how to tidy answers before
   converting them, and how to test a program with awkward answers.
@@ -10,7 +10,7 @@ others let it run but give a wrong result. You can't handle bad answers yet, but
 both kinds and tidy up the answers that are close. You can also test your programs with awkward
 answers on purpose.
 
-## Answers that stop the program
+## Answers That Stop the Program
 
 `int` only converts a string that spells a whole number. Give it anything else and it stops the
 program with an error. This program sells cinema tickets at £12.50 each, and the user types the word
@@ -31,7 +31,7 @@ ValueError: invalid literal for int() with base 10: 'ten'
 
 The last line names the error, `ValueError`, and quotes what was typed: `'ten'`. A **literal** is a
 value written out in full, like the string literals in
-[Reading error messages](../01-getting-started/07-error-messages.mdx). "Base 10" means the ordinary digits
+[Reading Error Messages](../01-getting-started/07-error-messages.mdx). "Base 10" means the ordinary digits
 0 to 9. So the message says `'ten'` isn't a whole number written in digits.
 
 :::definition[ValueError]{#value-error}
@@ -93,7 +93,7 @@ ZeroDivisionError: division by zero
 Both answers converted without trouble. The error comes on line 3, because no number can be divided
 by zero.
 
-## Answers that run but are wrong
+## Answers That Run but Are Wrong
 
 Some bad answers cause no error at all. If the user types `-2` tickets, `int` converts it without
 complaint, and the program carries on:
@@ -112,10 +112,10 @@ Python can't tell that `-2` tickets makes no sense, because it doesn't know what
 The same goes for a typing slip, such as 100 tickets instead of 10. These answers are harder to spot
 than a `ValueError`, because the program finishes and the output looks normal at a glance.
 
-## Tidying an answer before converting
+## Tidying an Answer Before Converting
 
 Some answers are almost right: a price typed as `£1,250.00` holds a good number with a `£` sign and
-a comma around it. The string methods from [String methods](../03-types-and-text/07-string-methods.mdx)
+a comma around it. The string methods from [String Methods](../03-types-and-text/07-string-methods.mdx)
 can remove those characters before the conversion. `replace` with an empty string `""` as its second
 value removes every copy of the first.
 
@@ -136,7 +136,7 @@ Each line changes `text` a step further: `"£1,250.00"`, then `"1,250.00"`, then
 `float` accepts. Tidying works for answers that are close to a number. For an answer like `ten` the
 program still stops, because there's no number to recover.
 
-## Testing with awkward answers
+## Testing with Awkward Answers
 
 A program that works for the answer you had in mind may fail for the next user. So before you call a
 program finished, run it with a few answers chosen to cause trouble. An answer at the limit of what

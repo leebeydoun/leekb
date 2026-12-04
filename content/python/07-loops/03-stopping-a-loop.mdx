@@ -1,5 +1,5 @@
 ---
-title: Stopping a loop
+title: Stopping a Loop
 description:
   Making sure a loop's condition turns False, stopping one that doesn't, and ending a loop when the
   user says so.
@@ -9,7 +9,7 @@ A `while` loop stops only when its condition turns `False`, so something in the 
 that condition. When nothing does, the program runs until you stop it. You'll learn to spot those
 loops, stop them, and write loops that end when the user types a chosen word.
 
-## Something in the body must change
+## Something in the Body Must Change
 
 A `while` loop's condition uses one or more variables. If the body never changes any of them, every
 check gives the same answer as the first one. So once the loop starts, it never stops.
@@ -35,7 +35,7 @@ someone stops the program.
 
 :::
 
-## Stopping a program that won't stop
+## Stopping a Program That Won't Stop
 
 Sooner or later, you'll run a program with an infinite loop. The terminal fills with output, or
 shows nothing and doesn't come back to the prompt. Either way, you can stop it from the keyboard.
@@ -50,7 +50,7 @@ is `KeyboardInterrupt`. This is the same on Windows, macOS and Linux.
 :::
 
 The traceback looks like the ones in
-[Reading error messages](../01-getting-started/07-error-messages.mdx). It names the line Python was
+[Reading Error Messages](../01-getting-started/07-error-messages.mdx). It names the line Python was
 running when you pressed the keys, which is somewhere inside the loop:
 
 ```text
@@ -64,7 +64,7 @@ KeyboardInterrupt
 Nothing is wrong with Python here. The message tells you where the program was when you stopped it,
 which helps you find the loop that didn't end.
 
-## Steps that jump past the end
+## Steps That Jump Past the End
 
 A loop can also run forever when its variable does change. This happens when the condition waits for
 one exact value and the steps jump over it. Here `number` goes up in threes and the loop waits for
@@ -84,7 +84,7 @@ Writing `while number < 10:` fixes both versions, because once `number` passes 1
 whether or not it landed on 10 exactly. Prefer `<`, `<=`, `>` or `>=` to `!=` when a loop counts up
 or down.
 
-## Stopping when the user says so
+## Stopping When the User Says So
 
 Sometimes the number of iterations depends on the user, such as a program that keeps reading items
 until they've finished. Then the condition checks what the user typed, and one chosen answer ends

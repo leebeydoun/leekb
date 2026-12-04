@@ -11,7 +11,7 @@ empty list, goes through the old list with `for`, and calls `append` for each it
 want. You'll write list, dictionary and set comprehensions, and see when a plain loop is still the
 better choice.
 
-## Building a list from another list
+## Building a List from Another List
 
 Converting every item in a list is a common job. To turn a list of prices in pounds into pence, you
 can start with an empty list and append one result for each price:
@@ -69,7 +69,7 @@ print([letter.upper() for letter in "hey"])
 ['H', 'E', 'Y']
 ```
 
-## Keeping only some items
+## Keeping Only Some Items
 
 To keep only some of the items, add `if` and a condition at the end of the comprehension. The new
 list then holds only the items that pass. This comprehension keeps the marks of 50 or more:
@@ -123,9 +123,9 @@ print(long_words)
 ```
 
 The condition tests `word`, before `upper` changes it. It can be any condition from
-[Combining conditions](../06-decisions/04-combining-conditions.mdx), joined with `and` or `or`.
+[Combining Conditions](../06-decisions/04-combining-conditions.mdx), joined with `and` or `or`.
 
-## Dictionary comprehensions
+## Dictionary Comprehensions
 
 A dictionary comprehension builds a dictionary in the same way. It uses curly brackets and puts
 `key: value` before the `for`. Here each name becomes a key, and its length becomes the value:
@@ -167,7 +167,7 @@ passes. If two items give the same key, the later value replaces the earlier one
 
 :::
 
-## Set comprehensions
+## Set Comprehensions
 
 A set comprehension uses curly brackets with one expression and no colon, so it builds a set. A set
 keeps one copy of each value, so the comprehension collects the different results and drops the
@@ -196,7 +196,7 @@ appears once.
 
 :::
 
-## The loop name stays inside
+## The Loop Name Stays Inside
 
 The name after `for` in a comprehension exists only inside the comprehension. After a `for` loop,
 the loop variable keeps its last value. After a comprehension, Python doesn't know the name at all,
@@ -229,7 +229,7 @@ after the comprehension, and it doesn't change a variable of the same name outsi
 
 So you can reuse a short name such as `n` in several comprehensions without one changing another.
 
-## Choosing between a comprehension and a loop
+## Choosing Between a Comprehension and a Loop
 
 A comprehension has one job: building a collection from another one. Use it when each new item comes
 from one expression, with at most a condition to leave items out. It's shorter than the loop, and

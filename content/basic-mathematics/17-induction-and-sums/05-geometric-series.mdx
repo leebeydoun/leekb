@@ -1,5 +1,5 @@
 ---
-title: Geometric series
+title: Geometric Series
 description:
   Adding up 1 + c + c² + ⋯, what it means for endless sums to settle towards a number, and repeating
   decimals, a bouncing ball and a daily medicine worked out exactly.
@@ -18,7 +18,7 @@ that, where every term is the last one times a fixed number, is called a **geome
 this guide we'll add up these sums exactly, and say precisely what it means for an endless sum to
 settle towards a number.
 
-## Adding up powers of one number
+## Adding Up Powers of One Number
 
 Before the endless sum, take one that stops. Start at $$1$$ and keep multiplying by $$3$$:
 $$1 + 3 + 9 + 27 = 40$$. There is a shortcut. Multiplying the whole sum by $$3$$ moves every term
@@ -73,7 +73,7 @@ Multiplying both sides by a number $$a$$ handles a sum that starts at $$a$$ inst
 a + ac + ac^2 + \cdots + ac^n = \frac{a(1 - c^{n+1})}{1 - c}
 ```
 
-## Settling towards a number
+## Settling Towards a Number
 
 Now back to the ball. It falls 2 metres, then each bounce goes up and comes down again, so the first
 bounce adds $$2 \cdot 1.5 = 3$$ metres, the second $$2 \cdot 1.125 = 2.25$$ metres, and so on. The
@@ -125,7 +125,7 @@ margin you name, however small, from some point on in the list every number is w
 $$L$$. The same definition works for a list of complex numbers, with $$|s_n - L|$$ the distance
 between the two points (:ref{#complex-numbers/complex-abs}).
 
-The bank account in [The number e and using logarithms](../12-functions/10-the-number-e.mdx) used this
+The bank account in [The Number e and Using Logarithms](../12-functions/10-the-number-e.mdx) used this
 idea in words. There, :ref{#functions/e-exists} says the totals come as close to $$e$$ as you like
 by taking $$n$$ large enough, and the definition above makes that exact.
 
@@ -170,7 +170,7 @@ supposition was false, and $$L = M$$.
 
 :::
 
-## Powers of a number below 1 shrink to 0
+## Powers of a Number Below 1 Shrink to 0
 
 Multiply $$1$$ by $$0.9$$ again and again. Each step takes away a tenth of what is left:
 $$0.9^{10} \approx 0.349$$, then $$0.9^{50} \approx 0.00515$$, and $$0.9^{100} \approx 0.0000266$$.
@@ -213,7 +213,7 @@ $$0.9^n < \frac{9}{n}$$. For the margin $$0.01$$, it promises that every power f
 is below $$0.01$$. That is generous: the powers are below $$0.01$$ from $$0.9^{44}$$ on. The bound
 isn't sharp, but it is guaranteed, and a guarantee is what the definition asks for.
 
-## The geometric series
+## The Geometric Series
 
 Put the two pieces together. The sum $$1 + c + \cdots + c^n$$ is $$\frac{1 - c^{n+1}}{1 - c}$$, and
 when $$|c| < 1$$ the power $$c^{n+1}$$ shrinks towards $$0$$. So the sums should settle towards
@@ -273,7 +273,7 @@ march towards the limit. When $$c$$ is negative, they step back and forth across
 
 <GeometricBars />
 
-## Repeating decimals are fractions
+## Repeating Decimals Are Fractions
 
 The decimal $$0.272727\ldots$$ is $$0.27 + 0.0027 + 0.000027 + \cdots$$. Each piece is the one
 before it divided by $$100$$, so this is a geometric series with $$a = \frac{27}{100}$$ and
@@ -326,7 +326,7 @@ With $$D = 9$$ and $$k = 1$$, the proposition says $$0.999\ldots = \frac{9}{9} =
 way. Since $$0.1666\ldots$$ is one tenth of $$1.666\ldots = 1 + \frac{6}{9}$$, it is
 $$\frac{1}{10} \cdot \frac{15}{9} = \frac{1}{6}$$.
 
-## Walking to a wall and a daily dose
+## Walking to a Wall and a Daily Dose
 
 A geometric series turns up whenever each step is a fixed fraction of the step before. Here are two
 more, each worked with numbers and a gap you can make as small as you like.
@@ -365,7 +365,7 @@ medicine.
 
 <DoseBuildUp caption="The medicine in the body over the first six days. Each morning's dose adds 100 mg, and by the next morning a fifth of the amount is left, so the peaks are 100, 120, 124, 124.8 mg and so on, settling towards the dashed line at 125 mg. Days run across and milligrams up, and the grid isn't square: 20 mg up is drawn as long as one day across." />
 
-## When the sums don't settle
+## When the Sums Don't Settle
 
 The theorem needs $$|c| < 1$$, and without it the sums behave differently. Three examples show how:
 

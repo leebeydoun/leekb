@@ -1,6 +1,6 @@
 ---
-title: break, continue and else on loops
-sidebarTitle: break, continue and else
+title: "`break`, `continue` and `else` on Loops"
+sidebarTitle: "`break`, `continue` and `else`"
 description:
   Leaving a loop early, skipping the rest of one iteration, and running code when a loop finishes
   without break.
@@ -10,7 +10,7 @@ Sometimes a loop should stop partway through, or skip one item and carry on with
 leaves a loop at once, and `continue` jumps to the next iteration. A loop can also have an `else`
 block, which runs only when the loop wasn't left with `break`.
 
-## Leaving a loop with break
+## Leaving a Loop with `break`
 
 A loop's condition is checked only at the top. But the reason to stop can turn up in the middle of
 the body, such as when a search finds what it's looking for. `break` stops the loop right there.
@@ -45,7 +45,7 @@ ends only the inner one.
 
 :::
 
-## Loops that stop with break
+## Loops That Stop with `break`
 
 `break` makes a third kind of loop possible: one whose condition is always `True`. `while True:`
 never ends on its own, so the only way out is a `break` in the body. It fits a loop that has to do
@@ -67,11 +67,11 @@ Type h for help or q to quit: q
 Goodbye.
 ```
 
-Compare this with `shopping.py` in [Stopping a loop](./03-stopping-a-loop.mdx), which had to call
+Compare this with `shopping.py` in [Stopping a Loop](./03-stopping-a-loop.mdx), which had to call
 `input` in two places. Here the question appears once, at the top of the body. The cost is that the
 `while` line no longer says when the loop ends, so readers have to find the `break`.
 
-## Skipping to the next iteration with continue
+## Skipping to the Next Iteration with `continue`
 
 `continue` is for an item the loop should skip. It ends the current iteration early, and the loop
 moves on to the next one. This program adds up the scores from a string of digits, skipping any
@@ -106,7 +106,7 @@ item. In a `while` loop, it goes back to check the condition.
 An `if` with the rest of the body inside it would do the same job. `continue` keeps the main work at
 the body's first level of indentation, which helps when there are several reasons to skip.
 
-## else on a loop
+## `else` on a Loop
 
 A search can end two ways: it finds what it's looking for and stops with `break`, or it goes through
 everything and finds nothing. An `else` block after a loop handles the second case. Here's the

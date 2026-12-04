@@ -1,6 +1,6 @@
 ---
-title: Curves traced by mappings
-sidebarTitle: Curves from mappings
+title: Curves Traced by Mappings
+sidebarTitle: Curves from Mappings
 description:
   Mappings from an interval of times into the plane, the curves they trace, removing the parameter,
   a ball thrown from a cliff, and the polar map that turns lines into circles.
@@ -19,7 +19,7 @@ The log is a mapping (:ref{#mapping}) from times to points of the plane, and the
 trace lines, circles and other curves this way, turn a moving point back into an equation, and
 follow a mapping that bends straight lines into circles.
 
-## A point that moves
+## A Point That Moves
 
 Picture a point moving across the plane. At each moment $$t$$ it has a place, with two coordinates,
 and as $$t$$ runs on, the point leaves a trail. The trail is a set of points, while the mapping also
@@ -61,7 +61,7 @@ caption "The points C(t) = (−1 + 2t, 3 − t), each labelled with its time t. 
 Each step of $$1$$ in time adds the direction $$A = (2, -1)$$, so the dots are equally spaced along
 the line. The point moves at a steady speed, in one direction, forever.
 
-### Circles and ellipses
+### Circles and Ellipses
 
 The unit circle is traced by $$t \mapsto (\cos t, \sin t)$$ for $$0 \le t < 2\pi$$, since every
 point of the circle is $$(\cos t, \sin t)$$ for exactly one such $$t$$
@@ -88,7 +88,7 @@ $$\frac{x^2}{25} + \frac{y^2}{4} = 1$$, by
 point is $$\big(\frac{5\sqrt2}{2}, \sqrt2\big) \approx (3.54, 1.41)$$, and as a check,
 $$\frac{12.5}{25} + \frac{2}{4} = 1$$.
 
-### The curve and the mapping are different things
+### The Curve and the Mapping Are Different Things
 
 A curve can be traced by many different mappings, so it's worth keeping the two apart. The mapping
 $$t \mapsto (\cos 2t, \sin 2t)$$, for $$t$$ from $$0$$ to $$2\pi$$, also traces the unit circle, but
@@ -100,7 +100,7 @@ All three mappings have the same image, the unit circle. They are still three di
 $$t = \frac{\pi}{2}$$ the first gives $$(0, 1)$$, the second $$(-1, 0)$$ and the third $$(0, -1)$$.
 Like the sparkler photo, the image forgets the times.
 
-### A curve with a sharp point
+### A Curve with a Sharp Point
 
 The path of a moving point need not be smooth. Take $$C(t) = (t^2, t^3)$$ for every number $$t$$:
 
@@ -127,7 +127,7 @@ it is there for fun.
 
 <CurveTracer />
 
-## Removing the parameter
+## Removing the Parameter
 
 Throwing away the times in the log and keeping only the places is called **removing the parameter**.
 When the first coordinate can be solved for $$t$$, there is a recipe: solve $$x$$ for $$t$$ and put
@@ -195,7 +195,7 @@ $$x = \cos t$$ is the same at $$t$$ and $$-t$$, so $$x$$ alone can't say which t
 the identity $$\cos^2 t + \sin^2 t = 1$$ does the job instead, and removes $$t$$ to leave
 $$x^2 + y^2 = 1$$.
 
-## A ball thrown from a cliff
+## A Ball Thrown from a Cliff
 
 Stand at the top of a cliff $$20$$ m high and throw a ball out level at $$6$$ m/s. Across, nothing
 pushes the ball, so it keeps moving $$6$$ m every second. Down, gravity pulls it, and in the first
@@ -235,7 +235,7 @@ first $$10$$ m and only about $$0.59$$ s for the second $$10$$ m, because it fal
 faster. You can watch it happen with the ball in the tracer under
 [A curve with a sharp point](#a-curve-with-a-sharp-point).
 
-## The polar map
+## The Polar Map
 
 Polar coordinates describe a point by its distance $$r$$ from $$O$$ and an angle $$\theta$$
 (:ref{#trigonometry/polar-coordinates}). Turned into a mapping, the rule takes in a pair of numbers

@@ -1,5 +1,5 @@
 ---
-title: Simplifying conditions
+title: Simplifying Conditions
 description:
   Writing range checks as chained comparisons, storing a condition's result directly, and dropping
   comparisons with True.
@@ -9,7 +9,7 @@ A condition that works can still be longer than it needs to be. Shorter conditio
 read and to check, and they leave fewer places for a mistake to hide. In this guide you'll rewrite
 conditions in four standard ways, each of which keeps the program's behaviour the same.
 
-## Chained comparisons
+## Chained Comparisons
 
 A range check asks whether a value lies between two others, such as a month from 1 to 12. With
 `and`, the value is written twice. Python also lets you chain the comparisons, the way the range is
@@ -38,7 +38,7 @@ chained this way, so `a == b == c` is `True` exactly when all three values are e
 :::
 
 With a chain, the month check from
-[Checking input and boundaries](./06-checking-input-and-boundaries.mdx) turns round: instead of
+[Checking Input and Boundaries](./06-checking-input-and-boundaries.mdx) turns round: instead of
 rejecting `month < 1 or month > 12`, it accepts `1 <= month <= 12`.
 
 ```python run title="month.py" input="12"
@@ -54,7 +54,7 @@ Month (1 to 12): 12
 Month number 12
 ```
 
-## Storing a condition directly
+## Storing a Condition Directly
 
 A comparison already gives `True` or `False`, so it can be stored in a variable directly. An `if`
 statement that does nothing but choose between storing `True` and storing `False` can go:
@@ -101,7 +101,7 @@ A well-named variable also makes the `if` statement that uses it read like Engli
 `if adult:`. Names that start with `is_` or `has_`, such as `is_open` or `has_ticket`, make clear
 that the variable holds a bool.
 
-## No need for `== True`
+## No Need for `== True`
 
 An `if` statement runs its block when its condition is `True`. So when the condition is a bool,
 comparing it with `True` adds nothing: `adult == True` is `True` exactly when `adult` is.
@@ -149,7 +149,7 @@ no
 Python reads `5 > 3 == True` as the chain `5 > 3 and 3 == True`. The number 3 isn't equal to `True`,
 so the condition is `False`. Writing `if 5 > 3:` avoids the trap.
 
-## Leaving out checks that can't fail
+## Leaving Out Checks That Can't Fail
 
 In an `elif`, every condition above it has already been `False`. A check that repeats that knowledge
 can go. In this program, the `elif` checks `score < 80`, but it's only reached when `score >= 80`

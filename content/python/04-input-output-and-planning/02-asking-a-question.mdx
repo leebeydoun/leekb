@@ -1,6 +1,6 @@
 ---
-title: Asking the user a question
-sidebarTitle: Asking for input
+title: Asking the User a Question
+sidebarTitle: Asking for Input
 description: Pausing a program with input, reading the answer someone types, and using it.
 ---
 
@@ -8,7 +8,7 @@ So far, every program you've written prints the same thing each time it runs. Th
 lets a program ask a question, wait for an answer typed at the keyboard, and then use that answer.
 One program can then greet anyone by name or work with any number someone gives it.
 
-## Asking with input
+## Asking with `input`
 
 A call to `input` shows a question in the terminal, then waits. Whoever is running the program types
 an answer and presses Enter, and the call gives back what they typed. You store the answer in a
@@ -45,7 +45,7 @@ Like `len("Ada")`, a call to `input` gives back a value, so you can store it in 
 wherever a string fits. Here the answer is stored in `name`, and the next line joins it to two other
 strings with `+`.
 
-## Writing a clear prompt
+## Writing a Clear Prompt
 
 The prompt is the only thing the user sees, so it should say what to type. Its last character
 matters too: `input` prints the prompt exactly, then waits right after it. With no space at the end,
@@ -69,7 +69,7 @@ so in the prompt, as in `"Price in pounds: "` or `"Number of tickets (1 to 10): 
 You can also call `input()` with empty brackets. Then the program waits without printing anything,
 and the user has no way to tell that it's waiting for them.
 
-## The answer is always a string
+## The Answer Is Always a String
 
 Whatever the user types, `input` gives back a string, even when they type digits. Here the user
 types `36`, and `type` shows what kind of value `age` holds:
@@ -98,7 +98,7 @@ it first.
 
 :::
 
-[Numbers from the keyboard](./03-numbers-from-the-keyboard.mdx) shows how to make that conversion.
+[Numbers from the Keyboard](./03-numbers-from-the-keyboard.mdx) shows how to make that conversion.
 
 The string also holds exactly what was typed, including capitals and spaces. String methods tidy it.
 This program strips the spaces from both ends, then uses `title`, which gives each word a capital
@@ -119,7 +119,7 @@ Your name:   ada LOVELACE
 The square brackets show where each string starts and ends, so you can see the spaces the user
 typed. `name.strip()` gives a new string without them, and `.title()` is called on that new string.
 
-## Asking several questions
+## Asking Several Questions
 
 A program can call `input` more than once. Python runs the calls from top to bottom, so the program
 asks each question in turn and waits for each answer before moving on.

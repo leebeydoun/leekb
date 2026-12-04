@@ -1,5 +1,5 @@
 ---
-title: if, else and elif
+title: "`if`, `else` and `elif`"
 description:
   Running instructions only when a condition is True, choosing between two paths, and choosing
   between several.
@@ -10,7 +10,7 @@ skip some lines, running them only when a comparison gives `True`. With `else` a
 program chooses one path out of two or more. This is the first time indentation matters in your
 programs.
 
-## Running lines only sometimes
+## Running Lines Only Sometimes
 
 An `if` statement runs a group of lines when a condition is `True`, and skips them when it's
 `False`. In this guide the condition is a comparison. After it comes a colon, and the lines to run
@@ -64,11 +64,11 @@ Either way, it then carries on from the first line after the block.
 
 A **condition** is anything Python can treat as `True` or `False`. In this chapter, conditions are
 comparisons, bools stored in variables, and the combinations you'll build from them in
-[Combining conditions](./04-combining-conditions.mdx).
+[Combining Conditions](./04-combining-conditions.mdx).
 
-## Indentation marks the block
+## Indentation Marks the Block
 
-In [Reading error messages](../01-getting-started/07-error-messages.mdx), a space at the start of a line
+In [Reading Error Messages](../01-getting-started/07-error-messages.mdx), a space at the start of a line
 gave an `IndentationError: unexpected indent`. Indentation was a mistake there, because no line had
 asked for a block. After a line ending in a colon, indentation is required: it's how Python knows
 which lines belong to the block.
@@ -146,7 +146,7 @@ doesn't use.
 All four errors are syntax errors, so Python finds them before running anything and none of the
 program runs.
 
-## Two paths with else
+## Two Paths with `else`
 
 An `if` statement on its own either runs its block or does nothing. Add `else` to give the program
 something to do when the condition is `False`. The `else` line lines up with its `if`, ends in a
@@ -168,7 +168,7 @@ You can vote in 2 years.
 Exactly one of the two blocks runs every time. When `age >= 18` is `True`, Python runs the first
 block and skips the `else` block. When it's `False`, Python skips the first and runs the second.
 
-## Several paths with elif
+## Several Paths with `elif`
 
 Some decisions have more than two outcomes. `elif`, short for "else if", adds another condition to
 check when the ones above it were `False`. You can add as many `elif` parts as you need, and an

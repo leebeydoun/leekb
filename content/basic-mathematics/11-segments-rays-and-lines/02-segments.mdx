@@ -14,7 +14,7 @@ The bar is a segment, and the percentage says how far along it you are. In this 
 every point of a segment by one formula, with a number between $$0$$ and $$1$$ saying how far along
 the point is, and then add a direction of travel to turn a segment into an arrow.
 
-## The points of a segment
+## The Points of a Segment
 
 To get from a point $$P$$ to a point $$Q$$, you take the step $$Q - P$$
 (:ref{#adding-and-scaling-points/difference-step}). A quarter of that step takes you a quarter of
@@ -71,7 +71,7 @@ the line through $$P$$ and $$Q$$, past one end or the other.
 
 <SegmentSlider />
 
-## How far along
+## How Far Along
 
 A point a quarter of the way from $$P$$ to $$Q$$ should be a quarter of the distance from $$P$$, and
 three quarters of the distance from $$Q$$. The formula gives that, because the step from $$P$$ to
@@ -122,7 +122,7 @@ $$Q$$ by way of $$X$$ is exactly as long as going straight. The proposition also
 values of $$t$$ give different points, since they give different distances from $$P$$. So each point
 of the segment has one value of $$t$$, and $$t = \frac{d(P, X)}{d(P, Q)}$$ says how far along it is.
 
-### The formula and the picture
+### The Formula and the Picture
 
 Distance and angles described the segment $$PQ$$ as the straight piece of a line from $$P$$ to $$Q$$
 (:ref{#distance-and-angles/segment}), and took its rules from the picture
@@ -141,7 +141,7 @@ definition of a segment, in the same way that the Coordinates chapter made dista
 (:ref{#coordinates/coordinate-plane}). The rules for segments then become things to prove, and
 :ref{#segment-rules-proved} proves them for the formula.
 
-## Segments either way round
+## Segments Either Way Round
 
 Walking from the bus stop to the shop covers the same stretch of pavement as walking back. A point a
 quarter of the way along on the way there is three quarters of the way along on the way back. So the
@@ -176,7 +176,7 @@ For example, with $$P = (1, 1)$$ and $$Q = (5, 4)$$, the point a quarter of the 
 $$(2, 1.75)$$. From $$Q$$, the step to $$P$$ is $$(-4, -3)$$, and three quarters of it is
 $$(-3, -2.25)$$, which lands at $$(5, 4) + (-3, -2.25) = (2, 1.75)$$, the same point.
 
-## Dividing a segment into equal pieces
+## Dividing a Segment into Equal Pieces
 
 To cut a segment into five equal pieces, mark the points a fifth, two fifths, three fifths and four
 fifths of the way along. Each piece goes from one value of $$t$$ to the next, a fifth more, so by
@@ -225,7 +225,7 @@ ticks F4 Q 1
 caption "Six fence posts from P = (2, 1) to Q = (12, 6), at t = 0, 1/5, 2/5, 3/5, 4/5 and 1, split the fence into five gaps of √5 m"
 ```
 
-## Blending between two positions
+## Blending Between Two Positions
 
 Animation software fills in movement with the formula $$(1 - t)P + tQ$$. An animator draws a ball at
 its start position in one keyframe and at its end position in a later one, and the software fills in
@@ -272,9 +272,9 @@ Arrows are what slides move by. :ref{#isometries/translation} defines the transl
 from $$O$$ to $$M$$. In coordinates that arrow has step $$M - O = M$$, and adding $$M$$ to every
 point is the slide $$T_M$$ of :ref{#adding-and-scaling-points/slide-formula}. The proof that $$T_M$$
 moves each point in the direction of the arrow is :ref{#slide-direction}, in
-[Rays and direction](./03-rays.mdx).
+[Rays and Direction](./03-rays.mdx).
 
-### Equivalent arrows and parallelograms
+### Equivalent Arrows and Parallelograms
 
 Draw two equivalent arrows and join their starts and their ends. The four points make a
 parallelogram, since the two arrows are opposite sides that point the same way and have the same
@@ -337,7 +337,7 @@ $$(0.5, 3)$$.
 
 :::
 
-## Sliding and zooming a segment
+## Sliding and Zooming a Segment
 
 Slide a ruler across a table and every mark on it moves by the same step. The two ends land in new
 places, and the mark a quarter of the way along is still a quarter of the way along. So the slide of
@@ -395,7 +395,7 @@ each segment is matched with the point of the other for the same $$t$$.
 
 Part 3 proves the half of rule 2 of :ref{#area-and-scaling/zoom-rules} that is about segments, for
 zooms about the origin written as formulas. :ref{#moves-keep-lines} in
-[The rules for lines, proved](./08-rules-proved.mdx) does the same for lines, and for the other moves
+[The Rules for Lines, Proved](./08-rules-proved.mdx) does the same for lines, and for the other moves
 of the Adding and scaling points chapter. With $$r = 2$$, the zoom sends the segment from $$(1, 1)$$
 to $$(5, 4)$$ onto the segment from $$(2, 2)$$ to $$(10, 8)$$, and the quarter point $$(2, 1.75)$$
 onto $$(4, 3.5)$$, which is $$(2, 2) + \frac{1}{4}(8, 6)$$.

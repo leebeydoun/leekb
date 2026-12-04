@@ -1,5 +1,5 @@
 ---
-title: Times-table quiz
+title: Times-Table Quiz
 description:
   Stage 1, a quiz that asks ten questions on one times table, marks each answer and keeps score.
 ---
@@ -22,9 +22,9 @@ Right!
 You scored 9 out of 10.
 ```
 
-## Planning the quiz
+## Planning the Quiz
 
-As in [Planning a program](../04-input-output-and-planning/06-planning-a-program.mdx), list the steps in
+As in [Planning a Program](../04-input-output-and-planning/06-planning-a-program.mdx), list the steps in
 plain words before writing any code:
 
 1. Ask which times table, until the answer is a whole number.
@@ -37,7 +37,7 @@ Each step matches something from [Loops](../07-loops/01-introduction.mdx). Step 
 step 3 is a `for` loop over a range, and the score is a counter. The sections below build steps 1
 and 3, one at a time.
 
-## Asking for the table
+## Asking for the Table
 
 The table has to be a whole number before `int` can convert it, so step 1 is a validation loop. It
 asks, and keeps asking after any answer that isn't made of digits:
@@ -58,7 +58,7 @@ Which times table? 7
 Practising the 7 times table.
 ```
 
-## Marking one answer
+## Marking One Answer
 
 Each question is an f-string used as the prompt for `input`, such as `7 x 2 = `. The user's answer
 then appears on the same line, after the `=`.

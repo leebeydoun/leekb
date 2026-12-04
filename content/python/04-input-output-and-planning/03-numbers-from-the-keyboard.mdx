@@ -1,6 +1,6 @@
 ---
-title: Numbers from the keyboard
-sidebarTitle: Reading numbers
+title: Numbers from the Keyboard
+sidebarTitle: Reading Numbers
 description:
   Converting the answers from input into int and float values, so a program can calculate with them.
 ---
@@ -9,7 +9,7 @@ description:
 convert it to an `int` or a `float` first. Wrapping the call to `input` inside `int(...)` or
 `float(...)` does both jobs in one line.
 
-## Adding two answers
+## Adding Two Answers
 
 A program that adds two typed numbers shows why the conversion matters. This version forgets to
 convert the answers, so it works with two strings:
@@ -48,7 +48,7 @@ TypeError: unsupported operand type(s) for -: 'str' and 'str'
 
 The last line names the problem: `-` can't work with two values of type `str`.
 
-## Converting the answer
+## Converting the Answer
 
 Converting each answer with `int` turns the string `"3"` into the number 3. You can convert on a
 separate line, but it's shorter to put the call to `input` inside the brackets of `int`:
@@ -86,9 +86,9 @@ first = int(text)
 ```
 
 Use the two-line form when you need the text as well as the number, for instance to tidy it before
-converting. [Spotting bad input](./05-spotting-bad-input.mdx) does exactly that.
+converting. [Spotting Bad Input](./05-spotting-bad-input.mdx) does exactly that.
 
-## Choosing int or float
+## Choosing `int` or `float`
 
 The two conversions accept different answers. `int` needs a whole number, so it suits answers you
 count, such as tickets, people or years. `float` also accepts a decimal point, so it suits answers
@@ -120,13 +120,13 @@ Cost: 3.6
 ```
 
 The cost is £3.60, but the output shows `3.6`: rounding to two places doesn't add the final zero.
-[Formatting output with f-strings](./04-f-strings.mdx) shows how to print an amount of money with both
+[Formatting Output with f-strings](./04-f-strings.mdx) shows how to print an amount of money with both
 digits.
 
 If you use `int` for an answer that has a decimal point, the program stops with an error. Typing `7`
 where `float` expects a number works fine, though: `float("7")` gives `7.0`.
 
-## Using a number in a message
+## Using a Number in a Message
 
 Once the answer is a number, the message needs it as text again. `print` with commas does this for
 you, as :ref{#print-values} says. Joining with `+` needs `str` around each number.

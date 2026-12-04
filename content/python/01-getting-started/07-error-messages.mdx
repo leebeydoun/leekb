@@ -1,5 +1,5 @@
 ---
-title: Reading error messages
+title: Reading Error Messages
 description:
   Breaking a program on purpose, reading what Python reports, and fixing the mistake it points to.
 ---
@@ -7,9 +7,9 @@ description:
 An **error message** tells you what went wrong and where to look. You'll break a short program on
 purpose, then use Python's message to find and fix the mistake.
 
-## The parts of an error message
+## The Parts of an Error Message
 
-To see an error message, take the program from [Hello, world](./05-hello-world.mdx) and delete its
+To see an error message, take the program from [Hello, World](./05-hello-world.mdx) and delete its
 closing quotation mark. Save it and run it:
 
 ```python run title="hello.py"
@@ -51,7 +51,7 @@ the mistake in that file. Save your changes and run the program again.
 
 :::
 
-## Two kinds of error
+## Two Kinds of Error
 
 Before Python runs a file, it checks how the instructions are written. That check caught the missing
 quotation mark in `hello.py`, so none of the file ran. Once a file passes the check, Python starts
@@ -90,7 +90,7 @@ The first call printed `one` before the second failed. Python shows where it was
 happened in a **traceback**. Here the traceback points to line 2 of `count.py`. The last line
 explains what went wrong.
 
-## Breaking a program on purpose
+## Breaking a Program on Purpose
 
 Try each change in `hello.py` and run the file to see the message it produces. Restore the original
 program before trying the next change.
@@ -150,7 +150,7 @@ To **indent** a line, put spaces before its first character. Both calls belong a
 `IndentationError` is a kind of syntax error. Python finds the unexpected space while checking this
 file, so neither call runs.
 
-## Fixing one mistake at a time
+## Fixing One Mistake at a Time
 
 A program can have more than one mistake, but Python reports them one at a time. A syntax error
 stops Python at the first problem it finds, and a runtime error stops the program at the line where

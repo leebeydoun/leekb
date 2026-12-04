@@ -1,5 +1,5 @@
 ---
-title: While loops
+title: While Loops
 description: Repeating a block of code for as long as a condition stays True.
 ---
 
@@ -7,7 +7,7 @@ A `while` loop runs the same lines again and again, for as long as a condition i
 three-line program print a hundred lines, or keep asking a question until the answer is right.
 You'll write your first loops and trace them step by step to see when they stop.
 
-## Repeating lines
+## Repeating Lines
 
 So far, each line of a program runs at most once. To print the numbers 1 to 5, you'd write five
 `print` calls, and a countdown from 100 would need a hundred. A loop writes the repeated lines once
@@ -45,7 +45,7 @@ The second line reads "while `number` is at most 5". The two indented lines unde
 and then add 1 to it. Python repeats those two lines until `number` reaches 6, and then moves on to
 `print("Done")`.
 
-## The parts of a while loop
+## The Parts of a `while` Loop
 
 A `while` loop is written like an `if` statement from
 [`if`, `else` and `elif`](../06-decisions/03-if-else-and-elif.mdx): the word `while`, a condition and a
@@ -75,11 +75,11 @@ loop there.
 
 :::
 
-## Tracing a loop
+## Tracing a Loop
 
 To see why a loop stops where it does, write down the value of each variable at every check of the
 condition. This is a trace table, as in
-[Naming and tracing variables](../02-numbers-and-variables/07-naming-and-tracing-variables.mdx), with one
+[Naming and Tracing Variables](../02-numbers-and-variables/07-naming-and-tracing-variables.mdx), with one
 row per check. Here's `count.py` traced:
 
 | Check | `number` | `number <= 5` | What happens                 |
@@ -117,7 +117,7 @@ Done
 The body still runs five times, but each `print` now sees the value after the addition. The last
 iteration starts with `number` at 5, adds 1, and prints 6 before the condition is checked again.
 
-## A loop that never runs
+## A Loop That Never Runs
 
 The condition is checked before the first iteration as well. If it's `False` straight away, the body
 doesn't run at all:

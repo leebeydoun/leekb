@@ -1,6 +1,6 @@
 ---
-title: Converting between types
-sidebarTitle: Converting types
+title: Converting Between Types
+sidebarTitle: Converting Types
 description:
   Turning strings into numbers and numbers into strings with int, float and str, and what happens
   when a conversion fails.
@@ -10,7 +10,7 @@ A number typed by a person, or read from a file, arrives as text. Before you can
 `"3.50"`, you have to turn it into the number `3.5`. You'll do that with the functions `int`,
 `float` and `str`, and see what happens when the text isn't a number.
 
-## Text to numbers
+## Text to Numbers
 
 Each of the types `int`, `float` and `str` is also a function. Give one of them a value, and it
 gives back a value of that type. Here the strings `"42"` and `"3.5"` become numbers, so arithmetic
@@ -62,7 +62,7 @@ print(type(number))
 <class 'int'>
 ```
 
-## When the text isn't a number
+## When the Text Isn't a Number
 
 `int` accepts text that looks like a whole number, and `float` accepts text that looks like any
 number. Anything else stops the program. Here `"3.5"` has a decimal point, so it isn't a whole
@@ -114,7 +114,7 @@ string, such as `"forty"`, `"3,5"` or an empty string, stops the program with a 
 When text comes from a person, a mistake like this is likely. Chapter 4 shows how to spot bad input
 before converting it.
 
-## Floats to whole numbers
+## Floats to Whole Numbers
 
 `int` also converts a `float`, by dropping everything after the decimal point. This isn't rounding:
 `int(3.9)` is `3`, not `4`. To get the nearest whole number, use `round` instead:
@@ -145,7 +145,7 @@ number towards zero. `int(3.9)` is `3` and `int(-3.9)` is `-3`.
 
 :::
 
-## Numbers to text
+## Numbers to Text
 
 `str` turns any value into a string. The string holds the same characters that `print` would show:
 
@@ -167,7 +167,7 @@ print(7 * 3)
 
 `str(7) * 3` is a string written three times, so it gives `777`. The number `7 * 3` is `21`. You'll
 need `str` to put a number into a message, which
-[Joining and measuring strings](./06-joining-and-measuring-strings.mdx) shows.
+[Joining and Measuring Strings](./06-joining-and-measuring-strings.mdx) shows.
 
 ## Exercises
 

@@ -1,5 +1,5 @@
 ---
-title: Processing lists
+title: Processing Lists
 description:
   Totals, smallest and largest, sorting, building new lists with a loop, numbering items, and
   turning text into a list and back.
@@ -9,9 +9,9 @@ Most work on a list follows a few patterns. You sum it up, put it in order, pick
 items, or convert between a list and a line of text. Python has built-in functions for the common
 cases, and a loop with `append` handles the rest.
 
-## Totals, smallest and largest
+## Totals, Smallest and Largest
 
-The total pattern from [Adding things up](../07-loops/05-adding-things-up.mdx) works on a list, but three
+The total pattern from [Adding Things Up](../07-loops/05-adding-things-up.mdx) works on a list, but three
 built-in functions do the common jobs in one call. `sum` adds the numbers in a list, and `min` and
 `max` find the smallest and largest items:
 
@@ -44,7 +44,7 @@ items, and stop with a `ValueError` on an empty list. `sum([])` is `0`.
 
 :::
 
-## Putting a list in order
+## Putting a List in Order
 
 There are two ways to sort a list. The built-in function `sorted` gives back a new sorted list and
 leaves the original alone. The method `sort` sorts the list itself. Each takes `reverse=True` inside
@@ -84,7 +84,7 @@ from largest to smallest.
 
 :::
 
-## Building a new list with a loop
+## Building a New List with a Loop
 
 To pick out some items, start with an empty list and loop over the old one. Inside the loop, an `if`
 decides which items to `append`. To change every item, append a changed version of each one:
@@ -124,7 +124,7 @@ print(scores.index(45))
 1
 ```
 
-## Numbering items with enumerate
+## Numbering Items with `enumerate`
 
 [Looping with positions](./04-indexing-and-slicing.mdx#looping-with-positions) used `range(len(items))`
 to get each index. The built-in function `enumerate` gives each index and item together. Write two
@@ -154,7 +154,7 @@ the item. With `enumerate(items, start=1)`, the numbers begin at 1 instead.
 
 :::
 
-## Splitting text into a list
+## Splitting Text into a List
 
 The string method `split` breaks a string into a list of strings. With nothing in its brackets, it
 splits wherever there are spaces, and ignores spaces at either end. Give it a string, such as `","`,
@@ -199,7 +199,7 @@ wherever two copies are next to each other.
 
 :::
 
-## Joining a list into text
+## Joining a List into Text
 
 `join` goes the other way: it combines a list of strings into one string. You call it on the string
 to put between the items, which looks back to front at first. `", ".join(names)` puts a comma and a

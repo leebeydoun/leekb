@@ -1,5 +1,5 @@
 ---
-title: Induction in practice
+title: Induction in Practice
 description:
   Strong induction, primes, amounts made from stamps, Bernoulli's inequality, counting mappings, and
   how to find the broken step in a false induction proof.
@@ -14,14 +14,14 @@ rung after.
 <FoggyLadder caption="A ladder whose top is lost in fog. The bottom rung is the base case, and the arrows are the step: from any rung you can reach the next, so every rung gets reached." />
 
 That way of reaching every rung is **induction**. The guide
-[Proof by induction](../01-basic-proofs/07-induction.mdx) set it out as :ref{#basic-proofs/induction},
+[Proof by Induction](../01-basic-proofs/07-induction.mdx) set it out as :ref{#basic-proofs/induction},
 with the bottom rung as the base case and the climb from one rung to the next as the inductive step.
 It proved the formula for $$1 + 2 + \cdots + n$$, a fact about divisibility, and an inequality that
 only starts at $$n = 5$$. In this guide we'll use induction on harder statements, including ones
 where a step needs more than the rung right below it, and learn to find the broken step in a proof
 that only looks right.
 
-## Leaning on every rung below
+## Leaning on Every Rung Below
 
 Think about how you'd show that every whole number from $$2$$ on can be built by multiplying primes,
 the numbers like $$2$$, $$3$$, $$5$$ and $$7$$ that don't split. To build $$360$$, you split it as
@@ -71,7 +71,7 @@ argument as an induction that starts at $$n_0$$, as in
 So strong induction proves nothing that ordinary induction can't. It lets you write the step the way
 the problem wants it: to reach $$P(k + 1)$$, use whichever earlier cases help.
 
-## Primes, the pieces every number is built from
+## Primes, the Pieces Every Number Is Built From
 
 Try splitting the numbers from $$2$$ to $$12$$ into smaller factors. Some split, like
 $$6 = 2 \cdot 3$$ and $$12 = 3 \cdot 4$$. Others, like $$7$$ and $$11$$, don't split at all: the
@@ -135,7 +135,7 @@ with the same primes, $$2 \cdot 5 \cdot 2 \cdot 2 \cdot 3 \cdot 3$$. That the pr
 the same, apart from their order, is true, but its proof needs another fact about primes, and we
 don't prove it here.
 
-## Making amounts from stamps
+## Making Amounts from Stamps
 
 Imagine a post office machine that sells only 4p and 5p stamps, and a parcel that needs a given
 amount exactly. Some amounts are out of reach. You can make $$8$$, $$9$$ and $$10$$ (as $$4 + 4$$,
@@ -189,7 +189,7 @@ amount in the stamp maker below, and watch the chain of steps run back to one of
 
 <StampMaker />
 
-## Bernoulli's inequality
+## Bernoulli's Inequality
 
 Picture savings that grow by $$1\%$$ every year. Each year the amount is multiplied by $$1.01$$, so
 after $$n$$ years the starting amount has been multiplied by $$1.01^n$$. Each year also adds $$1\%$$
@@ -198,7 +198,7 @@ savings have grown by at least $$n\%$$, and $$1.01^n \ge 1 + 0.01n$$.
 
 The same holds for any growth rate $$h$$, and even for a loss, as long as you never lose more than
 everything. In the inequality below, $$h$$ is the fraction gained each year, and a negative $$h$$ is
-a fraction lost. The guide [Geometric series](./05-geometric-series.mdx) uses it to show that the
+a fraction lost. The guide [Geometric Series](./05-geometric-series.mdx) uses it to show that the
 powers of a number between $$0$$ and $$1$$ shrink to $$0$$.
 
 :::proposition[Bernoulli's inequality]{#bernoulli}
@@ -242,7 +242,7 @@ The case $$h \ge 0$$ was an exercise in the induction guide
 The condition $$h \ge -1$$ is needed for step 1. With $$h = -4$$ and $$n = 3$$, the left side is
 $$(-3)^3 = -27$$ and the right side is $$1 - 12 = -11$$, and $$-27$$ is smaller.
 
-## Functions that turn adding into adding
+## Functions That Turn Adding into Adding
 
 Imagine a shop that sells rice by weight, where the price of $$x$$ kilos and $$y$$ kilos bought
 together is the price of $$x$$ kilos plus the price of $$y$$ kilos. Then 3 kilos cost the same as 1
@@ -284,7 +284,7 @@ both sides gives $$0 = f(0)$$.
 So if 1 kilo of rice costs £2, the rule forces 7 kilos to cost seven times £2, which is £14. One of
 the exercises below carries this on to negative whole numbers.
 
-## Counting mappings
+## Counting Mappings
 
 Imagine painting a row of three doors, each one blue or orange. A painting gives each door one
 colour, so it is a mapping from the set of doors to the set of colours
@@ -340,7 +340,7 @@ $$\{1, 2, 3\}$$ to itself number $$3^3 = 27$$, and only $$3! = 6$$ of those are 
 (:ref{#mappings-and-permutations/permutation-count}). The other 21 send two numbers to the same
 place.
 
-## A proof that goes wrong
+## A Proof That Goes Wrong
 
 Every induction proof has the same two parts, so a false one has to hide its mistake in one of them.
 Here is a "proof" of something plainly false. Read it once and see whether it convinces you, before

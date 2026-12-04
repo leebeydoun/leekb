@@ -1,5 +1,5 @@
 ---
-title: String methods
+title: String Methods
 description:
   Calling methods on strings to change case, remove spaces, replace text, and search and count
   inside a string.
@@ -9,7 +9,7 @@ Strings come with their own functions, called methods. They change capitals to s
 stray spaces, replace one word with another, and more. You'll call the methods a beginner uses most,
 and see that each one gives back a new string instead of changing the old one.
 
-## Calling a method
+## Calling a Method
 
 A method is called with a dot between the value and the method's name. `"hello".upper()` asks the
 string `"hello"` for a capital-letter version of itself. The brackets make it a call, the same as
@@ -42,7 +42,7 @@ brackets.
 
 :::
 
-## Methods give back a new string
+## Methods Give Back a New String
 
 A string never changes once it's made. So a method like `upper` doesn't change the string in a
 variable. It gives back a new string, and you have to store or print that new string to keep it:
@@ -74,7 +74,7 @@ a new string, and leaves the original as it was. To keep the result, store it, a
 
 :::
 
-## Changing capitals
+## Changing Capitals
 
 Three methods change capitals and small letters:
 
@@ -98,7 +98,7 @@ The Lord Of The Rings
 Characters that aren't letters, such as spaces and digits, stay as they are. `lower` is useful
 before comparing or searching text that someone typed, because people mix capitals unpredictably.
 
-## Removing spaces
+## Removing Spaces
 
 `strip()` removes spaces from both ends of a string, but not from the middle. A person typing into a
 form can leave stray spaces at the ends, so `strip` is a common first step. `lstrip()` removes them
@@ -123,7 +123,7 @@ print("[" + code.rstrip() + "]")
 The space between `AB` and `12` stays in every version. `strip` also removes tabs and line breaks at
 the ends of a string.
 
-## Replacing text
+## Replacing Text
 
 `replace` takes two strings: the text to find and the text to put in its place. It replaces every
 match, and it treats capitals and small letters as different:
@@ -145,7 +145,7 @@ Both copies of `like` change. Only the small-letter `cats` matches `"cats"`, so 
 there's no match, as with `fish`, the new string is the same as the old one. To delete some text,
 replace it with the empty string: `sentence.replace(" ", "")` removes every space.
 
-## Searching and counting
+## Searching and Counting
 
 Several methods answer questions about a string without changing it:
 
@@ -183,7 +183,7 @@ False
 has a capital C.
 
 The last four answers are `True` or `False`, the two values of type `bool` from
-[Types of value](./02-types-of-value.mdx). `"Report.PDF"` doesn't end with `".pdf"`, because the
+[Types of Value](./02-types-of-value.mdx). `"Report.PDF"` doesn't end with `".pdf"`, because the
 capitals differ. `isdigit` is `False` for `"20.26"` because the full stop isn't a digit. Chapter 5
 uses answers like these to decide what a program does next.
 
@@ -206,7 +206,7 @@ for small letters.
 
 :::
 
-## Calling methods one after another
+## Calling Methods One After Another
 
 A method gives back a string, so you can call another method on that string straight away. Python
 works from left to right. Here `strip` removes the spaces, then `lower` makes the result small:
@@ -225,7 +225,7 @@ True
 The second line adds a third method. `endswith` gets the tidied string, so the capitals and spaces
 in the original don't stop it matching.
 
-## Splitting text into words
+## Splitting Text into Words
 
 `split()` cuts a string into pieces at its spaces. Given a string, such as `", "`, it cuts at that
 string instead. The pieces come back in square brackets:

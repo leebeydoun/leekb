@@ -1,5 +1,5 @@
 ---
-title: Formatting output with f-strings
+title: Formatting Output with f-strings
 sidebarTitle: Formatting with f-strings
 description:
   Putting values straight into text with f-strings, and choosing decimal places, separators and
@@ -10,7 +10,7 @@ An f-string is a string with values written straight into it, in braces. It repl
 `+` and `str`. It also controls how each value looks, such as its decimal places and the width of
 the column it fills. The programs from here on print their results with f-strings.
 
-## Putting values into a string
+## Putting Values into a String
 
 Joining text and numbers with `+` means converting each number with `str` and keeping track of every
 space. An f-string lets you write the sentence as it will appear, with each value in braces where it
@@ -61,7 +61,7 @@ Total: 37.0
 Python reports no error for the first line. It prints the braces and the name inside them, so if you
 see a variable's name in your output, check for a missing `f`.
 
-## Choosing the decimal places
+## Choosing the Decimal Places
 
 A price of 18.5 pounds should be shown as `18.50`, and a cost like 3.5999999999999996 as `3.60`.
 Inside the braces, a colon after the value starts a **format specification**, which says how to show
@@ -102,7 +102,7 @@ print(f"£{price:,.2f}")
 £1,234,567.89
 ```
 
-## Lining up columns
+## Lining Up Columns
 
 A table is easier to read when its columns line up. A number after the colon sets a **width**: the
 value is padded with spaces until it fills the width. The sign before the width says which side the

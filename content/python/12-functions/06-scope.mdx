@@ -9,7 +9,7 @@ A variable created inside a function belongs to that function. It exists while t
 disappears when the function finishes, and code outside can't see it. You'll see where each variable
 can be used, and why passing values in and returning them out works better than sharing variables.
 
-## Variables that belong to a function
+## Variables That Belong to a Function
 
 A function's body can create variables, as any code can. These variables are kept separate from the
 rest of the program. Each call starts with none of them, and they're gone once the call ends. So
@@ -54,7 +54,7 @@ Code anywhere in the file can read it, including function bodies.
 The part of a program where a name can be used is called its **scope**. A local variable's scope is
 its function's body, and a global variable's scope is the whole file.
 
-## The same name inside and outside
+## The Same Name Inside and Outside
 
 Because local variables are separate, a function can use a name that the rest of the program also
 uses. Assigning to it inside the function creates a local variable and leaves the global one alone:
@@ -84,7 +84,7 @@ This separation is what lets you write a function without checking every name th
 program uses. A `total` or `count` inside one function can't overwrite a `total` or `count` anywhere
 else.
 
-## Reading a global variable
+## Reading a Global Variable
 
 A function can read a global variable without assigning to it. This suits a value that's set once
 and never changes, such as a rate the whole program uses. Writing its name in capitals tells readers
@@ -108,7 +108,7 @@ print(with_vat(50))
 `with_vat` assigns nothing to `VAT_RATE`, so Python looks for it outside the function and finds the
 global variable.
 
-## Assigning makes a variable local
+## Assigning Makes a Variable Local
 
 The trouble starts when a function tries to change a global variable. Python decides that a name is
 local if the function assigns to it anywhere in its body. Here `add_points` reads `score` and
@@ -149,7 +149,7 @@ the body. Reading it before the assignment gives an `UnboundLocalError`.
 
 :::
 
-## Passing values in and out
+## Passing Values in and Out
 
 The fix is to give the function the score as an argument, and store the score it returns:
 

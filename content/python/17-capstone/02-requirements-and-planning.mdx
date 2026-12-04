@@ -1,5 +1,5 @@
 ---
-title: Requirements and planning
+title: Requirements and Planning
 sidebarTitle: Planning
 description:
   Turning a description of a reading log into requirements, choosing its data format, and planning
@@ -10,7 +10,7 @@ A larger program needs a plan before it needs code. You'll turn a short descript
 into requirements that can each be checked. Then you'll decide how the program stores its books,
 split it into modules and functions, and choose the order to build them in.
 
-## The description
+## The Description
 
 Planning starts from a description written by the person who wants the program, in their own words.
 It says what they want to do, not how a program would do it. Here's the description for this
@@ -27,7 +27,7 @@ the same book twice, or whether a rating of 3.5 is allowed. Nor does it say what
 anything" means for the program. Each of those gaps would force you to guess halfway through writing
 a function.
 
-## Writing requirements
+## Writing Requirements
 
 To close the gaps, rewrite the description as a list of requirements. Each one states one thing the
 program must do, precisely enough that you could try it and say whether the program does it.
@@ -63,7 +63,7 @@ Compare requirement 6 with "it mustn't lose anything". The description states a 
 requirement says what the program does to meet it. You can check requirement 6 by adding a book,
 closing the program and looking in `books.json`.
 
-## Questions the description leaves open
+## Questions the Description Leaves Open
 
 An **edge case** is an input at the edge of what a program expects, such as an empty list or a file
 that isn't there. [Errors, debugging and testing](../16-errors-and-testing/01-introduction.mdx) looked for
@@ -83,7 +83,7 @@ down a decision for each one before you write any code:
 The decision for a damaged `books.json` protects requirement 6. If the program started with an empty
 log instead, its first save would replace the damaged file, and every book in it would be lost.
 
-## Choosing the data format
+## Choosing the Data Format
 
 Every part of the program reads or changes books, so decide what a book looks like first. In the
 reading log, a book is a dictionary with five keys:
@@ -146,7 +146,7 @@ planning, then use it to try and test the program's functions.
 
 :::
 
-## Splitting the program into modules
+## Splitting the Program into Modules
 
 A program of this size is easier to build and test in several modules, each with one job. The most
 useful split separates the functions that ask and print from the ones that work things out. A
@@ -187,7 +187,7 @@ None
 A file like this is called a **skeleton**. You then fill in the functions one at a time, running the
 file after each. The starter files for this chapter's exercises are skeletons of the plan.
 
-## Planning the stages
+## Planning the Stages
 
 The modules depend on each other, so the order you build them in matters. Build a module only once
 everything it imports is finished and tested. Then, when a test fails, the bug is in the module
@@ -201,7 +201,7 @@ you're working on and not in one underneath it. The reading log is built in five
 
 Each stage ends with a module you can run and test before starting the next. In the exercises folder
 each module's file name starts with its exercise number, such as `ex02_books.py`, so later stages
-write `from ex02_books import check_book`. [Building it in stages](./03-building-in-stages.mdx) works
+write `from ex02_books import check_book`. [Building It in Stages](./03-building-in-stages.mdx) works
 through the five stages.
 
 ## Exercises

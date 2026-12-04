@@ -1,6 +1,6 @@
 ---
-title: Filtering and grouping records
-sidebarTitle: Filtering and grouping
+title: Filtering and Grouping Records
+sidebarTitle: Filtering and Grouping
 description:
   Keeping a list of dictionaries, picking out the ones that match a condition, looking them up by a
   field and sorting them into groups.
@@ -12,9 +12,9 @@ again. You pick out the dictionaries that match a condition, and you sort them i
 share a value. You'll do both with the comprehensions from [Comprehensions](./02-comprehensions.mdx)
 and the dictionaries from chapter 7.
 
-## Records in a list
+## Records in a List
 
-[Nested data](../09-collections/09-nested-data.mdx) kept a table of books as a list of dictionaries. The
+[Nested Data](../09-collections/09-nested-data.mdx) kept a table of books as a list of dictionaries. The
 list below works the same way: each dictionary describes one book, with the same three keys. Keeping
 the books in one list lets one loop handle all of them:
 
@@ -54,7 +54,7 @@ for each thing, all with the same keys.
 The examples on the rest of this page use the same `books` list. Each program starts with it, so you
 can run any of them on its own.
 
-## Filtering records
+## Filtering Records
 
 To pick out the records that match a condition, use a list comprehension with an `if`. The condition
 looks at a field of each record, and the expression before `for` chooses what to keep. Here the
@@ -117,7 +117,7 @@ Genre: Classic
 Emma, Persuasion
 ```
 
-## Removing records safely
+## Removing Records Safely
 
 To remove the records you don't want, build a new list of the ones to keep. Removing items from a
 list while a `for` loop goes through it skips some of them. This loop is meant to remove every
@@ -160,7 +160,7 @@ old name if you no longer need the original.
 
 :::
 
-## Looking records up by a field
+## Looking Records Up by a Field
 
 To find one record, you could loop through the list until a field matches. When a program looks up
 records by the same field more than once, a dictionary from that field straight to the record is
@@ -219,7 +219,7 @@ records up by a field, choose a field whose values are all different.
 `Dune` and `Emma` were replaced by the later books in their genres. To keep every book in a genre,
 each key needs a list of books as its value, which is what grouping does.
 
-## Grouping records
+## Grouping Records
 
 Grouping sorts records into piles that share a value, such as one pile per genre. The result is a
 dictionary with one key for each value of the field. Each key's value is a list of the records, or
@@ -279,7 +279,7 @@ key's value is a list of the records, or parts of them, that have that value.
 
 :::
 
-## Working with each group
+## Working with Each Group
 
 Once the records are grouped, a loop over the dictionary handles one group at a time. Looping over
 `sorted(groups)` gives the genres in alphabetical order. For each one, `len` counts its books and
@@ -313,7 +313,7 @@ sci-fi (2): Dune, Neuromancer
 
 To work with more than one field of each book, append the whole record instead of its title. Each
 group is then a list of records, which you can filter or summarise like the full list.
-[Counting, sorting and summarising](./04-counting-sorting-and-summarising.mdx) adds up numbers within
+[Counting, Sorting and Summarising](./04-counting-sorting-and-summarising.mdx) adds up numbers within
 each group.
 
 ## Exercises

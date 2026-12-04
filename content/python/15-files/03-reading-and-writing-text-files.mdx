@@ -1,6 +1,6 @@
 ---
-title: Reading and writing text files
-sidebarTitle: Text files
+title: Reading and Writing Text Files
+sidebarTitle: Text Files
 description:
   Opening a file in a with block, writing lines, reading them back, adding to the end, and the error
   a missing file gives.
@@ -10,7 +10,7 @@ To work through a file line by line, or to add to the end of it, you open it wit
 function. You'll write a file, read it back one line at a time and add more lines to it. You'll also
 see the error Python gives when the file you ask for isn't there.
 
-## Text files and encodings
+## Text Files and Encodings
 
 A text file holds characters, arranged in lines. Your editor shows the lines one below the other. In
 the file itself, the characters run on, with a newline character wherever a line ends. Python writes
@@ -39,7 +39,7 @@ open, read or write a text file, so the file reads back the same on every comput
 
 :::
 
-## Opening a file with `with`
+## Opening a File with `with`
 
 To use a file, you open it, read or write, then close it. Closing finishes the job: Python may hold
 back written text until then, and an open file ties up the computer's resources. A `with` block
@@ -95,7 +95,7 @@ The mode is one of:
 
 Be careful with `"w"`: it empties the file the moment it opens it, before you write anything.
 
-## Writing lines
+## Writing Lines
 
 `file.write` puts a string into the file exactly as given. Unlike `print`, it doesn't end the line,
 so a string without `"\n"` runs straight into the next one. This program forgets the newline after
@@ -143,7 +143,7 @@ flour
 milk
 ```
 
-## Reading line by line
+## Reading Line by Line
 
 A `for` loop over an open file gives its lines one at a time, from top to bottom. That suits long
 files and files where each line is a separate record. Each line keeps the `"\n"` at its end, and
@@ -199,7 +199,7 @@ Looping over an open file gives each line as a string, newline included, from to
 
 :::
 
-## Adding to the end of a file
+## Adding to the End of a File
 
 Mode `"a"` keeps what the file already holds and writes after it. That suits a log or a diary, which
 grows by one entry each time the program runs. Here the program appends twice, as two runs would:
@@ -223,7 +223,7 @@ Tuesday: sun
 With `"w"` in place of `"a"`, the second `with` block would empty the file first, and only
 `Tuesday: sun` would be left.
 
-## The whole file at once with `Path`
+## The Whole File at Once with `Path`
 
 When you want all of a file's text in one go, the `Path` methods from [Paths](./02-paths.mdx) are
 shorter than a `with` block. They open the file, read or write, and close it, all in one call:
@@ -256,7 +256,7 @@ needed. Both close the file before they finish.
 Use `read_text` and `write_text` when you handle the whole text at once. Use `open` in a `with`
 block to work line by line, to append, or to write in several steps.
 
-## When the file isn't there
+## When the File Isn't There
 
 Reading needs a file to read. If nothing is at the path, Python stops with a runtime error, and the
 last line of the message names the file it couldn't find. This program asks for a file the current

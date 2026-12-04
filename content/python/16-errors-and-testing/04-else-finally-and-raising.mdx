@@ -1,6 +1,6 @@
 ---
-title: "`else`, `finally` and raising errors"
-sidebarTitle: Raising errors
+title: "`else`, `finally` and Raising Errors"
+sidebarTitle: Raising Errors
 description:
   Running code only when a try block succeeds, running code whatever happens, and raising exceptions
   from your own functions.
@@ -11,7 +11,7 @@ wrong, and `finally`, for code that should run whatever happens. Your own functi
 exceptions too, when they're given a value they can't work with. You'll use both clauses, then raise
 exceptions and catch them where the function is called.
 
-## Code that runs only on success
+## Code That Runs Only on Success
 
 A try block should hold only the lines that can raise the exceptions you're catching. The lines that
 use the result belong somewhere that runs only when the try block succeeded. That's the `else`
@@ -46,7 +46,7 @@ statement.
 
 :::
 
-## Code that always runs
+## Code That Always Runs
 
 Some steps must happen whether the try block worked or not, such as telling the user the program has
 finished. The `finally` clause comes last, and its block runs in every case, even when an exception
@@ -87,10 +87,10 @@ block first and then lets the exception carry on.
 :::
 
 A `with` block closes its file in the same way, whatever happens inside it. That's why
-[Reading and writing text files](../15-files/03-reading-and-writing-text-files.mdx) used `with` instead of
+[Reading and Writing Text Files](../15-files/03-reading-and-writing-text-files.mdx) used `with` instead of
 a `finally` clause to close files.
 
-## Raising your own exceptions
+## Raising Your Own Exceptions
 
 A function can receive a value it can't work with, such as a test marked out of zero. Returning some
 made-up number would let the mistake travel on unnoticed. Instead, the function can raise an
@@ -135,7 +135,7 @@ types]{#common-exceptions}. A value of the right type that can't be used, like a
 for `ValueError`. A value of the wrong type, like a string where a number belongs, calls for
 `TypeError`.
 
-## Catching an exception from a function
+## Catching an Exception from a Function
 
 The function that finds a problem isn't always the right place to deal with it. `percentage` knows
 that zero is wrong, but it doesn't know whether the program should ask again, skip the result, or
@@ -178,7 +178,7 @@ exception. If none does, it reaches the top level of the program and stops it wi
 
 :::
 
-## Replacing an exception with a clearer one
+## Replacing an Exception with a Clearer One
 
 An except clause can raise a new exception in place of the one it caught. This turns Python's
 general message into one that says what the value was for. Here `whole_number` catches the

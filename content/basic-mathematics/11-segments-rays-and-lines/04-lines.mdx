@@ -16,7 +16,7 @@ backwards, whole or in part. Mathematicians describe a line in the same way, as 
 multiple of a direction. In this guide we'll write lines like this, and use the formula to find
 where two lines meet and whether two ships collide.
 
-## A point and a direction
+## A Point and a Direction
 
 The log gives the ship's position for whole hours, but the same rule works for any time. Write
 $$P = (1, 2)$$ for the noon position and $$A = (3, 1)$$ for the step the ship makes each hour. Then
@@ -77,10 +77,10 @@ $$O$$ stays where it is.
 
 In the picture, the points $$P + tA$$ lie on the straight line through $$P$$ and $$P + A$$, as the
 ship's log shows. From now on, in $$\mathbb{R}^2$$ this formula is what a line is. The guide
-[The rules for lines, proved](./08-rules-proved.mdx) checks that lines defined this way obey the rules
+[The Rules for Lines, Proved](./08-rules-proved.mdx) checks that lines defined this way obey the rules
 the picture gave, starting with :ref{#line-rule-two-points}.
 
-## One line, many descriptions
+## One Line, Many Descriptions
 
 The navigator could log the position every half hour instead, adding the step $$(1.5, 0.5)$$ each
 time. Or they could start counting time from one o'clock, at $$(4, 3)$$. Either way the ship sails
@@ -151,7 +151,7 @@ point with parameter $$\frac{1}{2}$$ is $$(4, 3) + (3, 1) = (7, 4)$$, the two o'
 the line through $$(4, 3)$$ with direction $$(-3, -1) = -A$$, which runs along the track backwards:
 its point with parameter $$-1$$ is $$(4, 3) + (3, 1) = (7, 4)$$ again.
 
-## The line through two points
+## The Line Through Two Points
 
 Two entries in the log are enough to recover the whole track. The step from one entry to the next is
 the hourly step, and every other position is the first entry plus some multiple of it. In the same
@@ -206,9 +206,9 @@ Since the line containing $$P$$ and $$Q$$ is unique, we call it the **line** $$P
 $$P + t(Q - P)$$ is on the segment $$PQ$$ of :ref{#segment-formula}. So the line $$PQ$$ is the
 segment $$PQ$$ carried on past both ends.
 
-## Multiples of a point
+## Multiples of a Point
 
-The guide [Scaling points](../10-adding-and-scaling-points/02-scaling-points.mdx) plotted the multiples
+The guide [Scaling Points](../10-adding-and-scaling-points/02-scaling-points.mdx) plotted the multiples
 $$3A$$, $$\frac{1}{2}A$$, $$-A$$ and $$-2A$$ of $$A = (2, 1)$$, and they all looked to lie on one
 line through $$O$$ and $$A$$. Proving it had to wait for lines in coordinates. Now it takes one line
 of algebra: the multiples of $$A$$ are $$O$$ plus multiples of $$A$$, which is the line through
@@ -229,7 +229,7 @@ $$O + tA = tA$$, by :ref{#adding-and-scaling-points/sum-rules}.
 
 :::
 
-## Parallel lines
+## Parallel Lines
 
 Picture a second ship sailing $$2$$ km north of the first, on the same heading and at the same
 speed. Its track runs alongside the first and never meets it. A ship on that second track sailing
@@ -253,7 +253,7 @@ multiple of a non-zero multiple of $$A$$ is again a non-zero multiple of $$A$$, 
 :ref{#adding-and-scaling-points/scale-twice}, so any choice of directions gives the same answer.
 
 Taking $$c = 1$$ shows that every line is parallel to itself, as in the
-[Lines and rays](../06-distance-and-angles/03-lines.mdx) guide. With $$c > 0$$ the two directions are the
+[Lines and Rays](../06-distance-and-angles/03-lines.mdx) guide. With $$c > 0$$ the two directions are the
 same direction (:ref{#same-direction}), and with $$c < 0$$ they are opposite, as for the second ship
 sailing the other way.
 
@@ -298,7 +298,7 @@ by :ref{#parallel-formula} with $$c = 1$$.
 
 :::
 
-## Where two lines meet
+## Where Two Lines Meet
 
 Two tracks on a chart cross where one point lies on both. A point of the first line is $$P + tA$$
 for some $$t$$, and a point of the second is $$Q + sB$$ for some $$s$$. So finding where they meet
@@ -427,12 +427,12 @@ $$3 \cdot (-2) - 1 \cdot (-6) = 0$$. So $$K$$ is parallel to the ship's track. I
 and the ship's track doesn't: $$1 + 3t = 0$$ needs $$t = -\frac{1}{3}$$, and then the second
 coordinate is $$2 - \frac{1}{3} = \frac{5}{3}$$, not $$0$$. So the two lines never meet.
 
-The [Lines and rays](../06-distance-and-angles/03-lines.mdx) guide called two different lines parallel
+The [Lines and Rays](../06-distance-and-angles/03-lines.mdx) guide called two different lines parallel
 when they never meet. By :ref{#line-intersection}, in $$\mathbb{R}^2$$ two different lines never
 meet exactly when they are parallel in the sense of :ref{#parallel-formula}. So the two meanings of
 parallel agree, and the theorem is the coordinate form of :ref{#distance-and-angles/crossing-lines}.
 
-## Crossing the axes
+## Crossing the Axes
 
 The $$x$$-axis is the set of points whose second coordinate is $$0$$, and the $$y$$-axis is the set
 of points whose first coordinate is $$0$$. So to find where a line crosses an axis, set one
@@ -455,7 +455,7 @@ $$p_2$$ for every $$t$$, so the line is horizontal. It never crosses the $$x$$-a
 $$p_2 = 0$$ and it is the $$x$$-axis. In the same way, a line whose direction has $$a_1 = 0$$ is
 vertical, and it meets the $$y$$-axis exactly when it is the $$y$$-axis.
 
-## Crossing paths and collisions
+## Crossing Paths and Collisions
 
 Read $$t$$ as a time, as in the ship's log. Then $$P + tA$$ is the position of something moving at a
 steady speed along a line. Between the times $$t$$ and $$t'$$ it moves from $$P + tA$$ to

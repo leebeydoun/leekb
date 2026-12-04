@@ -1,5 +1,5 @@
 ---
-title: Returning values
+title: Returning Values
 description:
   Giving an answer back with return, the difference from printing, None, stopping early and
   returning several values.
@@ -9,7 +9,7 @@ Most useful functions work something out and give the answer back to the code th
 `len` and `max` do. A `return` statement does this in your own functions. The caller can then store
 the answer, print it or use it in a further calculation.
 
-## The return statement
+## The `return` Statement
 
 The functions in the last two guides printed their results. A function that returns its result hands
 the value back instead. The call then stands for that value, as :ref{#call-result} describes for
@@ -43,7 +43,7 @@ value**.
 
 :::
 
-## Returning instead of printing
+## Returning Instead of Printing
 
 Printing and returning look alike when you try a function on its own, because both put the answer on
 the screen. The difference shows when the answer is needed in further code. `print` shows a value to
@@ -109,7 +109,7 @@ TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'
 `11`. As a rule, a function that works out an answer should return it, and the code that calls the
 function decides whether to print it.
 
-## Return ends the function
+## Return Ends the Function
 
 As soon as Python reaches a `return`, the function stops and the call gives back its value. Any
 lines after it in the body don't run on that call. This lets a function with several cases return as
@@ -172,7 +172,7 @@ The first call returns `-2` and never looks at `7` or `-9`. In the second call t
 without finding a negative number, so the function reaches `return None`. Leaving that line out
 would give the same result, but writing it says that `None` is a deliberate answer.
 
-## Returning several values
+## Returning Several Values
 
 A function can give back more than one value. Separate the values with commas after `return`, and
 the function returns them together as a tuple. The caller can unpack the tuple into separate

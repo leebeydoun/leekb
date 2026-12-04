@@ -1,16 +1,16 @@
 ---
-title: "`assert` and edge cases"
+title: "`assert` and Edge Cases"
 description:
   Making Python check a function's results with assert, and choosing the unusual inputs where bugs
   tend to be.
 ---
 
-In [Designing with functions](../12-functions/07-designing-with-functions.mdx) you checked a function by
+In [Designing with Functions](../12-functions/07-designing-with-functions.mdx) you checked a function by
 calling it, printing the result and comparing it with the answer you expected. An `assert` statement
 makes Python do the comparing: it says nothing when the result is right, and stops with an error
 when it's wrong. You'll write these checks, and choose the inputs most likely to show a bug.
 
-## Checking a result with `assert`
+## Checking a Result with `assert`
 
 A check by eye depends on you reading every printed line and remembering the right answers. With
 `assert`, the right answer is written in the code, so Python can check it every time you run the
@@ -85,7 +85,7 @@ Traceback (most recent call last):
 AssertionError: area(3, 4) should be 12, not 7
 ```
 
-## Edge cases
+## Edge Cases
 
 A function that works for ordinary values can still fail on unusual ones. Bugs gather at the edges
 of what a function accepts. Those edges include an empty list, a zero, a single item, or a mark
@@ -128,7 +128,7 @@ number, and a value exactly on a boundary in the code.
 
 :::
 
-## Choosing what to check
+## Choosing What to Check
 
 Checks that differ from each other catch more bugs than checks that repeat the same kind of value.
 `area(2, 2) == 4` would have passed with the `+` bug, because 2 + 2 and 2 × 2 are both 4. For each
@@ -140,9 +140,9 @@ function, check:
 - what should happen with an input the function should refuse
 
 Checking that a function raises an exception needs a `try` statement around the call. The next
-guide, [Automated tests with pytest](./07-pytest.mdx), shows a shorter way to write that check.
+guide, [Automated Tests with pytest](./07-pytest.mdx), shows a shorter way to write that check.
 
-## `assert` is for your own mistakes
+## `assert` Is for Your Own Mistakes
 
 An `assert` statement checks something that must be true if your code is correct. It isn't for
 checking what the user types or what a file contains. Python can be told to skip every `assert`

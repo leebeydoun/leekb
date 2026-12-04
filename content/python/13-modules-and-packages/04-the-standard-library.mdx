@@ -1,5 +1,5 @@
 ---
-title: The standard library
+title: The Standard Library
 description:
   Five modules that come with Python, for maths, random choices, dates, averages and counting, and
   how to find the rest in the documentation.
@@ -10,11 +10,11 @@ may already do the job you're about to write a function for, such as working out
 number of days between two dates. You'll use five of them here, then see how to find the rest in
 Python's documentation.
 
-## What the standard library is
+## What the Standard Library Is
 
 Every installation of Python includes the same set of modules, so a program that imports one works
 on any computer with Python. You've already used `math` and `statistics` in
-[Importing modules](./02-importing-modules.mdx). The library's functions also handle awkward cases a
+[Importing Modules](./02-importing-modules.mdx). The library's functions also handle awkward cases a
 first attempt can miss, such as a leap year, or the median of a list with an even number of items.
 
 :::definition[Standard library]{#standard-library}
@@ -26,7 +26,7 @@ any of them without installing anything else.
 
 :::
 
-## Rounding and roots with `math`
+## Rounding and Roots with `math`
 
 The `math` module holds mathematical functions and constants. Two of its functions round a number to
 a whole number in a fixed direction: `math.floor` rounds down and `math.ceil` rounds up. Compare
@@ -52,7 +52,7 @@ For positive numbers, `math.floor` and `int` give the same answer. For negative 
 rounding `-4.8` down gives `-5`, while cutting off the decimals gives `-4`. `math.hypot(6, 8)` gives
 the length of the long side of a right-angled triangle whose other two sides are 6 and 8.
 
-## Random choices with `random`
+## Random Choices with `random`
 
 The `random` module makes choices a program can't predict, which games and simulations need. Three
 of its functions cover most uses:
@@ -290,9 +290,9 @@ Counter({'a': 3, 'n': 2, 'b': 1})
 ```
 
 With an ordinary dictionary, the first `+= 1` for each letter would give a `KeyError`, as in
-[Counting, sorting and summarising](../10-working-with-data/04-counting-sorting-and-summarising.mdx).
+[Counting, Sorting and Summarising](../10-working-with-data/04-counting-sorting-and-summarising.mdx).
 
-## Finding the rest
+## Finding the Rest
 
 The standard library has modules for files, web addresses, compression, email and much more. The
 [library index](https://docs.python.org/3/library/index.html) lists every module, grouped by topic.

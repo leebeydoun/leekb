@@ -1,5 +1,5 @@
 ---
-title: Adding up powers
+title: Adding Up Powers
 description:
   Formulas for adding up the first n numbers, odd numbers, squares and cubes, the pictures behind
   them, sums that collapse, and working with sigma notation.
@@ -16,7 +16,7 @@ The count of oranges is a **sum of powers**: here the squares $$1^2 + 2^2 + \cdo
 like this have formulas that give the answer straight from $$n$$, without adding term by term. In
 this guide we'll find those formulas, and prove that they work for every $$n$$.
 
-## Adding up 1 to n
+## Adding Up 1 to n
 
 Build a staircase of squares, with $$1$$ square in the first column, $$2$$ in the second, up to
 $$n$$ in the last. Now take a second copy, turn it upside down, and fit it on top of the first. The
@@ -58,10 +58,10 @@ dividing by $$2$$ gives the formula.
 
 The columns in the proof are the columns of the rectangle, and writing the sum backwards is turning
 the staircase over. Pairing the columns this way works for odd $$n$$ too, since no number is left
-over in the middle. The guide [Proof by induction](../01-basic-proofs/07-induction.mdx) proves the same
+over in the middle. The guide [Proof by Induction](../01-basic-proofs/07-induction.mdx) proves the same
 formula by induction instead.
 
-## Adding up odd numbers
+## Adding Up Odd Numbers
 
 Add up the odd numbers in order and watch the totals: $$1$$, then $$1 + 3 = 4$$, then
 $$1 + 3 + 5 = 9$$, then $$1 + 3 + 5 + 7 = 16$$. Every total is a square, and a picture shows why.
@@ -106,7 +106,7 @@ that comes next, for any $$n$$ up to $$12$$.
 
 <SumPictures start="odd" />
 
-## Adding up squares
+## Adding Up Squares
 
 Back to the oranges. Before looking for a formula, it helps to list the totals for small pyramids,
 and to set a guess beside them:
@@ -158,7 +158,7 @@ So the pyramid ten layers high holds $$\frac{10 \cdot 11 \cdot 21}{6} = \frac{23
 oranges, as promised. The proof checks the formula, but it gives no hint of where the formula came
 from. The section on sums that collapse, further down, shows a way to find it.
 
-## Adding up cubes
+## Adding Up Cubes
 
 The cubes give the most striking pattern of all. Put the totals beside the sums of numbers from the
 first section:
@@ -212,7 +212,7 @@ $$(1 + 2 + \cdots + n)^2$$, is not the sum of the squares $$1^2 + 2^2 + \cdots +
 the first is $$6^2 = 36$$ and the second is $$14$$. The square of the sum equals the sum of the
 **cubes**, as :ref{#sum-cubes} shows.
 
-## Sums that collapse
+## Sums That Collapse
 
 Picture a hike with an altimeter. You start at $$100$$ metres, reach $$250$$ at the first
 checkpoint, drop to $$180$$ at the second, and finish at $$400$$. The changes are $$+150$$, $$-70$$
@@ -253,7 +253,7 @@ since $$a_k$$ appears once with each sign. That is $$P(k + 1)$$.
 
 The name comes from a telescope that folds up: the long sum collapses to its two ends. To use it,
 you write each term of a sum as a difference of neighbours. The first example below does this with
-fractions, and it comes back in [Sums that never settle](./06-sums-that-never-settle.mdx).
+fractions, and it comes back in [Sums That Never Settle](./06-sums-that-never-settle.mdx).
 
 :::example[Adding up 1/(k(k + 1))]
 
@@ -309,7 +309,7 @@ The same trick with $$(k + 1)^4 - k^4$$ finds the formula for cubes, and with hi
 the sum of any power you like. Induction is the tool for checking a formula you already have, and a
 collapsing sum is the tool for finding one.
 
-## Working with sigma notation
+## Working with Sigma Notation
 
 Sums of powers get long to write, so sigma notation (:ref{#basic-proofs/sum-notation}) is the usual
 shorthand. Three moves come up all the time:

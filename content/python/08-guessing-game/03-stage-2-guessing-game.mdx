@@ -1,5 +1,5 @@
 ---
-title: Guessing game
+title: Guessing Game
 description:
   Stage 2, a game that picks a secret number at random and gives hints until the user guesses it.
 ---
@@ -9,7 +9,7 @@ guesses until they find it, with a hint after each wrong guess. At the end, it s
 they took. To keep the number secret, even from the person who wrote the program, Python has to pick
 it at random.
 
-## Picking a random number
+## Picking a Random Number
 
 Python comes with a large collection of ready-made code, and the code for random numbers is kept in
 a part of it called `random`. A program has to ask for that part before using it, with the line
@@ -40,7 +40,7 @@ The part of Python called `random` is a **module**, and the dot in `random.randi
 `randint` that belongs to `random`". Chapter 10, Modules and packages, explains `import` and modules
 fully. For this project, the two lines above are all you need.
 
-## The game loop
+## The Game Loop
 
 The game repeats one step: ask for a guess, then give a hint. Nobody knows how many guesses it will
 take, so it's a `while` loop, and it ends when the guess equals the secret. A counter keeps track of

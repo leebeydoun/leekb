@@ -1,5 +1,5 @@
 ---
-title: Proof by induction
+title: Proof by Induction
 description: Proving a statement for every whole number by climbing one step at a time.
 ---
 
@@ -16,7 +16,7 @@ rule stands for an endless list of statements:
 You can check any one of these by hand, but never all of them. In this guide we'll see how induction
 proves the whole list with two arguments.
 
-## The idea
+## The Idea
 
 Picture an endless row of dominoes standing on their ends. You want to be sure that every single one
 falls over. You don't need to watch each one; it is enough to know two things:
@@ -48,7 +48,7 @@ and over reaches every one of them, so nothing gets missed.
 
 :::
 
-## The confusing part: assuming $$P(k)$$
+## The Confusing Part: Assuming $$P(k)$$
 
 The inductive step says "suppose $$P(k)$$ is true; show that $$P(k + 1)$$ is true". This can feel
 like cheating, as if you were assuming exactly what you are trying to prove.
@@ -69,7 +69,7 @@ that means:
 Step 3 is the heart of every induction proof. The case $$k + 1$$ is usually the case $$k$$ plus one
 more piece, and the trick is to spot the case $$k$$ inside it.
 
-## A first example, slowly
+## A First Example, Slowly
 
 Before proving the formula, here is one reason to expect it. To add $$1$$ to $$100$$, pair the
 numbers from the two ends: $$1 + 100$$, $$2 + 99$$, $$3 + 98$$ and so on. Every pair adds to
@@ -138,7 +138,7 @@ $$n$$.
 So, for example, the numbers from $$1$$ to $$100$$ add up to $$\frac{100 \cdot 101}{2} = 5050$$,
 without adding a single one of them.
 
-### The four-step template
+### The Four-Step Template
 
 Use this layout for every induction proof:
 
@@ -164,7 +164,7 @@ Writing these before doing algebra reveals the extra term and the target factori
 
 :::
 
-## A second example: divisibility
+## A Second Example: Divisibility
 
 The same shape works for statements about divisibility. Only the way of finding $$P(k)$$ inside
 $$P(k + 1)$$ looks different.
@@ -213,7 +213,7 @@ Writing $$-1$$ as $$-4 + 3$$ in the middle is the kind of move that looks like m
 It came from asking: "I have $$4 \cdot 4^k - 1$$, and I want $$4^k - 1$$ to appear. What do I need?"
 Answering that question is most of the work in an inductive step.
 
-## Starting somewhere else
+## Starting Somewhere Else
 
 Some statements are false for the first few numbers and only become true from some point on. For
 example, "$$2^n > n^2$$" fails for $$n = 2, 3, 4$$ but holds for every $$n$$ from $$5$$ onwards:
@@ -404,7 +404,7 @@ The first starting number where both hold is $$5$$. A good habit with any "for e
 claim is to check a table like the one for $$2^n$$ and $$n^2$$ first. It tells you where the claim
 starts being true, and so where to put the base case.
 
-## Why both steps matter
+## Why Both Steps Matter
 
 Either half of an induction proof on its own can seem to prove something false.
 
@@ -412,11 +412,11 @@ Either half of an induction proof on its own can seem to prove something false.
   $$1$$ to both sides gives $$k + 1 = k + 2$$, so the inductive step works perfectly. But $$P(1)$$,
   which says $$1 = 2$$, is false, so nothing ever gets started. The dominoes are well spaced but
   nobody pushed the first one.
-- **A base case without a step.** The $$n^2 + n + 11$$ example on [What a proof is](./04-proofs.mdx)
+- **A base case without a step.** The $$n^2 + n + 11$$ example on [What a Proof Is](./04-proofs.mdx)
   was true for $$n = 1, \dots, 9$$ and then failed. Checking first cases, however many, is not
   induction.
 
-## Auditing an induction proof
+## Auditing an Induction Proof
 
 Before accepting an induction proof, check four separate obligations:
 

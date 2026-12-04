@@ -1,5 +1,5 @@
 ---
-title: Types of value
+title: Types of Value
 description:
   The four basic types of value, asking Python for a value's type, and why the type decides what an
   operation does.
@@ -9,7 +9,7 @@ Every value in Python has a type, which says what kind of value it is. `42` is a
 is a number with a decimal point and `"42"` is text. You'll ask Python for the type of a value, and
 see why `3 + 4` and `"3" + "4"` give different answers.
 
-## Four types
+## Four Types
 
 So far you've met whole numbers, decimal numbers and strings. Python keeps track of which kind each
 value is, because each kind has its own rules. A fourth kind holds the answer to a yes-or-no
@@ -33,7 +33,7 @@ The quotation marks decide the type. `42` and `42.0` are numbers, but `"42"` is 
 characters, a `4` and a `2`. The decimal point decides between the two number types: `3.0` is a
 `float`, even though its value is a whole number.
 
-## Asking for a value's type
+## Asking for a Value's Type
 
 The function `type` tells you the type of the value you give it. Print its answer to see it:
 
@@ -87,7 +87,7 @@ print(type(price))
 result is a `float`. The type belongs to the value, not to the variable. After `price = "free"`, the
 same variable holds a string, so `type(price)` changes.
 
-## Values that look alike
+## Values That Look Alike
 
 A number and a string can print the same. `print(42)` and `print("42")` both show `42`, because
 `print` leaves out the quotation marks:
@@ -122,7 +122,7 @@ print("3" * 4)
 
 `"3" + "4"` puts the two characters side by side, giving the string `"34"`. `"3" * 4` writes the
 string `"3"` four times. You'll use both of these on purpose in
-[Joining and measuring strings](./06-joining-and-measuring-strings.mdx).
+[Joining and Measuring Strings](./06-joining-and-measuring-strings.mdx).
 
 Some operations make no sense for a pair of types. Python can't add a string to a number, so it
 stops with a runtime error. To see it, change the second line of `operations.py` to
@@ -144,7 +144,7 @@ TypeError: can only concatenate str (not "int") to str
 
 A `TypeError` means a value has the wrong type for what you asked. "Concatenate" means join, so the
 last line says that `+` can only join a string to another string, not to an `int`. The `^` points at
-the `+` that failed. [Converting between types](./03-converting-between-types.mdx) shows how to turn
+the `+` that failed. [Converting Between Types](./03-converting-between-types.mdx) shows how to turn
 the string `"3"` into the number `3`, or the number into a string.
 
 :::remark[The type decides the operation]{#type-decides}
@@ -156,16 +156,16 @@ strings. If an operation doesn't work for those types, Python stops with a `Type
 
 :::
 
-## True and False
+## `True` and `False`
 
 The `bool` type has two values, `True` and `False`. They answer yes-or-no questions, such as whether
 one number is bigger than another or whether some text ends in `.pdf`. You'll meet them again in
-[String methods](./07-string-methods.mdx), and you'll use them to make decisions in chapter 5.
+[String Methods](./07-string-methods.mdx), and you'll use them to make decisions in chapter 5.
 
 Write them with a capital first letter and no quotation marks. `True` is a value of type `bool`, but
 `"True"` is a string of four characters. Written with a small t, `true` is a name Python doesn't
 know, so it gives the same `NameError` as `print(two)` in
-[Reading error messages](../01-getting-started/07-error-messages.mdx).
+[Reading Error Messages](../01-getting-started/07-error-messages.mdx).
 
 ## Exercises
 

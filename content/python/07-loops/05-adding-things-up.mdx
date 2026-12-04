@@ -1,5 +1,5 @@
 ---
-title: Adding things up
+title: Adding Things Up
 description:
   Using a variable that collects a result as a loop runs, for totals, counts, strings and the
   largest value.
@@ -9,7 +9,7 @@ A loop can build one answer a step at a time, such as the total of a bill or the
 game. The answer lives in a variable that starts before the loop and changes a little in each
 iteration. You'll use this pattern to add up, count, build strings and find the largest value.
 
-## A running total
+## A Running Total
 
 To add up a set of numbers, keep a running total: start at 0, and add each number as the loop
 reaches it. Here the loop adds the numbers 1 to 4:
@@ -46,7 +46,7 @@ each time something happens.
 The starting value is what the answer should be if the loop never runs. Nothing added up comes to 0,
 so a total starts at 0.
 
-## A shorter way to write it
+## A Shorter Way to Write It
 
 Updating an accumulator means writing its name twice, as in `total = total + number`. Python has a
 shorter form that names it once.
@@ -62,7 +62,7 @@ multiplies: `stock -= 1` takes 1 from `stock`, and `size *= 2` doubles `size`.
 
 The rest of this chapter uses `+=` for accumulators.
 
-## Totals from the keyboard
+## Totals from the Keyboard
 
 An accumulator works the same when the numbers come from the user. This program asks how many prices
 there are, then reads and adds them up:
@@ -110,7 +110,7 @@ Sentence: the cat sat on the mat
 The word count assumes one space between each pair of words. Two spaces in a row would be counted
 twice.
 
-## Building a string
+## Building a String
 
 `+` joins strings, so `+=` adds text to the end of a string. To build a string in a loop, start with
 the empty string `""`, which has no characters, and add a piece in each iteration:
@@ -131,7 +131,7 @@ spghtt
 The starting value `""` plays the role 0 plays for a total: it's the answer when nothing has been
 added.
 
-## Keeping the largest
+## Keeping the Largest
 
 To find the largest of several numbers, keep the largest one seen so far. Each new number is
 compared with it, and replaces it if it's bigger. The starting value needs more care here. Start at

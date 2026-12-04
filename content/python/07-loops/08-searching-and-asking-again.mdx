@@ -1,6 +1,6 @@
 ---
-title: Searching and asking again
-sidebarTitle: Search and retry
+title: Searching and Asking Again
+sidebarTitle: Search and Retry
 description:
   Looking through a sequence for the first match, and asking a question until the answer is usable.
 ---
@@ -10,7 +10,7 @@ something, and one that asks a question until the answer is usable. Both combine
 has covered so far: a loop, an `if`, a way to stop early and something to report at the end. You'll
 write each one and see why it's shaped the way it is.
 
-## Searching for the first match
+## Searching for the First Match
 
 A search goes through a sequence and checks each item. It can stop at the first match, because the
 answer is already known, and it needs a message for when nothing matches. `break` and a loop's
@@ -36,7 +36,7 @@ The loop tries 2, 3, 4, 5 and 6 before it reaches 7. There's no need to try the 
 91 exactly, so `break` ends the search. For 97, no divisor matches, the loop runs to the end, and
 the `else` block prints `97 is prime.`
 
-## Recording what the search found
+## Recording What the Search Found
 
 A loop's `else` block can only say "nothing matched". To use the result later in the program, record
 it in a variable during the loop, called a flag.
@@ -75,10 +75,10 @@ The flag is still there after the loop, so the `if` after the loop can use it, a
 line later in the program. A search that also needs to know where it found the match keeps a counter
 too, as you'll do in the exercise on finding a letter.
 
-## Asking again until the answer is usable
+## Asking Again Until the Answer Is Usable
 
 A program that needs a number can't use an answer like `ten`: `int("ten")` stops the program with an
-error. [Checking input and boundaries](../06-decisions/06-checking-input-and-boundaries.mdx) used
+error. [Checking Input and Boundaries](../06-decisions/06-checking-input-and-boundaries.mdx) used
 `isdigit` to spot such answers and print a message. With a loop, the program can ask again instead,
 as many times as it takes:
 
@@ -110,7 +110,7 @@ check. After the loop, the program knows the answer passed.
 
 :::
 
-## Checking more than one thing
+## Checking More than One Thing
 
 An answer can need several checks, such as "digits" and "from 1 to 5". The second check needs `int`,
 which only works once the first has passed. A `while True:` loop with `if`, `elif` and `else` runs

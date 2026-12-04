@@ -1,5 +1,5 @@
 ---
-title: Order of operations
+title: Order of Operations
 description:
   The order in which Python applies the operators in an expression, and using brackets to change it.
 ---
@@ -8,7 +8,7 @@ When an expression has more than one operator, Python has to decide which one to
 follows the order used in maths: brackets, then powers, then multiplying and dividing, then adding
 and subtracting. You'll learn that order, and use brackets to make Python calculate what you mean.
 
-## Multiplying before adding
+## Multiplying Before Adding
 
 In `2 + 3 * 4`, adding first gives 20, but multiplying first gives 14. Python multiplies first,
 because `*` comes before `+` in its order. Brackets around the addition make Python do it first
@@ -36,7 +36,7 @@ operators, Python applies the one with higher precedence first, wherever it is i
 
 :::
 
-## The full order
+## The Full Order
 
 Every arithmetic operator you've met has a place in Python's order. A minus sign in front of a
 value, as in `-2`, has its own place, between powers and multiplying:
@@ -86,7 +86,7 @@ Each answer comes from one step of the rule:
 
 To square the number `-2` itself, put it in brackets: `(-2) ** 2` gives `4`.
 
-## Using brackets
+## Using Brackets
 
 Brackets change the order whenever Python's order isn't the one you want. A common case is an
 average. To find the average of three scores, add them and divide by 3. Without brackets, Python
@@ -108,7 +108,7 @@ The brackets in the second line make Python add the scores before dividing.
 Brackets can sit inside other brackets. Python works out the innermost pair first, so
 `((2 + 3) * 4) ** 2` gives `5`, then `20`, then `400`. Each opening bracket needs a closing one, or
 Python reports the `'(' was never closed` error from
-[Reading error messages](../01-getting-started/07-error-messages.mdx).
+[Reading Error Messages](../01-getting-started/07-error-messages.mdx).
 
 You can also add brackets that don't change the answer. `2 + (3 * 4)` is still 14, but the brackets
 show a reader the order without making them remember the rule.

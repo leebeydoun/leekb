@@ -18,7 +18,7 @@ $$4x^3 - 52x^2 + 160x$$: numbers times powers of $$x$$, added up. A function lik
 **polynomial**. In this guide we'll see what the places where a polynomial is $$0$$ tell you about
 its formula, and use them to find the biggest box.
 
-## Polynomials and their roots
+## Polynomials and Their Roots
 
 A polynomial is any function you can build from $$x$$ and numbers by adding and multiplying. After
 multiplying out, it is a sum of terms, each a number times a power of $$x$$. The volume of the box
@@ -57,7 +57,7 @@ three factors is $$0$$ at each. By :ref{#numbers/zero-product}, a product is $$0
 of its factors is, so these are all its roots. Squares of side $$0$$ or $$5$$ give boxes with no
 height or no floor, and $$8$$ is too big to cut from the card at all.
 
-## One function, two formulas
+## One Function, Two Formulas
 
 The same function can be written in more than one way. The formulas $$(x + 1)^2$$ and
 $$x^2 + 2x + 1$$ look different, but they give the same number at every $$x$$, and multiplying out
@@ -71,7 +71,7 @@ on which formula you happened to pick. We settle this in
 talk about formulas, and say a formula has **top term** $$a_n x^n$$ when $$a_n \ne 0$$ and every
 higher power is missing.
 
-## The factor theorem
+## The Factor Theorem
 
 Here is a root peeling off a factor. The polynomial $$x^3 - 8$$ has the root $$2$$, since
 $$2^3 = 8$$. Multiplying out $$(x - 2)(x^2 + 2x + 4)$$ gives
@@ -180,7 +180,7 @@ f(x) &= (x - 2)(x^2 + 2x + 4) - 7(x - 2) && \text{factor } x^3 - 8 \\
 The quadratic factors too, as $$x^2 + 2x - 3 = (x - 1)(x + 3)$$. So
 $$f(x) = (x - 2)(x - 1)(x + 3)$$, with the roots $$2$$, $$1$$ and $$-3$$.
 
-## At most n roots
+## At Most n Roots
 
 Each root peels off one factor $$x - c$$, and each factor uses up one power of $$x$$. A formula with
 top term $$a_n x^n$$ has only $$n$$ powers to give, so it can't have more than $$n$$ roots. The
@@ -219,7 +219,7 @@ For $$n = 2$$ this is :ref{#quadratics/root-count} again: a quadratic has two ro
 The cubic $$x^3 - 7x + 6$$ has the three roots $$1$$, $$2$$ and $$-3$$, so by the theorem it has no
 others. A nonzero constant, with $$n = 0$$, has no roots at all.
 
-## Degree and leading coefficient
+## Degree and Leading Coefficient
 
 Now the question from [One function, two formulas](#one-function-two-formulas) can be settled. If
 two formulas gave the same function, their difference would be $$0$$ at every number, so it would
@@ -313,7 +313,7 @@ neither $$a_n$$ nor $$b_m$$ is. So $$fg$$ has degree $$n + m$$ and leading coeff
 Adding is different: the top terms can cancel. For example $$(x^2 + x) + (-x^2 + 1) = x + 1$$, so
 the sum of two polynomials of degree $$2$$ can have degree $$1$$.
 
-## Factoring by roots
+## Factoring by Roots
 
 The factor theorem peels off one root at a time. When a polynomial of degree $$n$$ has $$n$$
 different roots, you can peel off all of them, and what is left at the end is a number, the leading
@@ -372,7 +372,7 @@ gives the cubic in both forms, factored and multiplied out, and counts its diffe
 
 <PolynomialRoots />
 
-## The roots of xⁿ − 1 and xⁿ + 1
+## The Roots of xⁿ − 1 and xⁿ + 1
 
 The polynomials $$x^n - 1$$ and $$x^n + 1$$ come up again and again, and their roots are the
 solutions of $$x^n = 1$$ and $$x^n = -1$$. Those equations were solved in
@@ -410,7 +410,7 @@ $$x^4 + 1$$ has none: its values are all at least $$1$$. The factorisation
 $$x^6 - 1 = (x - 1)(x^5 + x^4 + x^3 + x^2 + x + 1)$$ puts the root $$1$$ in the first bracket, so
 the root $$-1$$ must be a root of the second. Check: $$-1 + 1 - 1 + 1 - 1 + 1 = 0$$.
 
-## Whole-number roots
+## Whole-Number Roots
 
 There is a formula for the roots of a quadratic, and there are formulas for degrees $$3$$ and $$4$$
 as well, but they are long. For degree $$5$$ and above there is no formula of that kind that works
@@ -461,7 +461,7 @@ The test can come up empty. The polynomial $$x^3 - 2$$ has no whole-number root,
 of $$-2$$ give $$1 - 2 = -1$$, $$-1 - 2 = -3$$, $$8 - 2 = 6$$ and $$-8 - 2 = -10$$. Its one real
 root is $$\sqrt[3]{2} \approx 1.26$$, which is not a whole number.
 
-## Back to the box
+## Back to the Box
 
 The box volume $$V(x) = 4x(x - 5)(x - 8)$$ is now in factors, and the signs of the factors show the
 shape of its graph. For $$0 < x < 5$$, the factor $$x$$ is positive and $$x - 5$$ and $$x - 8$$ are
@@ -647,7 +647,7 @@ $$x$$ with a nonzero coefficient is even.
 
 Write $$f(x) = e(x) + o(x)$$, where $$e$$ collects the terms with even powers and $$o$$ the terms
 with odd powers. Then $$e$$ is even and $$o$$ is odd, as in the guide
-[Symmetric graphs and inverses](./05-symmetric-graphs.mdx), so by :ref{#even-odd-parts} they are the
+[Symmetric Graphs and Inverses](./05-symmetric-graphs.mdx), so by :ref{#even-odd-parts} they are the
 even part and the odd part of $$f$$.
 
 If every power with a nonzero coefficient is even, then $$o$$ is $$0$$ and $$f = e$$ is even.

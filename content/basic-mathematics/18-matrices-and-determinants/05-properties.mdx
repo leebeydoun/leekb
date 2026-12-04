@@ -1,6 +1,6 @@
 ---
-title: Properties and faster calculation
-sidebarTitle: Determinant properties
+title: Properties and Faster Calculation
+sidebarTitle: Determinant Properties
 description:
   Six rules for 3 by 3 determinants, calculating by making zeros, the determinant as a signed
   volume, when it is zero, and the determinant of a product.
@@ -18,9 +18,9 @@ multiple of one column to another doesn't change the determinant. In this guide 
 rule and five others, use them to calculate determinants with far less work, and then show that the
 determinant is the signed volume of the box on the columns.
 
-## Six rules, seen on numbers first
+## Six Rules, Seen on Numbers First
 
-Start with the matrix from [Determinants of order 3](./04-order-three.mdx), whose determinant is
+Start with the matrix from [Determinants of Order 3](./04-order-three.mdx), whose determinant is
 $$-14$$:
 
 ```math
@@ -125,7 +125,7 @@ another order, so the box and its size stay the same, but the sign flips, as
 which squashes the box flat, and D5 is the shelf unit: it slides the layers of the box along one
 edge, which keeps the volume.
 
-## Making zeros first
+## Making Zeros First
 
 Expanding down a column is least work when that column is mostly zeros. The row version of D5 lets
 you make those zeros yourself: subtract a multiple of one row from another, and the determinant
@@ -215,9 +215,9 @@ $$2 \cdot (-14)$$. That matches the picture: doubling every edge of a box multip
 $$2^3 = 8$$ (:ref{#area-and-scaling/box-scaling}). For a 2 by 2 matrix the factor is $$c^2$$, since
 there are two columns to take it out of.
 
-## The determinant is a signed volume
+## The Determinant Is a Signed Volume
 
-[Determinants of order 3](./04-order-three.mdx) promised that the determinant measures volume. A box
+[Determinants of Order 3](./04-order-three.mdx) promised that the determinant measures volume. A box
 with edges along the axes has volume length times width times height, and the determinant of its
 matrix is the same product. The rules D5 and D6 turn any box into one of those without changing its
 volume, and without changing the determinant except for its sign. So the two must agree for every
@@ -324,7 +324,7 @@ little cube of a grid is sent to a box with $$|\det A|$$ times its volume, and t
 volume is multiplied by $$|\det A|$$. We don't prove that step here; it follows the grid argument of
 :ref{#area-and-scaling/volume-scaling}.
 
-### Right hands and left hands
+### Right Hands and Left Hands
 
 The sign of $$\det A$$ says whether the box is flipped. Point the thumb, first finger and middle
 finger of your right hand along $$E^1$$, $$E^2$$ and $$E^3$$, and they fit. The determinant is
@@ -338,7 +338,7 @@ Swapping two columns (D6) turns one hand into the other, in the same way that a 
 right hand as a left hand. The matrix $$A$$ has determinant $$-14$$, so its columns fit a left hand:
 $$X \mapsto AX$$ sends the unit cube to a box of volume $$14$$, flipped over.
 
-## When the determinant is zero
+## When the Determinant Is Zero
 
 The determinant is $$0$$ exactly when the box on the columns has no volume. That happens when the
 three columns lie in one plane through $$O$$, so the box is squashed flat. In symbols, one column is
@@ -427,9 +427,9 @@ not both $$0$$.
 Turned around, the theorem says that when $$\det A \ne 0$$, the only solution of $$AX = 0$$ is
 $$X = 0$$, and no column is a combination of the other two. What a zero determinant means for
 $$AX = B$$ with other right-hand sides is the subject of :ref{#cramer-converse}, in the guide on
-[Cramer's rule](./06-cramers-rule.mdx).
+[Cramer's Rule](./06-cramers-rule.mdx).
 
-## The determinant of a product
+## The Determinant of a Product
 
 The product $$AB$$ is the matrix of doing $$B$$ first and then $$A$$ (:ref{#matrix-product}). The
 mapping $$X \mapsto BX$$ multiplies every volume by $$|\det B|$$, and then $$X \mapsto AX$$

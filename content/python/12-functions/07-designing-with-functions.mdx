@@ -1,5 +1,5 @@
 ---
-title: Designing with functions
+title: Designing with Functions
 description:
   Splitting a program into functions with one job each, keeping input and output apart from
   calculations, and checking each function with known answers.
@@ -9,7 +9,7 @@ A program built from small functions is easier to check and to change than one l
 Each function does one job, takes what it needs as arguments and returns its answer. You can then
 check each function on its own, by calling it with values whose answer you already know.
 
-## One job per function
+## One Job per Function
 
 A function that does one job can have a short name that tells a reader what it does. Suppose your
 description of a function needs an "and", as in "works out the price and prints the receipt". Then
@@ -53,7 +53,7 @@ print(bill([30, 25]))
 shop changes its discount, only `discount` changes. Each function's docstring says what it returns,
 so a reader can use `subtotal` without reading its body.
 
-## Keeping input and output at the edges
+## Keeping Input and Output at the Edges
 
 A function that calls `input()` needs someone at the keyboard, and a function that prints its answer
 sends it to the screen and nowhere else. A function that takes arguments and returns its answer can
@@ -80,7 +80,7 @@ The floor is 13.5 square metres.
 `floor_area` doesn't know where its numbers came from. The same function could work out the area of
 every room in a list, or be checked with numbers you choose, without anyone typing anything.
 
-## Checking a function by calling it
+## Checking a Function by Calling It
 
 To find out whether a function works, call it with arguments whose result you've worked out by hand,
 and compare. A comparison with `==` gives `True` or `False`, so printing one tells you at a glance:
@@ -122,7 +122,7 @@ every check prints `True`. When you change the function later, run the checks ag
 still works. Chapter 12, Errors, debugging and testing, turns checks like these into automated tests
 with `assert` and a tool called pytest.
 
-## Choosing values to check
+## Choosing Values to Check
 
 Values in the middle of a range rarely catch a mistake. Mistakes hide at the edges, where one rule
 stops and the next one starts. In this function, delivery is meant to be free on orders of £50 or

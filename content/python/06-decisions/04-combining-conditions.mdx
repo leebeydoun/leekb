@@ -1,5 +1,5 @@
 ---
-title: Combining conditions
+title: Combining Conditions
 description:
   Joining comparisons with and and or, turning one round with not, and using brackets to control the
   order.
@@ -10,7 +10,7 @@ anyone spending at least £40. Python joins conditions like these with the words
 turns one round with `not`. In this guide you'll use all three, then see how Python decides which to
 work out first.
 
-## Both must hold: and
+## Both Must Hold: `and`
 
 `and` joins two conditions into one that's `True` exactly when both parts are `True`. A swimming
 pool open from 9:00 until 17:00 is open when the hour is at least 9 and before 17:
@@ -31,7 +31,7 @@ The pool is closed.
 `18 >= 9` is `True`, but `18 < 17` is `False`. One `False` part is enough to make the whole `and`
 condition `False`.
 
-## Either is enough: or
+## Either Is Enough: `or`
 
 `or` joins two conditions into one that's `True` when at least one part is `True`. It's `False` only
 when both parts are `False`:
@@ -51,7 +51,7 @@ Weekend
 
 `day == "Saturday"` is `False`, but `day == "Sunday"` is `True`, so the whole condition is `True`.
 
-## Turning a condition round: not
+## Turning a Condition Round: `not`
 
 `not` goes in front of one condition and gives the opposite answer: `not True` is `False`, and
 `not False` is `True`. It reads well in front of a bool stored in a variable:
@@ -89,7 +89,7 @@ then `True`, so the message is printed.
 
 :::
 
-## Each side is a whole condition
+## Each Side Is a Whole Condition
 
 In English, "the day is Saturday or Sunday" mentions the day once. In Python, each side of `or` has
 to be a complete condition on its own, so `day` appears twice. This program leaves out the second
@@ -122,7 +122,7 @@ Each side of `and` and `or` is worked out as a condition on its own. Write
 
 :::
 
-## Which part Python works out first
+## Which Part Python Works Out First
 
 A condition can mix comparisons with `not`, `and` and `or`. Python works out the comparisons first,
 then every `not`, then every `and`, then every `or`, as arithmetic does `*` before `+`. Brackets
@@ -178,7 +178,7 @@ brackets is worked out before what's outside them.
 When a condition mixes `and` and `or`, add brackets even where they don't change the answer. They
 show the reader which parts go together.
 
-## Stopping early
+## Stopping Early
 
 Python works out `and` and `or` from left to right, and stops as soon as it knows the answer. For
 `and`, a `False` left side settles it, so Python never looks at the right side. For `or`, a `True`

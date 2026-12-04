@@ -1,6 +1,6 @@
 ---
-title: Writing your own modules
-sidebarTitle: Your own modules
+title: Writing Your Own Modules
+sidebarTitle: Your Own Modules
 description:
   Importing functions from a file of your own, and keeping a module's checks from running when it is
   imported.
@@ -11,7 +11,7 @@ the same folder. Splitting a long program into files keeps related functions tog
 several programs share them. You'll write a module, import it, and stop its checks from running when
 another program imports it.
 
-## Importing a file of your own
+## Importing a File of Your Own
 
 A program with twenty functions gets hard to find your way around. Moving a group of related
 functions into their own file keeps the main program short. Any other program in the folder can then
@@ -71,7 +71,7 @@ Running `garden.py` also creates a folder called `__pycache__` beside it. Python
 copy of each module it imports there, so the module loads faster next time. You can ignore the
 folder, and Python makes it again if you delete it.
 
-## Code in a module runs when it's imported
+## Code in a Module Runs When It's Imported
 
 Importing a module runs every line in its file, from top to bottom. A file of functions only defines
 them, which prints nothing, but a `print` call outside the functions shows its output at the moment
@@ -109,10 +109,10 @@ imports of the same module in that program reuse it without running it again.
 Remove the `print` line from `shapes.py` before going on. A module that prints when it's imported
 fills other programs' output with lines they didn't ask for.
 
-## Running a file or importing it
+## Running a File or Importing It
 
 To check `shapes.py`, you'd call its functions and compare the results with answers you know. These
-are the checks from [Designing with functions](../12-functions/07-designing-with-functions.mdx). Those
+are the checks from [Designing with Functions](../12-functions/07-designing-with-functions.mdx). Those
 checks belong in the module's own file, but importing the module would run them too. Python solves
 this with a variable that tells a file whether it was run or imported.
 
@@ -178,7 +178,7 @@ another program imports the file.
 
 :::
 
-## Naming your modules
+## Naming Your Modules
 
 A module's name is its file name without `.py`. So the file name must follow the rules for variable
 names: letters, digits and underscores, not starting with a digit. `import shapes-2` is a syntax

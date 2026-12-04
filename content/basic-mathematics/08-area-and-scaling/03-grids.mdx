@@ -1,6 +1,6 @@
 ---
-title: Measuring area with a grid
-sidebarTitle: Area on a grid
+title: Measuring Area with a Grid
+sidebarTitle: Area on a Grid
 description:
   Measuring curved shapes by counting squares, and why a finer grid closes in on the area.
 ---
@@ -10,7 +10,7 @@ for rectangles and triangles don't apply. What you'd probably do is draw the pon
 count the squares. In this guide we'll turn that counting into an exact method, and see why a finer
 grid always gets closer to the true area.
 
-## Counting squares
+## Counting Squares
 
 Lay a grid of equal squares over a shape. Some squares sit wholly inside the shape, and their total
 area is too small: it misses the bits of the shape near the edge. Other squares are only partly
@@ -99,7 +99,7 @@ already pin the area down to within $$1$$, and smaller squares would do even bet
 
 :::
 
-## Why the gap shrinks
+## Why the Gap Shrinks
 
 The gap between the counts is the total area of the orange squares: the ones the edge passes
 through. So the question is how much area those squares can take up. Every orange square touches the
@@ -133,7 +133,7 @@ every point of the square is within $$c\sqrt{2}$$ of the point $$E$$, which lies
 
 Now picture the band of all points within $$c\sqrt{2}$$ of the edge, on either side. It is like a
 ribbon of width $$2c\sqrt{2}$$ laid along the edge. If the edge has length $$\ell$$ (as
-[Zooming and length](./02-scaling-lengths.mdx#the-length-of-a-curve) defines it), the ribbon has area
+[Zooming and Length](./02-scaling-lengths.mdx#the-length-of-a-curve) defines it), the ribbon has area
 about $$2c\sqrt{2} \cdot \ell$$, exactly as a long thin rectangle would. That estimate is taken from
 the picture. The orange squares don't overlap each other and all lie in the band, so their total
 area, the gap between the counts, is at most about
@@ -160,7 +160,7 @@ were well under the bound.
 
 :::
 
-## Grids pin down area
+## Grids Pin Down Area
 
 Put the two results together. The area of a region is always caught between the two counts, and for
 a region whose edge has a length, the gap between the counts can be made as small as you like by
@@ -183,10 +183,10 @@ length, like an idealised coastline that shows new bays and headlands at every s
 this chapter, from rectangles to discs to ellipses, has an edge with a length, so the rule applies.
 
 The grid rule is the tool the rest of the chapter uses. To see how a zoom changes area
-([Zooming and area](./04-scaling-areas.mdx)), or how a stretch does
-([Stretching one way](./07-stretching.mdx)), you only need to see what it does to the little squares.
+([Zooming and Area](./04-scaling-areas.mdx)), or how a stretch does
+([Stretching One Way](./07-stretching.mdx)), you only need to see what it does to the little squares.
 And it is how the area of a disc, $$\pi r^2$$, is pinned down in
-[The area of a disc](./05-disc-area.mdx).
+[The Area of a Disc](./05-disc-area.mdx).
 
 :::example[A leaf on graph paper]
 

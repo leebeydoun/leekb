@@ -1,5 +1,5 @@
 ---
-title: Indexing and slicing
+title: Indexing and Slicing
 description:
   Finding an item by its position, counting from the end, changing items, indexing strings and
   taking slices.
@@ -9,7 +9,7 @@ Every item in a list has a position, and Python counts positions from 0. With a 
 read one item, change it, or take out a run of items. Strings work the same way for reading, because
 a string is a row of characters in order.
 
-## Positions start at 0
+## Positions Start at 0
 
 An item's position in a list is called its index. The first item has index 0, the second index 1,
 and so on. To get an item, write its index in square brackets after the list:
@@ -66,7 +66,7 @@ front, such as `n`, stops the program with `IndexError: list index out of range`
 
 :::
 
-## Counting from the end
+## Counting from the End
 
 A negative index counts back from the end of the list. Index `-1` is the last item, `-2` the one
 before it, and so on. This finds the last item without knowing how long the list is:
@@ -97,7 +97,7 @@ it. For a list of length `n`, `items[-k]` is the same item as `items[n - k]`.
 
 :::
 
-## Changing an item
+## Changing an Item
 
 To replace an item, assign to its index, as you'd assign to a variable. The list keeps its length,
 and the old item is gone.
@@ -136,7 +136,7 @@ moving later items along by one. `items.pop(i)` removes the item at index `i` an
 
 :::
 
-## Indexing strings
+## Indexing Strings
 
 A string is a sequence of characters, so indexing works on it the same way. Index 0 is the first
 character, and `-1` is the last:
@@ -247,7 +247,7 @@ may give an empty list.
 
 :::
 
-## Looping with positions
+## Looping with Positions
 
 A `for` loop over a list gives you each item but not its index. When you need both, loop over
 `range(len(items))`, which counts through the indexes, and use each index to get the item:
@@ -265,7 +265,7 @@ for i in range(len(podium)):
 ```
 
 `len(podium)` is 3, so `i` takes the values 0, 1 and 2, the valid indexes. Adding 1 numbers the
-places from 1 for the reader. [Processing lists](./05-processing-lists.mdx) shows `enumerate`, a
+places from 1 for the reader. [Processing Lists](./05-processing-lists.mdx) shows `enumerate`, a
 shorter way to get both.
 
 ## Exercises

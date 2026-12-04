@@ -1,6 +1,6 @@
 ---
-title: Every isometry is a slide, turn or flip
-sidebarTitle: Classifying isometries
+title: Every Isometry Is a Slide, Turn or Flip
+sidebarTitle: Classifying Isometries
 description:
   Why every isometry of the plane is built from a slide, a turn and at most one flip, and why it can
   always be undone.
@@ -14,7 +14,7 @@ possibly one flip.
 In this guide we'll prove that this always works. It means slides, turns and flips, and the moves
 built from them, are the only isometries of the plane. It also means every isometry can be undone.
 
-## The idea: putting the sheet back
+## The Idea: Putting the Sheet Back
 
 Here is how you would put the sheet back by hand. Pick a point on it and **slide** the sheet until
 that point is home. Then hold that point down with a pin and **turn** the sheet about it until a
@@ -22,7 +22,7 @@ second point is home too. Now two points are home, and the sheet can only be eit
 the mirror image of right. If a third point is on the wrong side, lift the sheet and **flip** it
 over the line through the two pinned points.
 
-The [What an isometry keeps](./05-isometries.mdx) guide explains why three points are enough. An
+The [What an Isometry Keeps](./05-isometries.mdx) guide explains why three points are enough. An
 isometry that leaves three points not on one line where they are moves nothing at all
 (:ref{#three-fixed-points}). So once three such points are home, the whole sheet is home. Try it
 below with different kinds of move.
@@ -33,7 +33,7 @@ The rest of the page turns this story into proofs. It runs backwards, from the m
 fewest: first an isometry that fixes two points, then one that fixes one point, then any isometry.
 Each step uses the one before it.
 
-## Two pins: stay or flip
+## Two Pins: Stay or Flip
 
 Pin a sheet at two points $$P$$ and $$Q$$. It can't slide, since $$P$$ is held, and it can't turn,
 since turning about $$P$$ would move $$Q$$. The only thing left is to lift it and lay it back face
@@ -98,7 +98,7 @@ The regrouping in the middle is allowed by :ref{#composite-associative}.
 
 :::
 
-## One pin: a turn, perhaps after a flip
+## One Pin: A Turn, Perhaps After a Flip
 
 Now pin the sheet at one point $$O$$. It can turn about the pin, and it can be flipped over a line
 through the pin, but it can't slide. To put it back, turn it until a second point is home, and then
@@ -138,7 +138,7 @@ flip in the line $$OP$$, which passes through $$O$$, then the turn $$G$$ about $
 
 :::
 
-The second case can be said more neatly. On the [Combining moves](./06-combining-moves.mdx) page, two
+The second case can be said more neatly. On the [Combining Moves](./06-combining-moves.mdx) page, two
 mirrors crossing at $$O$$ make a turn about $$O$$ by twice the angle between them
 (:ref{#crossing-mirrors}). Running that backwards turns "a flip, then a turn" into a single flip.
 
@@ -166,7 +166,7 @@ that fixes a point is a turn about it or a flip in a line through it.
 
 :::
 
-## No pins: slide first
+## No Pins: Slide First
 
 Finally, take any isometry at all. Nothing need stay where it is, so begin as you would by hand:
 slide the sheet until one chosen point is home. That leaves an isometry with one fixed point, which
@@ -249,7 +249,7 @@ slides, turns and flips, which keep distances (:ref{#basic-isometries}), so it i
 Now the condition "if $$F$$ has an inverse" in :ref{#three-points-decide} always holds, so it can be
 dropped: two isometries that agree on three points not on one line are the same isometry.
 
-## The four kinds of isometry
+## The Four Kinds of Isometry
 
 The theorem says how to build any isometry, but different recipes can give the same move. A cleaner
 way to sort isometries is by what they do. Each one either keeps the sheet face up or turns it face
@@ -269,7 +269,7 @@ Every isometry other than the identity is exactly one of these:
 
 The identity fixes every point and leaves the sheet face up. This is taken as given here; the proof
 combines the results on this page with the mirror results on the
-[Combining moves](./06-combining-moves.mdx) page.
+[Combining Moves](./06-combining-moves.mdx) page.
 
 ::see-also{src="https://en.wikipedia.org/wiki/Euclidean_plane_isometry#Classification"}
 

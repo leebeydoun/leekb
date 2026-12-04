@@ -10,7 +10,7 @@ program saves it in a file. To find that file again, it needs the file's locatio
 In this guide you'll build paths with Python's `pathlib` module, check whether a file exists and
 list the files in a folder.
 
-## What a path is
+## What a Path Is
 
 Every file sits in a folder, and that folder can sit inside other folders. A path lists those
 folders in order, then the file's name, with a `/` between each part. For example, the first
@@ -32,7 +32,7 @@ separated by `/`. Windows writes the separator as `\`, and Python accepts either
 
 :::
 
-## Relative and absolute paths
+## Relative and Absolute Paths
 
 A path can start in one of two places. It can start at the top of the computer's storage, so it
 names the same file whichever folder you're in. Or it can start from the folder you're working in,
@@ -53,7 +53,7 @@ name `..` means the folder one level up, so `../hello.py` is a file in the folde
 
 The **current folder** of a program is the terminal's current folder when you run it, the one you
 change with `cd`.
-[Files, folders and the terminal](../01-getting-started/03-files-folders-and-the-terminal.mdx) shows how
+[Files, Folders and the Terminal](../01-getting-started/03-files-folders-and-the-terminal.mdx) shows how
 to see and change it. A program that opens `notes.txt` looks for it there, not in the folder that
 holds the program.
 
@@ -70,12 +70,12 @@ So the exercises in this chapter ask you to `cd` into the folder that holds them
 them. Their data files sit beside the programs, so the relative paths in the programs only work from
 there.
 
-## Building paths with pathlib
+## Building Paths with `pathlib`
 
 You could write a path as a string, such as `"notes/monday.txt"`, but then joining folder and file
 names means gluing strings with the right separator. The `pathlib` module in the standard library
 does that job. Import its `Path` type as in
-[Importing modules](../13-modules-and-packages/02-importing-modules.mdx), then make a path by calling
+[Importing Modules](../13-modules-and-packages/02-importing-modules.mdx), then make a path by calling
 `Path` with a string:
 
 ```python run title="paths.py"
@@ -117,7 +117,7 @@ print(Path.cwd())
 
 Run from `python-exercises` on a Mac, this prints something like `/Users/sam/python-exercises`.
 
-## The parts of a path
+## The Parts of a Path
 
 A `Path` can give you each part of itself, such as the file's name or the folder it sits in. Each
 part is written after a full stop, without brackets:
@@ -156,7 +156,7 @@ For a `Path` called `path`:
 `.name`, `.stem` and `.suffix` are strings. `.parent` is another `Path`, so `photo.parent.name` is
 `2026`.
 
-## Creating and checking files
+## Creating and Checking Files
 
 A `Path` can also create folders and files, and check whether they exist. `.mkdir()` makes a folder.
 `.write_text(...)` saves a string as the whole contents of a file, and `.read_text(...)` gives back
@@ -186,7 +186,7 @@ Each of these calls has a keyword argument, written as `name=value`:
 - **`exist_ok=True`**: tells `.mkdir()` that the folder may already be there. Without it, running
   the program a second time stops with an error, because `notes` exists by then.
 - **`encoding="utf-8"`**: names the way the file's characters are stored.
-  [Reading and writing text files](./03-reading-and-writing-text-files.mdx) explains it. Write it every
+  [Reading and Writing Text Files](./03-reading-and-writing-text-files.mdx) explains it. Write it every
   time you read or write text.
 
 `.write_text` replaces whatever the file held before, and creates the file if it's missing. The
@@ -203,7 +203,7 @@ there.
 
 :::
 
-## Finding files that match a pattern
+## Finding Files That Match a Pattern
 
 To work through a folder, a program needs every file of one kind in it, such as every `.txt` file.
 `.glob(...)` finds them. It takes a pattern, where `*` stands for any run of characters, so

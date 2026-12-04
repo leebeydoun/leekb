@@ -1,5 +1,5 @@
 ---
-title: Importing modules
+title: Importing Modules
 description:
   Loading a module with import, using the names it holds, and reading the errors a wrong import
   gives.
@@ -67,7 +67,7 @@ Keeping the module's name in front of each function shows where the function com
 who sees `math.sqrt` knows to look in the `math` module, and your own variables can't clash with
 names inside it.
 
-## Importing names directly
+## Importing Names Directly
 
 When a program calls the same function again and again, writing the module's name each time gets
 long. Instead, write `from`, the module's name, `import`, and the names you want. Python then gives
@@ -114,7 +114,7 @@ Traceback (most recent call last):
 NameError: name 'math' is not defined. Did you forget to import 'math'?
 ```
 
-## Giving a module a shorter name
+## Giving a Module a Shorter Name
 
 Some module names are long, and a program might need one on every other line. Adding `as` and a new
 name to the import line gives the module that name in your program. The `statistics` module, which
@@ -143,13 +143,13 @@ gives the function the name `root`.
 
 Rename a module when its name is long or clashes with one of your own names. Otherwise keep the real
 name, because a reader recognises `statistics` faster than a short name you made up.
-[The standard library](./04-the-standard-library.mdx) covers `statistics` and four other modules.
+[The Standard Library](./04-the-standard-library.mdx) covers `statistics` and four other modules.
 
-## When an import goes wrong
+## When an Import Goes Wrong
 
 Each way an import can fail gives its own kind of error. The last line of the message names the
 module or attribute Python couldn't find, so read it first, as in
-[Reading error messages](../01-getting-started/07-error-messages.mdx).
+[Reading Error Messages](../01-getting-started/07-error-messages.mdx).
 
 A misspelled module name gives a `ModuleNotFoundError`. Python looked for a module called `maths`
 and found none:

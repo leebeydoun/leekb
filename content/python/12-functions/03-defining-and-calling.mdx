@@ -1,6 +1,6 @@
 ---
-title: Defining and calling functions
-sidebarTitle: Defining functions
+title: Defining and Calling Functions
+sidebarTitle: Defining Functions
 description:
   Writing a def statement, when its body runs, functions that call other functions, pass and
   docstrings.
@@ -11,7 +11,7 @@ the block. You'll write definitions, call them and follow the order in which Pyt
 You'll also leave a function's body empty for now with `pass`, and describe what a function does in
 a docstring.
 
-## The parts of a definition
+## The Parts of a Definition
 
 A definition starts with the word `def`, which is short for define. The lines that belong to the
 function sit indented beneath it, as the lines of an `if` block or a loop do. Here's a function that
@@ -36,7 +36,7 @@ The definition has five parts:
 - **`def`**: the word that starts every definition
 - **`say_hello`**: the function's name, which follows the same rules as a variable name
 - **`(` and `)`**: brackets, empty here, which
-  [Parameters and arguments](./04-parameters-and-arguments.mdx) fills
+  [Parameters and Arguments](./04-parameters-and-arguments.mdx) fills
 - **`:`**: a colon, which says an indented block comes next
 - **The body**: the indented lines under the first line, four spaces in
 
@@ -57,7 +57,7 @@ ready to be called.
 Choose a name that says what the function does, such as `say_hello` or `print_receipt`. Use small
 letters, with underscores between the words, as you do for variables.
 
-## When the body runs
+## When the Body Runs
 
 Python reads a file from top to bottom, but it doesn't run a function's body when it meets the
 definition. It stores the body and runs it each time the function is called. This program prints a
@@ -120,7 +120,7 @@ NameError: name 'cheer' is not defined
 This is the same `NameError` you get for a misspelled variable. The fix is to put definitions at the
 top of the file and the code that calls them underneath.
 
-## Functions that call other functions
+## Functions That Call Other Functions
 
 A function's body can call any function, including ones you've written. This lets you build a bigger
 step out of smaller ones. Here `receipt` calls `rule` twice to draw lines above and below a total:
@@ -155,7 +155,7 @@ When `receipt` calls `rule`, Python runs the body of `rule`, then comes back to 
 `rule` when the body of `receipt` runs, at the `receipt()` call, and both definitions have run by
 then.
 
-## Leaving a body empty with pass
+## Leaving a Body Empty with `pass`
 
 When you plan a program, you might name its functions before you write their bodies. A body can't be
 empty, though. Leave out the body of `plan_trip`, and Python stops at the next line:
@@ -201,7 +201,7 @@ when there's nothing to put there yet.
 Several exercise files in this chapter give you functions whose body is `pass`. You replace `pass`
 with the body that does the job.
 
-## Describing a function with a docstring
+## Describing a Function with a Docstring
 
 A comment helps someone reading the code. A function's first line can hold a string that does the
 same job in a standard place, saying what the function does:

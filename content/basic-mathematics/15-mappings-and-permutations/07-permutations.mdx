@@ -14,7 +14,7 @@ place is left empty: each place sends its card to one new place, and each new pl
 A rule like hers, which rearranges the places $$1$$ to $$n$$, is called a **permutation**. In this
 guide we'll write permutations down, do one after another, undo them, and count how many there are.
 
-## Shuffles as mappings
+## Shuffles as Mappings
 
 Number the places $$1$$, $$2$$, $$3$$, $$4$$ from the left. The magician's rule sends each place to
 the place its card moves to, so it is a mapping $$\sigma$$ from $$\{1, 2, 3, 4\}$$ to itself
@@ -64,7 +64,7 @@ A row with a repeat is not a permutation. The rule with bottom row $$2, 4, 2, 3$
 and $$3$$ to $$2$$, so two cards land in place $$2$$ and place $$1$$ is left empty. It is a mapping,
 but not one to one.
 
-## One shuffle after another
+## One Shuffle After Another
 
 Suppose the magician has a second shuffle,
 
@@ -117,7 +117,7 @@ row. The second view shows $$\sigma\tau$$ and $$\tau\sigma$$ side by side.
 
 <CardShuffle />
 
-## Undoing a shuffle
+## Undoing a Shuffle
 
 Doing nothing is a permutation too: the **identity** $$I$$, which sends every number to itself. Its
 two rows are the same, $$1, 2, \ldots, n$$ on top and below. Undoing a shuffle means putting every
@@ -169,7 +169,7 @@ That is $$\sigma\tau$$ itself, and it should be: $$\sigma\tau$$ swaps $$1$$ and 
 them again undoes it. The other order, $$\sigma^{-1}\tau^{-1}$$, sends $$1$$ to $$4$$ instead, so it
 is not the inverse.
 
-## Counting permutations
+## Counting Permutations
 
 Take the numbers $$1$$, $$2$$, $$3$$. A permutation can send $$3$$ to any of the three, and then
 $$1$$ and $$2$$ have to go, one each, to the two numbers left, in one of two ways. So there are

@@ -1,5 +1,5 @@
 ---
-title: Changing a variable
+title: Changing a Variable
 description:
   Assigning a variable again, working out a new value from the old one, and the shorter forms such
   as +=.
@@ -9,7 +9,7 @@ A variable can be given a new value at any point in a program. From then on, its
 new value. Programs use this to keep a running total or a count, working out each new value from the
 old one.
 
-## Assigning again
+## Assigning Again
 
 Assigning to a name that already has a value replaces the value. Each line that uses the name gets
 whichever value it was given most recently:
@@ -38,7 +38,7 @@ runs afterwards gets the new value, and the old value can no longer be reached t
 
 :::
 
-## Working out a new value from the old one
+## Working Out a New Value from the Old One
 
 A line such as `savings = savings + 20` uses the variable on both sides of `=`. In maths it would be
 false, but in Python it's an instruction. Python works out the right side first, as
@@ -61,7 +61,7 @@ Savings: 55
 On the second line, the right side is `50 + 20`, so `savings` becomes 70. On the fourth line, the
 right side uses that new value, `70 - 15`, so `savings` becomes 55.
 
-## Shorter forms
+## Shorter Forms
 
 Python has a shorter way to write a line that changes a variable using its old value.
 `savings += 20` does the same as `savings = savings + 20`. Each arithmetic operator has a form like
@@ -94,7 +94,7 @@ An **augmented assignment** combines an operator with `=`. For example, `x += 5`
 The operator and the `=` must touch. Put a space between them, as in `x + = 1`, and Python reports
 `SyntaxError: invalid syntax`.
 
-## Copying a value to another variable
+## Copying a Value to Another Variable
 
 The right side of an assignment can be another variable. Then the new name refers to the value the
 other variable has at that moment. Changing one variable afterwards leaves the other alone:

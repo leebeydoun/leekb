@@ -1,5 +1,5 @@
 ---
-title: "Stage 2: The ledger"
+title: "Stage 2: The Ledger"
 description:
   Writing the finance app's second module, which makes transactions and works out the totals the
   report needs.
@@ -9,7 +9,7 @@ The second stage is a module for transactions. It makes a transaction from what 
 also works out the totals the report needs: money in, money out, and spending by category and by
 month. It imports the money module from stage 1 to read each amount.
 
-## The plan
+## The Plan
 
 A transaction is a dictionary with three keys. The date is a `date` from the `datetime` module, so
 the app can tell which month it falls in. The amount is in pence, positive for money coming in and
@@ -33,7 +33,7 @@ strings or that list:
 The report shows money spent as positive amounts, such as `Money out: £755.45`. So `money_out` and
 the two `Counter`s turn each negative amount into a positive one before adding it up.
 
-## A worked example
+## A Worked Example
 
 Take these five transactions. They are also the worked example for stage 3:
 
@@ -52,7 +52,7 @@ Take these five transactions. They are also the worked example for stage 3:
 amounts add up to 4280 + 3815 = 8095. `spending_by_month` gives `2026-03: 73095` and
 `2026-04: 2450`. The salary is money coming in, so neither `Counter` includes it.
 
-## Writing the code
+## Writing the Code
 
 `make_transaction` builds the dictionary from three parts: `date.fromisoformat(day_text)` for the
 date, the category as it is, and `money.to_pence(amount_text)` for the amount. The starter already

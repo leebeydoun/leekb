@@ -1,5 +1,5 @@
 ---
-title: Nested data
+title: Nested Data
 description:
   "Collections inside collections: grids as lists of lists, records as dictionaries, and how to
   reach an inner value."
@@ -9,7 +9,7 @@ The items of a collection can be collections themselves. A list of lists holds a
 dictionaries holds a table of records. You reach an inner value by indexing more than once, working
 from the outside in.
 
-## Lists of lists
+## Lists of Lists
 
 A grid has rows, and each row has the same number of cells. A list with one list per row holds the
 whole grid. Writing each row on its own line makes the code look like the grid:
@@ -58,7 +58,7 @@ collection at that level takes.
 :::
 
 To visit every cell, put one loop inside another, as in
-[Loops inside loops](../07-loops/07-loops-inside-loops.mdx). The outer loop visits each row, and the inner
+[Loops Inside Loops](../07-loops/07-loops-inside-loops.mdx). The outer loop visits each row, and the inner
 loop visits each cell in that row:
 
 ```python run title="grid.py"
@@ -86,7 +86,7 @@ O| |X
 
 Each row is a list of strings, so `join` turns it into one line for printing.
 
-## Lists of dictionaries
+## Lists of Dictionaries
 
 A record is a group of facts about one thing, such as a book's title, author and year. A dictionary
 holds one record, with a key for each fact. A list of these dictionaries then holds a table, one
@@ -117,7 +117,7 @@ f-string.
 Keys name each fact, which makes `book["year"]` clearer than a tuple's `book[2]`. To add a record,
 `append` a new dictionary to the list.
 
-## Dictionaries of lists
+## Dictionaries of Lists
 
 A dictionary of lists groups items under labels. Each key is a group, and its value is a list of the
 items in that group. Looking up a key gives a list, so list methods work on it directly:
@@ -142,7 +142,7 @@ art: 0 members
 `clubs["music"].append("Dev")` changes the list stored in the dictionary, so there's no need to
 assign it back. A new group starts as an empty list, ready for `append`.
 
-## Choosing a shape
+## Choosing a Shape
 
 Pick the shape from the questions the program will ask of the data:
 

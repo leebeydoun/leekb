@@ -1,5 +1,5 @@
 ---
-title: Loops inside loops
+title: Loops Inside Loops
 description: Putting one loop in the body of another, to work through rows and columns.
 ---
 
@@ -8,7 +8,7 @@ finish in every iteration of the outer one. This is how a program works through 
 such as a grid of seats or a table of numbers. You'll draw shapes with nested loops and trace how
 they run.
 
-## One loop in another
+## One Loop in Another
 
 Here a cinema has 2 rows of 3 seats, and the program labels every seat. The outer loop goes through
 the rows, and for each row the inner loop goes through the seats:
@@ -48,10 +48,10 @@ time, the inner body runs 2 × 3 = 6 times.
 The inner loop starts again from the beginning each time. `seat` goes 1, 2, 3 for row 1, and again
 1, 2, 3 for row 2.
 
-## Drawing rows and columns
+## Drawing Rows and Columns
 
 `print` always ends its line, so a loop of `print` calls makes a column, not a row. To print a row,
-build it as a string with `+=`, as in [Adding things up](./05-adding-things-up.mdx), and print it once
+build it as a string with `+=`, as in [Adding Things Up](./05-adding-things-up.mdx), and print it once
 it's complete. The inner loop builds one row, and the outer loop prints one row per iteration:
 
 ```python run title="grid.py"
@@ -71,7 +71,7 @@ ooooo
 `line = ""` sits inside the outer loop, so each row starts empty. Move it above the outer loop, and
 each row keeps the circles from the rows before it: the rows would have 5, 10 and 15 circles.
 
-## When the inner loop depends on the outer one
+## When the Inner Loop Depends on the Outer One
 
 The inner loop's range can use the outer loop variable. Then each row can be a different length. In
 this staircase, row 1 gets one step, row 2 gets two, and so on:
@@ -111,7 +111,7 @@ for row in range(1, 4):
  3 6 9 12
 ```
 
-## break in a nested loop
+## `break` in a Nested Loop
 
 `break` ends only the loop it's written in, as :ref{#break} says. In nested loops, a `break` in the
 inner body stops the inner loop, and the outer loop carries on with its next iteration:

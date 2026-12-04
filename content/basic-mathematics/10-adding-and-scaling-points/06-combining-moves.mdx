@@ -1,6 +1,6 @@
 ---
-title: Combining and undoing moves
-sidebarTitle: Combining and undoing
+title: Combining and Undoing Moves
+sidebarTitle: Combining and Undoing
 description:
   Doing one move after another by calculating with points, undoing moves, and why two half turns
   make a slide.
@@ -13,9 +13,9 @@ started, but it has moved along the table by twice the distance between the two 
 
 Two half turns have made a slide. Doing one move after another is called combining, or composing,
 the moves (:ref{#isometries/composite}). In this guide we'll combine and undo the moves from
-[Moves as formulas](./05-moves-as-formulas.mdx) by calculating with points.
+[Moves as Formulas](./05-moves-as-formulas.mdx) by calculating with points.
 
-## Slides combine by adding
+## Slides Combine by Adding
 
 Slide a coaster $$3$$ cm to the right, then $$2$$ cm up. Every point of it has moved $$3$$ right and
 $$2$$ up, and doing the two slides in the other order would have the same effect. With slides
@@ -58,7 +58,7 @@ The Isometries chapter took as given that two slides make a slide: rule 2 of
 :ref{#isometries/translation-rules}. For slides written in coordinates, that rule is now proved. The
 proof also says which slide you get, the one by the sum of the two steps.
 
-### Undoing a slide
+### Undoing a Slide
 
 A slide by $$A$$ is undone by taking the same step backwards, which is the slide by $$-A$$. In
 numbers, the slide by $$(3, -5)$$ is undone by the slide by $$(-3, 5)$$, since the two steps add up
@@ -89,7 +89,7 @@ $$T_O$$ is the identity $$I$$ (:ref{#isometries/map}), and both composites are $
 
 :::
 
-## Zooms about the origin combine by multiplying
+## Zooms About the Origin Combine by Multiplying
 
 Enlarge a photo to twice its size, then enlarge the copy to three times its size. The result is six
 times the size of the original, because each length was doubled and then tripled. Zooms about the
@@ -125,7 +125,7 @@ since $$1P = P$$ (:ref{#scalar-multiple}), so both composites are the identity $
 
 :::
 
-## Two half turns make a slide
+## Two Half Turns Make a Slide
 
 Go back to the coaster. Each half turn leaves its picture upside down, so the second half turn puts
 it the right way up again. The coaster has moved, but it hasn't turned, and that is how a slide
@@ -205,7 +205,7 @@ down, and the final flag is the right way up, slid by $$2(M - Q)$$.
 
 <HalfTurnPair />
 
-### A half turn from moves about the origin
+### A Half Turn from Moves About the Origin
 
 The half turn about the origin is the one with the shortest formula, $$H_O(P) = -P$$
 (:ref{#negative-half-turn}). Every other half turn is that one followed by a slide. To turn $$P$$
@@ -234,7 +234,7 @@ $$O$$ there gives $$H_Q \circ H_O = T_{2Q}$$. Doing $$H_O$$ first on both sides,
 $$H_O \circ H_O = I$$ and :ref{#isometries/composite-associative}, turns this into
 $$H_Q = T_{2Q} \circ H_O$$.
 
-## Doing a move about another point
+## Doing a Move About Another Point
 
 A zoom about the origin is one multiplication, but a zoom about another point $$Q$$ has a longer
 formula. There is a way to build it from moves we already have: slide everything so that $$Q$$ lands
@@ -290,7 +290,7 @@ So a move about $$Q$$ is the same move about the origin, with $$Q$$ carried to t
 back afterwards. The same trick works for a turn about $$Q$$, so a formula for a turn about the
 origin is enough to describe the same turn about any point.
 
-## A slide seen through another move
+## A Slide Seen Through Another Move
 
 Picture a walk of $$1$$ km east on a map printed at twice its size. On the enlarged map the walk
 shows up as a step twice as long, still pointing east. Now turn the map half a turn on the table:
@@ -342,7 +342,7 @@ T_Q \circ H_O \circ T_{-Q} = T_Q \circ T_Q \circ H_O = T_{2Q} \circ H_O
 by :ref{#slide-compose}. The left side is $$H_Q$$ by :ref{#zoom-composite}, and the right side is
 $$H_Q$$ by :ref{#half-turn-composite}.
 
-## Checking the mirror results
+## Checking the Mirror Results
 
 The Isometries chapter found what two mirrors make by looking at pictures. Two mirrors that meet
 square on make a half turn, and two mirrors at $$45^\circ$$ make a quarter turn. With the flips and

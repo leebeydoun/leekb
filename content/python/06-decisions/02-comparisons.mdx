@@ -10,7 +10,7 @@ is at least 18. In Python, you write that check as a comparison, and its answer 
 values `True` and `False`. In this guide you'll compare numbers and strings, and see what happens
 when you compare a string with a number.
 
-## Asking a yes-or-no question
+## Asking a Yes-or-No Question
 
 A comparison puts an operator between two values, as `+` does in a sum. But instead of a number, it
 gives back a bool: `True` when the comparison holds and `False` when it doesn't. Print a few to see
@@ -55,9 +55,9 @@ Each two-character operator is written without a space in the middle.
 
 The difference between `<` and `<=` matters at the edge. `4 < 4` is `False`, because 4 isn't less
 than itself, but `4 <= 4` is `True`. You'll meet this again in
-[Checking input and boundaries](./06-checking-input-and-boundaries.mdx).
+[Checking Input and Boundaries](./06-checking-input-and-boundaries.mdx).
 
-## Comparing variables
+## Comparing Variables
 
 The values in a comparison can come from variables, so the answer depends on what the program has
 stored. Here the program asks for a speed and compares it with the limit:
@@ -90,7 +90,7 @@ False
 The variable `over` holds the bool `False`. In the next guide, an `if` statement uses a value like
 this to choose which instructions to run.
 
-## One equals sign or two
+## One Equals Sign or Two
 
 A single `=` and a double `==` do different jobs. `=` stores a value in a variable. `==` asks
 whether two values are equal, and changes nothing. This program uses both:
@@ -122,7 +122,7 @@ The comparison `score == 12` gives `False`, and `score` still holds 10 afterward
 Mixing the two up in a question is a syntax error. In the next guide, you'll see the message Python
 gives when an `if` line uses `=` where it needs `==`.
 
-## Comparing strings
+## Comparing Strings
 
 Strings can be compared too. `==` gives `True` exactly when the two strings have the same characters
 in the same order, so capital letters and spaces count:
@@ -141,7 +141,7 @@ False
 
 So a user who types `Yes` with a capital gives a different string from `"yes"`. To compare an answer
 without caring about capitals, convert it with `lower()` first, from
-[String methods](../03-types-and-text/07-string-methods.mdx):
+[String Methods](../03-types-and-text/07-string-methods.mdx):
 
 ```python run title="answer.py" input="YES"
 answer = input("Continue? ")
@@ -181,7 +181,7 @@ left. Capital letters come before small letters, and digits come before both.
 
 :::
 
-## Comparing different types
+## Comparing Different Types
 
 Python compares an `int` and a `float` by their values, so `3 == 3.0` is `True`. But a string is
 never equal to a number, even one that looks the same, so `"5" == 5` is `False`:

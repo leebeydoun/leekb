@@ -40,7 +40,7 @@ a bug and fixing it.
 
 :::
 
-## Start from what you know
+## Start from What You Know
 
 When there's a traceback, it gives you a starting point: the type of exception, and the line that
 raised it. Read it as in :ref[Reading a full traceback]{#read-traceback}: check the line in the
@@ -50,7 +50,7 @@ When there's no traceback, the starting point is the wrong output. Write down wh
 what you got, here `£7.75` and `£1.25`. Then look for the line that produces the value you got.
 `£1.25` is the last price in the list, so look at the line that sets `total`.
 
-## Printing values
+## Printing Values
 
 The most direct way to see what a program does is to print the values it works with, at the moment
 it works with them. Put a `print` call inside the loop, and the output shows every step instead of
@@ -87,7 +87,7 @@ gives `len(prices)=3`.
 
 :::
 
-## Explaining the code aloud
+## Explaining the Code Aloud
 
 Reading your own code, you tend to see what you meant to write. Explaining it line by line, aloud,
 to another person or even to an object on your desk, makes you say what each line actually does.
@@ -95,7 +95,7 @@ Programmers call this **rubber duck debugging**, after a programmer who explaine
 duck. For `basket.py`, saying "for each price, set the total to the price" is enough to hear the
 bug.
 
-## Pausing the program with the debugger
+## Pausing the Program with the Debugger
 
 Printing values means guessing in advance which values to print. Python's debugger, called **pdb**,
 lets you pause the program and ask for any value you like. Put the call `breakpoint()` on the line

@@ -1,6 +1,6 @@
 ---
-title: JSON files and checking loaded data
-sidebarTitle: JSON files
+title: JSON Files and Checking Loaded Data
+sidebarTitle: JSON Files
 description:
   Saving lists and dictionaries as JSON, loading them back, and checking the loaded data before
   using it.
@@ -11,7 +11,7 @@ a list. JSON stores data like that as text, and Python's `json` module turns lis
 into JSON and back. You'll save data as JSON and load it again. Then you'll check that the loaded
 data has the keys and types your program expects.
 
-## What JSON looks like
+## What JSON Looks Like
 
 JSON (JavaScript Object Notation) began in web pages and is now the usual way programs exchange
 data. It looks almost like Python's own lists and dictionaries, so you can read a saved settings
@@ -45,7 +45,7 @@ A few details differ from Python. Strings must use double quotation marks. `true
 
 :::
 
-## Converting to and from a string
+## Converting to and from a String
 
 `json.dumps` turns a Python value into a JSON string, and `json.loads` turns a JSON string back into
 a Python value. The `s` at the end of each name stands for string. Pass `indent=2` to `dumps` to
@@ -88,7 +88,7 @@ over several lines. `json.loads(text)` gives the Python value that the JSON stri
 
 :::
 
-## Saving and loading a file
+## Saving and Loading a File
 
 To save to a file, `json.dump` writes the JSON straight into an open file, and `json.load` reads a
 whole open file back. These are the same as `dumps` and `loads`, without the `s`, because they work
@@ -127,7 +127,7 @@ Python value it holds.
 
 :::
 
-## What JSON can't keep
+## What JSON Can't Keep
 
 JSON has fewer kinds of value than Python, so a few things change on the way through. Object keys in
 JSON are always strings, so a dictionary with number keys comes back with string keys. JSON has no
@@ -159,7 +159,7 @@ JSON has no form for, such as sets, stop `json.dumps` with a `TypeError`.
 So if a program saved `scores` and loaded it back, `scores[1]` would stop with a `KeyError`. The
 loaded dictionary needs `scores["1"]` instead.
 
-## Checking loaded data
+## Checking Loaded Data
 
 A JSON file can hold anything JSON allows. Someone may have edited it by hand, or another program
 may have written it. So a key your program needs can be missing, or its value can have the wrong
@@ -221,7 +221,7 @@ Volume: 5
 The order of the checks matters. `and` looks at its right side only when its left side is `True`. So
 the program reads `settings["volume"]` only after it knows `settings` is a dictionary with that key.
 With the checks the other way round, a file without `volume` would stop the program with a
-`KeyError`. [Combining conditions](../06-decisions/04-combining-conditions.mdx) explains this rule for
+`KeyError`. [Combining Conditions](../06-decisions/04-combining-conditions.mdx) explains this rule for
 `and`.
 
 :::remark[Check loaded data before using it]{#check-loaded}

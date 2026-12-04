@@ -9,10 +9,10 @@ The first stage is a module of two functions for amounts of money. One reads an 
 types, such as `42.80`, and the other shows an amount in pounds, such as `£42.80`. The other two
 stages import this module, so every amount in the app goes through these two functions.
 
-## The plan
+## The Plan
 
 The app stores every amount as a whole number of pence. Adding decimals can give a tiny error, as
-[Rounding and its limits](../02-numbers-and-variables/04-rounding-and-its-limits.mdx) showed with
+[Rounding and Its Limits](../02-numbers-and-variables/04-rounding-and-its-limits.mdx) showed with
 `0.1 + 0.2`. Adding integers is exact, so a total in pence is always right to the penny.
 
 The user types amounts in pounds, and the report shows them in pounds. So the module converts in
@@ -26,7 +26,7 @@ both directions:
 Money spent is negative, so both functions handle a minus sign. A negative amount is shown with the
 minus sign before the pound sign, as in `-£3.00`.
 
-## A worked example
+## A Worked Example
 
 `to_pence("12.50")` turns the string into the float `12.5`, then multiplies by 100 to give `1250`.
 Multiplying by 100 isn't always exact: `4.35 * 100` gives `434.99999999999994`. Rounding to the
@@ -34,11 +34,11 @@ nearest whole number fixes it, giving `435`. `round` with one argument returns a
 what the app needs.
 
 `format_money(123456)` divides by 100 to give `1234.56`, then writes it with `,.2f`, as in
-[Formatting output with f-strings](../04-input-output-and-planning/04-f-strings.mdx). That gives
+[Formatting Output with f-strings](../04-input-output-and-planning/04-f-strings.mdx). That gives
 `£1,234.56`. For a negative amount, write the minus sign yourself and format the amount without it:
 `format_money(-300)` gives `-£3.00`, not `£-3.00`.
 
-## Writing the code
+## Writing the Code
 
 Write each function with a docstring, then its body. Under them, add a block of checks:
 

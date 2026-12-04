@@ -18,7 +18,7 @@ export const subjects: CatalogueSubject[] = [
     ],
   },
   {
-    name: "Economics and finance",
+    name: "Economics and Finance",
     guides: [
       { name: "Financial Econometrics", emblem: "disc" },
       { name: "Game Theory", emblem: "stairs" },

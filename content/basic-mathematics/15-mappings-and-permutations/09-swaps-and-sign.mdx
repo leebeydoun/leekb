@@ -1,6 +1,6 @@
 ---
-title: Swaps and the sign of a permutation
-sidebarTitle: Sign of a permutation
+title: Swaps and the Sign of a Permutation
+sidebarTitle: Sign of a Permutation
 description:
   Building every permutation from swaps of two numbers, why the number of swaps is always even or
   always odd, the sign of a permutation, and why the 15 puzzle can't swap two tiles.
@@ -42,7 +42,7 @@ $$\tau^{-1} = \tau$$ by :ref{#inverse-mapping}.
 As in [Permutations](./07-permutations.mdx), a product $$\sigma\tau$$ means $$\sigma \circ \tau$$, with
 $$\tau$$ done first. That matters here, because a chain of swaps is read from the right.
 
-## Every permutation is a chain of swaps
+## Every Permutation Is a Chain of Swaps
 
 Think of sorting a hand of cards by swapping two at a time. Say four cards lie in the order 2, 4,
 1, 3. Swap the first and third cards to bring the 1 to the front, giving 1, 4, 2, 3. Then swap the
@@ -134,7 +134,7 @@ $$7 - 4 = 3$$ swaps, and it does: $$[1, 6, 2] = [1, 2][1, 6]$$ by the lemma, so
 [1, 6, 2][3, 5] = [1, 2][1, 6][3, 5]
 ```
 
-## Different chains, same evenness
+## Different Chains, Same Evenness
 
 A permutation can be written as a chain of swaps in many ways, and the chains don't even have to be
 the same length. Take $$[1, 2, 3]$$, a permutation of $$\{1, 2, 3, 4\}$$. By the lemma it is
@@ -161,7 +161,7 @@ Two swaps and four swaps are both even. Search as long as you like and you'll ne
 $$[1, 2, 3]$$ with an odd number of swaps. The rest of this guide proves that, for every
 permutation, and the key is to watch what one swap does to the loops of the cycle decomposition.
 
-## A swap cuts a loop or joins two
+## A Swap Cuts a Loop or Joins Two
 
 Take $$\sigma = [1, 4, 2, 6][3, 5]$$, a permutation of $$\{1, \dots, 6\}$$ with two orbits, and do
 one more swap after it. If the two numbers swapped lie in the same loop, the loop is cut in two.
@@ -241,7 +241,7 @@ So the two orbits are replaced by one, and the count goes down by one.
 
 :::
 
-## Even or odd, never both
+## Even or Odd, Never Both
 
 Now build a permutation from the identity one swap at a time. The identity has $$n$$ orbits, one for
 each number. Each swap changes the count by one, up or down. So after an even number of swaps the
@@ -291,7 +291,7 @@ chain, so $$p$$ and $$q$$ have the same evenness.
 
 :::
 
-## The sign of a permutation
+## The Sign of a Permutation
 
 So every permutation is a chain of swaps, by :ref{#transpositions-generate}, and every chain for it
 has the same evenness, by :ref{#parity-theorem}. That evenness belongs to the permutation, and it is
@@ -375,7 +375,7 @@ $$\operatorname{sgn}(\sigma^{-1}) = (-1)^p = \operatorname{sgn}\sigma$$.
 
 :::
 
-## Half the permutations are even
+## Half the Permutations Are Even
 
 The six permutations of $$\{1, 2, 3\}$$ split evenly. The identity, $$[1, 2, 3]$$ and $$[1, 3, 2]$$
 are even (no swaps, or a cycle of length 3), and the three swaps $$[1, 2]$$, $$[1, 3]$$ and
@@ -414,7 +414,7 @@ So each set has $$\frac{n!}{2}$$ elements.
 
 :::
 
-## The 15 puzzle
+## The 15 Puzzle
 
 Now the puzzle from the cracker. Number the sixteen squares of the frame 1 to 16 along the rows,
 from the top left, and call the gap tile 16, so that in the solved puzzle tile $$s$$ sits on square

@@ -1,5 +1,5 @@
 ---
-title: Points in space
+title: Points in Space
 description:
   Adding, scaling and measuring triples, every sphere as a slid copy of one about the origin, and
   why the negative is not a turn in space.
@@ -15,15 +15,15 @@ Adding and scaling work in space as they do in the plane, with one more coordina
 we'll carry the plane's rules over to triples, and then look at the one place where space behaves
 differently.
 
-## Steps in space
+## Steps in Space
 
 A step in space says how far to go east, north and up, so it is a triple of numbers. Taking one step
 after another adds the matching numbers, and taking the same step twice doubles each of them. The
 coordinates never mix: what happens to the heights has nothing to do with what happens east or
 north.
 
-So the definitions from [Scaling points](./02-scaling-points.mdx) and
-[Adding points](./03-adding-points.mdx) carry over with one more coordinate. Points of space live in
+So the definitions from [Scaling Points](./02-scaling-points.mdx) and
+[Adding Points](./03-adding-points.mdx) carry over with one more coordinate. Points of space live in
 $$\mathbb{R}^3$$ (:ref{#coordinates/coordinate-space}), and the origin is $$O = (0, 0, 0)$$.
 
 :::definition[Adding and scaling in space]{#space-operations}
@@ -103,7 +103,7 @@ character $$2$$ units east and lift it $$1$$ unit, the program adds $$(2, 0, 1)$
 The steps between the corners don't change, so the character keeps its shape and lands in its new
 place in one piece.
 
-## Length in space
+## Length in Space
 
 The length of a step is how far it carries you in a straight line. For a step in space that is the
 distance from $$O$$ to the point the step reaches, which :ref{#coordinates/space-distance} already
@@ -129,7 +129,7 @@ For the drone, the straight line from the take-off point to the rooftop has leng
 
 metres. The flight itself is $$50 + \sqrt{120^2 + 40^2} + 20 = 70 + \sqrt{16\,000}$$, about
 $$196.5$$ metres, because the climb and the drop are a detour. The three facts about length from
-[Length and direction](./04-length.mdx) carry over too.
+[Length and Direction](./04-length.mdx) carry over too.
 
 :::proposition[Length in space works as in the plane]{#space-norm-rules}
 
@@ -176,7 +176,7 @@ $$(Q + C) - (P + C) = Q - P$$, so their distance $$|Q - P|$$ doesn't change. Par
 for scaling: $$d(cA, cB) = |cA - cB| = |c(A - B)| = |c|\,d(A, B)$$. For $$c > 0$$ that is
 :ref{#coordinates/space-zoom}, and now it holds for negative $$c$$ as well.
 
-## Unit points and midpoints
+## Unit Points and Midpoints
 
 Every step in space is so far east, so far north and so far up. Each of those three moves is a
 multiple of a step of length $$1$$ along an axis, and together they make the whole step.
@@ -244,7 +244,7 @@ is the same distance from both ends, so it is the midpoint.
 Halfway along the straight line from the take-off point to the rooftop is
 $$\frac{1}{2}(120, 40, 30) = (60, 20, 15)$$, $$65$$ metres from each end.
 
-## Spheres are slid copies
+## Spheres Are Slid Copies
 
 Imagine blowing up a balloon to a fixed size and then carrying it across a room without squeezing
 it. The balloon has moved, but its shape hasn't changed. A sphere anywhere in space is the same as a
@@ -286,7 +286,7 @@ place of $$=$$. Scaling works as it did for circles in :ref{#circle-scale}: by p
 radius $$1$$ onto the one with radius $$|c|$$. So every sphere is the sphere of radius $$1$$ about
 $$O$$, scaled and then slid.
 
-## The negative in space
+## The Negative in Space
 
 In the plane, sending each point $$A$$ to $$-A$$ is a half turn about $$O$$
 (:ref{#negative-half-turn}). In space, $$A \mapsto -A$$ still sends every point straight through

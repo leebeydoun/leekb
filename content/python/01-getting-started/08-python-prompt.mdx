@@ -1,5 +1,5 @@
 ---
-title: The Python prompt
+title: The Python Prompt
 description:
   Starting Python's interactive prompt, trying instructions and expressions, and how the prompt
   differs from running a file.
@@ -9,7 +9,7 @@ Python can also run instructions one at a time, as you type them. Each line runs
 press Enter, so you can try something out without creating a file. The prompt forgets everything
 when you leave it, so programs you want to keep still belong in files.
 
-## Starting the prompt
+## Starting the Prompt
 
 So far, `uv run` has started Python with a file to read. Leave out the file, and Python waits for
 you to type instructions instead. In the terminal, move into the `python-exercises` folder, so that
@@ -54,9 +54,9 @@ SyntaxError: invalid syntax
 If you see this, leave Python as shown in [Leaving the prompt](#leaving-the-prompt), then type the
 command at the terminal's prompt.
 
-## Trying instructions
+## Trying Instructions
 
-At `>>>`, type the `print` call from [Hello, world](./05-hello-world.mdx) and press Enter:
+At `>>>`, type the `print` call from [Hello, World](./05-hello-world.mdx) and press Enter:
 
 ```text
 >>> print("Hello, world!")
@@ -80,7 +80,7 @@ Hello, world!
 To run an earlier line again, press the Up arrow key. The line reappears after `>>>`, and you can
 change it before pressing Enter.
 
-## Expressions and their values
+## Expressions and Their Values
 
 At the prompt you can see a value without `print`. Type a piece of code that Python can work out,
 such as a sum or a string, and Python shows what it comes to:
@@ -117,7 +117,7 @@ shows its text without quotation marks, at the prompt and in a file alike.
 
 :::
 
-## Errors at the prompt
+## Errors at the Prompt
 
 A mistake at the prompt gives the same kind of error message as in a file. To see one, type `print`
 with a capital P, then type the call correctly:
@@ -137,7 +137,7 @@ There's no file, so the message names `<python-input-0>` instead. Python counts 
 0, so this is the first instruction since Python started. The error doesn't end the session: `>>>`
 comes back, and the corrected call runs. In a file, the same error would stop the program.
 
-## Leaving the prompt
+## Leaving the Prompt
 
 When you've finished trying things, leave Python to get the terminal's own prompt back.
 
@@ -152,7 +152,7 @@ Linux, or Control and Z and then Enter on Windows.
 
 Python doesn't keep anything you typed at `>>>`. To keep an instruction, write it in a file.
 
-## The prompt and a file
+## The Prompt and a File
 
 Python runs the same instructions at the prompt and in a file, but the two behave differently. In
 `sum.py`, the first line is an expression. Python works out its value and moves on without showing

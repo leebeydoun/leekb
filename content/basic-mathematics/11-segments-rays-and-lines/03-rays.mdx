@@ -1,5 +1,5 @@
 ---
-title: Rays and direction
+title: Rays and Direction
 description:
   Rays written as formulas, when two steps point the same way, arrows of a given length, and why
   zooms and slides move points along rays.
@@ -14,7 +14,7 @@ Each beam is a **ray**: it has a starting point, and from there it goes on witho
 What the two beams share is their **direction**. In this guide we'll write rays with adding and
 scaling points, and then say in numbers when two steps point the same way.
 
-## Rays as formulas
+## Rays as Formulas
 
 Stand at a point $$P$$ and pick a step $$A$$. Take the step once and you reach $$P + A$$, twice and
 you reach $$P + 2A$$, half of it and you reach $$P + \frac{1}{2}A$$. Every amount of the step, from
@@ -81,7 +81,7 @@ which is negative.
 
 :::
 
-## Stretching the direction
+## Stretching the Direction
 
 Walking along the beam in steps of $$A$$ or in steps of $$3A$$ covers the same ground. With the
 longer step you need a third as many of them, so the amount $$t = 6$$ of $$A$$ is the amount
@@ -120,7 +120,7 @@ point the other way.
 
 <RayDirection />
 
-## Pointing the same way
+## Pointing the Same Way
 
 Two torches pointed the same way give beams that run side by side. In steps, that means one torch's
 step is a stretched copy of the other's: $$(6, -3)$$ points the same way as $$(2, -1)$$, since it is
@@ -167,7 +167,7 @@ $$B = 0A = O$$, which it is not, so $$t > 0$$ and $$A$$ and $$B$$ have the same 
 
 :::
 
-### Same direction behaves like equality
+### Same Direction Behaves Like Equality
 
 Having the same direction works like being equal in three ways. Every step points the same way as
 itself. If $$B$$ points the same way as $$A$$, then $$A$$ points the same way as $$B$$. And two
@@ -198,7 +198,7 @@ All three use :ref{#adding-and-scaling-points/scale-twice} and
 
 :::
 
-### One unit point for each direction
+### One Unit Point for Each Direction
 
 The last chapter shrank each step $$A \ne O$$ to its unit point $$U = \frac{1}{|A|}A$$, of length
 $$1$$ (:ref{#adding-and-scaling-points/direction}). Stretching the step doesn't move $$U$$, and the
@@ -246,7 +246,7 @@ and $$\frac{|B|}{|A|} > 0$$, so $$A$$ and $$B$$ have the same direction.
 
 :::
 
-## An arrow of a given length
+## An Arrow of a Given Length
 
 Directions on the ground often come as "walk this far, that way". To follow one, shrink the step
 towards your target to length $$1$$, which gives its unit point, and take that unit step as many
@@ -311,7 +311,7 @@ from the church, and $$300 + 200 = 500$$.
 
 :::
 
-### Speed and heading
+### Speed and Heading
 
 A boat's heading and speed together make a step for each hour. Suppose a boat leaves a harbour at
 $$H = (4, -2)$$, with distances in kilometres, heading in direction $$A = (-5, 12)$$ at $$26$$ km/h.
@@ -328,7 +328,7 @@ $$(4 - 15, -2 + 36) = (-11, 34)$$, which is $$1.5 \times 26 = 39$$ km from the h
 from a speed and a heading like this is called a **velocity**. Forces are drawn as arrows in the
 same way, with the length giving how hard the push is and the direction giving which way.
 
-## Zooms and slides along rays
+## Zooms and Slides Along Rays
 
 Pinch a photo to zoom in, and each spot slides straight away from the spot between your fingers. It
 never swings round to one side. So a zoom about $$Q$$ moves each point along the ray from $$Q$$
@@ -363,7 +363,7 @@ picture's ray.
 
 With $$Q = O$$, the zoom is $$Z_r(P) = rP$$. So for every $$r > 0$$ the multiple $$rA$$ of a point
 $$A \ne O$$ lies on the ray from $$O$$ through $$A$$, as the plotted multiples in
-[Scaling points](../10-adding-and-scaling-points/02-scaling-points.mdx) suggested.
+[Scaling Points](../10-adding-and-scaling-points/02-scaling-points.mdx) suggested.
 
 :::proposition[Slides move along their arrow]{#slide-direction}
 

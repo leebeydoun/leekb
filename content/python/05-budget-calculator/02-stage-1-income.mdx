@@ -10,7 +10,7 @@ year and over a week. Take-home pay is what arrives after tax, so it's the money
 work with. This stage is short, and it sets up the input and the money format that the other two
 stages reuse.
 
-## The plan
+## The Plan
 
 The program has one input and two outputs. Pay can have pence, so every amount is a `float`:
 
@@ -29,7 +29,7 @@ most months are a little over four weeks long. The steps are:
 3. Work out the weekly pay: the yearly pay divided by 52.
 4. Print both amounts in pounds, with commas between thousands and two decimal places.
 
-## A worked example
+## A Worked Example
 
 Take a monthly pay of £2,150. The yearly pay is 2,150 × 12 = 25,800. The weekly pay is 25,800 ÷ 52 =
 496.153..., which is £496.15 to the penny. So the whole run should look like this:
@@ -43,11 +43,11 @@ Weekly: £496.15
 The prompt puts `(£)` in brackets to show the user which units to use. They type the number without
 the `£` sign, since `float` would reject it.
 
-## Writing the code
+## Writing the Code
 
 The starter file holds the plan as comments. Convert the answer with `float`, since pay can have
 pence. For the output, `,.2f` in an f-string gives both the commas and the two decimal places, as in
-[Formatting output with f-strings](../04-input-output-and-planning/04-f-strings.mdx). Run the program with
+[Formatting Output with f-strings](../04-input-output-and-planning/04-f-strings.mdx). Run the program with
 `2150` and compare its output with the worked example before you check it.
 
 ## Exercise

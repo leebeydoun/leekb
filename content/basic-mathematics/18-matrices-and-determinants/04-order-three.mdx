@@ -1,5 +1,5 @@
 ---
-title: Determinants of order 3
+title: Determinants of Order 3
 description:
   The volume factor of a 3 by 3 matrix, worked out by expanding along a row or a column, the
   diagonal shortcut, transposes and triangular matrices.
@@ -17,7 +17,7 @@ multiplied by the same number, called the **determinant** of the matrix. In this
 to calculate that number from the nine entries, and see why the answer doesn't depend on which row
 or column you start from.
 
-## From the unit square to the unit cube
+## From the Unit Square to the Unit Cube
 
 In the plane, a 2 by 2 matrix sends the unit square to the parallelogram on its two columns
 (:ref{#matrices-unit-square}), and its determinant is the signed area of that parallelogram
@@ -38,7 +38,7 @@ want is one number, worked out from the nine entries, that gives the volume of t
 columns, with a sign for whether the box is flipped over. This guide finds the formula. Proving that
 it measures volume needs the rules in the next guide, where the proof is :ref{#signed-volume}.
 
-## Expanding along the first row
+## Expanding Along the First Row
 
 The plan is to build the new determinant out of 2 by 2 determinants, which you already know how to
 work out (:ref{#linear-equations/determinant}). Take an entry of the first row and cross out its row
@@ -107,7 +107,7 @@ along the first row, the last two terms have $$a_{12} = a_{13} = 0$$, so
 which is the volume of that box when $$a$$, $$b$$ and $$c$$ are positive
 (:ref{#area-and-scaling/volume-rules}).
 
-## The six-term formula
+## The Six-Term Formula
 
 Each 2 by 2 determinant in :ref{#det3} has two terms, so multiplying out gives six:
 
@@ -124,7 +124,7 @@ Those six rearrangements are the six permutations of $$\{1, 2, 3\}$$, and the si
 the sign of its permutation (:ref{#mappings-and-permutations/permutation-sign}). We won't need that
 here, but it is how determinants of bigger matrices are built.
 
-## Expanding along any row or column
+## Expanding Along Any Row or Column
 
 The first row isn't special. You can cross out any entry's row and column in the same way, and
 expand along any row, or down any column. The one change is the sign in front of each term, which
@@ -239,7 +239,7 @@ A row or column with two zeros is better still. In
 the first column has only one non-zero entry, so expanding down it leaves one term:
 $$3 \cdot (4 \cdot 3 - (-1) \cdot 2) = 3 \cdot 14 = 42$$.
 
-## The diagonal shortcut
+## The Diagonal Shortcut
 
 There is a pattern that gives the six terms without minors. Copy the first two columns again to the
 right of the matrix. Then the three diagonals running down to the right each give a product with a
@@ -283,7 +283,7 @@ The shortcut belongs to 3 by 3 matrices alone. Bigger square matrices also have 
 by expanding along a row in the same way, but a 4 by 4 determinant has $$24$$ terms. Copying columns
 and reading diagonals gives only $$8$$ products, so the pattern can't give the right answer there.
 
-## Turning rows into columns
+## Turning Rows into Columns
 
 The transpose $$A^{\mathsf T}$$ of a matrix has the rows of $$A$$ as its columns (:ref{#transpose}).
 In the plane, a matrix and its transpose have the same determinant (:ref{#det2-transpose}), and the
@@ -324,7 +324,7 @@ This is the expansion of $$A$$ down its first column, which is $$\det A$$ by :re
 For instance, the transpose of the matrix $$A$$ from the first section has first row $$2$$, $$3$$,
 $$1$$. Expanding it gives $$2 \cdot (-2) - 3 \cdot 2 + 1 \cdot (-4) = -14$$, the same as $$\det A$$.
 
-## Triangular matrices
+## Triangular Matrices
 
 Some matrices have zeros all on one side of the diagonal, the entries $$a_{11}$$, $$a_{22}$$ and
 $$a_{33}$$ from the top left to the bottom right. Such a matrix is called **triangular**. Expanding

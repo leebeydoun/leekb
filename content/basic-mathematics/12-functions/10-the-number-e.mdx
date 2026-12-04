@@ -1,6 +1,6 @@
 ---
-title: The number e and using logarithms
-sidebarTitle: e and logarithms
+title: The Number e and Using Logarithms
+sidebarTitle: e and Logarithms
 description:
   Interest paid more and more often, the number e it settles towards, the natural logarithm, and
   rates, doubling times and half-lives worked out from real measurements.
@@ -18,7 +18,7 @@ base $$e$$, the ln button on a calculator, are the ones scientists use for growt
 guide we'll meet $$e$$ through this bank account, and then use logarithms to read rates, doubling
 times and half-lives from real measurements.
 
-## Paying interest more often
+## Paying Interest More Often
 
 Suppose the bank pays $$n$$ times a year. Each payment is $$\frac{1}{n}$$ of 100%, so it adds
 $$\frac{1}{n}$$ of whatever is in the account, and that multiplies the amount by
@@ -74,7 +74,7 @@ This is taken as given.
 Since the first total is $$2$$ and they all lie below $$e$$, the number $$e$$ is more than $$2$$. In
 particular $$e > 1$$, so it can be the base of an exponential and of a logarithm.
 
-## Interest at any rate
+## Interest at Any Rate
 
 Real banks pay less than 100%. At 5% a year, paid once, £1 becomes $$1 + 0.05 = 1.05$$ pounds. Paid
 monthly, each payment is $$\frac{0.05}{12}$$, and £1 becomes
@@ -100,7 +100,7 @@ the same formula $$Pe^{rt}$$ is used for any length of time $$t \ge 0$$. For exa
 paid continuously for 10 years becomes $$1000e^{0.5} \approx 1648.72$$ pounds, while paid once a
 year it becomes $$1000 \cdot 1.05^{10} \approx 1628.89$$ pounds.
 
-## The natural logarithm
+## The Natural Logarithm
 
 Since $$e > 1$$, there is a logarithm to base $$e$$, and it has its own name.
 
@@ -130,7 +130,7 @@ comes from calculus: of all the graphs $$y = a^x$$, the graph of $$y = e^x$$ is 
 the $$y$$-axis at a slope of exactly $$1$$, and that makes its formulas the tidiest. We won't need
 calculus here.
 
-## Every exponential is a power of e
+## Every Exponential Is a Power of e
 
 Since $$\ln 2 \approx 0.693$$, the number $$2$$ is $$e^{0.693}$$. So doubling is the same as
 multiplying by $$e^{0.693}$$, and $$2^x$$ is $$(e^{0.693})^x = e^{0.693x}$$. With $$x = 3$$, as a
@@ -171,14 +171,14 @@ exactly when $$a^k > 1$$, and $$\ln(a^k) < 0$$ exactly when $$a^k < 1$$.
 
 :::
 
-Take the bacteria from [Exponential functions](./08-exponential-functions.mdx), 500 of them doubling
+Take the bacteria from [Exponential Functions](./08-exponential-functions.mdx), 500 of them doubling
 every 20 minutes, so $$f(t) = 500 \cdot 2^{t/20}$$ with $$t$$ in minutes. Here $$a = 2$$ and
 $$k = \frac{1}{20}$$, so $$K = \frac{\ln 2}{20} \approx 0.034657$$, and $$f(t) = 500e^{0.034657t}$$.
 As a check, after an hour, $$500e^{0.034657 \cdot 60} \approx 4000$$, which is $$500 \cdot 2^3$$.
 Writing every growth and decay with the one base $$e$$ means each is described by one number $$K$$,
 which we'll call its **rate**: the bacteria grow at the rate $$0.034657$$ per minute.
 
-## The rate from two measurements
+## The Rate from Two Measurements
 
 Out in the world, nobody tells you $$C$$ and $$K$$. You measure the amount at two times, and the
 rate has to come from those two numbers. The key is to divide one measurement by the other. The
@@ -236,7 +236,7 @@ The cancelling of $$C$$ is the useful part. You don't need to know how much ther
 only how many times bigger one measurement is than the other. With the tea, $$t_1 = 0$$ and
 $$t_2 = 10$$ give $$K = \frac{1}{10}\ln\frac{50}{70}$$, the rate we found above.
 
-## Doubling time and half-life
+## Doubling Time and Half-Life
 
 Bacteria that double every 20 minutes double from 500 to 1000 in the first 20 minutes, and from 1000
 to 2000 in the next 20. Each step of the same length multiplies the amount by the same factor,
@@ -273,7 +273,7 @@ doubling time is $$\frac{\ln 2}{K} = 20$$ minutes. The tea's rate $$K \approx -0
 half-life of $$\frac{0.693147}{0.033647} \approx 20.6$$ minutes, for its distance above room
 temperature.
 
-## Three problems from real measurements
+## Three Problems from Real Measurements
 
 Each problem below follows the same plan. Find the rate $$K$$, from two measurements or from a
 half-life, then set the formula equal to the amount you're asking about and solve with $$\ln$$.

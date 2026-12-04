@@ -1,5 +1,5 @@
 ---
-title: Determinants of order 2
+title: Determinants of Order 2
 description:
   The determinant of a 2 by 2 matrix as the signed area of the parallelogram on its columns, its
   rules, the determinant of a product, the inverse matrix and Cramer's rule for two unknowns.
@@ -19,9 +19,9 @@ the **determinant** of the matrix, with a minus sign when the picture comes out 
 this guide we'll see why the determinant measures area, and use the picture to explain each of its
 rules.
 
-## The determinant of a 2 by 2 matrix
+## The Determinant of a 2 by 2 Matrix
 
-You met the determinant in [No solution, or infinitely many](../03-linear-equations/06-special-cases.mdx)
+You met the determinant in [No Solution, or Infinitely Many](../03-linear-equations/06-special-cases.mdx)
 as a number worked out from the coefficients of two equations (:ref{#linear-equations/determinant}).
 Written for a matrix, it is top-left times bottom-right, minus top-right times bottom-left:
 
@@ -45,7 +45,7 @@ $$D(A^1, A^2)$$, so that
 D\left(\begin{pmatrix} a \\ c \end{pmatrix}, \begin{pmatrix} b \\ d \end{pmatrix}\right) = ad - bc
 ```
 
-## The determinant is a signed area
+## The Determinant Is a Signed Area
 
 The matrix $$A$$ sends the unit square, which has area $$1$$, to the parallelogram on its columns
 (:ref{#matrices-unit-square}). So the area of that parallelogram is the number the area of the
@@ -189,7 +189,7 @@ $$r \cdot q = \sqrt{10} \cdot \frac{5}{\sqrt{10}} = 5$$, matching the rectangle 
 also found a formula worth keeping: $$\det A = |A^1|\,|A^2| \sin(\varphi - \theta)$$, the two
 lengths times the sine of the angle from the first column to the second.
 
-### What the sign means
+### What the Sign Means
 
 Swap the two columns and the parallelogram doesn't change, but the determinant changes from $$5$$ to
 $$-5$$. The sign records the order of the columns. Going from $$(3, 1)$$ to $$(1, 2)$$ is a turn
@@ -203,14 +203,14 @@ determinant means the image turns the other way, so the F inside the square come
 image, as a flip in a line does (:ref{#isometries/reflection}). For example, the flip in the
 $$x$$-axis has matrix with rows $$(1, 0)$$ and $$(0, -1)$$, and determinant $$-1$$.
 
-### Every area is multiplied by the same number
+### Every Area Is Multiplied by the Same Number
 
 The theorem is about the unit square, but the same number works for every shape. A small square with
 sides $$h$$ and one corner at $$P$$ goes to a parallelogram on $$hA^1$$ and $$hA^2$$, slid to start
 at $$AP$$. The parallelogram on $$hA^1$$ and $$hA^2$$ has determinant
 $$(ha)(hd) - (hb)(hc) = h^2(ad - bc)$$, so by the theorem its area is $$h^2|\det A|$$, and a slide
 doesn't change area. That is $$|\det A|$$ times the area of the small square. Covering a shape with
-a fine grid of squares, as in [Measuring area with a grid](../08-area-and-scaling/03-grids.mdx), then
+a fine grid of squares, as in [Measuring Area with a Grid](../08-area-and-scaling/03-grids.mdx), then
 shows that its area is multiplied by $$|\det A|$$ too. We won't write out the grid argument here, so
 for shapes other than parallelograms this is taken from the picture.
 
@@ -224,7 +224,7 @@ Try it: set a matrix, and compare the shaded area with $$ad - bc$$.
 
 <MatrixGrid showArea a={1} b={1} c={-1} d={2} />
 
-## Rules that areas obey
+## Rules That Areas Obey
 
 Since the determinant is an area with a sign, it should behave the way areas do. Scaling one side of
 a parallelogram scales its area. Sliding the far side along, keeping the base and the height, keeps
@@ -299,7 +299,7 @@ Each rule has a picture, and you've seen most of them already:
 In numbers, $$D((3, 1), (1, 2)) = 5$$. Adding the first column to the second gives the columns
 $$(3, 1)$$ and $$(4, 3)$$, and $$D((3, 1), (4, 3)) = 3 \cdot 3 - 4 \cdot 1 = 5$$, as D5 says.
 
-## Rows behave like columns
+## Rows Behave Like Columns
 
 Everything so far has been about the columns. Turning the matrix on its side swaps rows and columns,
 and the formula $$ad - bc$$ doesn't notice.
@@ -323,7 +323,7 @@ rows changes the sign, and adding a multiple of one row to the other changes not
 elimination that adds a multiple of one equation to the other leaves the determinant of the system
 as it was.
 
-## The determinant of a product
+## The Determinant of a Product
 
 Moving the plane by $$B$$ multiplies every area by $$|\det B|$$. Moving the result by $$A$$
 multiplies every area again, by $$|\det A|$$. Doing one after the other is moving by $$AB$$
@@ -382,7 +382,7 @@ $$\det I + \det I = 2$$. The same example shows a second slip: $$\det(cA) = c^2\
 $$c\det A$$, because scaling the matrix by $$c$$ scales both columns, and each one multiplies the
 area by $$c$$ (D2).
 
-### The inverse matrix
+### The Inverse Matrix
 
 A matrix $$B$$ with $$AB = I$$ and $$BA = I$$ undoes $$A$$, and it is called an **inverse** of
 $$A$$. There can be only one: if $$C$$ is another, then $$B = BI = B(AC) = (BA)C = IC = C$$, using
@@ -437,7 +437,7 @@ and onto. When $$\det A = 0$$, the columns lie on one line through $$O$$ (:ref{#
 every point $$xA^1 + yA^2$$ lands on that line too. The whole plane is squashed onto a line, or onto
 the point $$O$$, and no mapping can spread it out again.
 
-## Cramer's rule for two unknowns
+## Cramer's Rule for Two Unknowns
 
 A system of two equations in two unknowns is one equation $$AX = B$$, and by
 :ref{#matrices-column-combination} it says $$B = xA^1 + yA^2$$. Put $$B$$ in place of the first
@@ -491,7 +491,7 @@ x = \frac{\begin{vmatrix} 7 & 1 \\ 9 & 2 \end{vmatrix}}{5} = \frac{14 - 9}{5} = 
 As a check, $$3 \cdot 1 + 4 = 7$$ and $$1 + 2 \cdot 4 = 9$$. The rule needs $$\det A \ne 0$$: with a
 zero determinant there is nothing to divide by, and the system has no solution or infinitely many
 (:ref{#linear-equations/determinant-zero}). The same idea, with three columns, is
-[Cramer's rule](./06-cramers-rule.mdx) for three unknowns.
+[Cramer's Rule](./06-cramers-rule.mdx) for three unknowns.
 
 ## Exercises
 

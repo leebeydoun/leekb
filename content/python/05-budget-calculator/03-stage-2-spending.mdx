@@ -8,7 +8,7 @@ The second stage asks for the household's four main monthly costs as well as the
 costs, works out what's left over from the pay, and prints everything as a table. Lining up the
 amounts in a column makes the budget readable at a glance.
 
-## The plan
+## The Plan
 
 Stage 2 asks for the monthly pay again, as stage 1 did, then for rent, bills, food and transport.
 Every answer is an amount of money, so every one is a `float`:
@@ -36,7 +36,7 @@ characters with `<16`, and each amount in 10 with `>10,.2f`, lines up the decima
 `Total spending` is the longest label at 14 characters, so 16 leaves a gap of at least two spaces
 before the amounts.
 
-## A worked example
+## A Worked Example
 
 Take a pay of £2,150, rent of £850, bills of £210.50, food of £320 and transport of £95. The total
 spending is 850 + 210.50 + 320 + 95 = 1,475.50. What's left over is 2,150 − 1,475.50 = 674.50. So
@@ -61,7 +61,7 @@ Left over           674.50
 The heading says the amounts are in pounds, so the rows can leave out the `£` sign. That keeps the
 decimal points in a straight line.
 
-## Writing the code
+## Writing the Code
 
 Start with the input line from your stage 1 program, and rename its variable `income`. The labels
 are strings inside the braces of an f-string, so write them in single quotation marks, as in

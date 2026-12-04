@@ -1,5 +1,5 @@
 ---
-title: Automated tests with pytest
+title: Automated Tests with pytest
 sidebarTitle: Testing with pytest
 description:
   Writing test functions, running them with pytest, reading a failure, and checking that a function
@@ -11,7 +11,7 @@ how `uv run check.py` knows whether your program works. You can write tests like
 code. You'll write test functions, run them with pytest, read the report when one fails, and check
 that a function raises the exception it should.
 
-## The tests in your exercises folder
+## The Tests in Your Exercises Folder
 
 A **test** is a function whose only job is to check other code with `assert`. Every chapter folder
 in `python-exercises` has a `tests` folder of them. Here's the test for the first exercise in
@@ -28,9 +28,9 @@ prints. `should_print` then checks the printed lines, and fails with a message i
 results in plain English.
 
 Your own tests can be shorter, because they can call your functions directly and check the result
-with `assert`, as in [`assert` and edge cases](./06-assert-and-edge-cases.mdx).
+with `assert`, as in [`assert` and Edge Cases](./06-assert-and-edge-cases.mdx).
 
-## Writing a test file
+## Writing a Test File
 
 pytest looks for tests by name. In a file whose name starts with `test_`, every function whose name
 starts with `test_` is a test. Put the function you're testing in one file, and its tests in another
@@ -101,7 +101,7 @@ a dot for each test that passed. The last line counts the results.
 Always give a file name. Without one, pytest runs every test in every chapter folder of
 `python-exercises`, including the exercises you haven't done yet.
 
-## Reading a failure
+## Reading a Failure
 
 A failing test shows the check that failed and the values involved, so you can see what went wrong
 without adding `print` calls. To see one, introduce a bug: in `marks.py`, change `* 100` to `* 10`.
@@ -144,7 +144,7 @@ with `E` say why: `percentage(20, 20)` gave `10.0`, not `100`. Under them, `test
 the file and line number. `test_no_marks` still passed, because 0 × 10 and 0 × 100 are both 0.
 Change `* 10` back to `* 100` before going on.
 
-## Checking that an exception is raised
+## Checking That an Exception Is Raised
 
 A test should also check that a function refuses what it should refuse. pytest's tool for this is
 `pytest.raises`, which you use with `with`, as you did for files. The test passes when the code in
@@ -175,7 +175,7 @@ the test if the code raises no exception, and a different type of exception fail
 
 :::
 
-## Tests in the exercises folder
+## Tests in the Exercises Folder
 
 The checker runs pytest on each chapter's `tests` folder, so a file there named `test_` would be
 treated as one of the chapter's checks. So the exercises where you write tests have names starting

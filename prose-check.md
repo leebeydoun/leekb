@@ -146,7 +146,16 @@ claimed; the voice is in how it is said. These rules come first because the othe
   recipe...".
 - **S3. Every section opens with an intuition paragraph** in plain English: the picture, why it
   should be true and what it's for, readable without symbols.
-- **S4. Headings in sentence case**, and descriptive (not one generic word like "Overview").
+- **S4. Names and headings in title case.** Subject, guide, chapter and lesson names, and every
+  section heading, are in title case: "Economics and Finance", "What a Proof Is", "The Opposite of
+  a Statement". Capitalize every word except articles (a, an, the), coordinating conjunctions
+  (and, but, or, nor, for, so, yet) and prepositions of four letters or fewer (of, in, to, with,
+  from, into...). Always capitalize the first and last word and the word after a colon, verbs
+  like "is" and "be", and particles of phrasal verbs ("Lining Up", "Come Out"). Code, maths and
+  fixed lowercase names keep their case: `` `else` ``, "pytest", "e", "xy = c". Statement names
+  in boxes ("Definition 1.1 Statement") stay in sentence case, and so do accordion labels.
+  Headings are descriptive, not one generic word like "Overview". The scanner's
+  `titlecase.py` applies these rules.
 - **S5. Three or more items in a sentence become a list.** Introduce every list with a colon. No
   full stop after list items unless they are full sentences. Bold-led items use
   `**Term**: description`.

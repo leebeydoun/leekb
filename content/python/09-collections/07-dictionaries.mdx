@@ -9,7 +9,7 @@ A dictionary stores each value under a key, so you find a value by its key inste
 Use one when every value has a label, such as a phone number for each name or a count for each word.
 Looking up a key gives its value in one step, however many entries the dictionary holds.
 
-## Keys and values
+## Keys and Values
 
 You write a dictionary with curly brackets around it. Inside, each entry is a key, a colon and a
 value, with commas between the entries. To look up a value, put its key in square brackets after the
@@ -57,7 +57,7 @@ there stops the program with a `KeyError`.
 
 :::
 
-## Adding and changing entries
+## Adding and Changing Entries
 
 Assigning to a key adds an entry if the key is new. If the key is already there, the assignment
 replaces its value, because a dictionary holds each key once. `del` followed by `ages["Ben"]`
@@ -87,7 +87,7 @@ dictionary, ready to fill in the same way.
 
 :::
 
-## Checking for a key
+## Checking for a Key
 
 `in` asks whether a dictionary has a key. It checks the keys only, not the values. Checking first
 avoids a `KeyError`. The `get` method does both in one step: it gives the value if the key is there,
@@ -124,7 +124,7 @@ gives the value stored under `key`, or `default` if there's no such key.
 
 :::
 
-## Looping over a dictionary
+## Looping over a Dictionary
 
 A `for` loop over a dictionary visits its keys, in the order they were added. The `values` method
 gives the values instead, and `items` gives each key and value together as a tuple, ready to unpack:
@@ -164,7 +164,7 @@ unpacks both.
 
 :::
 
-## Counting with a dictionary
+## Counting with a Dictionary
 
 A dictionary can count the times each value appears. Each value becomes a key, and its count is the
 value stored under it. Seeing a value for the first time adds it with a count of 1, and seeing it
@@ -189,7 +189,7 @@ The `if` is needed because `counts[vote] + 1` looks up the old count, and a new 
 Writing `counts[vote] = counts.get(vote, 0) + 1` does the same job in one line, since `get` gives 0
 for a vote not yet seen.
 
-## What can be a key
+## What Can Be a Key
 
 Keys must be immutable values, such as strings, numbers and tuples. A list can't be a key, because
 Python stores each entry by its key, and a key that changed would be lost. Try to use a list of

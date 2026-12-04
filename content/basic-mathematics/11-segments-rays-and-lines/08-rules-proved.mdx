@@ -1,6 +1,6 @@
 ---
-title: The rules for lines, proved
-sidebarTitle: Line rules, proved
+title: The Rules for Lines, Proved
+sidebarTitle: Line Rules, Proved
 description:
   Proving from the formulas that lines, segments, rays, parallels and perpendiculars obey every rule
   the picture gave us.
@@ -16,12 +16,12 @@ and were taken as given. Now that each of these objects is a formula, each rule 
 numbers, and a claim about numbers can be proved. In this guide we'll prove that the formulas obey
 every rule for lines and segments that ruler and pencil gave us.
 
-## What there is to prove
+## What There Is to Prove
 
 On paper, a line was something you could draw, and facts about it were read off the drawing. In
 $$\mathbb{R}^2$$ a line is a set of points given by a formula, so nothing can be read off. Every
 fact has to come from the formula, the same way the rules for distance came from the distance
-formula in [Geometry from numbers](../09-coordinates/04-geometry-from-numbers.mdx).
+formula in [Geometry from Numbers](../09-coordinates/04-geometry-from-numbers.mdx).
 
 In this guide, these are the meanings of the words, all from earlier guides of this chapter:
 
@@ -41,7 +41,7 @@ A direction is always a point other than $$O$$. The proofs below use these defin
 for adding and scaling points, and results already proved from them. They never use a rule from the
 picture, because those rules are what we're proving.
 
-## Lines through points
+## Lines Through Points
 
 Stretch a string between two nails and it always takes the same path. In $$\mathbb{R}^2$$ that
 becomes a claim about sets: of all the sets $$P + tA$$, exactly one contains both points. The same
@@ -140,7 +140,7 @@ Since $$c'c \ne 0$$ (:ref{#numbers/zero-product}), $$L_1 \parallel L_3$$.
 
 :::
 
-## A detour of no extra length
+## A Detour of No Extra Length
 
 Walk from $$P$$ to $$M$$ by way of a third point $$Q$$. The triangle inequality says the detour is
 never shorter than the direct route, and when $$Q$$ sits on the segment from $$P$$ to $$M$$ the two
@@ -148,7 +148,7 @@ are the same length. Rule 1 of :ref{#distance-and-angles/segment-rules} says mor
 only points where the detour adds nothing. In $$\mathbb{R}^2$$, the work is in finding when the
 bound of :ref{#coordinates/product-bound} is an equality.
 
-### When the bound is an equality
+### When the Bound Is an Equality
 
 Recall the bound: for steps $$(a, b)$$ and $$(s, t)$$, the number $$as + bt$$ is at most the product
 of their lengths, $$\sqrt{a^2 + b^2}\,\sqrt{s^2 + t^2}$$. Try the steps $$(2, 1)$$ and $$(6, 3)$$,
@@ -216,7 +216,7 @@ In the language of points, the lemma says that the bound is an equality exactly 
 is a multiple of the first by a number $$c \ge 0$$. When $$c > 0$$, the two steps have the same
 direction (:ref{#same-direction}), and when $$c = 0$$ the second step is $$O$$.
 
-### When a detour is no longer
+### When a Detour Is No Longer
 
 Take $$P = (1, 1)$$ and $$M = (7, 4)$$. The point a third of the way along is
 $$Q = P + \frac{1}{3}(M - P) = (3, 2)$$, and the distances are $$d(P, Q) = \sqrt{5}$$,
@@ -294,7 +294,7 @@ $$Q = P + u(M - P)$$, a point of the segment.
 In the example, $$Q - P = (2, 1)$$ and $$M - Q = (4, 2)$$, so $$c = 2$$ and $$u = \frac{1}{3}$$: the
 point a third of the way along, as it should be.
 
-## The rules for segments
+## The Rules for Segments
 
 Every point of a line has a label, its parameter $$t$$, like the distance markers along a motorway.
 Which point is between which is then a question about the labels: a car at marker $$40$$ is between
@@ -382,7 +382,7 @@ So exactly one of the three points, $$X_s$$, lies between the other two.
 
 ## Rays
 
-A torch beam starts at the torch and runs on in one direction. The [Rays and direction](./03-rays.mdx)
+A torch beam starts at the torch and runs on in one direction. The [Rays and Direction](./03-rays.mdx)
 guide wrote that as $$P + tA$$ with $$t \ge 0$$. The picture described the same beam another way:
 take the whole line, and throw away the points on the far side of $$P$$ from $$Q$$, the points where
 $$P$$ sits between them and $$Q$$. On the line, those are the points with negative parameters.
@@ -431,7 +431,7 @@ So the beam from the formula and the beam from the picture are the same set of p
 $$P$$ in a direction $$A$$ is the ray from $$P$$ through $$P + A$$, since its direction is
 $$(P + A) - P = A$$, so every formula ray is covered.
 
-## Perpendicular lines
+## Perpendicular Lines
 
 A carpenter's set square fits only one way against a straight edge at a given point, and sliding it
 along to a parallel edge keeps it square. In $$\mathbb{R}^2$$ a square corner is a dot product of
@@ -530,7 +530,7 @@ For example, the lines from $$C = (1, 1)$$ to $$P = (4, 2)$$ and to $$Q = (0, 4)
 $$(3, 1)$$ and $$(-1, 3)$$, which have dot product $$0$$. And $$d(C, P)^2 + d(C, Q)^2 = 10 + 10$$,
 which is $$d(P, Q)^2 = 16 + 4 = 20$$.
 
-## Moves send lines to lines
+## Moves Send Lines to Lines
 
 Slide a ruler across a page and its edge stays straight. A half turn, a zoom or a flip does the
 same. With formulas this is a calculation: each move turns $$P + tB$$ into a new starting point plus
@@ -541,7 +541,7 @@ direction.
 :::theorem[Moves send lines to lines]{#moves-keep-lines}
 
 Let $$F$$ be one of the moves of
-[Moves as formulas](../10-adding-and-scaling-points/05-moves-as-formulas.mdx): a slide $$T_A$$, a half
+[Moves as Formulas](../10-adding-and-scaling-points/05-moves-as-formulas.mdx): a slide $$T_A$$, a half
 turn $$H_Q$$, a zoom $$Z_{r,Q}$$ with $$r > 0$$, a flip $$R_1$$, $$R_2$$ or $$S$$, or the quarter
 turn $$G_{90}$$. For every point $$P$$ and direction $$B$$ there is a direction $$B'$$ with
 
@@ -606,13 +606,13 @@ sizes in coordinates need more than right angles. They wait for the
 [Trigonometry](../13-trigonometry/01-introduction.mdx) chapter, which proves this rule
 (:ref{#trigonometry/zoom-angles}).
 
-## What is proved now
+## What Is Proved Now
 
 Every rule about lines and segments that Distance and angles took from the picture is now a theorem
 in $$\mathbb{R}^2$$:
 
 - **Distance**: the three rules of :ref{#distance-and-angles/distance-rules}, from
-  [Geometry from numbers](../09-coordinates/04-geometry-from-numbers.mdx)
+  [Geometry from Numbers](../09-coordinates/04-geometry-from-numbers.mdx)
 - **Segments**: the three rules of :ref{#distance-and-angles/segment-rules}, by
   :ref{#segment-rules-proved}
 - **Lines**: both rules of :ref{#distance-and-angles/line-rules}, by :ref{#line-rule-two-points} and

@@ -1,5 +1,5 @@
 ---
-title: Geometry from numbers
+title: Geometry from Numbers
 description:
   Taking the plane to be pairs of numbers, and proving the rules for distance with algebra.
 ---
@@ -14,7 +14,7 @@ Treating the plane this way, with points as pairs of numbers and distance as a f
 **coordinate geometry**. In this guide we'll start from the numbers, and use algebra to prove the
 rules for distance that earlier chapters read off the picture.
 
-## Starting from the numbers
+## Starting from the Numbers
 
 Until now the picture came first. You drew the plane, put axes on it (:ref{#coordinate-rules}), and
 read each point's coordinates off the drawing. Distance came from the picture too, as the length a
@@ -60,7 +60,7 @@ In the picture, three rules for distance were taken as given
 and a detour is never shorter than the direct route. In $$\mathbb{R}^2$$ distance is a formula, so
 each of these rules now needs a proof from the formula.
 
-## Never negative, and the same both ways
+## Never Negative, and the Same Both Ways
 
 A square root is never negative, so no distance is. The only way to get $$0$$ is for both squares
 under the root to be $$0$$, which happens when the two points have the same coordinates. And
@@ -108,7 +108,7 @@ d(Q, P) = \sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2} = \sqrt{(x_2 - x_1)^2 + (y_2 - y_
 
 :::
 
-## The triangle inequality
+## The Triangle Inequality
 
 Walk from $$P$$ to $$M$$ by way of a third point $$Q$$, and you never cover less ground than walking
 straight there. In the picture this was the third rule for distance, taken as given. In
@@ -116,7 +116,7 @@ $$\mathbb{R}^2$$ it becomes a claim about square roots, and square roots of sums
 $$\sqrt{9 + 16}$$ is $$5$$, not $$3 + 4$$. So we'll first set the trip up as steps, then build one
 tool, and then prove the rule.
 
-### Trips as steps
+### Trips as Steps
 
 Think of each leg of the trip as a step across and a step up. Going from $$P$$ to $$Q$$ takes some
 step across and some step up, and going from $$Q$$ on to $$M$$ takes another. Going straight from
@@ -159,7 +159,7 @@ In the figure, $$a = 4$$, $$b = 3$$, $$s = 2$$ and $$t = 4$$. The detour through
 $$\sqrt{25} + \sqrt{20} \approx 5 + 4.47 = 9.47$$, and the direct route has length
 $$\sqrt{6^2 + 7^2} = \sqrt{85} \approx 9.22$$, which is shorter, as it should be.
 
-### A bound for as plus bt
+### A Bound for as Plus Bt
 
 Squaring $$d(P, M)$$ means multiplying out $$(a + s)^2$$ and $$(b + t)^2$$. Their middle terms,
 $$2as$$ and $$2bt$$, add up to twice the number $$as + bt$$, so that number is what the proof has to
@@ -227,11 +227,11 @@ $$0$$ exactly when $$at = bs$$. For the steps $$(3, 4)$$ and $$(6, 8)$$, $$at = 
 $$bs = 4 \cdot 6 = 24$$, which is why that example came out equal.
 
 The number $$as + bt$$ will come back with a name of its own: it is the **dot product** of the steps
-$$(a, b)$$ and $$(s, t)$$. The [Perpendicular lines](../11-segments-rays-and-lines/07-perpendicular.mdx)
+$$(a, b)$$ and $$(s, t)$$. The [Perpendicular Lines](../11-segments-rays-and-lines/07-perpendicular.mdx)
 guide defines it (:ref{#segments-rays-and-lines/dot-product}) and shows that it is $$0$$ exactly
 when the two steps make a right angle.
 
-### The detour is never shorter
+### The Detour Is Never Shorter
 
 The plan is the one used for the number line in :ref{#real-numbers/triangle-inequality}. Square both
 sides. Most of the terms match, and what's left over is twice $$as + bt$$ on one side and twice the
@@ -292,18 +292,18 @@ In the picture they were taken as given. In $$\mathbb{R}^2$$ they are proved fro
 other facts the picture supplied, such as the rules for lines and segments, are about lines, and the
 [Segments, rays and lines](../11-segments-rays-and-lines/08-rules-proved.mdx) chapter proves them.
 
-## Zooms and slides in coordinates
+## Zooms and Slides in Coordinates
 
 A zoom about the origin by $$2$$ doubles both coordinates of every point, so $$(3, 1)$$ goes to
 $$(6, 2)$$. Every step across and every step up between two points doubles as well, and so the
 distance between them doubles. A slide adds the same numbers to every point, so the steps between
 two points don't change at all, and neither does the distance.
 
-### Zooming about the origin
+### Zooming About the Origin
 
 For a number $$r > 0$$ and a point $$P = (x, y)$$, write $$rP = (rx, ry)$$, multiplying both
 coordinates by $$r$$. This is the zoom by $$r$$ about the origin $$O$$ from
-[Zooming and length](../08-area-and-scaling/02-scaling-lengths.mdx). Part of that claim is proved below:
+[Zooming and Length](../08-area-and-scaling/02-scaling-lengths.mdx). Part of that claim is proved below:
 taking $$Q = O$$ in the proposition shows that $$rP$$ is $$r$$ times as far from $$O$$ as $$P$$ is.
 The other part, that $$rP$$ lies on the ray from $$O$$ through $$P$$, is a fact about lines, and
 waits for rays in coordinates (:ref{#segments-rays-and-lines/zoom-on-ray}).
@@ -375,7 +375,7 @@ algebra. For example, the slide by $$(-2, 5)$$ sends $$(1, 2)$$ to $$(-1, 7)$$ a
 $$(2, 11)$$. The steps between them are still $$3$$ across and $$4$$ up, so the distance is still
 $$5$$.
 
-### Stretching away from the x-axis
+### Stretching Away from the X-Axis
 
 The stretch by $$a$$ away from a line (:ref{#area-and-scaling/stretch}) has a formula too, when the
 line is the $$x$$-axis. The vertical line through $$P = (x, y)$$ is perpendicular to the $$x$$-axis

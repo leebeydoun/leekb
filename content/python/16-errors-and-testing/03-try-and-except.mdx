@@ -10,7 +10,7 @@ A program that asks for a number stops with a `ValueError` when someone types a 
 what it wanted and carry on. You'll catch exceptions, choose which kinds to catch, and ask again
 until the answer is usable.
 
-## Catching an exception
+## Catching an Exception
 
 Some errors are expected even in a correct program, because they depend on what the user types or
 which files exist. For those, you tell Python which lines might fail and what to do instead. This
@@ -65,7 +65,7 @@ type it names that's raised in the try block.
 
 :::
 
-## How Python runs a `try` statement
+## How Python Runs a `try` Statement
 
 Python runs the try block as normal until a line in it raises an exception. If none does, the except
 clauses are skipped. If one does, Python compares the exception's type with each except clause in
@@ -111,7 +111,7 @@ The except clause names only `ValueError`, so the `NameError` stops the program.
 want: a misspelled name is a mistake to fix, and the traceback shows you where it is. So name the
 types you expect in each except clause, and keep each try block to the lines that might raise them.
 
-## Several kinds of exception
+## Several Kinds of Exception
 
 One try block can raise different exceptions, each needing its own response. Give the `try`
 statement one except clause for each. This program shares a bill, and the number of people can go
@@ -137,7 +137,7 @@ There must be at least one person.
 The answer `0` passes `int`, then dividing by it raises `ZeroDivisionError`. Python checks the
 clauses in order: `ValueError` doesn't match, so it moves on to `ZeroDivisionError`, which does.
 
-## Using the exception's message
+## Using the Exception's Message
 
 Sometimes you want the exception's own message, to show the user or to note what went wrong. Write
 `as` and a name after the type, and that name refers to the exception inside the except block.
@@ -156,7 +156,7 @@ Whole number: 2.5
 That didn't work: invalid literal for int() with base 10: '2.5'
 ```
 
-## Asking again
+## Asking Again
 
 A program that stops at the first bad answer makes the user start again. Instead, ask inside a loop
 and leave the loop with `break` once the answer converts:
@@ -182,10 +182,10 @@ Next year you'll be 31.
 `break` only runs when `int(answer)` succeeds. A bad answer skips it, prints the message and goes
 round the loop again.
 
-## Files that might not exist
+## Files That Might Not Exist
 
 Whether a file exists depends on the computer, not on your code, so a missing file is an exception
-worth catching. In [Reading and writing text files](../15-files/03-reading-and-writing-text-files.mdx), a
+worth catching. In [Reading and Writing Text Files](../15-files/03-reading-and-writing-text-files.mdx), a
 missing file raised `FileNotFoundError`. Here the program prints a message instead:
 
 ```python run title="notes.py"

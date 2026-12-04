@@ -1,6 +1,6 @@
 ---
-title: Testing and documenting it
-sidebarTitle: Testing and docs
+title: Testing and Documenting It
+sidebarTitle: Testing and Docs
 description:
   Writing pytest tests for the reading log, checking them with planted bugs, adding docstrings and a
   README, and running the finished program with uv.
@@ -11,7 +11,7 @@ You'll write pytest tests for the reading log's report and check that they catch
 you'll document the functions with docstrings, write a README for the whole program and run the
 finished program with uv.
 
-## Choosing what to test
+## Choosing What to Test
 
 Each requirement and each edge case from the plan needs at least one test. The tests call the
 functions in the modules that don't ask or print, because those can be checked by comparing what
@@ -32,7 +32,7 @@ Each test needs data that would expose the mistake it's looking for. A test of `
 with one book per author passes whether the function adds pages up or not. So the sample books in
 the tests include two by the same author.
 
-## Writing the tests
+## Writing the Tests
 
 The tests for the report go in `ex08_test_report.py`, beside `ex05_report.py`. They're ordinary
 pytest tests: functions whose names start with `test_`, each with an `assert`. The file starts with
@@ -91,7 +91,7 @@ file's name, it runs the tests in that file, whatever it's called.
 
 :::
 
-## Checking the tests with a planted bug
+## Checking the Tests with a Planted Bug
 
 A test that has never failed might not be checking anything. It could call the wrong function, or
 use data where every answer looks right. To check a test, break the code on purpose and run the
@@ -238,7 +238,7 @@ the import.
 The README repeats nothing that a docstring says. It gives the commands to type and the files to
 know about, which are the things no single function can tell you.
 
-## Running the finished program with uv
+## Running the Finished Program with uv
 
 Once all five stages pass, the reading log is a complete program. Run it from inside the exercises
 folder, so that it finds `books.json`:
@@ -253,7 +253,7 @@ the same folder, loads `books.json` and shows the menu. Add a book, quit, and ru
 is still there, because `add_command` saved it. To start with an empty log, rename `books.json`, and
 the program starts as it would on its first run.
 
-## What comes next
+## What Comes Next
 
 The reading log uses everything in Volume I: values and types, decisions and loops, collections,
 functions, modules, files, errors and tests. Volume II, Intermediate Python, starts from programs

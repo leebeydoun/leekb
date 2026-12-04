@@ -9,7 +9,7 @@ A variable is a name for a value. You give a value a name once, then use the nam
 program needs the value. Names make a program easier to read, because `width * length` says what is
 being multiplied where `4 * 5` doesn't.
 
-## Giving a value a name
+## Giving a Value a Name
 
 To give a value a name, write the name, an equals sign and the value. This program names the width
 and length of a room, then prints its area:
@@ -51,7 +51,7 @@ print("width")
 width
 ```
 
-## The right-hand side comes first
+## The Right-Hand Side Comes First
 
 In maths, `=` says that two things are equal. In Python it's an instruction: work out the right
 side, then give the answer the name on the left. So the right side can be any expression, and the
@@ -96,11 +96,11 @@ SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
 ```
 
 A number or string written out in the code is called a **literal**, like the string literal in
-[Reading error messages](../01-getting-started/07-error-messages.mdx). Python can't give a new value to
+[Reading Error Messages](../01-getting-started/07-error-messages.mdx). Python can't give a new value to
 the number 5. Ignore the suggestion about `==`, which compares two values and comes in chapter 5.
 The fix is `x = 5`.
 
-## Using a name before it has a value
+## Using a Name Before It Has a Value
 
 Python runs a program from top to bottom, so a variable only exists once its assignment has run.
 Move the `print` call above the assignment, and the name has no value yet when `print` needs it:
@@ -146,7 +146,7 @@ Traceback (most recent call last):
 NameError: name 'prise' is not defined. Did you mean: 'price'?
 ```
 
-## Strings in variables
+## Strings in Variables
 
 A variable can refer to a string as well as a number. Print it with a label in the same way:
 
@@ -232,7 +232,7 @@ print(x)
 
 The second line is an expression on a line of its own. Python works out `x + 1`, which is 4, but
 there's no assignment, so the answer isn't stored anywhere and `x` still refers to 3. To change `x`,
-assign the answer back to it, as [Changing a variable](./06-changing-a-variable.mdx) shows.
+assign the answer back to it, as [Changing a Variable](./06-changing-a-variable.mdx) shows.
 
 :::
 

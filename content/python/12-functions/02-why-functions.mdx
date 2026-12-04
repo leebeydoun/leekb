@@ -1,5 +1,5 @@
 ---
-title: Why functions
+title: Why Functions
 description:
   The functions you already call, the trouble with repeated code, and writing a block of code once
   under a name.
@@ -9,7 +9,7 @@ A function is a named block of code that runs whenever you call it. You've been 
 functions since your first program, and in this chapter you'll write your own. This guide shows what
 a call gives you and why it's worth putting your own code into functions.
 
-## Functions you already use
+## Functions You Already Use
 
 Python comes with functions ready to use. You call each one by name, put values in the brackets, and
 the function does its job without you seeing how. You don't need to know how `len` counts the
@@ -66,7 +66,7 @@ print(total)
 
 Python works out `len("hello")` as `5` and `len("world")` as `5`, then adds them.
 
-## The trouble with repeated code
+## The Trouble with Repeated Code
 
 A program can need the same steps in more than one place. You can copy the lines each time, but then
 every copy has to be kept the same. This shop prints a heading above each of two receipts:
@@ -98,7 +98,7 @@ Suppose the shop changes its name. You'd have to find and edit every copy of the
 copy would go on printing the old name, with no error to warn you. Ten receipts would mean ten
 copies to keep in step.
 
-## Writing the steps once
+## Writing the Steps Once
 
 A function lets you write the heading once, give it a name, and run it wherever it's needed. Here's
 the same program with a function called `shop_heading`:
@@ -129,7 +129,7 @@ Bread     £1.50
 
 The output hasn't changed. The line starting `def` names the function `shop_heading`, and the
 indented lines under it are the steps it holds. Each `shop_heading()` call runs those steps, in the
-same way that `print()` calls `print`. [Defining and calling functions](./03-defining-and-calling.mdx)
+same way that `print()` calls `print`. [Defining and Calling Functions](./03-defining-and-calling.mdx)
 explains each part.
 
 Now the shop's name appears in one place, so changing it is a one-line edit. This is the first of
@@ -139,7 +139,7 @@ several things a function gives you:
 - **A name for a step**: reading `shop_heading()` tells you what happens without reading the lines
   inside
 - **Pieces you can check on their own**: you can call a function with values whose answer you know
-  and see if it gets them right, as [Designing with functions](./07-designing-with-functions.mdx) shows
+  and see if it gets them right, as [Designing with Functions](./07-designing-with-functions.mdx) shows
 
 ## Exercises
 

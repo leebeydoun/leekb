@@ -1,5 +1,5 @@
 ---
-title: Nested decisions
+title: Nested Decisions
 description: Putting one if statement inside another, and knowing when to use and or elif instead.
 ---
 
@@ -8,7 +8,7 @@ lets a program make the second decision only after the first has gone a certain 
 you'll write nested decisions, and learn when `and` or `elif` does the same job with less
 indentation.
 
-## An if inside an if
+## An `if` Inside an `if`
 
 A nested `if` statement sits inside the block of another one, so Python only reaches it when the
 outer condition is `True`. That makes it the place for a question that only matters in one case. A
@@ -64,7 +64,7 @@ reaches it only when it runs the block that contains it.
 
 :::
 
-## Nesting or and
+## Nesting `or` and `and`
 
 Some nested decisions say no more than `and` does. When neither `if` statement has an `else`, the
 inner block runs exactly when both conditions are `True`. These two programs print the same thing
@@ -114,7 +114,7 @@ program, a member with too many books gets one message and a visitor with no car
 the decisions stay nested. Nesting is also the way to ask a question only when the first answer
 makes it relevant.
 
-## else holding an if
+## `else` Holding an `if`
 
 An `else` block that holds nothing but another `if` statement adds a level of indentation for each
 choice. This program grades a test score that way:

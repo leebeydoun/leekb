@@ -1,5 +1,5 @@
 ---
-title: From plan to Python
+title: From Plan to Python
 description:
   Turning a plan's steps into comments, writing the code one step at a time, and testing it against
   the worked example.
@@ -9,11 +9,11 @@ A plan turns into a program one step at a time. Each step becomes a comment, and
 step goes underneath it. You run the program after each step and compare it with the worked example.
 So when something goes wrong, you know which step to look at.
 
-## Steps become comments
+## Steps Become Comments
 
 Start the file by copying the plan's steps in as comments. A file of comments is a program that runs
 and prints nothing, and it gives the code an outline to fill in. Here are the steps from
-[Planning a program](./06-planning-a-program.mdx) as the start of `split_bill.py`:
+[Planning a Program](./06-planning-a-program.mdx) as the start of `split_bill.py`:
 
 ```python title="split_bill.py"
 # 1. Ask for the bill, the tip percentage and the number of people
@@ -30,7 +30,7 @@ and prints nothing, and it gives the code an outline to fill in. Here are the st
 The comments stay in the finished program. Anyone reading it later sees what each group of lines is
 for, in the same words as the plan.
 
-## Filling in one step at a time
+## Filling in One Step at a Time
 
 Write the code for step 1 only, and check it before going further. A temporary `print` call at the
 end shows the values the program has so far:
@@ -133,7 +133,7 @@ checking it after each piece. When a check fails, the mistake is in the piece yo
 
 :::
 
-## When the output doesn't match
+## When the Output Doesn't Match
 
 A mismatch with the worked example tells you there's a mistake, and the plan helps you find it. In
 this version, steps 3 and 4 have been combined into one line, `share = bill + tip / people`. Run it
@@ -169,7 +169,7 @@ in the line that works it out. Python divides before it adds, so that line share
 84.50 + 8.45 ÷ 4 = 86.6125. Going back to separate lines for steps 3 and 4, as the plan says, fixes
 it.
 
-## Testing the other cases
+## Testing the Other Cases
 
 One passing test case shows the program works for one set of answers. Run it again with the other
 test cases from your plan. With no tip and one person, the share should equal the bill:
@@ -204,7 +204,7 @@ Total: £20.00
 Each person pays: £20.00
 ```
 
-The edge cases from [Spotting bad input](./05-spotting-bad-input.mdx) still apply. With 0 people, step
+The edge cases from [Spotting Bad Input](./05-spotting-bad-input.mdx) still apply. With 0 people, step
 4 divides by zero, and a tip of `12.5` stops `int` with a `ValueError`. Write down what each one
 does, so you know what to handle once `if` arrives in chapter 5.
 
@@ -215,7 +215,7 @@ does, so you know what to handle once `if` arrives in chapter 5.
 ::::exercise{#ex-from-plan-to-python-paint file="04-input-output-and-planning/ex09_paint"}
 
 The starter file holds the plan for the paint program from
-[Planning a program](./06-planning-a-program.mdx), with each step as a comment. Write the Python for
+[Planning a Program](./06-planning-a-program.mdx), with each step as a comment. Write the Python for
 each step under its comment. Test it with the worked example: a wall 4.5 m by 2.4 m with 2 coats.
 
 :::solution

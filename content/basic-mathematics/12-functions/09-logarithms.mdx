@@ -19,7 +19,7 @@ $$2^{10} = 1024$$ does. A logarithm runs the other way: it takes the size and gi
 of doublings. In this guide we'll get used to logarithms with numbers first, then prove the laws
 they obey, and use them to solve equations where the unknown sits in a power.
 
-## Counting how many times you multiply
+## Counting How Many Times You Multiply
 
 Start with something you can work out in your head: the number of 2s you multiply together to
 make 32. Since $$2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 32$$, the answer is five, and in symbols
@@ -45,9 +45,9 @@ big, so the count lies between $$1$$ and $$2$$. Trying powers in between narrows
 $$2^{1.5} \approx 2.83$$ is too small and $$2^{1.6} \approx 3.03$$ is too big. Closing in further
 gives about $$1.585$$, and a calculator confirms that $$2^{1.585} \approx 3.0001$$.
 
-## Every positive number is a power
+## Every Positive Number Is a Power
 
-The graph of $$y = 2^x$$ from [Exponential functions](./08-exponential-functions.mdx) shows why the
+The graph of $$y = 2^x$$ from [Exponential Functions](./08-exponential-functions.mdx) shows why the
 count always exists. The curve rises without a break, from a little above the $$x$$-axis on the left
 to as high as you like on the right. So a horizontal line at any positive height meets it, and the
 $$x$$ where it meets is the number of 2s that make that height.
@@ -74,7 +74,7 @@ $$x$$, so no power of $$1$$ makes $$3$$. And the height must be positive, becaus
 positive number is positive (:ref{#exponential-positive}). So no power of 2 is $$0$$, and none is
 $$-4$$.
 
-## The logarithm
+## The Logarithm
 
 So for a base $$a$$ and a positive number $$y$$, there is a power $$x$$ with $$a^x = y$$ by
 :ref{#log-exists}. There is only one, because two different powers of $$a$$ are never equal
@@ -104,13 +104,13 @@ and the statement $$a^x = y$$ say the same thing, and the second is usually the 
 
 On a calculator, the button marked log is the logarithm to base 10, and the button marked ln is a
 logarithm to a base called $$e$$, which is the subject of
-[The number e and using logarithms](./10-the-number-e.mdx). For example, the log button gives
+[The Number e and Using Logarithms](./10-the-number-e.mdx). For example, the log button gives
 $$\log_{10} 2 \approx 0.30103$$, and as a check, $$10^{0.30103} \approx 2.0000$$. Base 10 counts
 factors of 10, so it tells you roughly how many digits a number has. For example,
 $$\log_{10} 500 \approx 2.699$$ lies between $$2$$ and $$3$$, because $$500$$ lies between
 $$10^2 = 100$$ and $$10^3 = 1000$$.
 
-## Undoing an exponential
+## Undoing an Exponential
 
 The rumour runs both ways. Ten days of doubling turn 1 person into $$2^{10} = 1024$$ people, and the
 logarithm turns 1024 people back into ten days. So the logarithm undoes the exponential, and the
@@ -152,7 +152,7 @@ The inverse of a function is written $$f^{-1}$$, and :ref{#inverse-function} war
 $$f^{-1}(x)$$ is not $$\frac{1}{f(x)}$$. Logarithms show how different the two are. At $$x = 3$$,
 the inverse of $$x \mapsto 2^x$$ gives $$\log_2 3 \approx 1.585$$, while $$\frac{1}{2^3} = 0.125$$.
 
-## The laws of logarithms
+## The Laws of Logarithms
 
 A logarithm to base 2 counts 2s, and that one idea explains every law in this section. The number
 $$8$$ is three 2s multiplied together, and $$4$$ is two. Multiplying $$8$$ by $$4$$ puts all of them
@@ -264,7 +264,7 @@ The log button on a calculator gives the same three values, to five decimal plac
 
 :::
 
-## Look-alikes that fail a number check
+## Look-Alikes That Fail a Number Check
 
 Three equations look so much like the laws that almost everyone writes one of them at some point.
 Each one fails at the first numbers you try, and each failure has a reason. All the checks below use
@@ -288,7 +288,7 @@ numbers into both sides and works each one out.
 
 <LogChecker />
 
-## Logarithms keep order
+## Logarithms Keep Order
 
 A bigger number takes more doublings to reach. The number $$3$$ lies between $$2$$ and $$4$$, and
 its logarithm $$\log_2 3 \approx 1.585$$ lies between $$\log_2 2 = 1$$ and $$\log_2 4 = 2$$. With a
@@ -330,7 +330,7 @@ $$\log_a x > 0$$ exactly when $$x > 1$$, and $$\log_a x < 0$$ exactly when $$0 <
 logarithm of a number between $$0$$ and $$1$$ is negative: $$\log_{10} 0.5 \approx -0.301$$, and as
 a check, $$10^{-0.301} \approx 0.5$$.
 
-## Changing the base
+## Changing the Base
 
 A calculator has a button for base 10 and a button for base $$e$$, and nothing for base 2. Here is
 how to find $$\log_2 10$$ with the log button anyway. Since $$2^3 = 8$$ and $$2^4 = 16$$, the answer
@@ -382,7 +382,7 @@ $$\log_7 50 = \frac{\log_{10} 50}{\log_{10} 7} \approx \frac{1.69897}{0.84510} \
 that fits $$7^2 = 49$$ being a little less than $$50$$. This also explains the third look-alike: the
 fraction $$\frac{\log_2 64}{\log_2 8} = \frac{6}{3} = 2$$ is $$\log_8 64$$, because $$8^2 = 64$$.
 
-## The graph of a logarithm
+## The Graph of a Logarithm
 
 The graph of $$y = 2^x$$ passes through $$\left(-1, \frac{1}{2}\right)$$, $$(0, 1)$$, $$(1, 2)$$,
 $$(2, 4)$$ and $$(3, 8)$$. Since the logarithm undoes the power, $$\log_2 8 = 3$$, $$\log_2 4 = 2$$,
@@ -428,7 +428,7 @@ For a base between $$0$$ and $$1$$, the proof of :ref{#log-increasing} showed th
 $$\log_a x = -\log_{1/a} x$$. So the graph of $$\log_a$$ is the graph for the base $$\frac{1}{a}$$
 flipped in the $$x$$-axis (part 4 of :ref{#function-graph-moves}), and it falls from left to right.
 
-## Solving equations with the unknown in a power
+## Solving Equations with the Unknown in a Power
 
 When the unknown sits in a power, a logarithm is the tool that brings it down. The habit is to tidy
 up everything around the power first, so that one side is a power on its own, and only then take the
@@ -469,7 +469,7 @@ line. As a check, $$5^{2 \cdot 2 - 1} = 5^3 = 125$$.
 
 :::example[Savings that double]
 
-The savings in [Exponential functions](./08-exponential-functions.mdx) grow at 5% a year, from £1000 to
+The savings in [Exponential Functions](./08-exponential-functions.mdx) grow at 5% a year, from £1000 to
 $$1000 \cdot 1.05^t$$ pounds after $$t$$ years. They have doubled when this is 2000:
 
 ```math

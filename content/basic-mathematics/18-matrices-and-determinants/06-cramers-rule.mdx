@@ -1,5 +1,5 @@
 ---
-title: Cramer's rule
+title: Cramer's Rule
 description:
   Solving three equations in three unknowns with determinants, the inverse matrix built from
   cofactors, and what a zero determinant means for a system.
@@ -17,7 +17,7 @@ That recipe for the answer is called **Cramer's rule**. It works exactly when th
 system is not zero. In this guide we'll see why the recipe gives the prices, prove that it always
 gives the one solution, and see what a system does when its determinant is zero.
 
-## The receipts as one equation
+## The Receipts as One Equation
 
 Call the price of a croissant $$x$$ pounds, a muffin $$y$$ and a cookie $$z$$. The first receipt
 shows 2 croissants, 1 muffin and 1 cookie for £8, so $$2x + y + z = 8$$. Reading the other two the
@@ -69,7 +69,7 @@ signs along the third row are $$+$$, $$-$$, $$+$$:
 = 11
 ```
 
-## Putting the totals in place of a column
+## Putting the Totals in Place of a Column
 
 The idea behind Cramer's rule is clearest in the plane. There, $$D(A^1, A^2)$$ is the signed area of
 the parallelogram on the two columns (:ref{#signed-area}).
@@ -237,7 +237,7 @@ so its determinant is $$0$$ by :ref{#det3-properties}.
 
 :::
 
-## Cramer's rule
+## Cramer's Rule
 
 Everything is now in place. The picture said that putting $$B$$ in place of a column multiplies the
 determinant by the matching unknown, and the receipts showed it with numbers. The theorem says this
@@ -333,7 +333,7 @@ determinants change. The readout divides, then puts the answer back into each eq
 
 <CramerSolver />
 
-## The inverse matrix
+## The Inverse Matrix
 
 Cramer's rule turns any column of totals $$B$$ into the solution, and the cofactor form of the
 numerators shows it does so with one fixed grid of numbers. Each $$x_j$$ is
@@ -417,7 +417,7 @@ When $$\det A = 0$$ there is no inverse matrix at all. A matrix $$M$$ with $$AM 
 $$\det A \cdot \det M = \det I = 1$$ by :ref{#det3-product}, and that is impossible when
 $$\det A = 0$$.
 
-## When the determinant is zero
+## When the Determinant Is Zero
 
 A zero determinant means the slanted box on the columns has no volume: the three columns lie in one
 plane through $$O$$ (:ref{#det3-zero}). Every combination $$xA^1 + yA^2 + zA^3$$ then lies in that
@@ -550,7 +550,7 @@ both cases open. The exercise :ref{#ex-cramers-rule-all-zero} has a system where
 determinants are $$0$$ and there is still no solution. In the solver above, the presets "No
 solution" and "Infinitely many" are the two examples here.
 
-## Cramer's rule or elimination
+## Cramer's Rule or Elimination
 
 For three equations, Cramer's rule takes more arithmetic than elimination. It needs four
 determinants of order 3, and expanding each one along a row takes 9 multiplications: two for each of
@@ -638,7 +638,7 @@ D(A^1, B, A^3) = \begin{vmatrix} 1 & 6 & 1 \\ 2 & 3 & 1 \\ 1 & 2 & -1 \end{vmatr
 ```
 
 So $$y = \frac{14}{7} = 2$$ by :ref{#cramer}. This is the first example in
-[Three equations in three unknowns](../03-linear-equations/07-three-unknowns.mdx), whose solution is
+[Three Equations in Three Unknowns](../03-linear-equations/07-three-unknowns.mdx), whose solution is
 $$(1, 2, 3)$$.
 
 :::

@@ -1,6 +1,6 @@
 ---
-title: Kinds of error and full tracebacks
-sidebarTitle: Errors and tracebacks
+title: Kinds of Error and Full Tracebacks
+sidebarTitle: Errors and Tracebacks
 description:
   The common types of exception, what each one means, and reading a traceback that runs through
   several function calls.
@@ -16,10 +16,10 @@ to find the line that needs fixing.
 When Python can't carry out an instruction, it stops and creates a record of what went wrong. That
 record is called an exception. If nothing in the program deals with it, Python prints a traceback
 and the program ends. You've already met three: `NameError` in
-[Reading error messages](../01-getting-started/07-error-messages.mdx), `ValueError` from `int("ten")` in
-[Numbers from the keyboard](../04-input-output-and-planning/03-numbers-from-the-keyboard.mdx), and
+[Reading Error Messages](../01-getting-started/07-error-messages.mdx), `ValueError` from `int("ten")` in
+[Numbers from the Keyboard](../04-input-output-and-planning/03-numbers-from-the-keyboard.mdx), and
 `FileNotFoundError` in
-[Reading and writing text files](../15-files/03-reading-and-writing-text-files.mdx).
+[Reading and Writing Text Files](../15-files/03-reading-and-writing-text-files.mdx).
 
 :::definition[Exception]{#exception}
 
@@ -35,7 +35,7 @@ The last line of the error message shows both parts: the type, a colon, then the
 `ValueError: invalid literal for int() with base 10: 'ten'`, the type is `ValueError`. The message
 says that `'ten'` isn't a whole number written in digits.
 
-## Common kinds of exception
+## Common Kinds of Exception
 
 Each type of exception stands for one kind of mistake, so the type tells you what to look for on the
 line the traceback points to. Here are six you'll meet, each shown with a short program.
@@ -157,7 +157,7 @@ Python raises these exceptions in these situations:
 
 :::
 
-## Tracebacks through function calls
+## Tracebacks Through Function Calls
 
 When an error happens inside a function, the traceback lists every call that was still running, from
 the line at the top of your file down to the line that failed. This program splits a bill between
@@ -213,7 +213,7 @@ entry gives the file, the line number, the function that line belongs to, and th
 
 :::
 
-## Finding the line to fix
+## Finding the Line to Fix
 
 The bottom entry shows where Python noticed the problem, but the mistake can be higher up. In
 `split_bill.py`, the line `return total / people` is correct: dividing a total between people is

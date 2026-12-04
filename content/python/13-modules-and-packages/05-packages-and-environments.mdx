@@ -1,5 +1,5 @@
 ---
-title: Packages and environments
+title: Packages and Environments
 sidebarTitle: Packages
 description:
   Grouping modules into a package, installing other people's packages with uv, and how a uv project
@@ -11,7 +11,7 @@ packages written by other programmers are published online, and uv can install t
 You'll build a small package, then see how the `python-exercises` folder uses uv to keep track of
 the packages it needs.
 
-## A folder of modules
+## A Folder of Modules
 
 Once a program has several modules, putting related ones in a folder keeps them together. A folder
 of modules that Python can import is called a package. Here's a package called `shop`, beside a
@@ -83,7 +83,7 @@ Importing the package on its own, with `import shop`, runs `__init__.py` but not
 also imports a folder of modules without an `__init__.py`, but including one makes it clear the
 folder is a package.
 
-## Packages from other people
+## Packages from Other People
 
 The standard library covers common jobs, but not everything. For drawing charts, reading Excel
 spreadsheets or talking to a website's data service, other programmers have written packages and
@@ -92,7 +92,7 @@ read "pie pea eye", at [pypi.org](https://pypi.org).
 
 A package from PyPI isn't part of Python, so it has to be installed before a program can import it.
 Until then, importing it gives the `ModuleNotFoundError` from
-[Importing modules](./02-importing-modules.mdx#when-an-import-goes-wrong). uv installs packages for
+[Importing Modules](./02-importing-modules.mdx#when-an-import-goes-wrong). uv installs packages for
 you, but first it needs somewhere to put them.
 
 ## Environments
@@ -119,7 +119,7 @@ The list includes `.venv`.
 You don't need to look inside `.venv` or change it. `uv run` uses it each time: when you ran
 `uv run check.py 01` for the first time, uv made the environment and installed pytest into it.
 
-## The project file, pyproject.toml
+## The Project File, Pyproject.toml
 
 uv learns what a project needs from a file called `pyproject.toml` in the project's folder. A folder
 with this file is a **uv project**. Open the one in `python-exercises`:
@@ -157,7 +157,7 @@ section, and each line under it sets a value. The lines that matter most are:
 Beside `pyproject.toml` is `uv.lock`. It records the exact version of every package uv installed. So
 the folder gets the same versions on every computer. uv writes it, and you never edit it.
 
-## Starting a project of your own
+## Starting a Project of Your Own
 
 To use a package from PyPI, start a uv project for it outside `python-exercises`. Don't add packages
 to `python-exercises` itself: the checker relies on its `pyproject.toml` as it is. The commands
@@ -202,7 +202,7 @@ if __name__ == "__main__":
 
 It prints `1,234,567` and then `seven`. `uv init` wrote `main.py` in this shape, with the program in
 a function called `main` and the check from
-[Writing your own modules](./03-writing-your-own-modules.mdx#running-a-file-or-importing-it) at the
+[Writing Your Own Modules](./03-writing-your-own-modules.mdx#running-a-file-or-importing-it) at the
 bottom.
 
 `import humanize` works the same way as `import math`. The difference is where Python finds the

@@ -18,7 +18,7 @@ like this is called a **matrix**. In this guide we'll learn to add and multiply 
 read a matrix as a way of moving the plane, which is the picture the rest of the chapter is built
 on.
 
-## Grids of numbers
+## Grids of Numbers
 
 A matrix is a table with the headings taken off. Its size says how many rows and how many columns it
 has. Each number in it has an address, a row and a column, in the same way as a seat in a theatre
@@ -66,7 +66,7 @@ $$y$$ is the point $$(x, y)$$. In the same way a column with three entries is a 
 :ref{#trigonometry/matrix} are the square matrices with two rows, and everything in this guide
 extends what you saw there.
 
-## Adding and scaling matrices
+## Adding and Scaling Matrices
 
 Suppose the three receipts were last week's, and you have a second set of three for this week, with
 the same items in the same order. The counts for the fortnight come from adding the two grids place
@@ -101,7 +101,7 @@ Every rule for adding numbers carries over, because it holds in each place separ
 $$A + B = B + A$$, since $$a_{ij} + b_{ij} = b_{ij} + a_{ij}$$ in every place. In the same way
 $$c(A + B) = cA + cB$$, and $$A - B$$ means $$A + (-1)B$$.
 
-## Turning rows into columns
+## Turning Rows into Columns
 
 Sometimes the same table is more useful turned on its side, with the items down the side and the
 receipts across the top. Turning it this way swaps rows and columns, so that the first row becomes
@@ -153,7 +153,7 @@ $$ca_{ji}$$ in row $$i$$ and column $$j$$.
 
 :::
 
-## A matrix times a column
+## A Matrix Times a Column
 
 Now suppose the shop's prices are 30p for an apple, 110p for a loaf and 90p for a bottle of milk.
 The total on the first receipt is $$4 \cdot 30 + 1 \cdot 110 + 2 \cdot 90 = 410$$ pence: the first
@@ -220,7 +220,7 @@ $$1 \cdot 2 + 1 \cdot 1 = 3$$. The columns give the same point as a walk of two 
 
 <ColumnSteps caption="The matrix with columns A¹ = (2, 1) and A² = (−1, 1), times the column X with entries 2 and 1: two steps of A¹ and then one step of A² reach AX = (3, 3)." />
 
-### A system as one equation
+### A System as One Equation
 
 The receipts can also be read backwards. Suppose you know the counts and the totals but not the
 prices, and call the prices $$x_1$$, $$x_2$$ and $$x_3$$. Then the receipts say
@@ -244,9 +244,9 @@ AX = B, \qquad A = \begin{pmatrix} 4 & 1 & 2 \\ 2 & 2 & 1 \\ 5 & 1 & 0 \end{pmat
 The same works for any system of linear equations (:ref{#linear-equations/system}): the coefficients
 make the matrix $$A$$, the unknowns the column $$X$$, and the right-hand sides the column $$B$$. The
 product we worked out earlier shows that the shop's prices $$30$$, $$110$$ and $$90$$ solve this
-system. Finding $$X$$ from $$A$$ and $$B$$ alone is the job of [Cramer's rule](./06-cramers-rule.mdx).
+system. Finding $$X$$ from $$A$$ and $$B$$ alone is the job of [Cramer's Rule](./06-cramers-rule.mdx).
 
-### Where the unit columns go
+### Where the Unit Columns Go
 
 The plainest columns to multiply by are the ones with a single $$1$$ and every other entry $$0$$.
 Multiplying by one of these picks out one column of the matrix, so a matrix is a record of where
@@ -286,7 +286,7 @@ In the plane, $$E^1$$ and $$E^2$$ are the unit points $$E_1 = (1, 0)$$ and $$E_2
 
 We'll use this fact all through the chapter.
 
-## Multiplying matrices
+## Multiplying Matrices
 
 Now suppose a second shop sells apples at 25p, bread at 120p and milk at 80p. To compare the two
 shops, you multiply the matrix of counts by each column of prices in turn and set the two columns of
@@ -343,7 +343,7 @@ AB = \begin{pmatrix} 4 & 1 & 2 \\ 1 & 1 & -1 \\ 6 & 2 & 2 \end{pmatrix}
 
 :::
 
-### The identity matrix and the rules for products
+### The Identity Matrix and the Rules for Products
 
 One square matrix plays the part that the number $$1$$ plays for numbers. Its columns are the unit
 columns $$E^1, \dots, E^n$$, so it has $$1$$ in each place on the diagonal and $$0$$ everywhere
@@ -438,7 +438,7 @@ fit. Even for square matrices of the same size, the two orders can differ:
 
 So when you multiply matrices, keep them in the order they were given.
 
-## A matrix moves the plane
+## A Matrix Moves the Plane
 
 A $$2$$ by $$2$$ matrix $$A$$ turns each point $$X$$ of the plane, written as a column, into a new
 point $$AX$$. So $$X \mapsto AX$$ is a mapping from the plane to itself
@@ -454,7 +454,7 @@ slanted, stretched, turned, or flipped over.
 
 <MatrixGrid />
 
-### The unit square goes to a parallelogram
+### The Unit Square Goes to a Parallelogram
 
 The unit square has corners $$O$$, $$E^1$$, $$E^1 + E^2$$ and $$E^2$$. Its points are the points
 $$sE^1 + tE^2 = (s, t)$$ with $$s$$ and $$t$$ each between $$0$$ and $$1$$. The same description
@@ -494,11 +494,11 @@ $$sA^1 + tA^2$$ fill the parallelogram on $$A^1$$ and $$A^2$$ (:ref{#matrices-pa
 :::
 
 How much area this parallelogram has, and whether the F inside it comes out flipped, is the subject
-of [Determinants of order 2](./03-order-two.mdx). In space, a $$3$$ by $$3$$ matrix sends the unit cube
+of [Determinants of Order 2](./03-order-two.mdx). In space, a $$3$$ by $$3$$ matrix sends the unit cube
 to a slanted box on its three columns in the same way, which is the subject of
-[Determinants of order 3](./04-order-three.mdx).
+[Determinants of Order 3](./04-order-three.mdx).
 
-### One mapping after another
+### One Mapping After Another
 
 Moving the plane by $$B$$ and then moving the result by $$A$$ is again a mapping of the plane. It
 sends $$X$$ first to $$BX$$, and then to $$A(BX)$$. By part 1 of :ref{#matrix-product-rules},
