@@ -3,36 +3,50 @@ title: Introduction
 description: How mathematical statements are written and proved, before the numbers begin.
 ---
 
-Suppose someone tells you that two odd numbers always add up to an even number. You try $$3 + 5$$
-and $$7 + 11$$, and both work, but a few examples can't tell you it works for every pair. A
-**proof** can, because it's an argument that settles the claim for every case at once.
+If we add two odd numbers, we know we will get an even number. For example, $$3 + 3$$ is $$6$$, and
+$$5 + 7$$ is $$12$$. For some, this has become so natural that it seems obvious. Most people think
+of math as simply adding numbers and performing computations. But this view of math misses a greater
+beauty and falls short of true understanding.
 
-Before you can prove something, though, you need to say exactly what is claimed. A precise
-**statement** is either **true** or **false**, with no room to argue about what it meant.
+Math is about relationships. We define a few things carefully, agree on some rules, and then
+discover what has to follow from them. A **proof** is how that discovery is made certain. A proof is
+an argument that shows a relationship holds, with no room for doubt.
 
-Every later chapter is built on these two tools. This chapter is not a list of proof tricks to
-memorise. It is a route through four skills:
+"Odd plus odd is even" is one of those relationships, and it shows why examples aren't enough. I can
+check $$3 + 3$$, $$5 + 7$$ and a thousand more pairs, and there will still be pairs I haven't tried.
+A proof covers every pair at once, by showing why the answer has to be even. You'll find that proof
+in :ref{#numbers/parity-sums}.
+
+Every part of math is built from careful definitions and a few rules we agree to accept. Everything
+else is proved from them. This is what turns math from a list of procedures into something you can
+understand. You can see where each fact comes from and why it has to be true.
+
+Before you can prove anything, though, you need to say exactly what you're claiming. A precise
+**statement** is either **true** or **false**, with no room to argue about what it means.
+
+This chapter isn't a collection of proof tricks to memorize. Writing a proof comes down to four
+skills, and you'll practice all four throughout the chapter:
 
 1. **Read the claim:** identify the allowed objects, the words "every" or "there is", and exactly
    what is being claimed.
-2. **Find its shape:** decide whether it is a direct claim, an if–then statement, an equality of
+2. **Find its shape:** decide whether it is a direct claim, an if-then statement, an equality of
    sets, or a claim indexed by whole numbers.
 3. **Plan the proof:** write what is given, what must be shown, and the definition or earlier fact
    that could bridge the gap.
 4. **Audit the argument:** check every case, every letter and every reason.
 
-Reading a proof and writing one are different skills. The guides first show how a proof works, then
-give increasingly independent practice in constructing one.
+Following someone else's proof is one skill, and writing your own is another. So each guide shows
+you how a proof works first, then hands more and more of the work over to you.
 
 ## Guides in this chapter
 
-Follow the guides in this order. Each one supplies language or a method used by the next:
+Each guide uses the language or a method from the one before, so read them in order:
 
 1. [Statements](./02-statements.mdx): identify the domain, quantifier and property in a precise
    claim
 2. [If, then and exactly when](./03-implications.mdx): identify hypotheses and conclusions, then
    keep converses and contrapositives apart
-3. [What a proof is](./04-proofs.mdx): plan direct proofs with **Given → Want → Bridge**, then meet
+3. [What a proof is](./04-proofs.mdx): plan direct proofs with **Given → Bridge → Want**, then meet
    counterexamples, contradiction and cases
 4. [Sets](./05-sets.mdx): use membership, subsets and two-direction proofs to compare collections
 5. [Notation](./06-notation.mdx): read subscripts, sequences and sums, and keep track of each
@@ -41,11 +55,11 @@ Follow the guides in this order. Each one supplies language or a method used by 
    case at a time
 7. [Exercises](./08-exercises.mdx): progress from translation and proof repair to independent mixed
    proofs
-8. [Concept check](./09-test-yourself.mdx): diagnose which concepts to revisit; this quiz checks
-   recognition, while the exercises check proof writing
+8. [Concept check](./09-test-yourself.mdx): find out which concepts to revisit. The quiz checks that
+   you recognize the ideas, and the exercises check that you can write proofs.
 
-Do not try to memorise the summary below before starting. It is a return-later reference for looking
-up a term after you have met it in a guide.
+Don't try to learn the summary below before you start. It's there for later, when you want to look
+up a term you've already met in a guide.
 
 {/* Keep this summary in sync with the pages whenever they change. */}
 
@@ -56,7 +70,7 @@ up a term after you have met it in a guide.
 | Term                                  | Meaning                                                                                          |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | :ref{#statement}                      | A sentence that is either true or false                                                          |
-| :ref{#quantifiers}                    | "For every $$x$$" claims something for all $$x$$; "there is an $$x$$" claims it for at least one |
+| :ref{#quantifiers}                    | "For every $$x$$" claims something for all $$x$$. "There is an $$x$$" claims it for at least one |
 | :ref{#equivalent-statements}          | Each is true exactly when the other is                                                           |
 | :ref{#counterexample}                 | One case where a "for every" statement fails                                                     |
 | :ref[Converse]{#contrapositive}       | Of "if $$P$$ then $$Q$$": "if $$Q$$ then $$P$$"                                                  |
@@ -89,9 +103,9 @@ up a term after you have met it in a guide.
 
 **Proof by induction**
 
-| Rule             | Statement                                                                                     |
-| ---------------- | --------------------------------------------------------------------------------------------- |
-| :ref{#induction} | If a statement holds for $$1$$, and each case implies the next, then it holds for every $$n$$ |
+| Rule             | Statement                                                                                                      |
+| ---------------- | -------------------------------------------------------------------------------------------------------------- |
+| :ref{#induction} | If a statement holds for $$1$$, and each case implies the next, then it holds for every positive integer $$n$$ |
 
 **Sets**
 

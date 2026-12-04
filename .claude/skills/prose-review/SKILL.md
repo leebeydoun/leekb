@@ -15,7 +15,9 @@ description: >
 This skill works in Claude Code (`.claude/skills/prose-review/`) and Codex
 (`.agents/skills/prose-review/`, a symlink to the same folder), so edit it in one place only.
 
-The user wants the notes to read like a clear, concise person explaining at a whiteboard. The rules
+The user wants the notes to sound like a person, not a textbook: the writer explaining what they now
+understand, with a point of view and in their own voice, while every claim stays rigorous (rules H1
+to H7). The rules
 for that are already written down in `prose-check.md` at the repo root, each with a code (F1, C2,
 V3, S2, K1...). This skill applies them in two passes, because they split into two kinds:
 
@@ -27,8 +29,8 @@ V3, S2, K1...). This skill applies them in two passes, because they split into t
   the drafting reads the page cold, as a learner would.
 
 `prose-check.md` is the single source of truth. Read it fresh each time rather than relying on
-memory, because the user adds and changes rules. Note the section split it contains: maths guides
-open with a scene, but **Python guides open with the point, with no "Imagine..." scenes** (rule S2).
+memory, because the user adds and changes rules. Openings follow no set formula (H3, S2), and
+**Python guides open with the point, with no "Imagine..." scenes** (S2).
 
 ## Arguments
 
@@ -65,12 +67,17 @@ brackets:
 > Read the page once, straight through, as that learner. Note every place you had to reread a
 > sentence (C1), every term or piece of syntax you hadn't met (C4, K3), every sentence that doesn't
 > follow from the one before (F2), and anything that sounds like an announcement or a template
-> rather than a person explaining (F11). For Python pages, check the opening leads with the point
-> and uses no "Imagine..." scene or stand-in analogy (S2).
+> rather than a person explaining (F11). Ask of every paragraph: does this sound like a person who
+> understands this, or like a textbook (H1 to H7)? Flag textbook tells (H6), stock openers (H3), hedges like "I think" (H7),
+> and views or "we know" claims that aren't backed by an argument or a link to the proof (H4). For
+> Python pages, check the opening leads with the point and uses no "Imagine..." scene or stand-in
+> analogy (S2).
 >
 > Report only real problems, most important first, at most 15. For each give: line number, rule
 > code, the exact quoted text, one sentence on what goes wrong for the reader, and a concrete
-> rewrite in the page's own voice (British English, no em dashes, none of the V3 banned words). If a
+> rewrite in the author's personal voice (H1, H2: "I" is allowed; American English, no em dashes,
+> none of the V3 banned words), keeping every claim exact. Never flatten a personal sentence into a
+> neutral one: if a view is unsupported, add the support rather than cutting the view. If a
 > passage is fine, leave it out: praise and "consider" notes waste the user's time. If a factual
 > claim looks doubtful (C5), say what to verify rather than guessing.
 >

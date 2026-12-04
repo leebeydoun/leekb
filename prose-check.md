@@ -5,7 +5,43 @@ quizzes, captions and diagram readouts. Check each new or changed passage agains
 it is published. Each rule has a code so a review can name the rule a passage breaks.
 
 The test behind every rule: a learner meeting the idea for the first time should understand each
-sentence on one reading, and see how it follows from the one before.
+sentence on one reading, see how it follows from the one before, and hear a person explaining it,
+not a textbook.
+
+## A person, not a textbook
+
+The guides are written by someone learning the subject in public, in their own words. They should
+read like that person explaining what they now understand: with a point of view, in their own
+voice, and with the same care over every claim a textbook would take. The rigour is in what is
+claimed; the voice is in how it is said. These rules come first because the others serve them.
+
+- **H1. Have a view.** Say why an idea matters, what it is for, what you find beautiful in it, or
+  what changed when you understood it. Back the view up straight away with an example or an
+  argument, so it is earned rather than announced.
+- **H2. Write as someone who has just understood it.** Use "I" for your own experience ("I can
+  check a thousand pairs and still miss one"), "you" for what the reader does, and "we" for working
+  something through together. Admitting what was confusing is allowed and useful, because it tells
+  the reader where the hard part is.
+- **H7. Be certain. No hedging.** A view is stated as a fact, then backed up (H1, H4). Don't
+  write "I think", "I believe", "I feel", "in my opinion", "arguably", "perhaps" or "probably" in
+  front of a claim. Write "This is what turns maths from a list of procedures into something you
+  can understand", not "I think seeing that is what turns it...". If a claim isn't certain enough
+  to state plainly, fix the claim or cut it.
+- **H3. No fixed shapes.** Every page finds its own way in: a fact the reader already believes, a
+  puzzle, a mistake, a reason to care, a personal observation. No stock openers ("Imagine...",
+  "Think of...", "Pick...", "In this guide we'll learn..."), and no two pages in a row that start
+  the same way. If a sentence could open any page on the site, rewrite it.
+- **H4. Rigour isn't a tone.** Opinion never stands in for an argument. Anything stated as known
+  says why, or where it is proved (C6). Definitions, statements and proofs go in their blocks
+  (`:::definition`, `:::theorem`, `:::proof`) and stay exact, so the prose around them can stay
+  conversational.
+- **H5. Explain the move, not just the result.** Say which step takes an idea and why it is hard,
+  show a plausible wrong argument and where it breaks, and say why a convention exists rather than
+  only how to use it.
+- **H6. Textbook tells.** Rewrite these when you find them: a term introduced as "A **set** is a
+  name for...", a subject as the actor ("Mathematics avoids...", "Mathematics talks about..."),
+  "The central skill in this guide is...", "It is a route through...", "it can be shown that",
+  "the reader", and the hook, then definition, then "in this guide we'll" pattern.
 
 ## Flow: how sentences connect
 
@@ -13,11 +49,11 @@ sentence on one reading, and see how it follows from the one before.
   and a reader could say in a few words what the paragraph is for.
 - **F2. Link each sentence to the last.** Each sentence picks up something from the one before: its
   subject, a consequence ("so"), a contrast ("but", "instead") or a reason ("because"). A sentence
-  that starts a new topic with no link is a cold open; move it, link it or cut it. Prefer everyday
-  joining words ("now", "instead", "so", "but") to colons, and use "similarly" only when the two
-  things really are alike.
+  that starts a new topic with no link is a cold open. Move it, link it or cut it. Prefer everyday
+  joining words ("now", "instead", "so", "but") to colons (V8), and use "similarly" only when the
+  two things really are alike.
 - **F11. Sound like a person talking.** Read the passage aloud: it should sound like someone
-  explaining at a whiteboard, not a table of contents. Warning signs: two lists of three examples in
+  explaining at a whiteboard, not a table of contents (see H1 to H7). Warning signs: two lists of three examples in
   a row, abstract verbs ("makes each one exact", "formalises"), and announcements of structure ("it
   ends with", "this guide makes"). One example the reader can picture, with what they'd notice in
   it, beats three examples named in passing.
@@ -36,7 +72,9 @@ sentence on one reading, and see how it follows from the one before.
   historical note, a caveat) goes after the main point is complete, or in its own paragraph. Never
   put one between an observation and its consequence.
 - **F8. Name things, don't gesture.** Avoid vague pointers: "something more", "the figure above",
-  "this", "it" when the antecedent is unclear, "as before". Say what the thing is: "the triangle
+  "this", "like this", "this way", "it" when the antecedent is unclear, "as before". Write "Every
+  part of maths is built from careful definitions and a few rules we agree to accept", not "Every
+  part of maths is built like this". "This" may only point at the sentence right before it. Say what the thing is: "the triangle
   figure under [The image of a shape](#the-image-of-a-shape)", "the distance between any two
   points".
 - **F9. Concrete before general.** Give a picture or worked example with numbers before or right
@@ -64,16 +102,31 @@ sentence on one reading, and see how it follows from the one before.
 
 ## Voice and words
 
-- **V1. "You" for the reader, "we" for working together.** Use "you" when the reader does
-  something themselves ("imagine", "you've seen"). Use "we" when the writer and reader work through
-  something side by side ("in this guide we'll get a feel for both"), as a person explaining at a
-  whiteboard would. Don't use "we" for what the reader alone does.
-- **V2. Active voice, present tense.** Contractions are fine. No rhetorical questions.
-- **V3. Banned words:** easy, simple, quick (about what the reader does), very, just, really,
-  simply. Also avoid "surprising" and "obvious" as judgements.
-- **V4. No em dashes**, and no hyphens used as dashes. Use a colon, a comma, a full stop, or
-  rephrase.
+- **V1. "I", "you" and "we".** "I" for the writer's own experience and views (H2). "You" when
+  the reader does something themselves ("try $$5 + 7$$", "you've seen"). "We" when the writer and
+  reader work through something side by side, as a person explaining at a whiteboard would. Don't
+  use "we" for what the reader alone does.
+- **V2. Active voice, present tense.** Contractions are fine. A question is fine when it is one
+  the reader would really ask ("so why prove something we already know?") and the next sentences
+  answer it; not as a hook or filler.
+- **V3. No words that play down effort or puff up a claim.** Don't use easy, simple, quick, just,
+  simply or obviously to tell the reader how little work something is ("simply substitute", "just
+  add the numbers", "it's easy to see"): if it isn't easy for them, the word makes them feel
+  slow. Don't use very or really as intensifiers. The same words are fine in their plain
+  meaning: "simply" or "just" meaning "only" ("most people think of maths as simply adding
+  numbers"), "a simple root", "just as before" meaning "exactly as". "Obvious" and "surprising"
+  may describe how something feels ("it seems obvious"), never judge a step.
+- **V4. No em dashes**, and no hyphens used as dashes. Use a comma, a full stop, or rephrase.
+- **V8. No colons or semicolons inside a sentence.** Don't hang a definition, explanation or second
+  clause off a colon or semicolon. End the sentence and start a new one, naming the subject again.
+  Write "A proof is how that discovery is made certain. A proof is an argument that shows a
+  relationship holds, with no room for doubt", not "A proof is how that discovery is made certain:
+  an argument that shows...". A colon is still right where it introduces a list (S5), and after a
+  bold term at the start of a list item.
 - **V5. "Exactly when", never "only if"** on its own.
+- **V9. American English.** Spell and phrase everything the American way: "math", not "maths";
+  -ize, not -ise ("memorize", "recognize"); -or, not -our ("color", "behavior"); "center"; and
+  "practice" for both the noun and the verb.
 - **V6. Literal verbs.** No metaphor or filler where a literal step exists.
 - **V7. Own words and own examples.** Never mention the source book or its author, and never reuse
   its distinctive examples, numbering or phrasing.
@@ -81,16 +134,16 @@ sentence on one reading, and see how it follows from the one before.
 ## Structure
 
 - **S1. Paragraphs of 2 to 4 sentences**, each with one idea (see F1).
-- **S2. Every guide opens with a scene, not a summary.** No heading. Ask the reader to imagine
-  something real they can picture, and say what they'd notice in it. Then name the idea, and finish
-  with one plain sentence about what the guide does ("In this guide we'll get a feel for both, and
-  then describe them exactly"). Don't list the sections or say how the guide "ends with" something.
-  See [How an opening should sound](#how-an-opening-should-sound).
-  **Python guides are the exception:** they open with the point, stated plainly in two to four
-  sentences: what the reader is about to do and why it matters. No "Imagine..." scenes and no
-  analogies standing in for the point (the user found them artificial, 2026-11-29). Write "Most
-  programs have more than one instruction, and Python carries them out in the order they're
-  written", not "Imagine following a recipe...".
+- **S2. Every page opens the way a person would, not with a summary.** No heading. Start from
+  something concrete the reader already knows or can try, say what you think about it (H1), and
+  reach the idea within the first paragraph or two. There is no set formula (H3). Don't list the
+  sections or say how the guide "ends with" something. See
+  [How an opening should sound](#how-an-opening-should-sound).
+  **Python guides** open with the point, stated plainly: what the reader is about to do and why it
+  matters, in the writer's voice. No "Imagine..." scenes and no analogies standing in for the point
+  (the user found them artificial, 2026-11-29). Write "Most programs have more than one
+  instruction, and Python carries them out in the order they're written", not "Imagine following a
+  recipe...".
 - **S3. Every section opens with an intuition paragraph** in plain English: the picture, why it
   should be true and what it's for, readable without symbols.
 - **S4. Headings in sentence case**, and descriptive (not one generic word like "Overview").
@@ -149,19 +202,22 @@ sentence on one reading, and see how it follows from the one before.
 
 ## How an opening should sound
 
-Not like this, which lists examples and announces structure:
+Not like this, which follows the site's old formula (a scene, a bolded term, then "in this
+guide") and could open any textbook:
 
-> A box riding a conveyor belt, a rook moving along a chessboard and a character walking across a
-> screen all slide without turning. The hands of a clock, a steering wheel and a door on its hinges
-> all turn about one point that stays still. These are two of the three ways to move the sheet of
-> tracing paper from Maps of the plane, and this guide makes each one exact.
+> Think of the guest list for a party. One person might write it as "everyone in my class" and
+> another as a list of names, and both could mean exactly the same people. Mathematics talks about
+> collections like this all the time. A **set** is a name for such a collection. In this guide
+> we'll learn a few symbols that make statements about sets short and exact.
 
-Like this, which puts the reader in a scene and then names what they saw:
+Like this, the opening of Basic proofs in the author's own words. It starts from something the
+reader believes, says what the writer thinks about it, and arrives at the idea as the answer to a
+real question:
 
-> Imagine pushing a book across a table without letting it twist. Every corner moves the same way,
-> by the same amount. Now imagine opening a door instead: the hinges stay put and the rest of the
-> door swings round them. Mathematicians call the first move a translation and the second a
-> rotation. In this guide we'll get a feel for both, and then describe them exactly.
+> If we add two odd numbers we know we will get an even number. For example, $$3 + 3$$ is $$6$$,
+> and $$5 + 7$$ is $$12$$. For some this has become so natural that it seems obvious. For most,
+> this is what maths is about, adding numbers and performing computations. But this view of maths
+> misses a greater beauty, and falls short of true understanding.
 
 ## How to check a passage
 
@@ -170,5 +226,7 @@ Like this, which puts the reader in a scene and then names what they saw:
 2. For each paragraph, say its point in a few words (F1), and check the point comes first (F3).
 3. Check how each sentence links to the one before (F2), and look for detours (F7) and vague
    pointers (F8).
-4. Read it aloud (F11), and search for the banned words, em dashes and "only if" (V3, V4, V5).
+4. Read it aloud (F11). Does it sound like a person who understands this, or like a textbook
+   (H1 to H7)? Search for the banned words, em dashes, colons and semicolons inside sentences, and
+   "only if" (V3, V4, V5, V8).
 5. Check every number, figure reference and cross-reference (C5, R2).

@@ -19,9 +19,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[4]
 
 BANNED = ["easy", "simple", "quick", "very", "just", "really", "simply"]
-JUDGEMENTS = ["surprising", "surprisingly", "obvious", "obviously"]
+# "obvious" and "surprising" may describe a feeling ("it seems obvious"); flag them as verdicts
+JUDGEMENTS = ["surprisingly", "obviously", "it is obvious", "it's obvious", "clearly"]
+# textbook tells and stock openers (H3, H6)
+TEXTBOOK = [
+    r"\bis a name for\b",
+    r"\bmathematics (avoids|talks about|uses|needs)\b",
+    r"\bthe central skill\b",
+    r"\bit is a route through\b",
+    r"\bit can be shown\b",
+    r"\bthe reader\b",
+    r"\bin this guide,? we'?ll\b",
+    r"\bin this guide we will\b",
+    r"^(imagine|think of|pick|suppose someone)\b",
+]
 WEASELS = ["often", "many", "generally", "a lot", "usually", "various"]
-VAGUE = [r"\bas before\b", r"\b(figure|diagram|example|table|code|shown|see) (above|below)\b", r"\bthe (one|line|picture) above\b"]
+VAGUE = [r"\bas before\b", r"\b(built|works|done) like this\b", r"\bin this way\b", r"\bthis way\b", r"\b(figure|diagram|example|table|code|shown|see) (above|below)\b", r"\bthe (one|line|picture) above\b"]
 LONG_SENTENCE = 25
 # capitalised words a sentence-case heading may still contain
 PROPER_NOUNS = {"Python", "PowerShell", "Windows", "Linux", "Visual", "Studio", "Code", "Enter", "I"}  # prose-check C2 aims for under 20; flag clear overshoots only
@@ -70,7 +83,7 @@ def prose_lines(text: str) -> list[tuple[int, str]]:
         if re.fullmatch(r"\|?[\s:|-]+\|?", stripped):  # table separator row
             continue
         clean = re.sub(r"`[^`]*`", "CODE", line)
-        clean = re.sub(r"\$\$.*?\$\$", "MATHS", clean)
+        clean = re.sub(r"\$\$.*?\$\$", "EXPR", clean)
         clean = re.sub(r":ref(\[[^\]]*\])?\{#[^}]*\}", "REF", clean)
         clean = re.sub(r"\[[^\]]*\]\([^)]*\)", "LINK", clean)  # link text is usually a page title
         result.append((number, clean))
@@ -87,7 +100,7 @@ def quiz_lines(text: str) -> list[tuple[int, str]]:
             needle = json.dumps(value)[1:40]
             number = next((i for i, line in enumerate(raw, 1) if needle in line), 0)
             clean = re.sub(r"`[^`]*`", "CODE", value)
-            clean = re.sub(r"\$\$.*?\$\$", "MATHS", clean)
+            clean = re.sub(r"\$\$.*?\$\$", "EXPR", clean)
             clean = re.sub(r":ref(\[[^\]]*\])?\{#[^}]*\}", "REF", clean)
             result.append((number, clean))
     return result
@@ -109,6 +122,17 @@ BANNED_RE = words(BANNED)
 JUDGEMENT_RE = words(JUDGEMENTS)
 WEASEL_RE = words(WEASELS)
 VAGUE_RE = re.compile("|".join(VAGUE), re.I)
+TEXTBOOK_RE = re.compile("|".join(TEXTBOOK), re.I)
+# common British spellings (V9); "-ise" verbs are matched by stem so "promise", "exercise" stay
+BRITISH_RE = re.compile(
+    r"\bmaths\b|\b(memor|recogn|organ|summar|real|minim|maxim|emphas|categor|standard|general|"
+    r"visual|special|character|apolog|critic|prior|util|normal|factor)is(e|es|ed|ing|ation)\b|"
+    r"\b(colou?r(?=ed|s|ing)|colour|behaviour|favourite|neighbour|centre|centred|metre|litre|"
+    r"programme|practise|practised|practising|analyse|analysed|modelling|labelled|travelled|"
+    r"towards|whilst|amongst|grey)\b",
+    re.I,
+)
+HEDGES_RE = re.compile(r"\b(I think|I believe|I feel|in my opinion|arguably|perhaps|probably)\b", re.I)
 
 
 def scan(path: Path) -> list[str]:
@@ -126,7 +150,9 @@ def scan(path: Path) -> list[str]:
 
     for number, line in lines:
         for m in BANNED_RE.finditer(line):
-            add(number, "V3", f'banned word "{m.group(0)}"', line)
+            add(number, "V3", f'"{m.group(0)}": fine meaning "only" or in its plain sense, not to play down effort', line)
+        for m in BRITISH_RE.finditer(line):
+            add(number, "V9", f'British spelling "{m.group(0)}": use American English', line)
         for m in JUDGEMENT_RE.finditer(line):
             add(number, "V3", f'judgement word "{m.group(0)}"', line)
         if "—" in line or re.search(r"\s–\s|\s-\s|\s--\s", line):
@@ -141,11 +167,21 @@ def scan(path: Path) -> list[str]:
             add(number, "C7", f'weasel word "{m.group(0)}": make the claim specific', line)
         for m in VAGUE_RE.finditer(line):
             add(number, "F8", f'vague pointer "{m.group(0)}": name the thing', line)
+        # a colon or semicolon joining two parts of a sentence; colons that end a line introduce
+        # a list, and "**Term:**" or "[Link](...):" at the start of a list item are fine
+        body = re.sub(r"^\s*(\d+\.|[-*])\s+(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]*\)|LINK|CODE)\s*:?", "", line)
+        body = re.sub(r"https?://\S+|:\w+(\[[^\]]*\])?\{[^}]*\}|\d:\d", "", body)
+        if re.search(r";\s|:\s+\S", body) and not line.lstrip().startswith("|"):
+            add(number, "V8", "colon or semicolon inside a sentence: split it into two sentences", line)
+        for m in HEDGES_RE.finditer(line):
+            add(number, "H7", f'hedge "{m.group(0)}": state the claim plainly, or fix it', line)
+        for m in TEXTBOOK_RE.finditer(line.strip()):
+            add(number, "H6", f'textbook tell or stock opener "{m.group(0)}": say it in your own voice', line)
         if is_python and re.search(r"\bimagine\b", line, re.I):
             add(number, "S2", 'Python guides open with the point, not "Imagine..."', line)
         # quiz and exercise questions are real questions; only flag ones in running prose
         if not is_quiz and re.search(r"\?\s*$", line) and not line.lstrip().startswith(("|", "-", "1", "*")):
-            add(number, "V2", "possible rhetorical question", line)
+            add(number, "V2", "question: fine if the reader would really ask it and it is answered next", line)
         heading = re.match(r"#{2,6}\s+(.*)", line)
         if heading:
             caps = [
