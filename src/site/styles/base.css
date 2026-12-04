@@ -281,6 +281,15 @@ html {
   overflow-y: hidden;
   padding-block: 2px;
 }
+/* on desktop a display directly in a lesson's reading column may bleed into the spare room either
+   side of it (at least 75px from 1024px up), staying centered on the column; wider ones still
+   scroll, and displays inside boxes, lists and exercises keep to their frame. Lessons only: a blog
+   post's left side holds its details column */
+@media (min-width: 1024px) {
+  #nd-page .prose > .katex-display {
+    margin-inline: -4.5rem;
+  }
+}
 .lkb-figure-block {
   max-width: 100%;
   overflow-x: auto;
