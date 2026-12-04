@@ -4,23 +4,22 @@ description:
   Sets, elements and subsets, how to prove two sets are equal, and unions and intersections.
 ---
 
-Think of the guest list for a party. One person might write it as "everyone in my class" and another
-as a list of names, and both could mean exactly the same people. Mathematics talks about collections
-like this all the time, such as all the integers or all the solutions of an equation. A **set** is a
-name for such a collection.
+On the last page, "$$n$$ is even" and "the last digit of $$n$$ is $$0$$, $$2$$, $$4$$, $$6$$ or
+$$8$$" turned out to pick out exactly the same numbers. They look nothing alike, and it took a proof
+in each direction to show they agree. That's the situation sets are built for. A **set** is a
+collection of objects, and two descriptions give the same set when they let in exactly the same
+objects.
 
-In this guide we'll learn a few symbols that make statements about sets short and exact, and a
-standard way to check whether two descriptions give the same set.
-
-The guide has two passes. First learn the language of elements, subsets and the empty set. Then use
-that language to construct proofs about set equality, union and intersection. Keep asking one
-question: **what would an arbitrary object have to satisfy to belong to this set?**
+A set cares only about what's in it, so everything about a set comes down to one question. **What
+would an object have to satisfy to belong to it?** Every proof on this page answers that question
+for two sets and compares the answers.
 
 ## Sets and Elements
 
-Think of a set as a bag of things. All that matters about a bag is what is in it: there is no first
-or last item, and putting the same thing in twice doesn't give two of it. For any object, the one
-thing to ask is whether it is in the bag, and the answer is yes or no.
+A set works like a bag of things. All that matters about a bag is what is in it. There is no first
+or last item, and putting the same thing in twice doesn't give two of it. That's why a set never
+lists an element twice, even when two descriptions both include it. For any object, the one thing to
+ask is whether it is in the bag, and the answer is yes or no.
 
 :::definition[Sets and elements]{#set}
 
@@ -36,15 +35,15 @@ Two sets are **equal** when they have exactly the same elements.
 
 Let $$S = \{2, 3, 5, 7\}$$, the set of primes below $$10$$. Then $$5 \in S$$ and $$4 \notin S$$.
 
-The sets $$\{7, 5, 3, 2\}$$ and $$\{2, 2, 3, 5, 7\}$$ are both equal to $$S$$: they have the same
+The sets $$\{7, 5, 3, 2\}$$ and $$\{2, 2, 3, 5, 7\}$$ are both equal to $$S$$. They have the same
 elements, and neither order nor repeats count.
 
 :::
 
 ## Describing a Set
 
-A small set can be written out in full, between curly brackets: $$\{1, 2, 3\}$$. When there is a
-clear pattern, dots continue it, as in $$\{2, 4, 6, 8, \dots\}$$ for the positive even numbers.
+A small set can be written out in full, between curly brackets, as in $$\{1, 2, 3\}$$. When there is
+a clear pattern, dots continue it, as in $$\{2, 4, 6, 8, \dots\}$$ for the positive even numbers.
 
 Most sets in mathematics are too big to list, or have no clear pattern. So instead the set is given
 by a **test** that decides membership. The set
@@ -54,8 +53,8 @@ by a **test** that decides membership. The set
 ```
 
 is read "the set of all $$x$$ such that $$x^2 = 9$$". Its elements are exactly the objects that pass
-the test, which are $$3$$ and $$-3$$, so it equals $$\{-3, 3\}$$. The letter is only a placeholder:
-$$\{t : t^2 = 9\}$$ is the same set.
+the test, which are $$3$$ and $$-3$$, so it equals $$\{-3, 3\}$$. The letter is only a placeholder,
+so $$\{t : t^2 = 9\}$$ is the same set.
 
 The test should also say what kind of object is allowed in, because that can change the answer.
 Writing $$\mathbb{Z}$$ for the integers and $$\mathbb{R}$$ for the real numbers,
@@ -67,7 +66,7 @@ Writing $$\mathbb{Z}$$ for the integers and $$\mathbb{R}$$ for the real numbers,
 while $$\{x \in \mathbb{R} : 0 < x < 4\}$$ holds every real number strictly between $$0$$ and $$4$$,
 the interval $$(0, 4)$$ (:ref{#real-numbers/interval}).
 
-A test like this also says clearly what solving means. The **solution set** of an equation or
+A test like this also pins down what solving means. The **solution set** of an equation or
 inequality is the set of numbers that make it true, and solving is the job of describing that set
 plainly. For example, $$\{x \in \mathbb{R} : x^2 - 5x + 6 = 0\} = \{2, 3\}$$, and
 $$\{x \in \mathbb{R} : 2x - 1 > 5\}$$ is the interval $$(3, \infty)$$.
@@ -76,11 +75,11 @@ $$\{x \in \mathbb{R} : 2x - 1 > 5\}$$ is the interval $$(3, \infty)$$.
 
 The kinds of number built in the later chapters each form a set, with a standard name:
 
-| Set            | Elements                                                                               |
-| -------------- | -------------------------------------------------------------------------------------- |
-| $$\mathbb{Z}$$ | the [Integers](../02-numbers/02-integers.mdx): $$\dots, -2, -1, 0, 1, 2, \dots$$             |
-| $$\mathbb{Q}$$ | the [Rational Numbers](../02-numbers/08-rational-numbers.mdx), the fractions $$\frac{m}{n}$$ |
-| $$\mathbb{R}$$ | the [real numbers](../04-real-numbers/02-real-line.mdx), every point of the number line      |
+| Set            | Elements                                                                                                                                     |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| $$\mathbb{Z}$$ | the [Integers](../02-numbers/02-integers.mdx): $$\dots, -2, -1, 0, 1, 2, \dots$$                                                             |
+| $$\mathbb{Q}$$ | the [Rational Numbers](../02-numbers/08-rational-numbers.mdx), the fractions $$\frac{m}{n}$$, with $$m$$ and $$n$$ integers and $$n \neq 0$$ |
+| $$\mathbb{R}$$ | the [real numbers](../04-real-numbers/02-real-line.mdx), every point of the number line                                                      |
 
 So $$-3 \in \mathbb{Z}$$ but $$\frac{1}{2} \notin \mathbb{Z}$$, while
 $$\frac{1}{2} \in \mathbb{Q}$$. And $$\sqrt{2} \in \mathbb{R}$$, but $$\sqrt{2} \notin \mathbb{Q}$$,
@@ -90,10 +89,10 @@ belongs, so these notes write them out instead.
 
 ## Subsets
 
-One bag can sit inside another: if everything in the small bag is also in the big one, the small
-bag's contents are part of the big bag's. Sets work the same way. Every integer is a fraction, and
-every fraction is a real number, so the integers sit inside the rational numbers, which sit inside
-the real numbers.
+One bag can sit inside another. If everything in the small bag is also in the big one, the small
+bag's contents are part of the big bag's. Sets work the same way. Every integer $$n$$ is the
+fraction $$\frac{n}{1}$$, and every fraction is a real number, so the integers sit inside the
+rational numbers, which sit inside the real numbers.
 
 :::definition[Subset]{#subset}
 
@@ -103,12 +102,12 @@ is also an element of $$B$$.
 :::
 
 So $$\mathbb{Z} \subseteq \mathbb{Q} \subseteq \mathbb{R}$$. The definition doesn't ask for $$B$$ to
-have anything extra, so every set is a subset of itself: $$A \subseteq A$$.
+have anything extra, so every set is a subset of itself, $$A \subseteq A$$.
 
-"Every element of $$A$$ is in $$B$$" is a statement about every element at once, so it is proved in
-the usual way: take an element of $$A$$ that could be **any** element, and show it is in $$B$$. To
-show that $$A$$ is **not** a subset of $$B$$, one element of $$A$$ outside $$B$$ is enough. It is a
-counterexample (:ref{#counterexample}).
+"Every element of $$A$$ is in $$B$$" is a statement about every element at once, so it is proved
+with an arbitrary value, as in [Statements](./02-statements.mdx). Take an element of $$A$$ that
+could be **any** element, and show it is in $$B$$. To show that $$A$$ is **not** a subset of $$B$$,
+one element of $$A$$ outside $$B$$ is enough. It is a counterexample (:ref{#counterexample}).
 
 :::example[Proving a subset, and disproving one]
 
@@ -118,13 +117,15 @@ Let $$A = \{x \in \mathbb{R} : x > 5\}$$ and $$B = \{x \in \mathbb{R} : x > 2\}$
 
 - **Given:** take an arbitrary element $$x\in A$$. By the definition of $$A$$, this means $$x>5$$.
 - **Want:** show that the same $$x$$ belongs to $$B$$, which means showing $$x>2$$.
-- **Bridge:** since $$x>5$$ and $$5>2$$, transitivity gives $$x>2$$. Therefore $$x\in B$$.
+- **Bridge:** since $$x>5$$ and $$5>2$$, chaining the two inequalities gives $$x>2$$ (part 2 of
+  :ref{#real-numbers/inequality-rules}). Therefore $$x\in B$$.
 
 The argument works for any element of $$A$$, so $$A\subseteq B$$.
 
-**Prove that $$B$$ is not a subset of $$A$$.** We need one counterexample: an element of $$B$$ that
-is not in $$A$$. Choose $$3$$. It belongs to $$B$$ because $$3>2$$, but it does not belong to $$A$$
-because $$3\ngtr5$$. Therefore $$B\nsubseteq A$$.
+**Prove that $$B$$ is not a subset of $$A$$.** We need one counterexample, an element of $$B$$ that
+is not in $$A$$. Choose $$3$$. It belongs to $$B$$ because $$3>2$$, but it doesn't belong to $$A$$,
+because $$3$$ is not greater than $$5$$. So $$B$$ is not a subset of $$A$$, which we write
+$$B \nsubseteq A$$.
 
 :::
 
@@ -137,18 +138,21 @@ not a set.
 
 Let $$S = \{1, \{1\}, 2\}$$. Then $$1 \in S$$ and $$\{1\} \in S$$ because both objects appear in the
 list. Also $$\{1\} \subseteq S$$ because the only element of $$\{1\}$$ is $$1$$, which belongs to
-$$S$$. However, $$\{\{1\}\} \subseteq S$$ for a different reason: its only element is the set
+$$S$$. And $$\{\{1\}\} \subseteq S$$ too, for a different reason. Its only element is the set
 $$\{1\}$$, which also belongs to $$S$$. Always identify the object on each side before choosing
 $$\in$$ or $$\subseteq$$.
 
 :::
 
+The same care matters once sets are combined. A set whose elements are themselves sets, such as
+$$\{A, B\}$$, has just two elements, the sets $$A$$ and $$B$$, and not the elements inside them.
+
 ## The Empty Set
 
-Sometimes a test is one that nothing passes: no real number squares to $$-1$$, and no whole number
-lies strictly between $$3$$ and $$4$$. The collection of things passing such a test is still a
-perfectly good set. It has nothing in it, like an empty bag. This is useful, because it lets "this
-equation has no solutions" be said as "its solution set is empty".
+Sometimes nothing passes a test. No real number squares to $$-1$$, and no whole number lies strictly
+between $$3$$ and $$4$$. The collection of things passing such a test is still a perfectly good set.
+It has nothing in it, like an empty bag. This is useful, because it lets "this equation has no
+solutions" be said as "its solution set is empty".
 
 :::definition[The empty set]{#empty-set}
 
@@ -166,8 +170,8 @@ These are the same set, even though the tests look nothing alike. Two sets with 
 exactly the same elements, namely none, so they are equal. That is why you can say **the** empty
 set.
 
-The empty set is not the same as $$\{0\}$$. The set $$\{0\}$$ has one element, the number $$0$$; the
-empty set has none.
+The empty set is not the same as $$\{0\}$$. The set $$\{0\}$$ has one element, the number $$0$$, and
+the empty set has none.
 
 The empty set is a subset of $$\{1, 2, 3\}$$. To fail to be one, it would need an element that is
 not in $$\{1, 2, 3\}$$, and it has no elements at all. So there is nothing that could go wrong.
@@ -183,8 +187,8 @@ For every set $$A$$, $$\varnothing \subseteq A$$.
 **Want.** Prove that every element of $$\varnothing$$ belongs to $$A$$.
 
 **Assume the opposite.** Suppose, for a contradiction, that $$\varnothing$$ is not a subset of
-$$A$$. By the definition of “not a subset”, there would then be some object $$x$$ such that
-$$x\in\varnothing$$ but $$x\notin A$$.
+$$A$$. Being a subset means **every** element of $$\varnothing$$ is in $$A$$. So if it fails, there
+is **some** object $$x$$ with $$x\in\varnothing$$ but $$x\notin A$$ (:ref{#statement-negation}).
 
 **Reach a contradiction.** The statement $$x\in\varnothing$$ is impossible because the empty set has
 no elements.
@@ -194,20 +198,21 @@ $$\varnothing\subseteq A$$. Since $$A$$ was arbitrary, the empty set is a subset
 
 :::
 
-## Proof Applications
+## Turning the Definitions into Proofs
 
-The definitions now become proof instructions:
+Each definition tells you exactly what a proof has to do:
 
 - To prove $$A \subseteq B$$, take an arbitrary $$x \in A$$ and bridge to $$x \in B$$.
-- To disprove $$A \subseteq B$$, give one witness with $$x \in A$$ but $$x \notin B$$.
+- To disprove $$A \subseteq B$$, give one counterexample, an $$x$$ with $$x \in A$$ but
+  $$x \notin B$$.
 - To prove $$A = B$$, prove both subset directions separately.
 
-This is the same **Given → Want → Bridge** structure used for direct proofs. Membership in the first
-set is the given; membership in the second is the target.
+This is the plan from direct proofs. Membership in the first set is your Given, membership in the
+second is your Want, and the definitions supply the Bridge.
 
 ### Proving Two Sets Are Equal
 
-A set can be described in different ways: by a list, by a test, or by two tests that look quite
+A set can be described in different ways, by a list, by a test, or by two tests that look quite
 different. When two descriptions might give the same set, the way to check is to compare contents in
 both directions. Everything in the first bag must be in the second, **and** everything in the second
 must be in the first. Either check alone is not enough, since a small bag fits inside a big one
@@ -221,18 +226,17 @@ For sets $$A$$ and $$B$$, $$A = B$$ exactly when $$A \subseteq B$$ and $$B \subs
 
 :::proof{source="https://en.wikipedia.org/wiki/Set_(mathematics)#Properties_of_containment"}
 
-**Plan.** This is an “exactly when” statement, so we must prove two directions
-(:ref{#exactly-when}).
+This is an "exactly when" statement, so there are two directions to prove (:ref{#exactly-when}).
 
-**First direction: assume that $$A=B$$.** Our goal is to prove both subset statements. Equal sets
-have exactly the same elements (:ref{#set}). Therefore every element of $$A$$ is in $$B$$, which
-proves $$A\subseteq B$$. The same fact, read in the other direction, says that every element of
-$$B$$ is in $$A$$, which proves $$B\subseteq A$$.
+**First direction.** Assume that $$A=B$$. We want both subset statements. Equal sets have exactly
+the same elements (:ref{#set}). So every element of $$A$$ is in $$B$$, which proves
+$$A\subseteq B$$. The same fact, read the other way, says that every element of $$B$$ is in $$A$$,
+which proves $$B\subseteq A$$.
 
-**Second direction: assume that $$A\subseteq B$$ and $$B\subseteq A$$.** Our goal is to prove that
-the sets are equal. The first assumption says that every element of $$A$$ is in $$B$$. The second
-says that every element of $$B$$ is in $$A$$. Thus an object belongs to $$A$$ exactly when it
-belongs to $$B$$. The sets have the same elements, so $$A=B$$.
+**Second direction.** Assume that $$A\subseteq B$$ and $$B\subseteq A$$. We want to show that the
+sets are equal. The first assumption says that every element of $$A$$ is in $$B$$, and the second
+says that every element of $$B$$ is in $$A$$. So an object belongs to $$A$$ exactly when it belongs
+to $$B$$. The sets have the same elements, so $$A=B$$.
 
 **Conclusion.** Equality gives both subset relations, and both subset relations give equality.
 Therefore the two conditions are equivalent.
@@ -245,11 +249,11 @@ Let $$A = \{n \in \mathbb{Z} : n^2 = n\}$$ and $$B = \{0, 1\}$$. Here is a proof
 
 To prove that two sets are equal, we show that each is a subset of the other.
 
-**First direction: prove that $$A\subseteq B$$.**
+**First direction.** Prove that $$A\subseteq B$$.
 
 - **Given:** take an arbitrary $$n\in A$$. By the definition of $$A$$, $$n^2=n$$.
 - **Want:** prove that $$n\in B$$, which means proving that $$n=0$$ or $$n=1$$.
-- **Bridge:** rearrange and factor the equation:
+- **Bridge:** rearrange and factor the equation. The arrow $$\Longrightarrow$$ reads "which gives":
 
   ```math
   n^2=n \quad\Longrightarrow\quad n^2-n=0 \quad\Longrightarrow\quad n(n-1)=0.
@@ -259,11 +263,11 @@ To prove that two sets are equal, we show that each is a subset of the other.
   or $$n-1=0$$, so $$n=0$$ or $$n=1$$. In either case $$n\in B$$. Since the argument works for every
   $$n\in A$$, we have proved $$A\subseteq B$$.
 
-**Second direction: prove that $$B\subseteq A$$.**
+**Second direction.** Prove that $$B\subseteq A$$.
 
 - **Given:** take an arbitrary $$n\in B$$. Since $$B=\{0,1\}$$, either $$n=0$$ or $$n=1$$.
 - **Want:** prove that $$n\in A$$, which means checking that $$n^2=n$$.
-- **Bridge:** if $$n=0$$, then $$0^2=0$$; if $$n=1$$, then $$1^2=1$$. Thus either possible
+- **Bridge:** if $$n=0$$, then $$0^2=0$$, and if $$n=1$$, then $$1^2=1$$. Thus either possible
   element of $$B$$ satisfies the defining equation for $$A$$. Therefore $$B\subseteq A$$.
 
 **Conclusion.** Both subset directions hold, so $$A=B$$ by :ref{#set-equality}.
@@ -271,17 +275,17 @@ To prove that two sets are equal, we show that each is a subset of the other.
 :::
 
 This example shows the two halves of solving an equation. Working from the equation to a list of
-candidates, as in the first half, shows that every solution is on the list: the solution set is a
-**subset** of the list. Checking each candidate in the equation, as in the second half, shows that
-every candidate is a solution. Only both together show that the list is exactly the solution set.
-The check matters because some steps, like squaring both sides, can add candidates that are not
-solutions.
+candidates, as in the first half, shows that every solution is on the list. In other words, the
+solution set is a **subset** of the list. Checking each candidate in the equation, as in the second
+half, shows that every candidate is a solution. Only both together show that the list is exactly the
+solution set. The check matters because some steps, like squaring both sides, can add candidates
+that are not solutions.
 
 ## Union and Intersection
 
-Two sets can be put together in two ways: everything in either one, or only what they share. A class
-trip lists the pupils who chose the museum and the pupils who chose the zoo. The pupils on at least
-one list form one set, and the pupils on both lists form another.
+Two sets can be put together in two ways, as everything in either one, or only what they share. A
+class trip lists the students who chose the museum and the students who chose the zoo. The students
+on at least one list form one set, and the students on both lists form another.
 
 :::definition[Union and intersection]{#union-intersection}
 
@@ -294,16 +298,19 @@ $$B$$.
 For example, $$\{1, 2, 3\} \cup \{3, 4\} = \{1, 2, 3, 4\}$$ and
 $$\{1, 2, 3\} \cap \{3, 4\} = \{3\}$$. Two sets with no element in common, such as $$\{1, 2\}$$ and
 $$\{5\}$$, have the empty set as their intersection. Unions come up whenever an answer is made of
-separate pieces: the [Solving Inequalities](../04-real-numbers/09-inequalities.mdx) guide writes the
-numbers less than $$-1$$ or greater than $$2$$ as $$(-\infty, -1) \cup (2, \infty)$$.
+separate pieces. For example, the [Solving Inequalities](../04-real-numbers/09-inequalities.mdx)
+guide writes the numbers less than $$-1$$ or greater than $$2$$ as
+$$(-\infty, -1) \cup (2, \infty)$$.
 
-The word "or" in the definition includes the elements in both sets, as it does in a statement "$$P$$
-or $$Q$$", which is true when at least one of them is. So $$A \cap B$$ is always a subset of
-$$A \cup B$$.
+The word "or" in the definition includes the elements in both sets, so an element in both belongs to
+the union, as it does in a statement "$$P$$ or $$Q$$", which is true when at least one of them is.
+So $$A \cap B$$ is always a subset of $$A \cup B$$.
 
 ### Decide Membership One Object at a Time
 
-The definitions are most useful written as tests for a single object $$x$$:
+The definitions are most useful written as tests for a single object $$x$$. Here
+$$\Longleftrightarrow$$ is short for "exactly when", so each line says the two sides are true
+together:
 
 ```math
 \begin{aligned}
@@ -321,8 +328,8 @@ There are only four ways an object can relate to two sets:
 | no         | yes        | yes              | no               |
 | no         | no         | no               | no               |
 
-The union takes the first three rows: anything appearing in at least one set. The intersection takes
-only the first row: things appearing in both sets.
+The union takes the first three rows, anything appearing in at least one set. The intersection takes
+only the first row, things appearing in both sets.
 
 :::example[Ask about one object]
 
@@ -340,7 +347,12 @@ every positive integer together with the negative even integers and $$0$$.
 
 ### The Sets Fit Inside One Another
 
-Intersection keeps only shared elements, while union gathers everything. This immediately gives
+Intersection keeps only shared elements, and union gathers everything. So the intersection should
+sit inside each of the two sets, and each set should sit inside the union.
+
+:::proposition[How intersections and unions nest]{#union-intersection-containment}
+
+For any sets $$A$$ and $$B$$,
 
 ```math
 A\cap B\subseteq A\subseteq A\cup B
@@ -348,50 +360,31 @@ A\cap B\subseteq A\subseteq A\cup B
 A\cap B\subseteq B\subseteq A\cup B.
 ```
 
-:::proposition[Intersection is inside; union is outside]{#union-intersection-containment}
-
-For any sets $$A$$ and $$B$$,
-
-```math
-A\cap B\subseteq A,
-\qquad
-B\subseteq A\cup B.
-```
-
 :::
 
 :::proof{source="https://proofwiki.org/wiki/Intersection_is_Subset"}
 
-There are two subset statements, so we prove each by following an arbitrary element.
+There are four subset statements, and each is proved by following an arbitrary element $$x$$.
 
-**First statement: prove that $$A\cap B\subseteq A$$.**
+**Intersections.** Take $$x\in A\cap B$$. Membership in $$A\cap B$$ means that $$x$$ is in both
+$$A$$ and $$B$$, so in particular $$x\in A$$, and also $$x\in B$$. That proves
+$$A\cap B\subseteq A$$ and $$A\cap B\subseteq B$$.
 
-- **Given:** take an arbitrary $$x\in A\cap B$$.
-- **Want:** show that $$x\in A$$.
-- **Bridge:** membership in $$A\cap B$$ means that $$x$$ is in both $$A$$ and $$B$$. In
-  particular, $$x\in A$$.
-
-Therefore every element of $$A\cap B$$ belongs to $$A$$, so $$A\cap B\subseteq A$$.
-
-**Second statement: prove that $$B\subseteq A\cup B$$.**
-
-- **Given:** take an arbitrary $$x\in B$$.
-- **Want:** show that $$x\in A\cup B$$.
-- **Bridge:** an object belongs to the union when it belongs to at least one of the sets. We
-  already know that $$x\in B$$, so $$x\in A\cup B$$.
-
-Therefore every element of $$B$$ belongs to $$A\cup B$$, so $$B\subseteq A\cup B$$. The other two
-containments follow in exactly the same way, with $$A$$ and $$B$$ exchanged.
+**Unions.** Take $$x\in A$$. An object belongs to the union when it belongs to at least one of the
+sets, so $$x\in A\cup B$$. The same argument, starting from $$x\in B$$, shows $$x\in A\cup B$$. That
+proves $$A\subseteq A\cup B$$ and $$B\subseteq A\cup B$$.
 
 :::
 
 ### Disjoint and Nested Sets
 
-In two common situations, you can read off the union and intersection at once.
+In two situations you can read off the union and intersection at once.
 
 **No overlap.** Sets are **disjoint** when they have no shared elements, so $$A\cap B=\varnothing$$.
-For example, the even and odd integers are disjoint. Their union is all the integers because every
-integer is one or the other:
+Don't assume an intersection has something in it. Look for an element that passes both membership
+tests, because there may be none. For example, write $$E$$ for the even integers and $$O$$ for the
+odd ones. They are disjoint, and their union is all the integers, because every integer is even or
+odd and none is both (:ref{#numbers/even-or-odd}):
 
 ```math
 E\cap O=\varnothing,
@@ -411,17 +404,18 @@ A\cup B=B.
 For example, let $$A$$ be the multiples of $$4$$ and $$B$$ the even integers. Since every multiple
 of $$4$$ is even, $$A\subseteq B$$. Therefore $$A\cap B=A$$ and $$A\cup B=B$$.
 
-The empty set gives the most extreme version. It sits inside every set and contributes no elements:
+The empty set is the most extreme case of one set inside another, since $$\varnothing\subseteq A$$
+for every $$A$$ (:ref{#set-empty-subset}). So the nested rule gives
 
 ```math
-A\cap\varnothing=\varnothing,
+\varnothing\cap A=\varnothing,
 \qquad
-A\cup\varnothing=A.
+\varnothing\cup A=A.
 ```
 
 ### Proving Identities by Following an Element
 
-Set expressions obey useful laws. The order of two sets does not matter,
+Some facts about sets look too plain to need proof, like the order of two sets not mattering,
 
 ```math
 A\cup B=B\cup A,
@@ -437,7 +431,7 @@ A\cup A=A,
 A\cap A=A.
 ```
 
-These are not rules to memorise without a reason. Translate membership into **or** and **and**, and
+These aren't rules to memorize without a reason. Translate membership into **or** and **and**, and
 the reason becomes visible. For instance,
 
 ```math
@@ -463,8 +457,8 @@ The same method handles less obvious identities.
 A\cap(B\cup C)=(A\cap B)\cup(A\cap C).
 ```
 
-**Plan.** To prove that the two sets are equal, take an arbitrary object $$x$$ and show that it
-passes the membership test on the left exactly when it passes the test on the right.
+To prove the two sets are equal, take an arbitrary object $$x$$ and show that it passes the
+membership test on the left exactly when it passes the test on the right.
 
 ```math
 \begin{aligned}
@@ -477,21 +471,12 @@ x\in A\cap(B\cup C)
 \end{aligned}
 ```
 
-The middle step uses the familiar fact that “$$P$$ and ($$Q$$ or $$R$$)” means the same as “($$P$$
-and $$Q$$) or ($$P$$ and $$R$$).” We have shown that every object belongs to the left-hand set
-exactly when it belongs to the right-hand set. Therefore the sets are equal.
+The middle step uses the fact that "$$P$$ and ($$Q$$ or $$R$$)" means the same as "($$P$$ and $$Q$$)
+or ($$P$$ and $$R$$)". You can check it by trying each of the eight ways $$P$$, $$Q$$ and $$R$$ can
+be true or false. We have shown that every object belongs to the left-hand set exactly when it
+belongs to the right-hand set. Therefore the sets are equal.
 
 :::
-
-Four mistakes are worth checking for:
-
-- **Do not read “or” as “one but not both.”** An element in both sets belongs to their union.
-- **Do not repeat a shared element in a union.** Sets record membership, not how many times an
-  element appeared.
-- **Do not confuse $$A\cup B$$ with $$\{A,B\}$$.** The first contains the elements gathered from
-  $$A$$ and $$B$$; the second is a set whose elements are the two sets themselves.
-- **Do not assume an intersection is non-empty.** Look for an element satisfying both membership
-  tests; there may be none.
 
 ## Exercises
 
@@ -511,7 +496,9 @@ Write out each set by listing its elements.
 1. $$\{-2, -1, 0, 1, 2\}$$. The test includes $$-2$$ but not $$3$$.
 2. $$\{0, 4\}$$. The equation is $$x^2 - 4x = 0$$, that is, $$x(x - 4) = 0$$, so $$x = 0$$ or
    $$x = 4$$ (:ref{#numbers/zero-product}), and both pass the test.
-3. $$\varnothing$$. $$1^2 = 1$$ and $$2^2 = 4$$, so no integer squares to $$2$$ (:ref{#empty-set}).
+3. $$\varnothing$$. The squares of $$0$$ and $$1$$ are $$0$$ and $$1$$, an integer $$2$$ or larger
+   has square at least $$4$$, and a negative integer has the same square as its positive partner. So
+   no integer squares to $$2$$ (:ref{#empty-set}).
 4. $$\{1, 2, 3, 4, 6, 12\}$$.
 
 :::
@@ -555,12 +542,12 @@ these are true?
 
 :::solution
 
-1. True: $$1$$ is listed.
-2. False: the number $$2$$ is not one of the three elements. The set $$\{2\}$$ is.
-3. True: $$\{2\}$$ is listed as an element.
-4. True: the only element of $$\{1\}$$ is $$1$$, which is in $$A$$ (:ref{#subset}).
-5. False: the only element of $$\{2\}$$ is the number $$2$$, which is not in $$A$$.
-6. True: the only element of $$\{\{2\}\}$$ is the set $$\{2\}$$, which is in $$A$$.
+1. True. $$1$$ is listed.
+2. False. The number $$2$$ is not one of the three elements. The set $$\{2\}$$ is.
+3. True. $$\{2\}$$ is listed as an element.
+4. True. The only element of $$\{1\}$$ is $$1$$, which is in $$A$$ (:ref{#subset}).
+5. False. The only element of $$\{2\}$$ is the number $$2$$, which is not in $$A$$.
+6. True. The only element of $$\{\{2\}\}$$ is the set $$\{2\}$$, which is in $$A$$.
 
 "Is in" asks whether an object is one of the elements. "Is a subset of" asks whether every element
 of one set is an element of the other.
@@ -580,15 +567,17 @@ $$A \subseteq B$$, and show that $$B$$ is not a subset of $$A$$.
 
 - **Given:** take an arbitrary $$x\in A$$. Then $$x>3$$.
 - **Want:** show that $$x\in B$$, which means proving $$x^2>9$$.
-- **Bridge:** because $$x>3>0$$, both $$x$$ and $$3$$ are positive. Multiplying $$x>3$$ by $$x$$
-  gives $$x^2>3x$$, while multiplying it by $$3$$ gives $$3x>9$$ (part 4 of
-  :ref{#real-numbers/inequality-rules}). Hence $$x^2>3x>9$$, so $$x\in B$$.
+- **Bridge:** because $$x>3$$ and $$3>0$$, chaining gives $$x>0$$ (part 2 of
+  :ref{#real-numbers/inequality-rules}), so both $$x$$ and $$3$$ are positive. Multiplying $$x>3$$
+  by $$x$$ gives $$x^2>3x$$, while multiplying it by $$3$$ gives $$3x>9$$ (part 4 of
+  :ref{#real-numbers/inequality-rules}). Chaining these (part 2) gives $$x^2>9$$, so $$x\in B$$.
 
 This works for every $$x\in A$$, so $$A\subseteq B$$.
 
 **Next, prove that $$B\nsubseteq A$$.** We need one element of $$B$$ that is not in $$A$$. Choose
-$$-4$$. Since $$(-4)^2=16>9$$, we have $$-4\in B$$. But $$-4\ngtr3$$, so $$-4\notin A$$. This
-counterexample proves that $$B$$ is not a subset of $$A$$ (:ref{#counterexample}).
+$$-4$$. Since $$(-4)^2=16>9$$, we have $$-4\in B$$. But $$-4$$ is not greater than $$3$$, so
+$$-4\notin A$$. This counterexample proves that $$B$$ is not a subset of $$A$$
+(:ref{#counterexample}).
 
 :::
 
@@ -624,7 +613,7 @@ Prove that $$\{x \in \mathbb{R} : x(x - 2) = 3\} = \{-1, 3\}$$.
 Call the first set $$A$$ and the second $$B$$. By :ref{#set-equality}, we must prove two subset
 directions.
 
-**First direction: prove that $$A\subseteq B$$.**
+**First direction.** Prove that $$A\subseteq B$$.
 
 - **Given:** take an arbitrary $$x\in A$$, so $$x(x-2)=3$$.
 - **Want:** show that $$x\in B$$, meaning $$x=-1$$ or $$x=3$$.
@@ -641,7 +630,7 @@ directions.
   By the zero-product rule (:ref{#numbers/zero-product}), $$x-3=0$$ or $$x+1=0$$. Thus $$x=3$$ or
   $$x=-1$$, so $$x\in B$$. This proves $$A\subseteq B$$.
 
-**Second direction: prove that $$B\subseteq A$$.**
+**Second direction.** Prove that $$B\subseteq A$$.
 
 - **Given:** take an arbitrary $$x\in B$$. Then $$x=-1$$ or $$x=3$$.
 - **Want:** show that $$x(x-2)=3$$, which will place $$x$$ in $$A$$.
@@ -673,7 +662,7 @@ $$m^2$$ is even then $$m$$ is even.
 
 By :ref{#set-equality}, we prove each set is a subset of the other.
 
-**First direction: prove that $$A\subseteq B$$.**
+**First direction.** Prove that $$A\subseteq B$$.
 
 - **Given:** take an arbitrary $$n\in A$$. Then $$n=4k$$ for some integer $$k$$.
 - **Want:** show that $$n^2$$ is a multiple of $$8$$, so that $$n\in B$$.
@@ -686,12 +675,12 @@ By :ref{#set-equality}, we prove each set is a subset of the other.
   Since $$2k^2$$ is an integer, $$n^2$$ is a multiple of $$8$$. Therefore $$n\in B$$, proving
   $$A\subseteq B$$.
 
-**Second direction: prove that $$B\subseteq A$$.**
+**Second direction.** Prove that $$B\subseteq A$$.
 
 - **Given:** take an arbitrary $$n\in B$$. Then $$n^2=8j$$ for some integer $$j$$.
 - **Want:** show that $$n$$ is a multiple of $$4$$, so that $$n\in A$$.
-- **Bridge:** the equation $$n^2=8j$$ shows first that $$n^2$$ is even. By the stated fact, $$n$$
-  is therefore even, so $$n=2m$$ for some integer $$m$$. Substitute this:
+- **Bridge:** the equation $$n^2=8j$$ shows first that $$n^2$$ is even. By the stated fact, $$n$$ is
+  therefore even, so $$n=2m$$ for some integer $$m$$. Substitute this:
 
   ```math
   (2m)^2=8j
@@ -723,7 +712,7 @@ Let $$A=\{1,2,3,4\}$$ and $$B=\{3,4,5\}$$.
 :::solution
 
 1. The union contains every number appearing in at least one list, with no repeats. The intersection
-   contains only the numbers appearing in both:
+   contains only the numbers appearing in both.
 
    ```math
    A\cup B=\{1,2,3,4,5\},
@@ -758,7 +747,7 @@ A\cup B=B.
 
 We prove each equality by showing that its two sets contain exactly the same elements.
 
-**First identity: prove that $$A\cap B=A$$.**
+**First identity.** Prove that $$A\cap B=A$$.
 
 - **From left to right:** assume $$x\in A\cap B$$. Then $$x$$ belongs to both sets, so in particular
   $$x\in A$$. Thus $$A\cap B\subseteq A$$.
@@ -767,10 +756,10 @@ We prove each equality by showing that its two sets contain exactly the same ele
 
 Both subset directions hold, so $$A\cap B=A$$.
 
-**Second identity: prove that $$A\cup B=B$$.**
+**Second identity.** Prove that $$A\cup B=B$$.
 
 - **From left to right:** assume $$x\in A\cup B$$. Then $$x\in A$$ or $$x\in B$$. In the first case,
-  $$A\subseteq B$$ gives $$x\in B$$; in the second case we already have $$x\in B$$. Thus
+  $$A\subseteq B$$ gives $$x\in B$$. In the second case we already have $$x\in B$$. Thus
   $$A\cup B\subseteq B$$.
 - **From right to left:** assume $$x\in B$$. Membership in either set is enough for membership in
   the union, so $$x\in A\cup B$$. Hence $$B\subseteq A\cup B$$.
@@ -791,7 +780,7 @@ elements of $$A \cap B$$, and explain why $$A \cup B$$ can't be written out in f
 $$A = \{1, 2, 3, 4, 5, 6\}$$, and its even elements are $$2$$, $$4$$ and $$6$$, so
 $$A \cap B = \{2, 4, 6\}$$ (:ref{#union-intersection}). The union $$A \cup B$$ contains every even
 integer, and there are infinitely many of those, so no finite list holds them all. It can still be
-described: $$A \cup B = \{1, 3, 5\} \cup B$$, the even integers together with $$1$$, $$3$$ and
+described, as $$A \cup B = \{1, 3, 5\} \cup B$$, the even integers together with $$1$$, $$3$$ and
 $$5$$.
 
 :::
