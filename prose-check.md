@@ -159,7 +159,11 @@ claimed; the voice is in how it is said. These rules come first because the othe
 - **S5. Three or more items in a sentence become a list.** Introduce every list with a colon. No
   full stop after list items unless they are full sentences. Bold-led items use
   `**Term**: description`.
-- **S6. Bold only for a term being defined or a critical fact**, never for tone.
+- **S6. Bold the words that carry the lesson.** Bold a term where it is defined, and the key
+  phrases a lesson is about ("**for every**", "**there is**") where they are introduced and where
+  a sentence turns on them. Bold the contrasting words that make a point, as in "the opposite is
+  "**some** student failed", not "**every** student failed"". Quotes alone are easy to miss. Don't
+  bold every mention of a phrase, or bold stops meaning anything, and never bold for tone.
 - **S7. Assumed facts go in a box**: `:::remark[Rules for ...]{#id}`, ending "These are taken as
   given." with a `::see-also` link.
 - **S8. No "Common mistakes" or "In short" sections.**

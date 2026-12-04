@@ -10,9 +10,9 @@ $$3^2 = 9$$. But $$0^2 = 0$$, and $$0$$ isn't positive. So is the sentence true 
 on which numbers it means, and the sentence never says.
 
 That gap is what separates everyday language from a mathematical statement. In math, a claim fixes
-its meaning, so that it is either true or false with nothing left to guess. Here a few more words do
-the job, giving "the square of every whole number other than $$0$$ is positive". Written this
-carefully, the claim is ready to be proved or disproved.
+its meaning, so that it is either true or false with nothing left to guess. Adding a few words fixes
+it. "The square of every whole number other than $$0$$ is positive" leaves nothing to guess, so it's
+ready to be proved or disproved.
 
 ## What a Statement Is
 
@@ -52,19 +52,19 @@ even number times any integer is even (:ref{#numbers/parity-products}).
 
 ## For Every, There Is and There Is No
 
-Three phrases turn a sentence with a letter into a statement. They are "for every", "there is" and
-"there is no". Here are the first two at work:
+Giving $$x$$ a value turns "$$x + 3 = 7$$" into a statement, but only about that one value. To make
+a claim about every value of $$x$$, or about some value, you need one of three phrases. They are
+"**for every**", "**there is**" and "**there is no**". Here are the first two at work:
 
 - "**For every** number $$x$$, $$x + 0 = x$$" claims something about all values of $$x$$.
 - "**There is** a number $$x$$ with $$x + 3 = 7$$" claims that at least one value works.
 
-The two kinds of claim need different evidence, and the difference is worth getting completely
-clear, because proofs and counterexamples both rest on it. A "for every" claim has to hold in every
-case, so one failure makes it false. A "there is" claim needs only one success, so a single example
-proves it.
+The two kinds of claim need different evidence. A "**for every**" claim has to hold in every case,
+so one failure makes it false. A "**there is**" claim needs only one success, so a single example
+proves it. Every proof and disproof in this chapter rests on that difference.
 
-"There is no" is the opposite of "there is". "There is no whole number $$n$$ with $$n^2 = 10$$" says
-that every whole number fails.
+"**There is no**" is the opposite of "there is". "There is no whole number $$n$$ with $$n^2 = 10$$"
+says that every whole number fails.
 
 The phrase in front decides whether the same sentence is true or false. Take "$$n$$ is a multiple of
 $$3$$", about whole numbers $$n$$:
@@ -75,7 +75,7 @@ $$3$$", about whole numbers $$n$$:
 
 :::definition[For every and there is]{#quantifiers}
 
-Let $$P(x)$$ be a sentence about $$x$$.
+Let $$P(x)$$, read "P of x", stand for a sentence about $$x$$, such as "$$x + 3 = 7$$".
 
 - "**For every** $$x$$, $$P(x)$$" means that $$P(x)$$ is true whatever $$x$$ is. It is also written
   "for all $$x$$" or $$\forall x$$.
@@ -104,12 +104,15 @@ A **witness** is a particular value that proves a "there is" statement.
 
 ## The Opposite of a Statement
 
-To state the opposite of a "for every" or "there is" claim, you swap the quantifier. The opposite of
-"every student passed" is "some student failed", not "every student failed". The opposite of "there
-is a student who passed" is "every student failed".
+To state the opposite of a "for every" or "there is" claim, you **swap the quantifier** and turn the
+property into its opposite. The opposite of "every student passed" is "**some** student failed", not
+"**every** student failed". The opposite of "there is a student who passed" is "**every** student
+failed".
 
-This swap is why a counterexample works (:ref{#counterexample}). To show that a "for every" claim is
-false, you only need one case where it fails.
+This is why one failing case is enough. To show that a "for every" claim is false, you only need
+**one case** where it fails. That case is called a **counterexample** (:ref{#counterexample}). Proof
+by contradiction, which you'll meet in [What a Proof Is](./04-proofs.mdx), also starts from the
+opposite of a claim, so it only works when that opposite is stated correctly.
 
 :::remark[The opposite of a quantified statement]{#statement-negation}
 
@@ -121,21 +124,28 @@ false, you only need one case where it fails.
 
 :::
 
-"And" needs the same care. "$$m$$ and $$n$$ are both even" is false as soon as either one is odd. So
-its opposite is "at least one of $$m$$ and $$n$$ is odd", not "both are odd". In general, the
-opposite of "$$P$$ and $$Q$$" is "not $$P$$, or not $$Q$$".
+"**And**" needs the same care. "$$m$$ and $$n$$ are both even" is false as soon as either one is
+odd. So its opposite is "**at least one** of $$m$$ and $$n$$ is odd", not "**both** are odd". In
+general, the opposite of "$$P$$ **and** $$Q$$" is "not $$P$$, **or** not $$Q$$".
 
 :::example["Not every" does not mean "none"]
 
 The opposite of "every integer is even" is "there is an integer that is not even". The number $$1$$
-settles the opposite. Saying "no integer is even" would be a much stronger claim, and a false one.
+isn't even, so the opposite is true. Saying "no integer is even" would be a much stronger claim, and
+a false one.
 
 :::
 
-:ref{#contradiction} starts by supposing that a statement is false. So a proof by contradiction is
-only as good as the opposite you write down.
-
 ## Saying Which Numbers Are Allowed
+
+This page uses four kinds of number, and the next chapter, Numbers, builds each one properly:
+
+- The **whole numbers** are $$0, 1, 2, 3$$ and so on.
+- The **integers** add the negatives, so they run $$\dots, -2, -1, 0, 1, 2, \dots$$
+- A **fraction** is one integer divided by another that isn't $$0$$, like $$\frac{4}{3}$$ or
+  $$\frac{-3}{1}$$.
+- The **real numbers** are all the points on the number line, including numbers like $$\sqrt{3}$$
+  that aren't fractions.
 
 Whether a claim about "a number $$x$$" is true can depend on which numbers are allowed. "There is a
 number $$x$$ with $$3x = 4$$" is false if only whole numbers count. It is true if fractions are
@@ -170,12 +180,16 @@ x^2 = 9 \qquad x = 3
 ```
 
 Does the second follow from the first? Is it an assumption, or one possibility among several? The
-line doesn't say. The sentence "if $$x^2 = 9$$, then $$x = 3$$ or $$x = -3$$" does, and it is true.
+line doesn't say, so try writing it out as a sentence.
 
-Writing the sentence out also catches a mistake the bare equations hide. "If $$x^2 = 9$$, then
-$$x = 3$$" is false, because $$x = -3$$ also works. Linking words such as "so", "if … then", "for
-every" and "there is" turn a list of symbols into an argument that someone else can check. That's
-why every proof on this site is written in full sentences.
+The natural reading is "if $$x^2 = 9$$, then $$x = 3$$". Written out like that, it's false, because
+$$(-3)^2$$ is also $$9$$. The bare equations hid the mistake, and the sentence shows it. The true
+statement adds the case the line left out. It reads "if $$x^2 = 9$$, then $$x = 3$$ **or**
+$$x = -3$$".
+
+Linking words such as "so", "if … then", "for every" and "there is" turn a list of symbols into an
+argument that someone else can check. That's why every proof on this site is written in full
+sentences.
 
 Instructions need the same care. "Solve $$x^2 = 9$$" means find every number $$x$$ for which
 $$x^2 = 9$$ is true. Finding $$3$$ isn't enough. A full answer is "$$x = 3$$ or $$x = -3$$",
@@ -183,11 +197,21 @@ together with a reason why there are no others.
 
 ## Equal and Equivalent
 
-"Equal" and "equivalent" sound alike, but they compare different kinds of thing. Equal compares two
-numbers. Equivalent compares two statements.
+"Equal" and "equivalent" sound alike, and both come up when you solve equations, so they get mixed
+up. The difference is in what each one compares.
 
-The next guide shows how to prove that two statements are equivalent, by working in both directions.
-For now, the goal is to keep the two words apart.
+**Equal** compares two numbers. $$2 + 3$$ and $$10 \div 2$$ are two ways of writing the number
+$$5$$, so they're equal. Each side has a value, and "equal" says the two values are the same.
+
+**Equivalent** compares two sentences about the same letter, like "$$x + 3 = 7$$" and "$$x = 4$$".
+Neither has a value like $$5$$. Each becomes true or false once $$x$$ has a value, and which one
+depends on $$x$$. So it makes no sense to ask whether the two are the same number. What you can ask
+is whether they're true for the same values of $$x$$, and that's what "equivalent" means.
+
+The two ideas meet in every equation, because an equation is a sentence with an equals sign inside
+it. In "$$x + 3 = 7$$", the $$=$$ compares two numbers, $$x + 3$$ and $$7$$. Saying that
+"$$x + 3 = 7$$" is equivalent to "$$x = 4$$" compares two whole sentences. It claims they're true
+for exactly the same values of $$x$$, not that any two numbers are equal.
 
 ### Equal Means the Same Number
 
@@ -197,19 +221,16 @@ Equality is about the value, not the way it's written. In the same way, $$0.5 = 
 
 ### Equivalent Means True at the Same Times
 
-A statement isn't a number, so it can't be equal to another statement. The useful question is
-whether two statements are always true or false together. Try "$$x + 3 = 7$$" and "$$x = 4$$" for
-different values of $$x$$. When $$x$$ is $$4$$, both are true, and for every other value, both are
-false.
+Try "$$x + 3 = 7$$" and "$$x = 4$$" for different values of $$x$$. When $$x$$ is $$4$$, both are
+true, and for every other value, both are false. They never disagree, so they're equivalent.
 
-In the language of bets, equivalent statements always win or lose together. They can say quite
+In the language of bets, equivalent sentences always win or lose together. They can say quite
 different things in words, but you can never find a value that makes one true and the other false.
 
 :::definition[Equivalent statements]{#equivalent-statements}
 
-Two statements are **equivalent** if each is true exactly when the other is. Whenever one is true,
-so is the other, and whenever one is false, so is the other. This is the same as saying "the first
-is true exactly when the second is" (:ref{#exactly-when}).
+Two sentences about $$x$$ are **equivalent** if, for every value of $$x$$, both are true or both are
+false. In other words, the first is true exactly when the second is (:ref{#exactly-when}).
 
 :::
 
@@ -228,31 +249,32 @@ For a real number $$x$$:
 
 :::
 
-An equation contains an equals sign, so the two ideas get mixed up. Saying that "$$x + 3 = 7$$" is
-equivalent to "$$x = 4$$" doesn't claim that any two numbers are equal. It claims that the two
-equations are true for exactly the same values of $$x$$. The table puts the two side by side:
+The table puts the two side by side:
 
 |          | Equal                                | Equivalent                                   |
 | -------- | ------------------------------------ | -------------------------------------------- |
-| Compares | Two numbers, or expressions for them | Two statements                               |
+| Compares | Two numbers, or expressions for them | Two sentences about the same letter          |
 | Means    | They have the same value             | They are true for exactly the same values    |
 | Written  | $$=$$                                | "exactly when", or "is equivalent to"        |
 | Example  | $$4 \cdot 3 = 20 - 8$$               | "$$x + 3 = 7$$" is equivalent to "$$x = 4$$" |
 
+The next guide shows how to prove that two sentences are equivalent, by working in both directions.
+
 ## The Roles Played by Letters
 
-A letter in a proof does one of four jobs, and a proof goes wrong when two of them get confused:
+The $$x$$ in "for every $$x$$" and the $$x$$ in "there is an $$x$$" do different jobs. In the first,
+your argument has to work for any $$x$$ at all. In the second, you get to pick one. A proof goes
+wrong when it mixes these jobs up, so here are the four jobs a letter can do:
 
 - An **arbitrary value** is chosen without any special property beyond the stated domain. Proving
   the result for it proves the result for every allowed value.
 - A **witness** is one particular value introduced to establish a "there is" claim.
 - An **unknown** is a value to be found by solving an equation.
-- A **bound index**, such as $$i$$ in a sum, is a temporary counter whose meaning ends with the
-  expression that binds it.
+- A **bound index** is a counter, like the $$i$$ you'll meet in sums in
+  [Notation](./06-notation.mdx). Its meaning stops where the sum stops.
 
-An arbitrary value can't be chosen because it's convenient, and a witness has to be specific enough
-to check. The [Notation](./06-notation.mdx) guide comes back to indices and where a letter's meaning
-ends.
+An arbitrary value can't be chosen because it's convenient. A witness is the opposite, a value you
+pick on purpose so that anyone can check it.
 
 ### Different Letters Can Name the Same Number
 
@@ -318,14 +340,15 @@ work.
 
 :::solution
 
-1. Only "there is" works. $$n = 0$$ and $$n = 1$$ both satisfy $$n^2 = n$$, so "there is no" is
+1. Only "**there is**" works. $$n = 0$$ and $$n = 1$$ both satisfy $$n^2 = n$$, so "there is no" is
    false. $$n = 2$$ gives $$4 \neq 2$$, so "for every" is false.
-2. "For every" and "there is" both work. A square is never negative, so $$n^2 + 1 \ge 1 > 0$$ for
-   every $$n$$, and in particular for at least one. "There is no" is false.
-3. Only "there is no" works. $$2n$$ is even, and $$5$$ is odd, so no integer has $$2n = 5$$.
+2. "**For every**" and "**there is**" both work. A square is never negative, so
+   $$n^2 + 1 \ge 1 > 0$$ for every $$n$$, and in particular for at least one. "There is no" is
+   false.
+3. Only "**there is no**" works. $$2n$$ is even, and $$5$$ is odd, so no integer has $$2n = 5$$.
 
-When a "for every" claim is true, the matching "there is" claim is true as well, provided there is
-at least one integer to check. The reverse fails, as the first sentence shows.
+When a "for every" claim about integers is true, the matching "there is" claim is true too, because
+any integer you pick is an example. The reverse fails, as the first sentence shows.
 
 :::
 
@@ -410,9 +433,9 @@ every solution, not only one.
 Fill each gap with "equal" or "equivalent", or say that neither fits. Here $$x$$ is a real number.
 
 1. The numbers $$\frac{2}{4}$$ and $$0.5$$ are \_\_\_.
-2. The statements "$$x - 1 = 4$$" and "$$x = 5$$" are \_\_\_.
+2. The sentences "$$x - 1 = 4$$" and "$$x = 5$$" are \_\_\_.
 3. For every $$x$$, the numbers $$(x + 1)^2$$ and $$x^2 + 2x + 1$$ are \_\_\_.
-4. The statements "$$x^2 = 1$$" and "$$x = 1$$" are \_\_\_.
+4. The sentences "$$x^2 = 1$$" and "$$x = 1$$" are \_\_\_.
 
 :::solution
 
@@ -421,8 +444,8 @@ Fill each gap with "equal" or "equivalent", or say that neither fits. Here $$x$$
    between them (:ref{#equivalent-statements}).
 3. Equal. Multiplying out gives the same number whatever $$x$$ is. These are numbers, not
    statements, so "equivalent" doesn't apply.
-4. Neither. They are statements, so they can't be equal, and $$x = -1$$ makes the first true and the
-   second false, so they aren't equivalent.
+4. Neither. They are sentences, not numbers, so they can't be equal, and $$x = -1$$ makes the first
+   true and the second false, so they aren't equivalent.
 
 :::
 
@@ -446,7 +469,8 @@ allowed.
 
 **Goal.** Prove that the fraction equals $$a^2+ab+b^2$$.
 
-**Reasoning.** Factor the numerator by multiplying the proposed factorization back out:
+**Reasoning.** The claim says that dividing the top by $$a - b$$ leaves $$a^2 + ab + b^2$$. So check
+it by multiplying the two back together.
 
 ```math
 (a - b)(a^2 + ab + b^2) = a^3 + a^2 b + ab^2 - a^2 b - ab^2 - b^3 = a^3 - b^3.
