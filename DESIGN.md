@@ -6,6 +6,7 @@ colors:
   surface: "#FFFFFF"
   code-ground: "#E6E6E3"
   ink: "#0A0A0A"
+  text: "#2B2B29"
   ink-secondary: "#555553"
   grid-line: "#DDDDDA"
   mark-empty: "#858581"
@@ -14,7 +15,8 @@ colors:
   blog-blue: "#0050B4"
   paper-dark: "#121211"
   surface-dark: "#1C1C1A"
-  ink-dark: "#EDEDEA"
+  ink-dark: "#E6E6E2"
+  text-dark: "#C6C6C0"
   ink-secondary-dark: "#A3A39E"
   grid-line-dark: "#2C2C2A"
   mark-empty-dark: "#6E6E6A"
@@ -161,7 +163,7 @@ spacing:
 components:
   statement-block:
     backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
+    textColor: "{colors.text}"
     typography: "{typography.body}"
     rounded: "{rounded.none}"
     padding: "16px 20px 18px"
@@ -254,7 +256,8 @@ Poster paper and ink, one signal colour per room, and a separate warm palette fo
 - **Poster Paper** (`paper`): the page ground everywhere.
 - **White Card** (`surface`): statement blocks, guide cards, project tiles, the search field.
 - **Code Ground** (`code-ground`): code blocks only.
-- **Ink** (`ink`): all primary text, 2px rules, borders and done progress marks.
+- **Ink** (`ink`): headings, bold, links, interface labels, 2px rules, borders and done progress marks.
+- **Text** (`text`): running prose in the reading column. One step softer than ink, so headings and bold stand out and long reading doesn't glare, especially in dark mode.
 - **Secondary Ink** (`ink-secondary`): metadata, captions, sidenotes and placeholder text.
 - **Grid Line** (`grid-line`): the masthead grid, hairline row dividers and planned guide emblems.
 - **Empty Mark** (`mark-empty`): outlines of to-do progress marks.
