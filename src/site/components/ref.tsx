@@ -65,12 +65,12 @@ export function Ref({ id, label, href = `#${id}`, children }: RefProps) {
         );
       }}
     >
-      {/* a dotted underline sets these apart from ordinary links and hints at the preview; not-prose
-          opts out of the typography link styles so these apply */}
+      {/* styled as a link in site/styles/base.css (.lkb-ref); not-prose opts out of the typography
+          link styles */}
       <PreviewCard.Trigger
         href={elsewhere ? BASE + href : href}
         delay={300}
-        className="not-prose font-medium text-fd-foreground underline decoration-fd-muted-foreground decoration-dotted decoration-[1.5px] underline-offset-[3.5px] transition-colors hover:decoration-fd-primary data-popup-open:decoration-fd-primary"
+        className="lkb-ref not-prose"
       >
         {children ?? label}
       </PreviewCard.Trigger>

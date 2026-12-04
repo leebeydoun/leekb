@@ -99,8 +99,8 @@ html {
   color: inherit;
   font-weight: inherit;
   text-decoration-line: underline;
-  text-decoration-color: color-mix(in srgb, var(--lkb-accent) 55%, transparent);
-  text-decoration-thickness: 1px;
+  text-decoration-color: var(--lkb-accent);
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 0.22em;
   text-decoration-skip-ink: auto;
   transition:
@@ -110,6 +110,23 @@ html {
 :is(#nd-page, .lkb-article) .prose :where(a:not(.no-underline)):hover {
   color: var(--lkb-accent-text);
   text-decoration-color: var(--lkb-accent);
+}
+
+/* links to a statement: like any link, but with a dashed underline, so a reader can tell it opens
+   a statement (and previews it on hover) rather than another page */
+.lkb-ref {
+  color: var(--lkb-ink);
+  font-weight: 500;
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: var(--lkb-accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  transition: color 120ms ease-out;
+}
+.lkb-ref:hover,
+.lkb-ref[data-popup-open] {
+  color: var(--lkb-accent-text);
 }
 
 /* lists: square bullets and Archivo numbers, both in the room's colour */

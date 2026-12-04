@@ -434,13 +434,22 @@
 
 /* ---------- accordions (exercise sets, solutions, summaries) ---------- */
 
-/* a toggle between two rules, not a box: exercise boxes sit inside it */
+/* a toggle between two hairlines, not a box: exercise boxes sit inside it. The heavy ink rules
+   are kept for the page's structure (top bar, masthead, the end of the lesson), so these are
+   lighter */
 :is(#nd-page, .lkb-article) [data-orientation="vertical"]:not([data-orientation] [data-orientation]) {
   margin-block: 24px;
   background: transparent;
   border: 0;
-  border-block: var(--lkb-rule) solid var(--lkb-ink);
+  border-block: var(--lkb-hairline) solid var(--lkb-mark-empty);
   border-radius: 0;
+}
+/* the last thing on the page needs no line under it: the end of the lesson draws one */
+:is(#nd-page, .lkb-article)
+  .prose
+  > [data-orientation="vertical"]:not([data-orientation] [data-orientation]):last-child {
+  border-bottom: 0;
+  margin-bottom: 0;
 }
 :is(#nd-page, .lkb-article) h3[data-accordion-value] {
   font: 600 17px/24px var(--lkb-sans);
