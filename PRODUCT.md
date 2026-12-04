@@ -36,7 +36,7 @@ These are the explanations Lee wanted when first meeting the material, written w
 
 - Content is written as MDX in `content/`. A guide is a subject such as Basic Mathematics, each chapter is a folder and each lesson is a page. Maths uses KaTeX and custom directives for statements (definitions, theorems, proofs, examples), and every lesson has its own exercises.
 - Quizzes live in `public/quizzes`, and downloadable exercise bundles in `public/downloads`. The Python exercises are a `uv` project that the build checks.
-- Interactive and static figures are React components in `src/components/*-illustrations`.
+- The code is split in two. `src/site` is the core design: layout, rooms, statement blocks, quizzes and the diagram kit, and it builds with no guides at all. `src/guides/<guide>` holds a guide's own figures, interactive diagrams and directives, registered in `src/guides/index.ts`. The site never imports a guide.
 - Lee runs the dev server locally, and the writing follows the house rules in `prose-check.md`.
 
 ## Capabilities and Constraints

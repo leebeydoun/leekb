@@ -7,35 +7,36 @@ import remarkMath from "remark-math";
 import remarkDirective from "remark-directive";
 import defaultMdxComponents, { createRelativeLink } from "fumadocs-ui/mdx";
 import rehypeKatex from "rehype-katex";
-import { remarkComponents } from "./src/lib/remark-components";
-import { remarkStatements } from "./src/lib/remark-statements";
-import { mdxComponents } from "./src/components/mdx";
+import { remarkComponents } from "./src/site/lib/remark-components";
+import { remarkStatements } from "./src/site/lib/remark-statements";
+import { siteMdxComponents } from "./src/site/components/mdx";
+import { guideComponents, guideExtensions, subjects } from "./src/guides";
 import { createNotebookLayoutPage } from "fumapress/layouts/notebook";
-import { searchPlugin } from "./src/lib/search-plugin";
-import { SiteHeader } from "./src/components/site-header";
-import { PageGrid } from "./src/components/page-grid";
+import { searchPlugin } from "./src/site/lib/search-plugin";
+import { SiteHeader } from "./src/site/components/site-header";
+import { PageGrid } from "./src/site/components/page-grid";
 import {
   ContentsFolder,
   ContentsItem,
   ContentsSeparator,
-} from "./src/components/contents-item";
-import { HomePage } from "./src/components/home/home-page";
-import { readCatalogue } from "./src/lib/catalogue";
+} from "./src/site/components/contents-item";
+import { HomePage } from "./src/site/components/home/home-page";
+import { readCatalogue } from "./src/site/lib/catalogue";
 import { blogPlugin } from "fumapress/plugins/blog";
 import { z } from "zod";
-import { RoomLayout } from "./src/components/room-layout";
-import { BlogPostPage } from "./src/components/blog/post-page";
+import { RoomLayout } from "./src/site/components/room-layout";
+import { BlogPostPage } from "./src/site/components/blog/post-page";
 import {
   BlogIndex,
   BlogTopic,
   BlogTopics,
-} from "./src/components/blog/blog-index";
-import { isPost, readPosts } from "./src/lib/posts";
-import { readProjects } from "./src/lib/projects";
-import { projectsPlugin } from "./src/lib/projects-plugin";
-import { rooms } from "./src/lib/rooms-fs";
-import { sidebarTitlesPlugin } from "./src/lib/sidebar-titles";
-import { stripOrder } from "./src/lib/content-order";
+} from "./src/site/components/blog/blog-index";
+import { isPost, readPosts } from "./src/site/lib/posts";
+import { readProjects } from "./src/site/lib/projects";
+import { projectsPlugin } from "./src/site/lib/projects-plugin";
+import { rooms } from "./src/site/lib/rooms-fs";
+import { sidebarTitlesPlugin } from "./src/site/lib/sidebar-titles";
+import { stripOrder } from "./src/site/lib/content-order";
 
 const NotebookLayout = createNotebookLayoutPage<typeof config.$context>({
   render: () => ({
@@ -79,7 +80,8 @@ const docs = defineDocs({
       remarkPlugins: [
         remarkMath,
         remarkDirective,
-        remarkComponents,
+        // the site's directives, plus each guide's own (src/guides/index.ts)
+        [remarkComponents, guideExtensions],
         remarkStatements,
       ],
       rehypePlugins: (v) => [rehypeKatex, ...v],
@@ -114,7 +116,7 @@ const config = defineConfig({
       const body = await press.getPageBody(props.page);
       return (
         <HomePage
-          subjects={readCatalogue(source.getPageTree(props.lang))}
+          subjects={readCatalogue(source.getPageTree(props.lang), subjects)}
           intro={body?.node}
           posts={rooms.blog ? (await readPosts()).slice(0, 6) : []}
           projects={rooms.projects ? await readProjects() : []}
@@ -126,12 +128,14 @@ const config = defineConfig({
 })
   .adapters(
     fumadocsMdx({
-      // the defaults, plus our components so content files can use them without importing
+      // the defaults, plus the site's and the guides' components, so content files can use
+      // them without importing
       async getMdxComponents(page) {
         return {
           ...defaultMdxComponents,
           a: createRelativeLink(await this.getLoader(), page),
-          ...mdxComponents,
+          ...siteMdxComponents,
+          ...guideComponents,
         };
       },
     }),

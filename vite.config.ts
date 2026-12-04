@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import press from "fumapress/vite";
 import { fumadocsMdx } from "fumadocs-mdx/vite";
-import { rooms } from "./src/lib/rooms-fs";
+import { rooms } from "./src/site/lib/rooms-fs";
 
 export default defineConfig({
   plugins: [
