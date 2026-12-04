@@ -3,83 +3,83 @@ title: What a Proof Is
 description: What counts as a proof, direct proofs, counterexamples, contradiction and cases.
 ---
 
-Pick a whole number, square it, then add the number you started with. Starting from $$3$$ gives
-$$12$$, from $$4$$ gives $$20$$ and from $$7$$ gives $$56$$, and all three are even. You could keep
-checking for an hour and still only know about the numbers you tried. A **proof** settles it for
-every number at once, by showing why the answer has to be even.
+Square a whole number, add the number you started with, and the answer is even. $$3$$ gives $$12$$,
+$$4$$ gives $$20$$ and $$7$$ gives $$56$$. I could keep checking for an hour and still only know
+about the numbers I tried. A **proof** settles it for every number at once, by showing why the
+answer has to be even.
 
-Most proofs follow a small number of patterns. The central skill in this guide is not recognising a
-finished proof but constructing one. We will use the same planning frame repeatedly:
+Reading a finished proof is one thing. Building one yourself is harder, and the same three-step plan
+works again and again:
 
 ```math
 \textbf{Given} \quad\longrightarrow\quad \textbf{Bridge}\quad\longrightarrow\quad \textbf{Want}.
 ```
 
-Once direct construction is familiar, we will add counterexamples, contradiction and cases.
+That's the order a finished proof runs in. When you plan one, write down the Given and the Want
+first, and only then look for the Bridge. Induction gets its own guide later,
+[Proof by Induction](./07-induction.mdx).
 
-The previous guide explains ["if, then" statements](./03-implications.mdx). A later guide develops
-[induction](./07-induction.mdx).
-
-The examples use even and odd numbers and remainders. These are defined in the
-[Numbers](../02-numbers/06-divisibility.mdx) chapter, but you only need the familiar meanings: an even
-number is $$2$$ times a whole number, and an odd number is one more than an even number.
+The examples use even and odd numbers, written in symbols as in
+[If, Then and Exactly When](./03-implications.mdx). An even integer is $$2k$$ and an odd one is
+$$2k + 1$$, for some integer $$k$$.
 
 ## What a Proof Is
 
-Think of a proof as an explanation good enough to convince a careful sceptic. Saying "I tried
-$$2 + 4$$, $$6 + 8$$ and $$10 + 12$$, and they all came out even" won't do, because the sceptic can
-always ask about the next pair. What convinces them is a reason that works for every pair at once. A
-proof is that kind of reason, written so that each step can be checked.
+A proof is an explanation good enough to convince a careful skeptic. Saying "I tried $$2 + 4$$,
+$$6 + 8$$ and $$10 + 12$$, and they all came out even" won't do, because the skeptic can always ask
+about the next pair. What convinces them is a reason that works for every pair at once. A proof is
+that kind of reason, written so that each step can be checked.
 
-A **proof** is a chain of steps that starts from things you already accept and ends at the statement
-you want. Every step has to be justified by one of three things:
+Written down, that reason is a chain of steps that starts from things you already accept and ends at
+the statement you want. Every step has to be justified by one of three things:
 
 - a **definition**, which says exactly what a word means
 - a **basic rule** taken as given, such as $$a + b = b + a$$
 - a **result proved earlier**
 
-Nothing else is allowed: not "it looks true", not "it works for the examples I tried". In return, a
-proof settles a question **for every case at once**, including the infinitely many cases nobody will
-ever check by hand. That is what makes it so much stronger than checking examples.
+Nothing else counts. "It looks true" doesn't, and neither does "it works for the examples I tried".
+In return, a proof settles a question **for every case at once**, including the infinitely many
+cases nobody will ever check by hand. That is what makes it so much stronger than checking examples.
 
-In these notes a proof sits under the statement it proves, in a box marked _Proof_, and ends with
-the symbol ∎ to show that the argument is finished. Other books and lecture notes mark the end of a
-proof in different ways, so you may meet any of these:
+On this site a proof sits under the statement it proves, on a shaded panel marked _Proof_, and ends
+with a small filled square to show that the argument is finished. Other books and lecture notes mark
+the end of a proof in different ways, so you may meet any of these:
 
-- **∎ or □**: a filled or hollow square, called a tombstone or Halmos box after the mathematician
-  who made it popular
+- **∎ or □**: a filled or hollow square, called a tombstone, or a Halmos box after Paul Halmos, the
+  mathematician who made it popular
 - **Q.E.D.**: short for the Latin _quod erat demonstrandum_, "which was to be shown"
 - **A closing sentence**: words such as "as required" or "this completes the proof"
 
-They all mean the same thing: the argument is complete.
+They all mean the same thing. The argument is complete.
 
-A polished proof usually hides the false starts that produced it. When learning, separate two
-versions:
+A polished proof hides the false starts that produced it. While you're learning, keep two versions
+apart:
 
-- the **planning version**, where you unpack definitions, work forwards from the given, work
-  backwards from the target and try possible bridges;
-- the **finished version**, which runs forwards in a short, checkable order.
+- the **planning version**, where you unpack definitions, work forward from what you're given, work
+  backward from the target and try possible bridges
+- the **finished version**, which runs forward in a short, checkable order
 
-Needing scratch work is not a weakness. It is where most proof construction happens.
+Needing scratch work isn't a weakness. It's where most of the real work happens.
 
 ### Letters Stand for Every Number at Once
 
 Statements in mathematics usually talk about letters, as in "for any integers $$a$$ and $$b$$,
-$$a + b = b + a$$". The letter doesn't stand for one particular number that has been forgotten: it
+$$a + b = b + a$$". The letter doesn't stand for one particular number that has been forgotten. It
 stands for any integer at all. A proof about $$a$$ and $$b$$ may only use facts that are true of
-**every** integer, and that is exactly why its conclusion holds for every integer.
+**every** integer, together with whatever the statement assumes about $$a$$ and $$b$$. That is
+exactly why its conclusion holds for every integer the statement covers.
 
-The words around a letter say whether it means every number or only some: "for every" or "there is"
-(:ref{#quantifiers}). Definitions often hide a "there is". For example, "$$n$$ is even" means
-$$n = 2k$$ for **some** integer $$k$$ (:ref{#numbers/even-odd}). Spotting these hidden phrases is
-the first step in most proofs.
+The words around a letter say whether it means every number or only some. They are "for every" or
+"there is" (:ref{#quantifiers}). Definitions often hide a "there is". For example, "$$n$$ is even"
+means $$n = 2k$$ for **some** integer $$k$$ (:ref{#numbers/even-odd}). Spotting these hidden phrases
+is the first step in most proofs.
 
 ### Saying the Opposite
 
 Several proof methods below start by supposing that a statement is **false**, so they rely on saying
-"not" correctly. The rules are on the Statements page (:ref{#statement-negation}): to deny that all
-swans are white, you only need one swan that isn't; and the opposite of "both are even" is "at least
-one is odd", not "both are odd".
+"not" correctly. The rules are in Statements (:ref{#statement-negation}). To deny that all swans are
+white, you only need one swan that isn't. The opposite of "both are even" is "at least one is odd",
+not "both are odd".
 
 ## Direct Proofs
 
@@ -97,13 +97,13 @@ answer must take, the algebra usually tells you what to do.
 
 **Claim.** If $$a$$ and $$b$$ are even, then $$a + b$$ is even.
 
-**Given.** Let $$a$$ and $$b$$ be even integers. By the definition of even, there are integers
-$$k$$ and $$l$$ such that $$a = 2k$$ and $$b = 2l$$. We use two different letters because $$a$$ and
-$$b$$ need not be equal.
+**Given.** Let $$a$$ and $$b$$ be even integers. By the definition of even, there are integers $$k$$
+and $$l$$ such that $$a = 2k$$ and $$b = 2l$$. We use two different letters because $$a$$ and $$b$$
+need not be equal.
 
 **Want.** Show that $$a+b$$ is even. In other words, write $$a+b$$ as $$2$$ times an integer.
 
-**Bridge.** Substitute the expressions supplied by the assumption, then factor out $$2$$:
+**Bridge.** Substitute what you were given, then factor out $$2$$:
 
 ```math
 \begin{aligned}
@@ -136,9 +136,9 @@ which proves that $$n$$ is a multiple of $$3$$.
 
 :::
 
-It is fine, and often wise, to work **backwards** on scrap paper, starting from the target and
-asking "what would I need for this to be true?". But the written proof should run forwards, from
-what is given to what is wanted, so that every step follows from the ones before it.
+It's fine, and often wise, to work **backward** on scrap paper, starting from the target and asking
+"what would I need for this to be true?". But the written proof should run forward, from what is
+given to what is wanted, so that every step follows from the ones before it.
 
 :::example[From a frame to a proof]
 
@@ -161,9 +161,9 @@ integer $$k$$.
 ab=(2k)b=2(kb).
 ```
 
-The product $$kb$$ is an integer, so this has the required form. Therefore $$ab$$ is even. The
-finished proof is short because the planning frame already identified its first line, target and
-route.
+The product $$kb$$ is an integer, so this has the required form. Therefore $$ab$$ is even. Once the
+frame is filled in, the proof has nothing left to find. The Given line says what to substitute, and
+the Want line says to pull out a $$2$$.
 
 :::
 
@@ -172,34 +172,37 @@ Before accepting a direct proof, audit it:
 1. Was every letter introduced with a domain and a role?
 2. Did the argument use only the given information, definitions and established results?
 3. Does the final line have exactly the form required by the target definition?
-4. Could the arbitrary starting value have been any allowed value?
+4. Did the proof use anything about the starting value beyond what the claim allows? If it quietly
+   picked a convenient value, it only proves the claim for that value.
 
 ## Other Proof Methods
 
-Direct proof is the default: start there unless the shape of the claim suggests something else. The
-remaining methods solve different jobs:
+Direct proof is the default, so start there unless the shape of the claim suggests something else.
+The other methods suit different jobs:
 
 | Shape of the task                                | Useful method         |
 | ------------------------------------------------ | --------------------- |
-| A universal statement may be false               | seek a counterexample |
+| A "for every" statement may be false             | seek a counterexample |
 | The claim says something cannot exist            | contradiction         |
-| Every object falls into a few exhaustive kinds   | cases                 |
-| “If $$P$$ then $$Q$$” is easier from “not $$Q$$” | contrapositive        |
+| Every object falls into one of a few kinds       | cases                 |
+| "If $$P$$ then $$Q$$" is easier from "not $$Q$$" | contrapositive        |
 
 ## Examples Can't Prove, but One Example Can Disprove
 
 Checking examples is an excellent way to guess what is true. It can never prove a "for every"
-statement, though, because however many cases you check, there are always infinitely many left. On
-the other hand, a single case where a statement fails is enough to show that it is false.
+statement about infinitely many numbers, though, because however many cases you check, there are
+always infinitely many left. On the other hand, a single case where a statement fails is enough to
+show that it is false.
 
 :::definition[Counterexample]{#counterexample}
 
-A **counterexample** to a statement about every number is one particular number for which the
-statement is false.
+A **counterexample** to a "for every" statement is one particular case, a single number or a choice
+of several, for which the claim fails. If the claim has the form "if $$P$$, then $$Q$$", the case
+must make $$P$$ true and $$Q$$ false.
 
 :::
 
-This is the rule for opposites (:ref{#statement-negation}) at work: "not every number has property
+This is the rule for opposites (:ref{#statement-negation}) at work. "Not every number has property
 $$P$$" means "some number fails to have it", and a counterexample is that number.
 
 :::example[Patterns can break]
@@ -220,15 +223,16 @@ counterexample.
 Counterexamples also catch tempting mistakes, such as treating $$(a + b)^2$$ as $$a^2 + b^2$$.
 Taking $$a = b = 1$$ gives $$4$$ for the first and $$2$$ for the second, so the two are different.
 
-When hunting for a counterexample, try the awkward cases first: $$0$$, $$1$$, negative numbers, two
-equal numbers, and small numbers you can work out in your head. A false statement usually fails at
-one of these.
+When hunting for a counterexample, try the awkward cases first, such as $$0$$, $$1$$, negative
+numbers, two equal numbers, and small numbers you can work out in your head. They cost almost
+nothing to check, so try them first. They won't always work, though. The pattern above held for nine
+numbers before it broke.
 
 ## Proof by Contradiction
 
-People argue this way all the time. "If it had rained in the night, the pavement would be wet. The
-pavement is dry, so it didn't rain." You take the idea you want to rule out, follow it to its
-consequences, and find one that can't be right. Then the idea itself has to go.
+You already argue by contradiction in everyday life. "If it had rained in the night, the sidewalk
+would be wet. The sidewalk is dry, so it didn't rain." You take the idea you want to rule out,
+follow it to its consequences, and find one that can't be right. Then the idea itself has to go.
 
 In a proof, the idea you want to rule out is that the statement is false. So to prove that something
 is true, you suppose that it is **false**, and show that this leads to something impossible.
@@ -239,7 +243,8 @@ To prove a statement $$S$$:
 
 1. Suppose $$S$$ is false.
 2. Using that supposition, together with definitions, rules and earlier results, reach something
-   impossible: a statement that contradicts itself, or contradicts something already known.
+   impossible, such as a statement that contradicts itself, or one that contradicts something
+   already known.
 3. Conclude that the supposition was wrong, so $$S$$ is true.
 
 :::
@@ -296,21 +301,24 @@ impossible (:ref{#numbers/even-or-odd}).
 
 Proof by contradiction is especially useful for statements that say something **doesn't** exist,
 like these two, because "it does exist" gives you something concrete to work with. The most famous
-example, in the [Numbers](../02-numbers/10-irrational-numbers.mdx) chapter, shows that no fraction squares
-to $$2$$. It supposes that one does, writes it in lowest form, and shows that its top and bottom
-would then both have to be even, which lowest form rules out.
+example, in the [Numbers](../02-numbers/10-irrational-numbers.mdx) chapter, shows that no fraction
+squares to $$2$$. It supposes that one does, writes it in lowest terms, and shows that its top and
+bottom would then both have to be even, which lowest terms rules out.
 
-A related method, proving the contrapositive, is explained on the [next page](./03-implications.mdx).
-The two are so close that the same argument can often be written either way. Take the claim "if
-$$n^2$$ is even, then $$n$$ is even".
+A related method, proving the contrapositive, is in the previous guide,
+[If, Then and Exactly When](./03-implications.mdx). The two are so close that the same argument can
+often be written either way. Take the claim "if $$n^2$$ is even, then $$n$$ is even".
 
-- **By contradiction**: suppose $$n^2$$ is even but $$n$$ is odd. An odd number squared is odd, so
-  $$n^2$$ is odd. That clashes with $$n^2$$ being even, so $$n$$ must be even.
+- **By contradiction**: suppose $$n^2$$ is even but $$n$$ is odd. An odd number squared is odd
+  (:ref{#numbers/squares-parity}), so $$n^2$$ is odd. That clashes with $$n^2$$ being even, so $$n$$
+  must be even.
 - **By the contrapositive**: suppose $$n$$ is odd. An odd number squared is odd, so $$n^2$$ is odd.
-  So whenever $$n^2$$ is even, $$n$$ can't be odd.
+  That proves "if $$n$$ is odd, then $$n^2$$ is odd", which is the contrapositive, so whenever
+  $$n^2$$ is even, $$n$$ is even.
 
-The key step, that an odd number squared is odd, is the same in both. The second version is shorter,
-because it doesn't need to set up a clash at the end.
+The key step, that an odd number squared is odd, is the same in both. Both also use the fact that an
+integer that isn't even is odd, and no integer is both (:ref{#numbers/even-or-odd}). The second
+version is shorter, because it doesn't need to set up a clash at the end.
 
 ## Splitting into Cases
 
@@ -322,11 +330,12 @@ a hole.
 
 **Claim.** For every integer $$n$$, the number $$n^2 + n$$ is even.
 
-**Plan.** Let $$n$$ be an arbitrary integer. Every integer is either even or odd
-(:ref{#numbers/even-or-odd}), so these two cases cover every possible $$n$$. In each case our goal
-is to write $$n^2+n$$ as $$2$$ times an integer.
+**Given.** Let $$n$$ be an arbitrary integer. Every integer is either even or odd
+(:ref{#numbers/even-or-odd}), so these two cases cover every possible $$n$$.
 
-**Case 1: assume $$n$$ is even.** Then $$n=2k$$ for some integer $$k$$, and
+**Want.** In each case, write $$n^2+n$$ as $$2$$ times an integer.
+
+**Case 1.** Assume $$n$$ is even. Then $$n=2k$$ for some integer $$k$$, and
 
 ```math
 n^2+n=(2k)^2+2k=4k^2+2k=2(2k^2+k).
@@ -334,7 +343,7 @@ n^2+n=(2k)^2+2k=4k^2+2k=2(2k^2+k).
 
 Since $$2k^2+k$$ is an integer, $$n^2+n$$ is even in this case.
 
-**Case 2: assume $$n$$ is odd.** Then $$n=2k+1$$ for some integer $$k$$, and
+**Case 2.** Assume $$n$$ is odd. Then $$n=2k+1$$ for some integer $$k$$, and
 
 ```math
 \begin{aligned}
@@ -351,8 +360,8 @@ integer, $$n^2+n$$ is even for every integer $$n$$.
 
 :::
 
-There is a neater proof here as well: $$n^2 + n = n(n + 1)$$ is a product of two consecutive
-integers, one of which is even. Looking for a slicker argument after finding one that works is a
+There's a neater proof here as well. $$n^2 + n = n(n + 1)$$ is a product of two consecutive
+integers, and one of them is even. Looking for a slicker argument after finding one that works is a
 good habit, but a proof by cases that works is a perfectly good proof.
 
 Cases can be split more than two ways. Dividing by $$3$$ leaves remainder $$0$$, $$1$$ or $$2$$
@@ -363,18 +372,19 @@ $$3k + 2$$.
 
 **Claim.** For every integer $$n$$, the number $$n(n + 1)(2n + 1)$$ is a multiple of $$3$$.
 
-**Plan.** Let $$n$$ be an arbitrary integer. Division by $$3$$ leaves remainder $$0$$, $$1$$ or
-$$2$$, so $$n$$ has exactly one of the forms below. In each case we will find a factor of the
-product that is divisible by $$3$$.
+**Given.** Let $$n$$ be an arbitrary integer. Division by $$3$$ leaves remainder $$0$$, $$1$$ or
+$$2$$, so $$n$$ has exactly one of the forms below.
 
-- **Case 1: $$n=3k$$.** The first factor, $$n$$, is divisible by $$3$$. Therefore the whole product
-  is divisible by $$3$$.
-- **Case 2: $$n=3k+1$$.** The third factor is $$2n+1=2(3k+1)+1=6k+3=3(2k+1)$$, so it is divisible by
-  $$3$$. Therefore the whole product is divisible by $$3$$.
-- **Case 3: $$n=3k+2$$.** The middle factor is $$n+1=3k+3=3(k+1)$$, so it is divisible by $$3$$.
-  Therefore the whole product is divisible by $$3$$.
+**Want.** In each case, find a factor of the product that is a multiple of $$3$$. If one factor is
+$$3j$$, the whole product is $$3$$ times $$j$$ times the other two factors, so the whole product is
+a multiple of $$3$$ too.
 
-**Conclusion.** The product is divisible by $$3$$ in all three possible remainder cases. Hence
+- **Case 1: $$n=3k$$.** The first factor, $$n$$, is a multiple of $$3$$.
+- **Case 2: $$n=3k+1$$.** The third factor is $$2n+1=2(3k+1)+1=6k+3=3(2k+1)$$, so it is a multiple
+  of $$3$$.
+- **Case 3: $$n=3k+2$$.** The middle factor is $$n+1=3k+3=3(k+1)$$, so it is a multiple of $$3$$.
+
+**Conclusion.** The product is a multiple of $$3$$ in all three possible remainder cases. Hence
 $$n(n+1)(2n+1)$$ is a multiple of $$3$$ for every integer $$n$$.
 
 :::
@@ -383,25 +393,25 @@ $$n(n+1)(2n+1)$$ is a multiple of $$3$$ for every integer $$n$$.
 
 :::::accordion[Exercises on proofs, with solutions]
 
-::::exercise{#ex-proofs-even-times-any}
+::::exercise{#ex-proofs-odd-times-odd}
 
-Prove that if $$a$$ is an even integer and $$b$$ is any integer, then $$ab$$ is even.
+Prove that if $$a$$ and $$b$$ are odd integers, then $$ab$$ is odd.
 
 :::solution
 
-**Given.** Let $$a$$ be even and let $$b$$ be an integer. By the definition of even, $$a=2k$$ for
-some integer $$k$$ (:ref{#numbers/even-odd}).
+**Given.** Let $$a$$ and $$b$$ be odd. By the definition of odd, $$a=2k+1$$ and $$b=2l+1$$ for some
+integers $$k$$ and $$l$$ (:ref{#numbers/even-odd}). Two letters, because $$a$$ and $$b$$ need not be
+equal.
 
-**Want.** Show that $$ab$$ is even by writing it as $$2$$ times an integer.
+**Want.** Show that $$ab$$ is odd by writing it as $$2$$ times an integer, plus $$1$$.
 
-**Bridge.** Substitute $$a=2k$$:
+**Bridge.** Multiply out, then group everything but the final $$1$$:
 
 ```math
-ab=(2k)b=2(kb).
+ab=(2k+1)(2l+1)=4kl+2k+2l+1=2(2kl+k+l)+1.
 ```
 
-Since $$k$$ and $$b$$ are integers, $$kb$$ is an integer. Thus $$ab$$ has the required form and is
-even.
+Since $$2kl+k+l$$ is an integer, $$ab$$ has the required form, so it is odd.
 
 :::
 
@@ -421,7 +431,7 @@ $$n$$, $$n+1$$ and $$n+2$$.
 **Bridge.** Add the three expressions and factor out $$3$$:
 
 ```math
-n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1),
+n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1).
 ```
 
 Because $$n+1$$ is an integer, this has the required form. Therefore the sum of any three
@@ -442,8 +452,8 @@ is this not a proof, and is the claim true?
 
 :::solution
 
-Checking cases can't prove a "for every" statement, however many cases you check, because infinitely
-many are left. The claim is in fact false. Take $$n = 41$$:
+Checking cases can't prove a "for every" statement about all positive integers, however many cases
+you check, because infinitely many are left. The claim is in fact false. Take $$n = 41$$:
 
 ```math
 41^2 - 41 + 41 = 41^2 = 1681,
@@ -470,12 +480,13 @@ Each statement is false. Find a counterexample to each.
 
 One case where the statement fails is enough (:ref{#counterexample}).
 
-1. $$a = b = 1$$: the left side is $$\frac{1}{2}$$ and the right side is $$2$$.
-2. $$n = 1$$: $$1^2 + 1 = 2$$, which is even. (Every odd $$n$$ is a counterexample.)
-3. $$n = 0$$: $$0$$ is not bigger than $$0$$. (Every negative $$n$$ fails too.)
+1. Take $$a = b = 1$$. The left side is $$\frac{1}{2}$$ and the right side is $$2$$.
+2. Take $$n = 1$$. Then $$1^2 + 1 = 2$$, which is even. (Every odd $$n$$ is a counterexample.)
+3. Take $$n = 0$$. Then $$2n = 0$$, which isn't bigger than $$0$$. (Every negative $$n$$ fails too.)
 4. $$33 = 3 \cdot 11$$, which is not prime.
 
-Each was found by trying the awkward cases first: equal numbers, $$1$$, $$0$$ and negative numbers.
+The first three come from trying the awkward cases first, such as equal numbers, $$1$$ and $$0$$.
+The last comes from listing numbers that end in $$3$$ until one factors.
 
 :::
 
@@ -497,7 +508,7 @@ Prove by contradiction that there are no integers $$m$$ and $$n$$ with $$6m + 9n
 6m+9n=3(2m+3n),
 ```
 
-so it is divisible by $$3$$ and leaves remainder $$0$$ when divided by $$3$$. But $$100=3\cdot33+1$$
+so it's a multiple of $$3$$ and leaves remainder $$0$$ when divided by $$3$$. But $$100=3\cdot33+1$$
 leaves remainder $$1$$. The equation would therefore give the same integer two different remainders,
 which is impossible (:ref{#numbers/division-remainder}).
 
@@ -510,7 +521,7 @@ which is impossible (:ref{#numbers/division-remainder}).
 ::::exercise{#ex-proofs-odd-square-eight}
 
 Prove that the square of every odd integer is one more than a multiple of $$8$$. You may use the
-fact, proved in the "Two cases" example under [Splitting into cases](#splitting-into-cases), that
+fact, proved in the "Two cases" example under [Splitting into Cases](#splitting-into-cases), that
 $$k^2 + k$$ is even for every integer $$k$$.
 
 :::solution
@@ -548,7 +559,7 @@ both factors are negative, so the product is positive." Is the proof complete? I
 
 :::solution
 
-The proof is not complete: the cases miss $$n = -1$$, and a proof by cases has to cover every
+The proof isn't complete. The cases miss $$n = -1$$, and a proof by cases has to cover every
 possibility. Here the claim happens to hold in the missing case, since $$(-1) \cdot 0 = 0 \ge 0$$.
 Adding that third case finishes the proof, and the claim is true.
 
