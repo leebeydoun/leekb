@@ -282,12 +282,38 @@ html {
   padding-block: 2px;
 }
 /* on desktop a display directly in a lesson's reading column may bleed into the spare room either
-   side of it (at least 75px from 1024px up), staying centered on the column; wider ones still
-   scroll, and displays inside boxes, lists and exercises keep to their frame. Lessons only: a blog
-   post's left side holds its details column */
+   side of it (at least 64px from 1024px up, so the bleed is 60px), staying centered on the column;
+   wider ones still scroll. Lessons only: a blog post's left side holds its details column */
 @media (min-width: 1024px) {
   #nd-page .prose > .katex-display {
-    margin-inline: -4.5rem;
+    margin-inline: -3.75rem;
+  }
+}
+/* a display inside a statement, proof, example or list may run out to the right, as far as a
+   top-level display (clear of the table of contents), when it doesn't fit its frame. The display
+   is widened to the right by --lkb-bleed-end, and a spacer of the same width that can shrink to
+   nothing sits after the maths: a display that fits stays centered in its frame, a wider one starts
+   at the frame's left edge and uses the spacer's room, and only one wider still scrolls. Each frame
+   adds its own right padding to the reach; deeper nesting only makes a display reach less far */
+@media (min-width: 1024px) {
+  #nd-page .prose {
+    --lkb-bleed-end: 3.75rem;
+  }
+  #nd-page .prose :is(.lkb-statement:not([data-kind="example"]), .lkb-proof) {
+    --lkb-bleed-end: calc(3.75rem + 20px);
+  }
+  #nd-page .prose .katex-display:not(.prose > .katex-display) {
+    display: flex;
+    justify-content: safe center;
+    margin-inline-end: calc(-1 * var(--lkb-bleed-end));
+  }
+  #nd-page .prose .katex-display:not(.prose > .katex-display) > .katex {
+    flex: none;
+  }
+  #nd-page .prose .katex-display:not(.prose > .katex-display)::after {
+    content: "";
+    flex: 0 1 var(--lkb-bleed-end);
+    min-width: 0;
   }
 }
 .lkb-figure-block {

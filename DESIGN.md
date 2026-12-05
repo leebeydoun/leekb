@@ -155,7 +155,7 @@ spacing:
   7xl: "96px"
   page-margin: "40px"
   grid-column: "100px"
-  measure: "36rem"
+  measure: "37.5rem"
   sidebar: "300px"
   toc: "260px"
   rule: "2px"
@@ -310,7 +310,7 @@ text, so the x in a diagram is the same x as in the sentence and maths stands ap
 - **Lead** (500, 21px, 30px): the opening paragraph of a lesson or post, in Archivo.
 - **Body** (Noto Sans; 460 in light, 420 in dark, bold 150 heavier; 1.03125rem (16.5px),
   line-height 1.65; chosen for its roomy letter and word spacing and clear full stops): all reading
-  text. Measure about 65 to 70 characters (a 36rem column). Sizes are in rem so the text follows
+  text. Measure about 65 to 70 characters (a 37.5rem column). Sizes are in rem so the text follows
   the reader's browser text size. Paragraphs use `text-wrap: pretty`, and on screens 1024px and
   wider they are justified with hyphenation (narrower screens stay left-aligned); list items are spaced like
   short paragraphs.
@@ -330,11 +330,17 @@ the KaTeX in the text. Inline KaTeX is sized to the reading text's height, set i
 stronger than the running text) and thickened to a semibold, so maths stands out from the words
 without competing with bold key terms.
 
+**The Bleed Rule.** On desktop, wide display maths may use the 60px (3.75rem) beside the reading
+column, the most that clears the contents and "On this page" at every width from 1024px. A
+top-level display bleeds both ways and stays centered on the column. A display inside a statement,
+proof, example or list bleeds right only, and only when it doesn't fit its frame, so short ones
+stay centered in their box. Anything wider still scrolls.
+
 ## Layout
 
 A 1280px canvas with 40px page margins and a visible 12-column grid of 100px columns. The masthead
 shows the grid lines; below its 2px rule, a reading page has three columns: contents with progress
-marks on the left (300px), the reading column in the middle (36rem, 576px at the default text size) and "On this page" plus
+marks on the left (300px), the reading column in the middle (37.5rem, 600px at the default text size) and "On this page" plus
 sidenotes on the right (260px).
 
 Vertical rhythm comes from the spacing scale (2 to 96px). Headings take more space above than below
@@ -436,7 +442,7 @@ compositions of squares, bars, circles, quarter circles and triangles in the roo
 
 ### Do:
 - **Do** show the 12-column grid in every masthead and close it with a 2px ink rule.
-- **Do** keep reading text at 1.125rem with 1.65 leading in a column of about 36rem, in rem so it follows the reader's text size.
+- **Do** keep reading text at 1.125rem with 1.65 leading in a column of about 37.5rem, in rem so it follows the reader's text size.
 - **Do** use only the current room's colour for accents, switching per section on mixed pages.
 - **Do** give each guide, chapter, post and project its own flat geometric figure from squares, bars,
   circles, quarter circles and triangles.
