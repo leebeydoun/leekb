@@ -4,31 +4,38 @@ description: Proving a statement for every whole number by climbing one step at 
 ---
 
 Add up the numbers from $$1$$ to $$10$$ and you get $$55$$, which is $$\frac{10 \cdot 11}{2}$$. Go
-up to $$100$$ instead and you get $$5050$$, which is $$\frac{100 \cdot 101}{2}$$. The pattern
-suggests a rule: for every positive integer $$n$$, $$1 + 2 + \cdots + n = \frac{n(n + 1)}{2}$$. That
-rule stands for an endless list of statements:
+up to $$100$$ and you get $$5050$$, which is $$\frac{100 \cdot 101}{2}$$. The rule behind this is
+the formula from [Notation](./06-notation.mdx). For every positive integer $$n$$,
+
+```math
+1 + 2 + \cdots + n = \frac{n(n + 1)}{2}.
+```
+
+That one line stands for an endless list of statements:
 
 ```math
 1 = \frac{1 \cdot 2}{2}, \qquad 1 + 2 = \frac{2 \cdot 3}{2}, \qquad 1 + 2 + 3 = \frac{3 \cdot 4}{2},
 \qquad \dots
 ```
 
-You can check any one of these by hand, but never all of them. In this guide we'll see how induction
-proves the whole list with two arguments.
+You can check any one of them by hand, but never all of them. Notation's last exercise proved the
+formula with a trick, adding up a sum of squares so that nearly everything cancels. The trick works,
+but nothing tells you to look for it. **Induction** is a method instead of a trick. It proves the
+whole endless list with two short arguments, and the same two arguments work for sums, for
+divisibility and for inequalities.
 
-## The Idea
+## Falling Dominoes
 
-Picture an endless row of dominoes standing on their ends. You want to be sure that every single one
-falls over. You don't need to watch each one; it is enough to know two things:
+Picture an endless row of dominoes standing on their ends, and suppose you want to be sure that
+every one of them falls. You don't need to watch them all. Two facts are enough:
 
 1. **The first domino falls.** Someone pushes it.
 2. **Each domino knocks over the next.** They are spaced so that whenever one falls, the one after
    it falls too.
 
-Then the first falls, so the second falls, so the third falls, and so on: every domino falls,
-however far along the row it is. Notice that the second fact on its own proves nothing; a row of
-perfectly spaced dominoes that nobody pushes stays standing. And the first fact on its own only
-knocks over one domino. It is the two together that do the work.
+The first falls, so the second falls, so the third falls, and so on down the row. Every domino
+falls, however far along it is. Neither fact does this alone. A row of perfectly spaced dominoes
+that nobody pushes stays standing, and a push with bad spacing knocks over one domino.
 
 Induction is exactly this, with statements in place of dominoes.
 
@@ -37,56 +44,63 @@ Induction is exactly this, with statements in place of dominoes.
 Suppose that for each positive integer $$n$$ there is a statement, called $$P(n)$$. To prove that
 $$P(n)$$ is true for every positive integer $$n$$, it is enough to show two things:
 
-1. **The base case:** $$P(1)$$ is true.
-2. **The inductive step:** for every positive integer $$k$$, **if** $$P(k)$$ is true, **then**
+1. **The base case.** $$P(1)$$ is true.
+2. **The inductive step.** For every positive integer $$k$$, **if** $$P(k)$$ is true, **then**
    $$P(k + 1)$$ is true.
 
-This is taken as a basic fact about the positive integers: starting from $$1$$ and adding $$1$$ over
-and over reaches every one of them, so nothing gets missed.
+This is taken as a basic fact about the positive integers. Starting from $$1$$ and adding $$1$$ over
+and over reaches every one of them, so no positive integer gets missed.
+
+The same holds with any starting integer $$n_0$$ in place of $$1$$. If $$P(n_0)$$ is true, and
+$$P(k)$$ leads to $$P(k + 1)$$ for every $$k \ge n_0$$, then $$P(n)$$ is true for every integer
+$$n \ge n_0$$.
 
 ::see-also{src="https://en.wikipedia.org/wiki/Mathematical_induction"}
 
 :::
 
-## The Confusing Part: Assuming $$P(k)$$
+## Why Assuming $$P(k)$$ Isn't Cheating
 
-The inductive step says "suppose $$P(k)$$ is true; show that $$P(k + 1)$$ is true". This can feel
-like cheating, as if you were assuming exactly what you are trying to prove.
+The inductive step says "suppose $$P(k)$$ is true, and show that $$P(k + 1)$$ is true". This can
+feel like cheating, as if the proof assumed the thing it set out to prove.
 
-You aren't. The inductive step doesn't claim that $$P(k)$$ **is** true. It proves an "if, then"
-statement: **if** $$P(k)$$ happens to be true, **then** so is $$P(k + 1)$$. That is the domino
-spacing: it says nothing about whether domino $$k$$ actually falls, only what happens to domino
-$$k + 1$$ if it does. Whether it falls is settled by the chain reaction from the base case.
+It isn't. The inductive step never claims that $$P(k)$$ **is** true. It proves an "if, then"
+statement, **if** $$P(k)$$ is true, **then** so is $$P(k + 1)$$.
 
-So in the inductive step, $$k$$ is any positive integer, and $$P(k)$$ is something you may use,
-called the **inductive hypothesis**. The job is to get from $$P(k)$$ to $$P(k + 1)$$. In practice
-that means:
+That's the spacing of the dominoes. It says what happens to domino $$k + 1$$ if domino $$k$$ falls,
+and nothing about whether domino $$k$$ does fall. That part is settled by the chain reaction from
+the base case.
 
-1. Write out exactly what $$P(k)$$ says. This is what you know.
-2. Write out exactly what $$P(k + 1)$$ says. This is what you want.
-3. Find $$P(k)$$ hiding inside $$P(k + 1)$$, and use it.
+So in the inductive step, $$k$$ is any positive integer, and $$P(k)$$ is something you're allowed to
+use. It's called the **inductive hypothesis**. The work is getting from $$P(k)$$ to $$P(k + 1)$$,
+and it goes the same way each time:
 
-Step 3 is the heart of every induction proof. The case $$k + 1$$ is usually the case $$k$$ plus one
-more piece, and the trick is to spot the case $$k$$ inside it.
+1. Write out exactly what $$P(k)$$ says. This is your Given.
+2. Write out exactly what $$P(k + 1)$$ says. This is your Want.
+3. Find $$P(k)$$ hiding inside $$P(k + 1)$$, and use it. This is the Bridge.
+
+Step 3 is the heart of every induction proof. In each example on this page, the case $$k + 1$$ is
+the case $$k$$ with one more piece added. The skill is spotting the case $$k$$ inside it.
 
 ## A First Example, Slowly
 
-Before proving the formula, here is one reason to expect it. To add $$1$$ to $$100$$, pair the
-numbers from the two ends: $$1 + 100$$, $$2 + 99$$, $$3 + 98$$ and so on. Every pair adds to
-$$101$$, and there are $$50$$ pairs, so the total is $$50 \cdot 101 = 5050$$. The formula says the
-same thing for any $$n$$: the numbers make half of $$n$$ pairs, each adding to $$n + 1$$. When $$n$$
-is odd the middle number has no partner, which makes the pairing argument fiddly. Induction gives a
-proof that doesn't have to worry about this.
+Before proving the formula, here's one reason to expect it. To add up $$1$$ to $$100$$, pair the
+numbers from the two ends, $$1 + 100$$, then $$2 + 99$$, then $$3 + 98$$, and so on. Every pair adds
+to $$101$$, and there are $$50$$ pairs, so the total is $$50 \cdot 101 = 5050$$.
+
+For any $$n$$ the same pairing gives $$\frac{n}{2}$$ pairs, each adding to $$n + 1$$. That's the
+formula. But when $$n$$ is odd the middle number has no partner, and the argument needs patching.
+Induction doesn't care whether $$n$$ is odd or even.
 
 :::example[Adding up 1 to n]
 
 **Claim.** For every positive integer $$n$$,
 
 ```math
-1 + 2 + \cdots + n = \frac{n(n + 1)}{2}
+1 + 2 + \cdots + n = \frac{n(n + 1)}{2}.
 ```
 
-It is worth checking a few cases first, both to believe the claim and to see what $$P(n)$$ means:
+Checking a few cases first shows what $$P(n)$$ means, and makes the claim easier to believe:
 
 | $$n$$ | $$1 + \cdots + n$$ | $$\frac{n(n + 1)}{2}$$       |
 | ----- | ------------------ | ---------------------------- |
@@ -97,28 +111,27 @@ It is worth checking a few cases first, both to believe the claim and to see wha
 
 Here $$P(n)$$ is the statement "$$1 + 2 + \cdots + n = \frac{n(n + 1)}{2}$$".
 
-**Base case.** We first prove the claim at the starting value, $$n=1$$. The statement $$P(1)$$ is
+**Base case.** The claim starts at $$n = 1$$, and $$P(1)$$ says
 
 ```math
 1=\frac{1(1+1)}2=1,
 ```
 
-so the chain has a true place to begin.
+which is true. The chain has a place to begin.
 
-**Inductive step.** Let $$k$$ be an arbitrary positive integer.
+**Inductive step.** Let $$k$$ be any positive integer.
 
-- **Given:** $$P(k)$$ is true, so $$1+2+\cdots+k=\frac{k(k+1)}2$$. This is the inductive
-  hypothesis.
-- **Want:** prove $$P(k+1)$$, namely $$1+2+\cdots+k+(k+1)=\frac{(k+1)(k+2)}2$$.
+- **Given:** $$P(k)$$ is true, so $$1+2+\cdots+k=\frac{k(k+1)}2$$. This is the inductive hypothesis.
+- **Want:** prove $$P(k+1)$$, which says $$1+2+\cdots+k+(k+1)=\frac{(k+1)(k+2)}2$$.
 
-The sum you want is the sum you know, plus one more number. So replace the first $$k$$ terms using
-what you know, then simplify:
+The sum you want is the sum you know with one more number on the end. So replace the first $$k$$
+terms using the Given, then simplify:
 
 ```math
 \begin{aligned}
 1 + 2 + \cdots + k + (k + 1)
   &= \frac{k(k + 1)}{2} + (k + 1)
-     && \text{use the inductive hypothesis}\\
+     && \text{use the Given}\\
   &= \frac{k(k + 1)+2(k + 1)}{2}
      && \text{use a common denominator}\\
   &= \frac{(k + 1)(k + 2)}{2}
@@ -126,97 +139,100 @@ what you know, then simplify:
 \end{aligned}
 ```
 
-The final expression is exactly the right side required by $$P(k+1)$$, so the inductive step is
-complete.
+The last expression is exactly the right side of $$P(k+1)$$, so the inductive step is done.
 
-**Conclusion.** We proved the starting case $$P(1)$$ and proved that every true case $$P(k)$$ leads
-to the next case $$P(k+1)$$. Therefore, by induction, $$P(n)$$ is true for every positive integer
-$$n$$.
+**Conclusion.** $$P(1)$$ is true, and every true $$P(k)$$ leads to the next case $$P(k+1)$$. So by
+induction, $$P(n)$$ is true for every positive integer $$n$$.
 
 :::
 
-So, for example, the numbers from $$1$$ to $$100$$ add up to $$\frac{100 \cdot 101}{2} = 5050$$,
-without adding a single one of them.
+So the numbers from $$1$$ to $$100$$ add up to $$\frac{100 \cdot 101}{2} = 5050$$, without adding a
+single one of them.
 
-### The Four-Step Template
+### The Four Steps
 
-Use this layout for every induction proof:
+Every induction proof on this page has the same four parts:
 
-1. **Define $$P(n)$$.** Write the complete statement indexed by $$n$$.
-2. **Base case.** Check the first claimed value, usually $$P(1)$$.
-3. **Inductive step.** Let $$k$$ be an arbitrary allowed integer. Assume $$P(k)$$, write **Given**
-   and **Want**, then use the hypothesis at an explicitly marked line to reach $$P(k+1)$$.
-4. **Conclusion.** State exactly which values of $$n$$ now follow by induction.
+1. **Define $$P(n)$$.** Write out the whole statement for a general $$n$$.
+2. **Base case.** Check the first value the claim covers. So far that's $$1$$, but
+   [Starting Somewhere Else](#starting-somewhere-else) moves it.
+3. **Inductive step.** Let $$k$$ be any integer the claim covers. Assume $$P(k)$$, write down the
+   Given and the Want, and reach $$P(k+1)$$, marking the line where you use the hypothesis.
+4. **Conclusion.** Say exactly which values of $$n$$ the claim now holds for.
 
-In the example above, the crucial line is the first equality where $$1+2+\cdots+k$$ is replaced by
-$$\frac{k(k+1)}2$$. That is where the inductive hypothesis is actually used. If a purported
-induction proof never uses its hypothesis, inspect it carefully: it may be proving the step by
-another valid method, or it may have a gap.
+In the proof for $$1 + 2 + \cdots + n$$, the hypothesis is used in the first line of the
+calculation, where $$1+2+\cdots+k$$ becomes $$\frac{k(k+1)}2$$. If an induction proof never uses its
+hypothesis, look at it again. It may prove the step some other way, which is fine, or it may have a
+gap.
 
-:::example[Identify Given and Want]
+:::example[Writing down Given and Want]
 
-For the claim $$2+4+\cdots+2n=n(n+1)$$:
+Take the claim $$3+7+11+\cdots+(4n-1)=n(2n+1)$$. Before any algebra, write out the Given and the
+Want:
 
-- $$P(k)$$, the **Given** line, is $$2+4+\cdots+2k=k(k+1)$$.
-- $$P(k+1)$$, the **Want** line, is $$2+4+\cdots+2k+2(k+1)=(k+1)(k+2)$$.
+- **Given:** $$P(k)$$, which says $$3+7+\cdots+(4k-1)=k(2k+1)$$.
+- **Want:** $$P(k+1)$$, which says $$3+7+\cdots+(4k-1)+(4k+3)=(k+1)(2k+3)$$.
 
-Writing these before doing algebra reveals the extra term and the target factorisation.
+Side by side, they show the one new term, $$4k+3$$, and the shape the answer has to take,
+$$(k+1)(2k+3)$$.
 
 :::
 
-## A Second Example: Divisibility
+## Divisibility
 
-The same shape works for statements about divisibility. Only the way of finding $$P(k)$$ inside
-$$P(k + 1)$$ looks different.
+The same plan works for statements about divisibility. Only the way you find $$P(k)$$ inside
+$$P(k + 1)$$ changes. Say that $$3$$ **divides** an integer when the integer is a multiple of $$3$$,
+so it equals $$3m$$ for some integer $$m$$.
 
 :::example[Powers of 4]
 
 **Claim.** For every positive integer $$n$$, $$3$$ divides $$4^n - 1$$.
 
-Let $$P(n)$$ be the statement “$$3$$ divides $$4^n-1$$.”
+Let $$P(n)$$ be the statement "$$3$$ divides $$4^n-1$$".
 
-**Base case.** At the starting value $$n=1$$,
+**Base case.** At $$n=1$$,
 
 ```math
 4^1-1=3,
 ```
 
-which is divisible by $$3$$. Thus $$P(1)$$ is true.
+which is a multiple of $$3$$. So $$P(1)$$ is true.
 
-**Inductive step.** Let $$k$$ be an arbitrary positive integer.
+**Inductive step.** Let $$k$$ be any positive integer.
 
-- **Given:** $$P(k)$$ is true. This means $$4^k-1=3m$$ for some integer $$m$$.
+- **Given:** $$P(k)$$ is true, so $$4^k-1=3m$$ for some integer $$m$$.
 - **Want:** prove $$P(k+1)$$ by writing $$4^{k+1}-1$$ as $$3$$ times an integer.
 
-To find $$4^k - 1$$ inside $$4^{k + 1} - 1$$, write $$4^{k + 1}$$ as $$4 \cdot 4^k$$ and then
-rearrange so that $$4^k - 1$$ appears:
+To find $$4^k - 1$$ inside $$4^{k + 1} - 1$$, write $$4^{k + 1}$$ as $$4 \cdot 4^k$$, then rearrange
+until $$4^k - 1$$ appears:
 
 ```math
 \begin{aligned}
 4^{k+1}-1
   &=4\cdot4^k-1\\
-  &=4(4^k-1)+3 && \text{make the expression }4^k-1\text{ appear}\\
-  &=4(3m)+3 && \text{use the inductive hypothesis}\\
+  &=4(4^k-1)+3 && \text{make }4^k-1\text{ appear}\\
+  &=4(3m)+3 && \text{use the Given}\\
   &=3(4m+1). && \text{factor out }3
 \end{aligned}
 ```
 
-Because $$4m+1$$ is an integer, the final line proves that $$4^{k+1}-1$$ is divisible by $$3$$. Thus
-$$P(k+1)$$ follows from $$P(k)$$.
+Because $$4m+1$$ is an integer, $$4^{k+1}-1$$ is a multiple of $$3$$. So $$P(k+1)$$ follows from
+$$P(k)$$.
 
-**Conclusion.** The base case is true, and each true case leads to the next. By induction,
-$$3\mid4^n-1$$ for every positive integer $$n$$.
+**Conclusion.** The base case holds, and each true case leads to the next. By induction, $$3$$
+divides $$4^n-1$$ for every positive integer $$n$$.
 
 :::
 
-Writing $$-1$$ as $$-4 + 3$$ in the middle is the kind of move that looks like magic the first time.
-It came from asking: "I have $$4 \cdot 4^k - 1$$, and I want $$4^k - 1$$ to appear. What do I need?"
-Answering that question is most of the work in an inductive step.
+The second line, $$4 \cdot 4^k - 1 = 4(4^k - 1) + 3$$, looks like magic the first time. Multiplying
+out $$4(4^k - 1)$$ gives $$4 \cdot 4^k - 4$$, which is $$3$$ short, so the $$+\,3$$ puts it back.
+The move comes from asking a question. "I have $$4 \cdot 4^k - 1$$ and I want $$4^k - 1$$ to appear,
+so what's missing?" Answering that question is most of the work in an inductive step.
 
 ## Starting Somewhere Else
 
-Some statements are false for the first few numbers and only become true from some point on. For
-example, "$$2^n > n^2$$" fails for $$n = 2, 3, 4$$ but holds for every $$n$$ from $$5$$ onwards:
+Some statements only become true from some point on. Take "$$2^n > n^2$$". It holds at $$n = 1$$,
+fails for $$n = 2$$, $$3$$ and $$4$$, then holds for every $$n$$ from $$5$$ on:
 
 | $$n$$   | $$1$$ | $$2$$ | $$3$$ | $$4$$  | $$5$$  | $$6$$  | $$7$$   |
 | ------- | ----- | ----- | ----- | ------ | ------ | ------ | ------- |
@@ -224,97 +240,97 @@ example, "$$2^n > n^2$$" fails for $$n = 2, 3, 4$$ but holds for every $$n$$ fro
 | $$n^2$$ | $$1$$ | $$4$$ | $$9$$ | $$16$$ | $$25$$ | $$36$$ | $$49$$  |
 | True?   | yes   | no    | no    | no     | yes    | yes    | yes     |
 
-So the claim to prove is "$$2^n > n^2$$ for every $$n \ge 5$$". Induction still works; the chain
-reaction starts further along.
+So the claim to prove is "$$2^n > n^2$$ for every $$n \ge 5$$". Induction still works, with the
+chain reaction starting further along the row (the second paragraph of :ref{#induction}).
 
-Think of the dominoes again, but this time push domino number $$5$$ instead of domino number $$1$$.
-Domino $$5$$ knocks over $$6$$, which knocks over $$7$$, and so on forever. Dominoes $$1$$ to $$4$$
-stay standing, but that's fine: the claim says nothing about them.
+Push domino $$5$$ instead of domino $$1$$. It knocks over $$6$$, which knocks over $$7$$, and so on
+forever. The chain never reaches dominoes $$1$$ to $$4$$, and that's fine, because the claim says
+nothing about them.
 
-This changes the two parts of the proof in two small ways:
+Two things change in the proof:
 
 1. **The base case is the starting number.** Here you check $$P(5)$$ instead of $$P(1)$$.
-2. **The inductive step only has to work from the starting number on.** The chain reaction only ever
-   uses the step to go from $$5$$ to $$6$$, from $$6$$ to $$7$$, and so on. It never goes from $$2$$
-   to $$3$$. So in the step you may assume $$k \ge 5$$, and use that fact if it helps.
+2. **The inductive step only has to work from the starting number on.** The chain reaction uses the
+   step to go from $$5$$ to $$6$$, from $$6$$ to $$7$$, and so on, and never from $$2$$ to $$3$$. So
+   in the step you may assume $$k \ge 5$$, and use it.
 
-The second point is often missed, and in the next example it is exactly what makes the step work.
+The second point is the one people forget. Of the next two examples, the one about $$n^2>2n$$ only
+needs the first change, and the one about $$2^n>n^2$$ needs both.
 
-:::example[A simple delayed start]
+:::example[Moving the first domino]
 
-The inequality $$n^2>2n$$ is false at $$n=1$$ and $$n=2$$, but true for every integer $$n\ge3$$. The
-induction chain must therefore begin at $$3$$.
+The inequality $$n^2>2n$$ is false at $$n=1$$ and $$n=2$$, and true for every integer $$n\ge3$$. So
+the chain has to begin at $$3$$.
 
 Let $$P(n)$$ be the statement $$n^2>2n$$.
 
-**Base case.** The claimed range begins at $$3$$. We have $$3^2=9>6=2\cdot3$$, so $$P(3)$$ is true.
+**Base case.** The claim starts at $$3$$, and $$3^2=9>6=2\cdot3$$. So $$P(3)$$ is true.
 
-**Inductive step.** Let $$k\ge3$$ be arbitrary.
+**Inductive step.** Let $$k\ge3$$.
 
 - **Given:** $$P(k)$$ is true, so $$k^2>2k$$.
-- **Want:** prove $$P(k+1)$$, so we need $$(k+1)^2>2(k+1)$$.
+- **Want:** prove $$P(k+1)$$, which says $$(k+1)^2>2(k+1)$$.
 
-We will reach the goal in four small steps.
+The Bridge takes four steps.
 
-**Step 1: expand the left side of the goal.**
+**Step 1. Expand the left side of the Want.**
 
 ```math
 (k+1)^2=k^2+2k+1.
 ```
 
-This separates the expression into the part we know something about, $$k^2$$, and the new part,
-$$2k+1$$.
+This splits it into the part the Given says something about, $$k^2$$, and the new part, $$2k+1$$.
 
-**Step 2: use the inductive hypothesis.** We assumed that $$k^2>2k$$. Add the same number, $$2k+1$$,
-to both sides of that inequality:
+**Step 2. Use the inductive hypothesis.** The Given says $$k^2>2k$$. Add $$2k+1$$ to both sides:
 
 ```math
 k^2+2k+1>2k+2k+1=4k+1.
 ```
 
-Using Step 1, this says
+By Step 1, the left side is $$(k+1)^2$$, so
 
 ```math
 (k+1)^2>4k+1.
 ```
 
-The number $$4k+1$$ is not our final target. It is an intermediate lower bound: we now know that
-$$(k+1)^2$$ is bigger than it.
+The number $$4k+1$$ isn't the target. It's a stepping stone, a number we now know $$(k+1)^2$$ is
+bigger than.
 
-**Step 3: compare the intermediate bound with the target.** The right side we actually want is
+**Step 3. Compare the stepping stone with the target.** The right side of the Want is
 
 ```math
 2(k+1)=2k+2.
 ```
 
-To compare $$4k+1$$ with $$2k+2$$, subtract the second from the first:
+To compare $$4k+1$$ with $$2k+2$$, subtract one from the other:
 
 ```math
 (4k+1)-(2k+2)=2k-1.
 ```
 
-Because $$k\ge3$$, we have $$2k-1\ge5>0$$. Therefore
+Because $$k\ge3$$, the difference $$2k-1$$ is at least $$5$$, so it's positive. That means
 
 ```math
 4k+1>2k+2.
 ```
 
-**Step 4: combine the two comparisons.** Step 2 gave the first inequality, and Step 3 gave the
+**Step 4. Put the two comparisons together.** Step 2 gave the first inequality and Step 3 gave the
 second:
 
 ```math
 (k+1)^2>4k+1>2k+2=2(k+1).
 ```
 
-The first and last expressions now give $$(k+1)^2>2(k+1)$$, which is exactly $$P(k+1)$$.
+Reading off the two ends gives $$(k+1)^2>2(k+1)$$, which is exactly $$P(k+1)$$.
 
-**Conclusion.** We proved the starting case $$P(3)$$, and we proved that every true case $$P(k)$$
-with $$k\ge3$$ leads to the next case $$P(k+1)$$. Therefore, by induction, $$n^2>2n$$ for every
-integer $$n\ge3$$. The method is unchanged; only the first domino is different.
+**Conclusion.** $$P(3)$$ is true, and every true $$P(k)$$ with $$k\ge3$$ leads to $$P(k+1)$$. So by
+induction, $$n^2>2n$$ for every integer $$n\ge3$$.
 
 :::
 
-The next example follows the same four steps, but Step 3 takes more work.
+Look at what Step 3 needed. The difference $$2k - 1$$ is positive for every $$k \ge 1$$, so this
+step would have worked from $$k = 1$$. Only the base case had to move, because $$P(1)$$ and $$P(2)$$
+are false. The next example is different, and there the step itself needs a late start.
 
 :::example[An inequality that starts late]
 
@@ -322,41 +338,41 @@ The next example follows the same four steps, but Step 3 takes more work.
 
 Let $$P(n)$$ be the statement $$2^n>n^2$$.
 
-**Base case.** The claimed range begins at $$5$$. Since $$2^5=32>25=5^2$$, $$P(5)$$ is true.
+**Base case.** The claim starts at $$5$$, and $$2^5=32>25=5^2$$. So $$P(5)$$ is true.
 
-**Inductive step.** Let $$k\ge5$$ be arbitrary.
+**Inductive step.** Let $$k\ge5$$.
 
 - **Given:** $$P(k)$$ is true, so $$2^k>k^2$$.
-- **Want:** prove $$P(k+1)$$, so we need $$2^{k+1}>(k+1)^2$$.
+- **Want:** prove $$P(k+1)$$, which says $$2^{k+1}>(k+1)^2$$.
 
-We will reach the goal in the same four steps as the previous example.
+The Bridge takes the same four steps as for $$n^2>2n$$.
 
-**Step 1: rewrite the left side of the goal.** Going from $$2^k$$ to $$2^{k+1}$$ means doubling:
+**Step 1. Rewrite the left side of the Want.** Going from $$2^k$$ to $$2^{k+1}$$ means doubling:
 
 ```math
 2^{k+1}=2\cdot2^k.
 ```
 
-This puts $$2^k$$, the part we know something about, inside the expression.
+This puts $$2^k$$, the part the Given says something about, inside the expression.
 
-**Step 2: use the inductive hypothesis.** We assumed that $$2^k>k^2$$. Multiply both sides of that
-inequality by $$2$$, which keeps it the same way round because $$2$$ is positive
+**Step 2. Use the inductive hypothesis.** The Given says $$2^k>k^2$$. Multiply both sides by $$2$$,
+which keeps the inequality the same way round because $$2$$ is positive
 (:ref{#numbers/order-multiply}):
 
 ```math
 2\cdot2^k>2k^2.
 ```
 
-Using Step 1, this says
+By Step 1, the left side is $$2^{k+1}$$, so
 
 ```math
 2^{k+1}>2k^2.
 ```
 
-The number $$2k^2$$ is not our final target. It is an intermediate lower bound: we now know that
-$$2^{k+1}$$ is bigger than it.
+Like $$4k+1$$ in the last example, $$2k^2$$ isn't the target. It's a stepping stone below
+$$2^{k+1}$$.
 
-**Step 3: compare the intermediate bound with the target.** We still need $$2k^2$$ to be bigger than
+**Step 3. Compare the stepping stone with the target.** We still need $$2k^2$$ to be bigger than
 $$(k+1)^2$$, and the table shows that doubling $$k^2$$ isn't always enough:
 
 | $$k$$         | $$1$$ | $$2$$ | $$3$$  | $$4$$  | $$5$$  |
@@ -378,58 +394,56 @@ difference is at least $$14$$. The difference is positive, so
 2k^2>(k+1)^2.
 ```
 
-**Step 4: combine the two comparisons.** Step 2 gave the first inequality, and Step 3 gave the
+**Step 4. Put the two comparisons together.** Step 2 gave the first inequality and Step 3 gave the
 second:
 
 ```math
 2^{k+1}>2k^2>(k+1)^2.
 ```
 
-The first and last expressions now give $$2^{k+1}>(k+1)^2$$, which is exactly $$P(k+1)$$.
+Reading off the two ends gives $$2^{k+1}>(k+1)^2$$, which is exactly $$P(k+1)$$.
 
-**Conclusion.** We proved the starting case $$P(5)$$, and we proved that every true case $$P(k)$$
-with $$k\ge5$$ leads to the next case $$P(k+1)$$. Therefore, by induction, $$2^n>n^2$$ for every
-integer $$n\ge5$$.
+**Conclusion.** $$P(5)$$ is true, and every true $$P(k)$$ with $$k\ge5$$ leads to $$P(k+1)$$. So by
+induction, $$2^n>n^2$$ for every integer $$n\ge5$$.
 
 :::
 
 The proof starts at $$5$$ because two things have to hold at the starting number:
 
 - **The base case must be true.** $$P(3)$$ and $$P(4)$$ are false ($$8 < 9$$ and $$16 = 16$$), so
-  they can't be the base case.
-- **The step must work from there on.** The tables show the step would also fail from $$k = 2$$,
-  since $$2 \cdot 2^2 = 8$$ is not bigger than $$3^2 = 9$$.
+  neither can be the base case.
+- **The step must work from there on.** Step 3 needs $$2k^2 > (k+1)^2$$, and that fails at
+  $$k = 2$$, where $$8$$ is less than $$9$$.
 
-The first starting number where both hold is $$5$$. A good habit with any "for every $$n \ge n_0$$"
-claim is to check a table like the one for $$2^n$$ and $$n^2$$ first. It tells you where the claim
-starts being true, and so where to put the base case.
+The step works from $$3$$, but the base case is false until $$5$$, so $$5$$ is where the proof can
+start. Before proving any "for every $$n \ge n_0$$" claim, make a table like the one for $$2^n$$ and
+$$n^2$$. It shows you where the claim starts being true, and so where the base case goes.
 
 ## Why Both Steps Matter
 
-Either half of an induction proof on its own can seem to prove something false.
+Either half of an induction proof on its own can seem to prove something false:
 
 - **A step without a base case.** Let $$P(n)$$ say "$$n = n + 1$$". If $$k = k + 1$$, then adding
-  $$1$$ to both sides gives $$k + 1 = k + 2$$, so the inductive step works perfectly. But $$P(1)$$,
-  which says $$1 = 2$$, is false, so nothing ever gets started. The dominoes are well spaced but
+  $$1$$ to both sides gives $$k + 1 = k + 2$$, so the inductive step works perfectly. But $$P(1)$$
+  says $$1 = 2$$, which is false, so nothing ever gets started. The dominoes are well spaced, and
   nobody pushed the first one.
-- **A base case without a step.** The $$n^2 + n + 11$$ example on [What a Proof Is](./04-proofs.mdx)
-  was true for $$n = 1, \dots, 9$$ and then failed. Checking first cases, however many, is not
-  induction.
+- **A base case without a step.** The claim on [What a Proof Is](./04-proofs.mdx) that
+  $$n^2 + n + 11$$ is never a multiple of $$11$$ was true for $$n = 1, \dots, 9$$ and failed at
+  $$n = 10$$. Checking first cases, however many, isn't induction.
 
-## Auditing an Induction Proof
+## Checking an Induction Proof
 
-Before accepting an induction proof, check four separate obligations:
+An induction proof can look right and still be broken, as the two failures above show. When you read
+one, your own or someone else's, check four things:
 
-1. Is $$P(n)$$ stated clearly, including its starting value?
+1. Is $$P(n)$$ written out in full, with its starting value?
 2. Does the base case check that exact starting value?
-3. Does the step begin with arbitrary $$k$$ in the claimed range, assume $$P(k)$$ and reach the
-   exact statement $$P(k+1)$$?
-4. Is the inductive hypothesis used at a justified line, and does the conclusion name the correct
-   range of $$n$$?
+3. Does the step take any $$k$$ the claim covers, assume $$P(k)$$, and reach exactly $$P(k+1)$$?
+4. Is the inductive hypothesis used at a line you can point to, and does the conclusion name the
+   right range of $$n$$?
 
-In the Numbers chapter, induction proves that congruences can be raised to any power: if
-$$a \equiv b$$, then $$a^n \equiv b^n$$ (:ref{#numbers/congruence-powers}). The base case is
-$$n = 1$$, and the step multiplies the case $$k$$ by $$a \equiv b$$ to reach the case $$k + 1$$.
+You'll meet induction again in the Numbers chapter, where it shows that congruences can be raised to
+any power (:ref{#numbers/congruence-powers}).
 
 ## Exercises
 
@@ -449,12 +463,12 @@ Let $$P(n)$$ be the statement $$2 + 4 + \cdots + 2n = n(n + 1)$$.
 
 **Base case.** $$P(1)$$ says $$2 = 1 \cdot 2$$, which is true.
 
-**Inductive step.** Let $$k$$ be an arbitrary positive integer.
+**Inductive step.** Let $$k$$ be any positive integer.
 
 - **Given:** $$P(k)$$ is true, so $$2+4+\cdots+2k=k(k+1)$$.
-- **Want:** prove $$P(k+1)$$, namely $$2+4+\cdots+2k+2(k+1)=(k+1)(k+2)$$.
+- **Want:** prove $$P(k+1)$$, which says $$2+4+\cdots+2k+2(k+1)=(k+1)(k+2)$$.
 
-The new sum is the known sum plus one more term. Use the inductive hypothesis at the marked step:
+The new sum is the known sum plus one more term. Use the inductive hypothesis on the known part:
 
 ```math
 \begin{aligned}
@@ -464,10 +478,10 @@ The new sum is the known sum plus one more term. Use the inductive hypothesis at
 \end{aligned}
 ```
 
-The last line is exactly $$P(k+1)$$, so the inductive step is complete.
+The last line is exactly the right side of $$P(k+1)$$, so the inductive step is done.
 
-**Conclusion.** The base case and inductive step are both proved. Therefore, by induction
-(:ref{#induction}), $$P(n)$$ is true for every positive integer $$n$$.
+**Conclusion.** The base case and the inductive step both hold. So by induction (:ref{#induction}),
+$$P(n)$$ is true for every positive integer $$n$$.
 
 :::
 
@@ -485,13 +499,13 @@ Prove by induction that for every positive integer $$n$$,
 
 Let $$P(n)$$ be the displayed formula.
 
-**Base case.** For $$n=1$$, the left side is $$1$$ and the right side is $$2^1-1=1$$. Thus $$P(1)$$
-is true.
+**Base case.** For $$n=1$$, the left side is $$1$$ and the right side is $$2^1-1=1$$. So $$P(1)$$ is
+true.
 
-**Inductive step.** Let $$k$$ be an arbitrary positive integer.
+**Inductive step.** Let $$k$$ be any positive integer.
 
 - **Given:** $$P(k)$$ is true, so $$1+2+\cdots+2^{k-1}=2^k-1$$.
-- **Want:** prove $$P(k+1)$$, so the new sum must equal $$2^{k+1}-1$$.
+- **Want:** prove $$P(k+1)$$, which says the sum up to $$2^k$$ equals $$2^{k+1}-1$$.
 
 The new sum is the known sum plus the next term, $$2^k$$:
 
@@ -504,7 +518,7 @@ The new sum is the known sum plus the next term, $$2^k$$:
 \end{aligned}
 ```
 
-This is exactly the formula with $$k+1$$ in place of $$n$$, so the inductive step is complete.
+This is the formula with $$k+1$$ in place of $$n$$, so the inductive step is done.
 
 **Conclusion.** By induction, the formula holds for every positive integer $$n$$. For example,
 $$1 + 2 + 4 + 8 + 16 = 31 = 2^5 - 1$$.
@@ -519,16 +533,16 @@ Prove by induction that $$3$$ divides $$n^3 + 2n$$ for every positive integer $$
 
 :::solution
 
-Let $$P(n)$$ be the statement “$$3$$ divides $$n^3+2n$$.”
+Let $$P(n)$$ be the statement "$$3$$ divides $$n^3+2n$$".
 
-**Base case.** For $$n=1$$, $$1^3+2(1)=3$$, which is divisible by $$3$$. Thus $$P(1)$$ is true.
+**Base case.** For $$n=1$$, $$1^3+2(1)=3$$, which is a multiple of $$3$$. So $$P(1)$$ is true.
 
-**Inductive step.** Let $$k$$ be an arbitrary positive integer.
+**Inductive step.** Let $$k$$ be any positive integer.
 
 - **Given:** $$P(k)$$ is true, so $$k^3+2k=3m$$ for some integer $$m$$.
-- **Want:** prove that $$(k+1)^3+2(k+1)$$ is divisible by $$3$$.
+- **Want:** prove that $$(k+1)^3+2(k+1)$$ is a multiple of $$3$$.
 
-Expand the next case and deliberately collect the expression from the inductive hypothesis:
+Expand the next case, and gather the terms that make up $$k^3+2k$$:
 
 ```math
 \begin{aligned}
@@ -539,11 +553,9 @@ Expand the next case and deliberately collect the expression from the inductive 
 \end{aligned}
 ```
 
-The expression in parentheses is an integer, so this is a multiple of $$3$$. Thus $$P(k+1)$$ is
-true.
+The number in brackets is an integer, so this is a multiple of $$3$$, and $$P(k+1)$$ is true.
 
-**Conclusion.** The base case and inductive step are complete. By induction, $$3\mid n^3+2n$$ for
-every positive integer $$n$$.
+**Conclusion.** By induction, $$3$$ divides $$n^3+2n$$ for every positive integer $$n$$.
 
 :::
 
@@ -569,12 +581,12 @@ Let $$P(n)$$ be the statement
    1 \cdot 2 + \cdots + k(k + 1) + (k + 1)(k + 2) = \frac{(k + 1)(k + 2)(k + 3)}{3}.
    ```
 
-2. **Base case.** The statement $$P(1)$$ was checked above.
+2. **Base case.** Part 1 checked $$P(1)$$.
 
-   **Inductive step.** Let $$k$$ be an arbitrary positive integer.
+   **Inductive step.** Let $$k$$ be any positive integer.
 
-   - **Given:** $$P(k)$$ is true.
-   - **Want:** prove the displayed statement $$P(k+1)$$ from part 1.
+   - **Given:** $$P(k)$$ is true, so $$1\cdot2+\cdots+k(k+1)=\frac{k(k+1)(k+2)}3$$.
+   - **Want:** prove $$P(k+1)$$, as written out in part 1.
 
    The left side of $$P(k+1)$$ is the left side of $$P(k)$$ plus one more term. Replace the known
    part using the inductive hypothesis:
@@ -588,7 +600,7 @@ Let $$P(n)$$ be the statement
    \end{aligned}
    ```
 
-   The last line is exactly the right side required by $$P(k+1)$$. Thus the inductive step holds.
+   The last line is exactly the right side of $$P(k+1)$$, so the inductive step holds.
 
    **Conclusion.** By induction, $$P(n)$$ holds for every positive integer $$n$$.
 
@@ -611,21 +623,22 @@ prove the claim by induction from the right starting number.
 
 So the claim to prove is "$$2^n > 2n + 1$$ for every $$n \ge 3$$".
 
-**Base case.** $$2^3 = 8 > 7$$.
+**Base case.** $$2^3 = 8 > 7 = 2 \cdot 3 + 1$$.
 
-**Inductive step.** Let $$k\ge3$$ be arbitrary.
+**Inductive step.** Let $$k\ge3$$.
 
 - **Given:** $$2^k>2k+1$$.
 - **Want:** prove $$2^{k+1}>2(k+1)+1=2k+3$$.
 
-Doubling the assumed inequality (:ref{#numbers/order-multiply}) gives $$2^{k+1}>4k+2$$. Since
-$$k\ge3$$, we have $$2k\ge1$$ and therefore $$4k+2\ge2k+3$$. Combining the inequalities,
+Doubling the Given (:ref{#numbers/order-multiply}) gives $$2^{k+1}>4k+2$$. And
+$$(4k+2)-(2k+3)=2k-1$$, which is positive because $$k\ge3$$, so $$4k+2>2k+3$$. Putting the two
+together,
 
 ```math
-2^{k+1}>4k+2\ge2k+3=2(k+1)+1.
+2^{k+1}>4k+2>2k+3=2(k+1)+1.
 ```
 
-This is exactly the goal, so the inductive step is complete.
+This is exactly the Want, so the inductive step is done.
 
 **Conclusion.** By induction, $$2^n > 2n + 1$$ for every $$n \ge 3$$, and the table shows it fails
 for $$n = 1$$ and $$2$$.
@@ -641,19 +654,20 @@ Try to write the inductive step, and say where it breaks down.
 
 :::solution
 
-It is false: $$n = 4$$ gives $$16 > 12$$. It holds for $$n = 1$$, $$2$$ and $$3$$ ($$1 \le 3$$,
-$$4 \le 6$$, $$9 \le 9$$).
+No. At $$n = 4$$ it says $$16 \le 12$$, which is false. It holds for $$n = 1$$, $$2$$ and $$3$$
+($$1 \le 3$$, $$4 \le 6$$ and $$9 \le 9$$).
 
-In the inductive step you would know $$k^2 \le 3k$$ and want $$(k + 1)^2 \le 3(k + 1)$$. Using what
-you know,
+In the inductive step you would know $$k^2 \le 3k$$ and want $$(k + 1)^2 \le 3(k + 1)$$. Using the
+Given,
 
 ```math
 (k + 1)^2 = k^2 + 2k + 1 \le 3k + 2k + 1 = 5k + 1,
 ```
 
-and $$5k + 1 \le 3k + 3$$ exactly when $$k \le 1$$. So the step can't be proved for every $$k$$, and
-it fails in fact from $$k = 3$$ to $$k = 4$$. A true base case is not enough: both halves of
-:ref{#induction} are needed.
+and $$5k + 1 \le 3k + 3$$ exactly when $$k \le 1$$. So this argument only gets from $$1$$ to $$2$$.
+No better argument exists, because the step does fail from $$k = 3$$ to $$k = 4$$, where $$P(3)$$ is
+true and $$P(4)$$ is false. A true base case isn't enough, and both halves of :ref{#induction} are
+needed.
 
 :::
 
@@ -670,13 +684,14 @@ Fix a real number $$x\ge0$$. Let $$P(n)$$ be the inequality $$(1+x)^n\ge1+nx$$.
 
 **Base case.** For $$n=1$$, both sides equal $$1+x$$, so $$P(1)$$ is true.
 
-**Inductive step.** Let $$k$$ be an arbitrary positive integer.
+**Inductive step.** Let $$k$$ be any positive integer.
 
 - **Given:** $$(1+x)^k\ge1+kx$$.
 - **Want:** prove $$(1+x)^{k+1}\ge1+(k+1)x$$.
 
-Because $$x\ge0$$, the number $$1+x$$ is positive. Multiplying the assumed inequality by it keeps
-the direction (part 4 of :ref{#real-numbers/inequality-rules}):
+Because $$x\ge0$$, the number $$1+x$$ is positive. Multiplying the Given by it keeps the inequality
+the same way round. If the two sides of the Given are equal they stay equal, and if
+$$(1+x)^k>1+kx$$, part 4 of :ref{#real-numbers/inequality-rules} keeps the left side bigger:
 
 ```math
 \begin{aligned}
@@ -688,10 +703,10 @@ the direction (part 4 of :ref{#real-numbers/inequality-rules}):
 \end{aligned}
 ```
 
-The final line is exactly $$P(k+1)$$, so the inductive step is complete.
+The last line is exactly $$P(k+1)$$, so the inductive step is done.
 
-**Conclusion.** By induction, $$(1+x)^n\ge1+nx$$ for every positive integer $$n$$. Here $$x$$ was
-fixed before the induction began; the induction runs over $$n$$ alone.
+**Conclusion.** By induction, $$(1+x)^n\ge1+nx$$ for every positive integer $$n$$. The number $$x$$
+was fixed before the induction began, and the induction runs over $$n$$ alone.
 
 :::
 
