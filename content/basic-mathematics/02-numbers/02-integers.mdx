@@ -3,15 +3,15 @@ title: Integers
 description: Whole numbers, negatives, opposites and the number line.
 ---
 
-Picture the buttons in a lift that goes below the ground floor. The floors above ground are
-$$1, 2, 3$$ and so on, the numbers you first learned for counting. But the ground floor needs a
-number too, and so do the car park levels underneath it. Counting numbers can't label those, because
-they only go up.
+Picture a thermometer on a winter evening. It reads $$3$$ degrees Celsius, then $$2$$, then $$1$$.
+At freezing point it needs a number for no degrees at all, and by midnight it needs numbers for
+temperatures below that. The numbers you first learned for counting can't label those, because they
+start at $$1$$ and only go up.
 
 The **counting numbers** are $$1, 2, 3, 4, \dots$$, going on forever, since you can always count one
-more. Adding zero and the numbers below it gives the integers, which can describe changes in either
-direction, like a lift going down or a temperature falling below freezing. In this guide we'll set
-them up and fix the words used for them in the rest of the chapter.
+more. Adding zero and the numbers below it gives the integers. They can describe a change in either
+direction, like a temperature rising or falling. This page sets them up and fixes the words the rest
+of the chapter uses for them.
 
 ## The Number Line
 
@@ -27,35 +27,37 @@ $$3$$ is written $$-3$$, read "minus three".
 
 ## Integers
 
-The marks on the line fall into three groups: the ones to the right of $$0$$, the ones to the left,
-and $$0$$ itself in the middle. Each group needs a name, and so does the whole collection of marks.
-The definition below gives them those names. A temperature of $$5$$ degrees above freezing is
-positive, $$5$$ below is negative, and freezing point itself is neither.
+The marks on the line fall into three groups. There are the ones to the right of $$0$$, the ones to
+the left, and $$0$$ itself in the middle. A temperature of $$5$$ degrees above freezing is positive,
+$$5$$ below is negative, and freezing point itself is neither. The definition below names each
+group, and the whole collection.
 
 :::definition[Integers]{#integers}
 
 - The **positive integers** are the counting numbers $$1, 2, 3, 4, \dots$$
 - The **negative integers** are their mirror images on the other side of $$0$$, written with a minus
-  sign: $$-1, -2, -3, \dots$$
+  sign, as in $$-1, -2, -3, \dots$$
 - **Zero**, $$0$$, is neither positive nor negative.
 
-The **natural numbers** are the positive integers together with $$0$$. The **integers** are all of
-these together: the positive integers, the negative integers and $$0$$.
+The **natural numbers** are the positive integers together with $$0$$. The **integers** are the
+positive integers, the negative integers and $$0$$ together.
 
 :::
 
-Integers are whole numbers: they have no fractional or decimal part. Some books leave $$0$$ out of
-the natural numbers; in this chapter it is always included.
+Integers are whole numbers, with no fractional or decimal part. Some books leave $$0$$ out of the
+natural numbers, but in this chapter it is always included.
 
 The further right a number sits on the line, the bigger it is. So $$-1$$ is bigger than $$-4$$, even
-though $$4$$ is bigger than $$1$$: on the left of $$0$$, the number further from $$0$$ is the
-smaller one. The [Addition](./03-addition.mdx) page turns "bigger" into a precise definition.
+though $$4$$ is bigger than $$1$$. On the left of $$0$$, the number further from $$0$$ is the
+smaller one. The [Addition](./03-addition.mdx) page turns "bigger" into a precise definition
+(:ref{#order}).
 
 ## Opposites
 
 The mirror image idea works for every integer, not only the positive ones. Imagine folding the
-number line in half at $$0$$. Each mark lands on another one: $$3$$ lands on $$-3$$, $$-5$$ lands on
-$$5$$, and $$0$$ stays where it is. The mark a number lands on is its opposite.
+number line in half at $$0$$. Each mark lands on one the same distance from $$0$$, so $$3$$ lands on
+$$-3$$, $$-5$$ lands on $$5$$, and $$0$$ stays where it is. The mark a number lands on is its
+opposite.
 
 :::definition[Opposite of an integer]{#opposite}
 
@@ -72,6 +74,8 @@ flips a number to the other side and back again, so you end up where you started
 -(-a) = a, \qquad \text{for example} \quad -(-7) = 7
 ```
 
+The next page proves this from the rules of addition (:ref{#double-opposite}).
+
 ## Addition as Movement
 
 Adding can be read as a walk along the number line.
@@ -86,7 +90,7 @@ Adding can be read as a walk along the number line.
 
 ::number-line{from=-5 to=6 points="4, -3" jumps="4>-3"}
 
-- Adding $$0$$ means taking no steps at all, so the number stays where it is: $$a + 0 = a$$.
+- Adding $$0$$ means taking no steps at all, so the number stays where it is and $$a + 0 = a$$.
 
 Adding a number to its opposite always walks you back to the origin, because the opposite is the
 same distance from $$0$$ in the other direction:
@@ -97,11 +101,11 @@ a + (-a) = 0 \quad \text{and} \quad -a + a = 0
 
 ::number-line{from=-5 to=5 points="-4, 4" jumps="4>0: +(−4)"}
 
-This is where the name additive inverse comes from: adding $$-a$$ undoes adding $$a$$. Subtracting
-works the same way: taking away $$7$$ from $$4$$ is the same walk as adding $$-7$$, and both land on
-$$-3$$. The next page makes this the definition of subtraction.
+This is where the name additive inverse comes from, since adding $$-a$$ undoes adding $$a$$.
+Subtracting works the same way. Taking $$7$$ away from $$4$$ is the same walk as adding $$-7$$, and
+both land on $$-3$$. The next page makes this the definition of subtraction (:ref{#subtraction}).
 
-Try it: pick a start and an amount, add or take away, and watch the walk.
+Try it. Pick a start and an amount, add or take away, and watch the walk.
 
 <NumberLineWalk />
 
@@ -125,13 +129,13 @@ Say whether each number is positive, negative or neither, and whether it is a na
 
 :::solution
 
-Work out what each number is first, then use :ref{#integers}:
+Work out what each number is first, then use :ref{#integers}.
 
 - $$7$$ is a positive integer, so it is a natural number.
 - $$-3$$ is negative, so it isn't a natural number.
 - $$0$$ is neither positive nor negative, and it is a natural number.
 - $$-(-4)$$ is the opposite of $$-4$$, which is $$4$$. It is positive and a natural number.
-- $$-(5)$$ is the opposite of $$5$$, which is $$-5$$. It is negative.
+- $$-(5)$$ is the opposite of $$5$$, which is $$-5$$. It is negative, so it isn't a natural number.
 
 :::
 
@@ -143,7 +147,7 @@ Write down the opposite of $$9$$, $$-12$$, $$0$$ and $$-(-3)$$.
 
 :::solution
 
-The opposite is the integer the same distance from $$0$$ on the other side (:ref{#opposite}):
+The opposite is the integer the same distance from $$0$$ on the other side (:ref{#opposite}).
 
 - the opposite of $$9$$ is $$-9$$
 - the opposite of $$-12$$ is $$12$$
@@ -161,12 +165,12 @@ adds $$-9$$ and ends at $$-6$$. Where did it start?
 
 :::solution
 
-From $$-4$$ to $$3$$ is $$7$$ steps to the right: $$4$$ steps to reach $$0$$, then $$3$$ more. So
+From $$-4$$ to $$3$$ is $$7$$ steps to the right, $$4$$ steps to reach $$0$$ and then $$3$$ more. So
 $$7$$ was added, and indeed $$-4 + 7 = 3$$.
 
 Adding $$-9$$ is a walk of $$9$$ steps to the left. To find the start, walk back $$9$$ steps to the
-right from $$-6$$: $$6$$ steps reach $$0$$ and $$3$$ more reach $$3$$. So the walk started at $$3$$,
-and $$3 + (-9) = -6$$.
+right from $$-6$$. The first $$6$$ steps reach $$0$$, and $$3$$ more reach $$3$$. So the walk
+started at $$3$$, and $$3 + (-9) = -6$$.
 
 :::
 
@@ -182,8 +186,8 @@ $$2$$.
 On the number line, $$-3$$ sits to the right of $$-8$$, so $$-3$$ is bigger. It is closer to $$0$$,
 and on the left of $$0$$ the number closer to $$0$$ is the bigger one.
 
-The integers between them are the marks strictly between $$-3$$ and $$2$$: $$-2$$, $$-1$$, $$0$$ and
-$$1$$.
+The integers bigger than $$-3$$ and smaller than $$2$$ are the marks strictly between them on the
+line, which are $$-2$$, $$-1$$, $$0$$ and $$1$$.
 
 :::
 
