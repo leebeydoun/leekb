@@ -451,12 +451,22 @@
   border-bottom: 0;
   margin-bottom: 0;
 }
+/* the toggle's title is an h3, but not a section heading: it skips the prose heading margins, so
+   the space above and below it is the button's own padding */
 :is(#nd-page, .lkb-article) h3[data-accordion-value] {
+  margin: 0;
   font: 600 17px/24px var(--lkb-sans);
   color: var(--lkb-ink);
 }
 :is(#nd-page, .lkb-article) h3[data-accordion-value] button {
   padding-inline: 0;
+}
+/* the panel's own padding closes it, not the margin of the last paragraph or list inside */
+:is(#nd-page, .lkb-article) [data-orientation="vertical"] .prose-no-margin > :last-child {
+  margin-bottom: 0;
+}
+:is(#nd-page, .lkb-article) [data-orientation="vertical"] .prose-no-margin {
+  padding-bottom: 12px;
 }
 /* a solution inside an exercise: a lighter hairline toggle */
 :is(#nd-page, .lkb-article) .lkb-statement [data-orientation="vertical"]:not([data-orientation] [data-orientation]) {
