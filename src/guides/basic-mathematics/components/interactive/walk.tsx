@@ -7,6 +7,7 @@
  */
 
 import { useState } from "react";
+import { GridLines } from "../../../../site/components/grid-lines";
 import {
   Axis,
   Button,
@@ -25,6 +26,8 @@ type Op = "+" | "-";
 
 const WIDTH = 600;
 const LINE_Y = 104;
+// the line's numbers sit 26 below it, with room under them before the plane's edge
+const HEIGHT = 156;
 // how high each single-step hop rises above the line
 const HOP = 15;
 
@@ -55,7 +58,7 @@ export function NumberLineWalk({
 
   const from = -2 * max;
   const to = 2 * max;
-  const { x } = lineScale(from, to, WIDTH);
+  const { x, unit } = lineScale(from, to, WIDTH);
 
   // how many steps have been walked so far, and where the dot is part way through a hop
   const walked = anim.progress * count;
@@ -127,14 +130,15 @@ export function NumberLineWalk({
         </>
       }
     >
-      <svg
-        viewBox={`0 0 ${WIDTH} 140`}
-        className="mx-auto block h-auto w-full max-w-2xl text-fd-foreground"
-        role="img"
-        aria-label={`Number line walk: ${sum}`}
+      <GridLines
+        width={WIDTH}
+        height={HEIGHT}
+        cell={unit}
+        origin={{ x: x(0), y: LINE_Y }}
+        label={`Number line walk: ${sum}`}
       >
         {/* numbers are written at every even integer, with a smaller tick at the odd ones */}
-        <Axis from={from} to={to} y={LINE_Y} width={WIDTH} every={2} />
+        <Axis from={from} to={to} y={LINE_Y} width={WIDTH} every={2} plane />
         {odd.map((n) => (
           <line
             key={n}
@@ -142,7 +146,7 @@ export function NumberLineWalk({
             x2={x(n)}
             y1={LINE_Y - 4}
             y2={LINE_Y + 4}
-            stroke="currentColor"
+            stroke="var(--lkb-d-ink)"
             strokeWidth={1.25}
           />
         ))}
@@ -176,7 +180,7 @@ export function NumberLineWalk({
 
         <Dot cx={x(start)} cy={LINE_Y} color={COLORS.blue} hollow />
         <Dot cx={dotX} cy={dotY} color={COLORS.orange} />
-      </svg>
+      </GridLines>
     </Interactive>
   );
 }

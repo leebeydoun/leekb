@@ -267,6 +267,24 @@ html {
 .lkb-figure-block {
   margin: 40px 0;
 }
+/* the canvas under every diagram: a window onto an endless squared plane, framed by a hairline */
+.lkb-plane {
+  background: var(--lkb-d-paper);
+  border: var(--lkb-hairline) solid var(--lkb-d-muted);
+}
+.lkb-plane-grid {
+  fill: none;
+  stroke: var(--lkb-d-grid);
+  stroke-width: 1;
+  stroke-opacity: 0.45;
+}
+/* with major lines, the rest step back so the measuring lines stand out */
+.lkb-plane-grid[data-minor] {
+  stroke-opacity: 0.3;
+}
+.lkb-plane-grid[data-major] {
+  stroke-opacity: 0.6;
+}
 .lkb-figcaption {
   max-width: var(--lkb-measure);
   margin-top: 16px;

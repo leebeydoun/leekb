@@ -16,7 +16,9 @@ export function lineScale(from: number, to: number, width = 600, pad = 28) {
 
 /**
  * A number line axis: the line with arrowheads, a tick and number at each integer (every `every`
- * integers), 0 in bold. Draw it inside an <svg> and put points and arrows on top.
+ * integers), 0 in bold. Draw it inside an <svg> and put points and arrows on top. With `plane`, it
+ * is drawn for a <GridLines> canvas instead, in the diagram colours: the line runs off both edges
+ * without arrowheads, and 0's tick is the same as the others.
  */
 export function Axis({
   from,
@@ -24,41 +26,54 @@ export function Axis({
   y,
   width = 600,
   every = 1,
+  plane = false,
 }: {
   from: number;
   to: number;
   y: number;
   width?: number;
   every?: number;
+  plane?: boolean;
 }) {
   const { x } = lineScale(from, to, width);
   const ticks: number[] = [];
   for (let n = Math.ceil(from / every) * every; n <= to; n += every)
     ticks.push(n);
+  const big = (n: number) => n === 0 && !plane;
   return (
-    <g className="text-fd-foreground">
+    <g
+      className="text-fd-foreground"
+      color={plane ? "var(--lkb-d-ink)" : undefined}
+    >
       <line
-        x1={6}
-        x2={width - 6}
+        x1={plane ? 0 : 6}
+        x2={plane ? width : width - 6}
         y1={y}
         y2={y}
         stroke="currentColor"
         strokeWidth={1.5}
       />
-      <polygon points={`2,${y} 12,${y - 5} 12,${y + 5}`} fill="currentColor" />
-      <polygon
-        points={`${width - 2},${y} ${width - 12},${y - 5} ${width - 12},${y + 5}`}
-        fill="currentColor"
-      />
+      {!plane && (
+        <>
+          <polygon
+            points={`2,${y} 12,${y - 5} 12,${y + 5}`}
+            fill="currentColor"
+          />
+          <polygon
+            points={`${width - 2},${y} ${width - 12},${y - 5} ${width - 12},${y + 5}`}
+            fill="currentColor"
+          />
+        </>
+      )}
       {ticks.map((n) => (
         <g key={n}>
           <line
             x1={x(n)}
             x2={x(n)}
-            y1={y - (n === 0 ? 9 : 6)}
-            y2={y + (n === 0 ? 9 : 6)}
+            y1={y - (big(n) ? 9 : 6)}
+            y2={y + (big(n) ? 9 : 6)}
             stroke="currentColor"
-            strokeWidth={n === 0 ? 2 : 1.5}
+            strokeWidth={big(n) ? 2 : 1.5}
           />
           <text
             x={x(n)}
@@ -66,8 +81,16 @@ export function Axis({
             textAnchor="middle"
             fontSize={14}
             fontWeight={n === 0 ? 700 : 400}
-            fill="currentColor"
-            className={n === 0 ? undefined : "fill-fd-muted-foreground"}
+            fill={
+              plane
+                ? n === 0
+                  ? "var(--lkb-ink)"
+                  : "var(--lkb-ink-2)"
+                : "currentColor"
+            }
+            className={
+              n === 0 || plane ? undefined : "fill-fd-muted-foreground"
+            }
           >
             {format(n)}
           </text>

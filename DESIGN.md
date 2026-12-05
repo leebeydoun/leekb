@@ -237,7 +237,7 @@ Everything else is shared: one grid, one type system, one set of components.
 - Square corners everywhere. Squares are the interface's mark; circles belong to maths.
 - One signal colour per room: red for Guides, blue for Blog, ink for Projects.
 - Serif reading text, grotesque interface text, mono code.
-- Warm, five-hue diagrams that sit straight on the page with no card.
+- Warm, five-hue diagrams, each a framed window onto one endless squared plane.
 - Progress marks (done, here, to do) wherever a reader moves through a guide.
 
 ## Colors
@@ -431,8 +431,15 @@ compositions of squares, bars, circles, quarter circles and triangles in the roo
   the title in Title type. The next title uses the room's accent text colour. On phones they stack.
 
 ### Figures and diagrams
-- A figure sits straight on the page with no card. The caption starts with "Figure 5.2" in
-  terracotta Label type, then the caption in Body Small.
+- A figure is a window onto one endless plane (`GridLines` in `src/site/components/grid-lines.tsx`),
+  with a 1px diagram-muted border around a faint grid on diagram paper. Every grid line is diagram
+  grid at 45%. A figure measured against the grid can add major lines, every nth line at 60% and the
+  rest at 30%. The grid falls on the figure's own unit, so ticks and lattice points land on its
+  lines.
+- Lines that go on forever, such as number lines and axes, run out through the border instead of
+  ending in arrowheads.
+- The caption sits under the frame. It starts with "Figure 5.2" in terracotta Label type, then the
+  caption in Body Small.
 - Lines come in four weights: 1px grid, 1.5px axes and ticks, 2.5px curves and shapes, 4px to
   highlight one part. Construction lines are 1.5px dashed muted. Line ends are rounded.
 - Kit: points (filled or hollow, in terracotta, teal or ink), solid arrowheads, the figure caption,
@@ -454,7 +461,7 @@ compositions of squares, bars, circles, quarter circles and triangles in the roo
 - **Don't** round corners on any interface element.
 - **Don't** use shadows, gradients or blur.
 - **Don't** put Guides Red on a Blog page, or Blog Blue in Guides.
-- **Don't** put diagrams in cards or rounded boxes.
+- **Don't** put diagrams in cards or rounded boxes. The plane's hairline frame is the only border.
 - **Don't** set small text in ochre.
 - **Don't** copy Anthropic's typefaces, signature colours or branding. claude.com/resources is a
   reference for feel only.
