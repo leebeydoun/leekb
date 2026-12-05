@@ -3,22 +3,20 @@ title: Exercises
 description: Exercises on the whole chapter, with worked solutions.
 ---
 
-These exercises are the proof-writing assessment for the chapter. The multiple-choice concept check
-can show whether you recognise an idea; these problems ask you to explain, repair and construct an
-argument yourself.
+Reading a proof and writing one are different skills, and the lessons mostly train the first. These
+exercises are for the second. They follow the chapter's lessons in order, and the last few mix the
+topics together, so part of the work there is choosing a method.
 
-Work through them in three passes:
+When you're stuck, hold off on the solution. First write down the Given and the Want. If that
+doesn't show you the way, write out the definition of every word in the Want, and look for a way to
+reach it from the Given. Only then compare your work with the solution.
 
-1. **Foundations:** translate statements, identify proof obligations and expand notation.
-2. **Guided construction:** complete, explain or repair arguments within each topic.
-3. **Mixed practice:** choose a method without being told which topic it tests.
+When you've finished a proof, read it back and check four things:
 
-Before opening a solution, give yourself two hints. First write the exact obligation—what is given
-and what must be shown. If you are still stuck, write the definition or proof pattern most closely
-connected to the target. Only then compare your work with the full solution.
-
-Audit every proof with the same questions: Were all letters introduced? Did every line have a
-reason? Were all cases covered? Did the final line establish the exact target?
+1. Every letter was introduced before it was used.
+2. Every line has a reason.
+3. The cases cover every possibility.
+4. The last line is exactly what you set out to prove.
 
 ## Statements
 
@@ -30,18 +28,18 @@ Which of these are statements? For each one that is, say whether it is true or f
 2. $$n + 1 > n$$.
 3. Every odd number is prime.
 4. Find a number $$x$$ with $$4x = 2$$.
-5. There is a whole number $$n$$ with $$n^2 = 10$$.
+5. There is a whole number $$n$$ with $$n^2 = 20$$.
 
 :::solution
 
-1. A statement, and true: $$9 = 3 \cdot 3$$.
+1. A statement, and true, because $$9 = 3 \cdot 3$$.
 2. Not yet a statement, because $$n$$ hasn't been given a meaning (:ref{#statement}). "For every
    whole number $$n$$, $$n + 1 > n$$" would be a true statement.
-3. A statement, and false: $$9$$ is odd but $$9 = 3 \cdot 3$$ is not prime. One failure is enough to
-   sink a "for every" claim (:ref{#counterexample}).
-4. An instruction, not a statement: it doesn't claim anything.
-5. A statement, and false: $$3^2 = 9$$ and $$4^2 = 16$$, and the squares of whole numbers jump from
-   $$9$$ straight to $$16$$, so none of them is $$10$$.
+3. A statement, and false. The number $$9$$ is odd, but $$9 = 3 \cdot 3$$ isn't prime, and one
+   failure is enough to sink a "for every" claim (:ref{#counterexample}).
+4. An instruction, not a statement. It doesn't claim anything.
+5. A statement, and false. The squares of whole numbers jump from $$4^2 = 16$$ straight to
+   $$5^2 = 25$$, so none of them is $$20$$.
 
 :::
 
@@ -62,15 +60,15 @@ Would the answer to the last one change if $$x$$ had to be a whole number?
 
 :::solution
 
-1. "For every real number $$x$$, $$x^2 \ge 0$$": a square is never negative.
-2. "There is a real number $$x$$ with $$2x = x$$": $$x = 0$$ works. It is not true for every $$x$$,
-   since $$x = 1$$ gives $$2 = 1$$.
-3. "There is no real number $$x$$ with $$x + 1 = x$$": taking $$x$$ away from both sides would give
-   $$1 = 0$$.
-4. "There is a real number $$x$$ with $$x^2 = 5$$": $$x = \sqrt{5}$$ works.
+1. "For every real number $$x$$, $$x^2 \ge 0$$", because a square is never negative.
+2. "There is a real number $$x$$ with $$2x = x$$", since $$x = 0$$ works. It isn't true for every
+   $$x$$, since $$x = 1$$ gives $$2 = 1$$.
+3. "There is no real number $$x$$ with $$x + 1 = x$$", because taking $$x$$ away from both sides
+   would give $$1 = 0$$.
+4. "There is a real number $$x$$ with $$x^2 = 5$$", since $$x = \sqrt{5}$$ works.
 
-For whole numbers the last one changes: $$2^2 = 4$$ and $$3^2 = 9$$, so no whole number squares to
-$$5$$, and the true statement is "there is no whole number $$x$$ with $$x^2 = 5$$". Which numbers
+For whole numbers the last one changes. Since $$2^2 = 4$$ and $$3^2 = 9$$, no whole number squares
+to $$5$$, and the true statement is "there is no whole number $$x$$ with $$x^2 = 5$$". Which numbers
 are allowed is part of the statement (:ref{#quantifiers}).
 
 :::
@@ -91,13 +89,15 @@ which of the two is true.
 By :ref{#statement-negation}, "for every" turns into "there is … for which it fails", and "there is"
 turns into "there is no".
 
-1. Opposite: "there is an integer $$n$$ with $$n^2 < n$$". The original is true. If $$n \le 0$$,
-   then $$n^2 \ge 0 \ge n$$. If $$n \ge 1$$, then $$n^2 = n \cdot n \ge n \cdot 1 = n$$.
-2. Opposite: "there is no integer $$n$$ with $$3n = 10$$", that is, "for every integer $$n$$,
-   $$3n \neq 10$$". The opposite is true: $$3 \cdot 3 = 9$$ and $$3 \cdot 4 = 12$$, so $$10$$ is not
-   a multiple of $$3$$.
-3. Opposite: "some multiple of $$6$$ is odd, or is not a multiple of $$3$$". The opposite of "$$P$$
-   and $$Q$$" is "not $$P$$, or not $$Q$$". The original is true: $$6k = 2(3k) = 3(2k)$$.
+1. The opposite is "there is an integer $$n$$ with $$n^2 < n$$". The original is true. If
+   $$n \le 0$$, then $$n^2 \ge 0 \ge n$$. If $$n \ge 1$$, then
+   $$n^2 = n \cdot n \ge n \cdot 1 = n$$.
+2. The opposite is "there is no integer $$n$$ with $$3n = 10$$", that is, "for every integer $$n$$,
+   $$3n \neq 10$$". The opposite is true, because $$3 \cdot 3 = 9$$ and $$3 \cdot 4 = 12$$, so
+   $$10$$ isn't a multiple of $$3$$.
+3. The opposite is "some multiple of $$6$$ is odd, or is not a multiple of $$3$$", because the
+   opposite of "$$P$$ and $$Q$$" is "not $$P$$, or not $$Q$$". The original is true, since
+   $$6k = 2(3k) = 3(2k)$$.
 
 :::
 
@@ -118,7 +118,7 @@ give a value of $$x$$ that makes one true and the other false.
    second, and doubling and adding $$1$$ turns the second back into the first.
 2. Not equivalent. If $$x = 3$$ then $$x(x - 3) = 3 \cdot 0 = 0$$, so the second leads to the first.
    But $$x = 0$$ makes the first true and the second false.
-3. Equivalent: adding $$2$$ to both sides of the first gives the second, and taking $$2$$ away from
+3. Equivalent. Adding $$2$$ to both sides of the first gives the second, and taking $$2$$ away from
    both sides of the second gives the first.
 
 :::
@@ -127,157 +127,18 @@ give a value of $$x$$ that makes one true and the other false.
 
 ::::exercise{#ex-letters-may-be-equal}
 
-Someone claims: "if $$x$$ and $$y$$ are numbers with $$x + y = 10$$ and $$xy = 25$$, then $$x$$ and
+Someone claims, "if $$x$$ and $$y$$ are numbers with $$x + y = 10$$ and $$xy = 25$$, then $$x$$ and
 $$y$$ are two different numbers." Is this true?
 
 :::solution
 
-No. Take $$x = 5$$ and $$y = 5$$: then $$x + y = 10$$ and $$xy = 25$$, but $$x$$ and $$y$$ are the
+No. Take $$x = 5$$ and $$y = 5$$. Then $$x + y = 10$$ and $$xy = 25$$, but $$x$$ and $$y$$ are the
 same number. Different letters are different names, and nothing in "numbers $$x$$ and $$y$$" says
-they are different. In fact $$x = y = 5$$ is the only pair that works: putting $$y = 10 - x$$ into
-$$xy = 25$$ gives $$x^2 - 10x + 25 = 0$$, which is $$(x - 5)^2 = 0$$.
+they are different.
 
-:::
-
-::::
-
-## What a Proof Is
-
-::::exercise{#ex-odd-plus-odd}
-
-Prove that the sum of two odd numbers is even.
-
-:::solution
-
-**Given.** Let $$a$$ and $$b$$ be arbitrary odd integers. Then $$a=2k+1$$ and $$b=2l+1$$ for some
-integers $$k$$ and $$l$$ (:ref{#numbers/even-odd}). We need two witnesses because $$a$$ and $$b$$
-need not be equal.
-
-**Want.** Show that $$a+b$$ is even by writing it as $$2$$ times an integer.
-
-**Bridge.** Substitute the two expressions and factor out $$2$$:
-
-```math
-\begin{aligned}
-a+b&=(2k+1)+(2l+1)\\
-   &=2k+2l+2\\
-   &=2(k+l+1).
-\end{aligned}
-```
-
-Since $$k+l+1$$ is an integer, the last line has the required form. Therefore $$a+b$$ is even.
-
-:::
-
-::::
-
-::::exercise{#ex-odd-times-odd}
-
-Prove that the product of two odd numbers is odd.
-
-:::solution
-
-**Given.** Let $$a$$ and $$b$$ be arbitrary odd integers. Then $$a=2k+1$$ and $$b=2l+1$$ for some
-integers $$k$$ and $$l$$.
-
-**Want.** Show that $$ab$$ is odd by writing it as $$2$$ times an integer, plus $$1$$.
-
-**Bridge.** Multiply and then collect the even terms:
-
-```math
-ab = (2k + 1)(2l + 1) = 4kl + 2k + 2l + 1 = 2(2kl + k + l) + 1
-```
-
-Since $$2kl+k+l$$ is an integer, the final expression has the form required for an odd number.
-Therefore $$ab$$ is odd.
-
-:::
-
-::::
-
-::::exercise{#ex-find-counterexamples}
-
-Each of these statements is false. Find a counterexample to each.
-
-1. For every integer $$n$$, $$n^2 > n$$.
-2. Every number of the form $$6k + 1$$, with $$k$$ a positive integer, is prime.
-3. For all numbers $$a$$ and $$b$$, $$(a - b)^2 = a^2 - b^2$$.
-
-:::solution
-
-A single case where the statement fails is enough (:ref{#counterexample}).
-
-1. $$n = 1$$: $$1^2 = 1$$, which is not bigger than $$1$$. ($$n = 0$$ works too.)
-2. $$k = 4$$: $$6 \cdot 4 + 1 = 25 = 5 \cdot 5$$, which is not prime. The first three, $$7$$, $$13$$
-   and $$19$$, are prime, which is why the pattern looks convincing.
-3. $$a = 2$$, $$b = 1$$: the left side is $$1^2 = 1$$ and the right side is $$4 - 1 = 3$$.
-
-Each of these was found by trying small numbers first.
-
-:::
-
-::::
-
-::::exercise{#ex-smallest-fraction}
-
-Prove by contradiction that there is no smallest positive fraction.
-
-:::solution
-
-**Want.** Show that no positive fraction can be smaller than every other positive fraction.
-
-**Assume the opposite.** Suppose, for a contradiction, that a smallest positive fraction exists.
-Call it $$q$$. By assumption, no positive fraction can be smaller than $$q$$.
-
-**Reach a contradiction.** The number $$q/2$$ is also a fraction. Since $$q>0$$, we have $$q/2>0$$
-and $$q/2<q$$. Thus $$q/2$$ is a positive fraction smaller than the supposedly smallest one.
-
-**Conclusion.** This contradicts the choice of $$q$$. Therefore there is no smallest positive
-fraction (:ref{#contradiction}).
-
-As with "there is no largest integer", the supposition hands you a particular number, $$q$$, to work
-with. Halving it gives the contradiction at once.
-
-:::
-
-::::
-
-::::exercise{#ex-squares-mod-three}
-
-Prove that every square of an integer is either a multiple of $$3$$ or one more than a multiple of
-$$3$$. Deduce that no square is of the form $$3k + 2$$.
-
-:::solution
-
-**Plan.** Let $$n$$ be an arbitrary integer. Division by $$3$$ gives exactly one of the forms
-$$3k$$, $$3k+1$$ or $$3k+2$$ (:ref{#numbers/division-remainder}). These cases cover every integer.
-Our goal in each case is to find the remainder of $$n^2$$ after division by $$3$$.
-
-- **Case 1: $$n=3k$$.** Then $$n^2=9k^2=3(3k^2)$$, so the remainder is $$0$$.
-- **Case 2: $$n=3k+1$$.** Then $$n^2=9k^2+6k+1=3(3k^2+2k)+1$$, so the remainder is $$1$$.
-- **Case 3: $$n=3k+2$$.** Then $$n^2=9k^2+12k+4=3(3k^2+4k+1)+1$$, so the remainder is $$1$$.
-
-**Conclusion.** In every possible case, $$n^2$$ leaves remainder $$0$$ or $$1$$. A number of the
-form $$3k+2$$ leaves remainder $$2$$. Since a number has only one remainder, no square can have that
-form.
-
-:::
-
-::::
-
-::::exercise{#ex-missing-cases}
-
-Here is an argument. "**Claim:** for every integer $$n$$, $$n(n - 1)$$ is positive. **Proof:** if
-$$n > 1$$, both factors $$n$$ and $$n - 1$$ are positive, so the product is positive. If $$n < 0$$,
-both factors are negative, so the product is positive." What is wrong, and is the claim true?
-
-:::solution
-
-The cases don't cover every integer: they miss $$n = 0$$ and $$n = 1$$. A proof by cases needs the
-cases to cover every possibility. Here the missing cases are exactly where the claim fails:
-$$0 \cdot (-1) = 0$$ and $$1 \cdot 0 = 0$$, and $$0$$ is not positive. So the claim is false, and
-$$n = 0$$ is a counterexample. The correct statement is "for every integer $$n$$,
-$$n(n - 1) \ge 0$$".
+In fact $$x = y = 5$$ is the only pair that works. Putting $$y = 10 - x$$ into $$xy = 25$$ gives
+$$x^2 - 10x + 25 = 0$$, which is $$(x - 5)^2 = 0$$. A product is $$0$$ only when one of its factors
+is (:ref{#numbers/zero-product}), so $$x - 5 = 0$$, and $$x = 5$$.
 
 :::
 
@@ -290,24 +151,24 @@ $$n(n - 1) \ge 0$$".
 For each statement, write down its converse and its contrapositive, and say which of the three are
 true.
 
-1. For an integer $$n$$: if $$n$$ is a multiple of $$10$$, then the last digit of $$n$$ is $$0$$.
-2. For a real number $$x$$: if $$x > 3$$, then $$x > 1$$.
+1. For an integer $$n$$, if $$n$$ is a multiple of $$10$$, then the last digit of $$n$$ is $$0$$.
+2. For a real number $$x$$, if $$x > 3$$, then $$x > 1$$.
 
 :::solution
 
 Using the definitions of converse and contrapositive (:ref{#contrapositive}):
 
-1. - Converse: if the last digit of $$n$$ is $$0$$, then $$n$$ is a multiple of $$10$$.
-   - Contrapositive: if the last digit of $$n$$ is not $$0$$, then $$n$$ is not a multiple of
+1. - Converse. If the last digit of $$n$$ is $$0$$, then $$n$$ is a multiple of $$10$$.
+   - Contrapositive. If the last digit of $$n$$ is not $$0$$, then $$n$$ is not a multiple of
      $$10$$.
 
    All three are true. Here the statement and its converse both hold, so in fact "$$n$$ is a
    multiple of $$10$$ exactly when its last digit is $$0$$".
 
-2. - Converse: if $$x > 1$$, then $$x > 3$$. This is false: $$x = 2$$.
-   - Contrapositive: if $$x \le 1$$, then $$x \le 3$$. This is true, like the original.
+2. - Converse. If $$x > 1$$, then $$x > 3$$. This is false, as $$x = 2$$ shows.
+   - Contrapositive. If $$x \le 1$$, then $$x \le 3$$. This is true, like the original.
 
-The contrapositive always agrees with the original (:ref{#contrapositive-equivalent}); the converse
+The contrapositive always agrees with the original (:ref{#contrapositive-equivalent}). The converse
 can go either way.
 
 :::
@@ -327,9 +188,9 @@ Rewrite each sentence in the form "if …, then …", and say whether it is true
 "$$P$$ only if $$Q$$" means "if $$P$$, then $$Q$$", and "$$P$$ if $$Q$$" means "if $$Q$$, then
 $$P$$".
 
-1. If $$n$$ is a multiple of $$9$$, then $$n$$ is a multiple of $$3$$. True: $$9k = 3(3k)$$.
-2. If $$x^2 = 4$$, then $$x = 2$$. False: $$x = -2$$.
-3. If $$x^2 = 4$$, then $$x = 2$$. This is the same statement as the second, and equally false.
+1. If $$n$$ is a multiple of $$9$$, then $$n$$ is a multiple of $$3$$. True, because $$9k = 3(3k)$$.
+2. If $$x^2 = 4$$, then $$x = 2$$. False, because $$x = -2$$ also has $$x^2 = 4$$.
+3. If $$x^2 = 4$$, then $$x = 2$$. This is the same statement as the second, and just as false.
 
 The second and third sentences look like opposites, because the "if" is in a different place, but
 they say the same thing.
@@ -338,31 +199,33 @@ they say the same thing.
 
 ::::
 
-::::exercise{#ex-square-even-contrapositive}
+::::exercise{#ex-seven-n-contrapositive}
 
-Prove that if $$n^2$$ is even, then $$n$$ is even. (Hint: a direct proof is awkward. Try the
-contrapositive.)
+For an integer $$n$$, prove that if $$7n + 4$$ is even, then $$n$$ is even. (A direct proof is
+awkward here. Try the contrapositive.)
 
 :::solution
 
-**Choose the method.** The contrapositive is: if $$n$$ is odd, then $$n^2$$ is odd. Proving this
-equivalent statement gives us a usable expression for $$n$$.
+**Choose the method.** The contrapositive is "if $$n$$ is odd, then $$7n + 4$$ is odd". An integer
+that isn't even is odd (:ref{#numbers/even-or-odd}), so this is the same as "if $$n$$ is not even,
+then $$7n + 4$$ is not even". Proving it proves the original (:ref{#contrapositive-equivalent}), and
+it hands us a formula for $$n$$ to work with.
 
 **Given.** Let $$n$$ be odd, so $$n=2k+1$$ for some integer $$k$$.
 
-**Want.** Show that $$n^2$$ is odd by writing it as $$2$$ times an integer, plus $$1$$.
+**Want.** Show that $$7n+4$$ is odd, by writing it as $$2$$ times an integer, plus $$1$$.
 
-**Bridge.** Square the expression for $$n$$ and collect the even terms:
+**Bridge.** Substitute and collect the even part:
 
 ```math
-n^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1
+7n+4=7(2k+1)+4=14k+11=2(7k+5)+1.
 ```
 
-Since $$2k^2+2k$$ is an integer, $$n^2$$ is odd. This proves the contrapositive. Therefore the
-original claim follows from :ref{#contrapositive-equivalent}.
+Since $$7k+5$$ is an integer, $$7n+4$$ is odd. This proves the contrapositive, and so the original.
 
-Going directly would start from $$n^2 = 2m$$, and there is no clear route from there to $$n$$
-itself. Starting from $$n$$, as the contrapositive does, gives a formula for $$n^2$$ straight away.
+Going directly would start from $$7n + 4 = 2m$$, which says $$7n = 2m - 4$$, and it isn't clear how
+to get from there to $$n$$ itself. Starting from $$n$$, as the contrapositive does, gives a formula
+for $$7n + 4$$ straight away.
 
 :::
 
@@ -374,18 +237,19 @@ Prove that an integer $$n$$ is even exactly when $$3n$$ is even.
 
 :::solution
 
-The words **exactly when** require two directions (:ref{#exactly-when}).
+The words **exactly when** ask for two directions (:ref{#exactly-when}).
 
-**First direction: assume that $$n$$ is even.** Our goal is to show that $$3n$$ is even. Write
-$$n=2k$$. Then $$3n=3(2k)=2(3k)$$. Since $$3k$$ is an integer, $$3n$$ is even.
+**Assume $$n$$ is even. We want to show $$3n$$ is even.** Write $$n=2k$$. Then $$3n=3(2k)=2(3k)$$,
+and $$3k$$ is an integer, so $$3n$$ is even.
 
-**Second direction: assume that $$3n$$ is even.** Our goal is to show that $$n$$ is even. We prove
-this implication by its contrapositive: assume that $$n$$ is odd and show that $$3n$$ is odd. If
-$$n=2k+1$$, then $$3n=6k+3=2(3k+1)+1$$, which is odd. This proves the contrapositive and hence the
-second direction.
+**Assume $$3n$$ is even. We want to show $$n$$ is even.** Prove the contrapositive instead, that if
+$$n$$ is odd then $$3n$$ is odd. This is enough because an integer that isn't even is odd, and no
+integer is both (:ref{#numbers/even-or-odd}). If $$n=2k+1$$, then $$3n=6k+3=2(3k+1)+1$$, which is
+odd.
 
-**Conclusion.** Both directions hold, so $$n$$ is even exactly when $$3n$$ is even. The first half
-was direct and the second was by contrapositive; each direction may use the method that suits it.
+**Conclusion.** Both directions hold, so $$n$$ is even exactly when $$3n$$ is even. The first
+direction was direct and the second went through the contrapositive. Each direction can use
+whichever method suits it.
 
 :::
 
@@ -398,197 +262,133 @@ directions fails?
 
 :::solution
 
-It is not true. The direction "if $$x = 1$$, then $$x^2 = x$$" holds, since $$1^2 = 1$$. The
-direction "if $$x^2 = x$$, then $$x = 1$$" fails, with $$x = 0$$ as a counterexample: $$0^2 = 0$$.
-The correct statement is "$$x^2 = x$$ exactly when $$x = 0$$ or $$x = 1$$".
+It isn't true. The direction "if $$x = 1$$, then $$x^2 = x$$" holds, since $$1^2 = 1$$. The
+direction "if $$x^2 = x$$, then $$x = 1$$" fails, and $$x = 0$$ is a counterexample, since
+$$0^2 = 0$$.
+
+The correct statement is "$$x^2 = x$$ exactly when $$x = 0$$ or $$x = 1$$". To see it, write
+$$x^2 = x$$ as $$x(x - 1) = 0$$. A product is $$0$$ exactly when one of its factors is
+(:ref{#numbers/zero-product}), so $$x = 0$$ or $$x = 1$$.
 
 :::
 
 ::::
 
-## Proof by Induction
+## What a Proof Is
 
-::::exercise{#ex-odd-sum-squares}
+::::exercise{#ex-odd-plus-odd}
 
-Prove by induction that for every positive integer $$n$$,
-
-```math
-1 + 3 + 5 + \cdots + (2n - 1) = n^2.
-```
+Prove that the sum of two odd numbers is even.
 
 :::solution
 
-Let $$P(n)$$ be the statement $$1 + 3 + \cdots + (2n - 1) = n^2$$.
+**Given.** Let $$a$$ and $$b$$ be any odd integers. Then $$a=2k+1$$ and $$b=2l+1$$ for some integers
+$$k$$ and $$l$$ (:ref{#numbers/even-odd}). They need two different letters, because $$a$$ and $$b$$
+don't have to be equal.
 
-**Base case.** $$P(1)$$ says $$1 = 1^2$$, which is true.
+**Want.** Show that $$a+b$$ is even, by writing it as $$2$$ times an integer.
 
-**Inductive step.** Let $$k$$ be an arbitrary positive integer.
-
-- **Given:** $$P(k)$$ is true, so $$1+3+\cdots+(2k-1)=k^2$$.
-- **Want:** prove $$P(k+1)$$, namely $$1+3+\cdots+(2k-1)+(2k+1)=(k+1)^2$$. The added term is
-  $$2k+1$$ because it is the next odd number after $$2k-1$$.
-
-Use the inductive hypothesis to replace the known part of the new sum:
+**Bridge.** Substitute the two expressions and factor out $$2$$:
 
 ```math
 \begin{aligned}
-1+3+\cdots+(2k-1)+(2k+1)
-  &=k^2+2k+1 && \text{use }P(k)\\
-  &=(k+1)^2.
+a+b&=(2k+1)+(2l+1)\\
+   &=2k+2l+2\\
+   &=2(k+l+1).
 \end{aligned}
 ```
 
-This is exactly $$P(k+1)$$, so the inductive step is complete.
-
-**Conclusion.** The base case and inductive step are both proved. Therefore, by induction
-(:ref{#induction}), $$P(n)$$ is true for every positive integer $$n$$.
+Since $$k+l+1$$ is an integer, $$a+b$$ is even.
 
 :::
 
 ::::
 
-::::exercise{#ex-six-power}
+::::exercise{#ex-find-counterexamples}
 
-Prove by induction that $$5$$ divides $$6^n - 1$$ for every positive integer $$n$$.
+Each of these statements is false. Find a counterexample to each.
+
+1. For every integer $$n$$, $$n^2 > n$$.
+2. Every number of the form $$6k + 1$$, with $$k$$ a positive integer, is prime.
+3. For all numbers $$a$$ and $$b$$, $$(a - b)^2 = a^2 - b^2$$.
 
 :::solution
 
-Let $$P(n)$$ be the statement “$$5$$ divides $$6^n-1$$.”
+A single case where the statement fails is enough (:ref{#counterexample}).
 
-**Base case.** Since $$6^1-1=5$$, $$P(1)$$ is true.
+1. Take $$n = 1$$. Then $$1^2 = 1$$, which isn't bigger than $$1$$. ($$n = 0$$ works too.)
+2. Take $$k = 4$$. Then $$6 \cdot 4 + 1 = 25 = 5 \cdot 5$$, which isn't prime. The first three,
+   $$7$$, $$13$$ and $$19$$, are prime, which is why the pattern looks convincing.
+3. Take $$a = 2$$ and $$b = 1$$. The left side is $$1^2 = 1$$ and the right side is $$4 - 1 = 3$$.
 
-**Inductive step.** Let $$k$$ be an arbitrary positive integer.
-
-- **Given:** $$P(k)$$ is true, so $$6^k-1=5m$$ for some integer $$m$$.
-- **Want:** write $$6^{k+1}-1$$ as $$5$$ times an integer.
-
-Rewrite the next case so that the known expression $$6^k-1$$ appears:
-
-```math
-\begin{aligned}
-6^{k+1}-1
-  &=6\cdot6^k-1\\
-  &=6(6^k-1)+5\\
-  &=6(5m)+5 && \text{use }P(k)\\
-  &=5(6m+1).
-\end{aligned}
-```
-
-Since $$6m+1$$ is an integer, this is a multiple of $$5$$. Thus $$P(k+1)$$ is true.
-
-**Conclusion.** By induction, $$5\mid6^n-1$$ for every positive integer $$n$$.
+Each of these was found by trying small numbers first.
 
 :::
 
 ::::
 
-::::exercise{#ex-three-power-bound}
+::::exercise{#ex-smallest-fraction}
 
-Prove by induction that $$3^n \ge 2n + 1$$ for every positive integer $$n$$.
+Prove by contradiction that there is no smallest positive fraction.
 
 :::solution
 
-Let $$P(n)$$ be the inequality $$3^n\ge2n+1$$.
+**Want.** Show that no positive fraction is smaller than every other positive fraction.
 
-**Base case.** For $$n=1$$, both sides equal $$3$$, so $$P(1)$$ is true.
+**Assume the opposite.** Suppose a smallest positive fraction exists, and call it $$q$$. Then no
+positive fraction is smaller than $$q$$.
 
-**Inductive step.** Let $$k$$ be an arbitrary positive integer.
+**Reach a contradiction.** Write $$q = \frac{a}{b}$$ with $$a$$ and $$b$$ integers. Then
+$$\frac{q}{2} = \frac{a}{2b}$$, and $$2b$$ is a nonzero integer, so $$\frac{q}{2}$$ is a fraction
+too. Since $$q>0$$, we have $$\frac{q}{2}>0$$ and $$\frac{q}{2}<q$$. So $$\frac{q}{2}$$ is a
+positive fraction smaller than $$q$$.
 
-- **Given:** $$3^k\ge2k+1$$.
-- **Want:** prove $$3^{k+1}\ge2(k+1)+1=2k+3$$.
+**Conclusion.** This contradicts the choice of $$q$$, so there is no smallest positive fraction
+(:ref{#contradiction}).
 
-Going from $$3^k$$ to $$3^{k+1}$$ means multiplying by $$3$$. Multiply the assumed inequality by
-this positive number:
-
-```math
-3^{k + 1} = 3 \cdot 3^k \ge 3(2k + 1) = 6k + 3
-```
-
-Since $$k$$ is positive, $$6k+3\ge2k+3$$. Therefore
-
-```math
-3^{k + 1} \ge 6k + 3 \ge 2k + 3.
-```
-
-The last expression is the target, so the inductive step is complete.
-
-**Conclusion.** By induction, $$3^n\ge2n+1$$ for every positive integer $$n$$.
+As with "there is no largest integer", supposing the opposite hands you a particular number, $$q$$,
+to work with. Halving it gives the contradiction at once.
 
 :::
 
 ::::
 
-::::exercise{#ex-broken-induction}
+::::exercise{#ex-squares-mod-three}
 
-Here is an argument. "Let $$P(n)$$ say that $$n^2 + n$$ is odd. Suppose $$k^2 + k$$ is odd. Then
-$$(k + 1)^2 + (k + 1) = (k^2 + k) + 2k + 2$$, which is an odd number plus an even number, so it is
-odd. So by induction, $$n^2 + n$$ is odd for every positive integer $$n$$." What is wrong?
+Prove that every square of an integer is either a multiple of $$3$$ or one more than a multiple of
+$$3$$. Deduce that no square is of the form $$3j + 2$$, for an integer $$j$$.
 
 :::solution
 
-The inductive step is correct: **if** $$k^2 + k$$ were odd, then $$(k + 1)^2 + (k + 1)$$ would be
-odd too. But there is no base case, and it would fail: $$P(1)$$ says $$1 + 1 = 2$$ is odd, which is
-false. The dominoes are well spaced, but nobody pushes the first one, so nothing follows. In fact
-$$n^2 + n$$ is **even** for every integer $$n$$, as the cases example on
-[What a Proof Is](./04-proofs.mdx) shows.
+**Plan.** Let $$n$$ be any integer. Division by $$3$$ puts $$n$$ in exactly one of the forms $$3k$$,
+$$3k+1$$ or $$3k+2$$ (:ref{#numbers/division-remainder}), so these three cases cover every integer.
+In each case we want the remainder when $$n^2$$ is divided by $$3$$.
+
+- **Case 1, $$n=3k$$.** Then $$n^2=9k^2=3(3k^2)$$, so the remainder is $$0$$.
+- **Case 2, $$n=3k+1$$.** Then $$n^2=9k^2+6k+1=3(3k^2+2k)+1$$, so the remainder is $$1$$.
+- **Case 3, $$n=3k+2$$.** Then $$n^2=9k^2+12k+4=3(3k^2+4k+1)+1$$, so the remainder is $$1$$.
+
+**Conclusion.** In every case, $$n^2$$ leaves remainder $$0$$ or $$1$$. A number of the form
+$$3j+2$$ leaves remainder $$2$$, and a number has only one remainder, so no square has that form.
 
 :::
 
 ::::
 
-::::exercise{#ex-where-to-start}
+::::exercise{#ex-missing-cases}
 
-For which positive integers $$n$$ is $$3^n > n^3$$? Make a table for $$n = 1$$ to $$6$$, then prove
-by induction that $$3^n > n^3$$ for every $$n \ge 4$$.
+Here is an argument. "**Claim.** For every integer $$n$$, $$n(n - 1)$$ is positive. **Proof.** If
+$$n > 1$$, both factors $$n$$ and $$n - 1$$ are positive, so the product is positive. If $$n < 0$$,
+both factors are negative, so the product is positive." What is wrong, and is the claim true?
 
 :::solution
 
-| $$n$$   | $$1$$ | $$2$$ | $$3$$  | $$4$$  | $$5$$   | $$6$$   |
-| ------- | ----- | ----- | ------ | ------ | ------- | ------- |
-| $$3^n$$ | $$3$$ | $$9$$ | $$27$$ | $$81$$ | $$243$$ | $$729$$ |
-| $$n^3$$ | $$1$$ | $$8$$ | $$27$$ | $$64$$ | $$125$$ | $$216$$ |
+The cases don't cover every integer. They miss $$n = 0$$ and $$n = 1$$, and a proof by cases needs
+the cases to cover every possibility.
 
-It holds for $$n = 1$$ and $$2$$, fails for $$n = 3$$ (where the two are equal), and holds from
-$$n = 4$$ on, which the induction shows.
-
-**Base case.** $$3^4 = 81 > 64 = 4^3$$.
-
-**Inductive step.** Let $$k\ge4$$ be arbitrary.
-
-- **Given:** $$3^k>k^3$$.
-- **Want:** prove $$3^{k+1}>(k+1)^3$$.
-
-Multiplying the assumed inequality by $$3$$ gives
-
-```math
-3^{k+1}=3\cdot3^k>3k^3.
-```
-
-It is therefore enough to show that $$3k^3>(k+1)^3$$. To compare them, subtract:
-
-```math
-3k^3 - (k + 1)^3 = 2k^3 - 3k^2 - 3k - 1 = k\bigl(k(2k - 3) - 3\bigr) - 1.
-```
-
-Here the condition $$k\ge4$$ matters. It gives $$2k-3\ge5$$, and hence
-
-```math
-k\bigl(k(2k-3)-3\bigr)-1
-\ge4(4\cdot5-3)-1
-=67>0.
-```
-
-Thus $$3k^3>(k+1)^3$$. Combining this with the inequality obtained from the inductive hypothesis,
-
-```math
-3^{k+1}>3k^3>(k+1)^3.
-```
-
-This is exactly the goal, so the inductive step is complete.
-
-**Conclusion.** By induction, $$3^n > n^3$$ for every $$n \ge 4$$. Together with the table, it holds
-for every positive integer except $$3$$. The base case can't be $$n = 1$$, because the chain would
-have to pass through $$n = 3$$, where the claim is false.
+The missing cases are exactly where the claim fails, because $$0 \cdot (-1) = 0$$ and
+$$1 \cdot 0 = 0$$, and $$0$$ isn't positive. So the claim is false, and $$n = 0$$ is a
+counterexample. The correct statement is "for every integer $$n$$, $$n(n - 1) \ge 0$$".
 
 :::
 
@@ -601,42 +401,46 @@ have to pass through $$n = 3$$, where the claim is false.
 Let $$S = \{n \in \mathbb{Z} : n^2 < 10\}$$.
 
 1. List the elements of $$S$$.
-2. Which of these are true: $$3 \in S$$, $$4 \in S$$, $$\{0\} \in S$$, $$\{0\} \subseteq S$$,
-   $$\varnothing \subseteq S$$?
+2. Which of these are true?
+   - $$3 \in S$$
+   - $$4 \in S$$
+   - $$\{0\} \in S$$
+   - $$\{0\} \subseteq S$$
+   - $$\varnothing \subseteq S$$
 
 :::solution
 
-1. $$S = \{-3, -2, -1, 0, 1, 2, 3\}$$: these square to $$9$$, $$4$$, $$1$$ or $$0$$, and every other
+1. $$S = \{-3, -2, -1, 0, 1, 2, 3\}$$. These square to $$9$$, $$4$$, $$1$$ or $$0$$, and every other
    integer squares to at least $$16$$.
-2. - $$3 \in S$$: true, since $$9 < 10$$.
-   - $$4 \in S$$: false, since $$16$$ is not less than $$10$$.
-   - $$\{0\} \in S$$: false. The elements of $$S$$ are numbers, and $$\{0\}$$ is a set.
-   - $$\{0\} \subseteq S$$: true, since its one element, $$0$$, is in $$S$$ (:ref{#subset}).
-   - $$\varnothing \subseteq S$$: true, as for every set (:ref{#set-empty-subset}).
+2. - $$3 \in S$$ is true, since $$9 < 10$$.
+   - $$4 \in S$$ is false, since $$16$$ isn't less than $$10$$.
+   - $$\{0\} \in S$$ is false. The elements of $$S$$ are numbers, and $$\{0\}$$ is a set.
+   - $$\{0\} \subseteq S$$ is true, since its one element, $$0$$, is in $$S$$ (:ref{#subset}).
+   - $$\varnothing \subseteq S$$ is true, as it is for every set (:ref{#set-empty-subset}).
 
 :::
 
 ::::
 
-::::exercise{#ex-multiples-of-six-subset}
+::::exercise{#ex-multiples-of-four-subset}
 
-Let $$A$$ be the set of integers that are multiples of $$6$$, and $$B$$ the set of even integers.
+Let $$A$$ be the set of integers that are multiples of $$4$$, and $$B$$ the set of even integers.
 Prove that $$A \subseteq B$$, and show that $$B$$ is not a subset of $$A$$.
 
 :::solution
 
 **First, prove that $$A\subseteq B$$.**
 
-- **Given:** take an arbitrary $$n\in A$$. Then $$n=6k$$ for some integer $$k$$.
-- **Want:** show that $$n\in B$$, meaning that $$n$$ is even.
-- **Bridge:** rewrite $$n=6k=2(3k)$$. Since $$3k$$ is an integer, $$n$$ is even and therefore
-  belongs to $$B$$.
+- **Given:** take any $$n\in A$$. Then $$n=4k$$ for some integer $$k$$.
+- **Want:** show that $$n\in B$$, which means showing that $$n$$ is even.
+- **Bridge:** rewrite $$n=4k=2(2k)$$. Since $$2k$$ is an integer, $$n$$ is even, so it belongs to
+  $$B$$.
 
 This proves $$A\subseteq B$$.
 
-**Next, prove that $$B\nsubseteq A$$.** We need one element of $$B$$ that is not in $$A$$. The
-number $$2$$ is even, so $$2\in B$$, but it is not a multiple of $$6$$, so $$2\notin A$$. This
-counterexample proves that $$B$$ is not a subset of $$A$$.
+**Next, show that $$B\nsubseteq A$$.** We need one element of $$B$$ that isn't in $$A$$. The number
+$$2$$ is even, so $$2\in B$$, but it isn't a multiple of $$4$$, so $$2\notin A$$. This
+counterexample shows that $$B$$ is not a subset of $$A$$.
 
 :::
 
@@ -648,25 +452,26 @@ Prove that $$\{n \in \mathbb{Z} : n^2 < 5\} = \{-2, -1, 0, 1, 2\}$$.
 
 :::solution
 
-Call the first set $$A$$ and the second $$B$$. By :ref{#set-equality}, we must prove two subset
+Call the first set $$A$$ and the second $$B$$. By :ref{#set-equality}, we prove both subset
 directions.
 
-**First direction: prove that $$B\subseteq A$$.**
+**First direction, $$B\subseteq A$$.**
 
-- **Given:** take an arbitrary $$n\in B$$. Then $$n$$ is one of $$-2,-1,0,1,2$$.
+- **Given:** take any $$n\in B$$. Then $$n$$ is one of $$-2,-1,0,1,2$$.
 - **Want:** show that $$n^2<5$$, so that $$n\in A$$.
-- **Bridge:** the possible squares are $$(-2)^2=2^2=4$$, $$(-1)^2=1^2=1$$ and $$0^2=0$$. All are
-  less than $$5$$. Therefore every element of $$B$$ belongs to $$A$$.
+- **Bridge:** the possible squares are $$(-2)^2=2^2=4$$, $$(-1)^2=1^2=1$$ and $$0^2=0$$, and all of
+  them are less than $$5$$. So every element of $$B$$ belongs to $$A$$.
 
-**Second direction: prove that $$A\subseteq B$$.** Directly, this would mean starting from $$n^2<5$$
-and locating $$n$$ in the list. We instead prove the contrapositive.
+**Second direction, $$A\subseteq B$$.** Directly, this would mean starting from $$n^2<5$$ and
+finding $$n$$ in the list. It's easier to prove the contrapositive, that an integer outside $$B$$ is
+outside $$A$$.
 
 - **Given:** let the integer $$n$$ not belong to $$B$$. Then $$n\ge3$$ or $$n\le-3$$.
-- **Want:** show that $$n\notin A$$ by proving $$n^2\ge5$$.
-- **Bridge:** if $$n\ge3$$, then $$n^2\ge9$$. If $$n\le-3$$, then $$-n\ge3$$ and
-  $$n^2=(-n)^2\ge9$$. Thus in either case $$n^2\ge9\ge5$$, so $$n\notin A$$.
+- **Want:** show that $$n\notin A$$, by proving $$n^2\ge5$$.
+- **Bridge:** if $$n\ge3$$, then $$n^2\ge9$$. If $$n\le-3$$, then $$-n\ge3$$ and $$n^2=(-n)^2\ge9$$.
+  Either way $$n^2\ge9\ge5$$, so $$n\notin A$$.
 
-This proves the contrapositive and hence $$A\subseteq B$$.
+This proves the contrapositive, and so $$A\subseteq B$$.
 
 **Conclusion.** Both subset directions hold, so $$A=B$$.
 
@@ -686,11 +491,11 @@ Which of these sets are empty? For each one that isn't, give an element.
 
 :::solution
 
-1. Empty: $$3x$$ is a multiple of $$3$$, and $$1$$ isn't.
-2. Not empty: $$\frac{1}{3}$$ is in it.
-3. Empty: $$x^2 \ge 0$$, so $$x^2 + 1 \ge 1$$ is never $$0$$.
-4. Not empty: $$2.5$$ is in it.
-5. Empty: there is no integer strictly between $$2$$ and $$3$$.
+1. Empty, because $$3x$$ is a multiple of $$3$$, and $$1$$ isn't.
+2. Not empty, because $$\frac{1}{3}$$ is in it.
+3. Empty, because $$x^2 \ge 0$$, so $$x^2 + 1 \ge 1$$ is never $$0$$.
+4. Not empty, because $$2.5$$ is in it.
+5. Empty, because there is no integer strictly between $$2$$ and $$3$$.
 
 The first two and the last two show the same test giving an empty set or not, depending on which
 numbers are allowed in. The three empty ones are all the same set, $$\varnothing$$
@@ -706,12 +511,12 @@ Prove that if $$A \subseteq B$$ and $$B \subseteq C$$, then $$A \subseteq C$$.
 
 :::solution
 
-**Given.** Let $$A\subseteq B$$ and $$B\subseteq C$$.
+**Given.** $$A\subseteq B$$ and $$B\subseteq C$$.
 
-**Want.** Prove that every element of $$A$$ belongs to $$C$$.
+**Want.** Every element of $$A$$ belongs to $$C$$.
 
-**Bridge.** Take an arbitrary $$x\in A$$. Since $$A\subseteq B$$, this gives $$x\in B$$. Since
-$$B\subseteq C$$, it then gives $$x\in C$$.
+**Bridge.** Take any $$x\in A$$. Since $$A\subseteq B$$, we get $$x\in B$$. Since $$B\subseteq C$$,
+we then get $$x\in C$$.
 
 **Conclusion.** The argument works for every element of $$A$$, so $$A\subseteq C$$ (:ref{#subset}).
 This is how $$\mathbb Z\subseteq\mathbb Q$$ and $$\mathbb Q\subseteq\mathbb R$$ give
@@ -723,24 +528,26 @@ $$\mathbb Z\subseteq\mathbb R$$.
 
 ::::exercise{#ex-intersection-inside-union}
 
-Let $$A$$ and $$B$$ be any sets. Prove that $$A \cap B \subseteq A$$ and $$A \subseteq A \cup B$$.
-Then find $$A \cap B$$ and $$A \cup B$$ for $$A = \{1, 2, 4\}$$ and $$B = \{2, 3, 4, 5\}$$.
+Let $$A$$, $$B$$ and $$C$$ be any sets. Prove that $$(A \cap B) \cup (A \cap C) \subseteq A$$. Then
+work out both sides for $$A = \{1, 2, 4\}$$, $$B = \{2, 3, 4, 5\}$$ and $$C = \{1, 5\}$$.
 
 :::solution
 
-Both are subset statements, so in each proof we take an arbitrary element of the set on the left and
-show that it belongs to the set on the right (:ref{#subset}).
+This is a subset statement, so take any element of the left side and show that it belongs to the
+right side (:ref{#subset}).
 
-**Prove that $$A\cap B\subseteq A$$.** Assume that $$x\in A\cap B$$. By the definition of
-intersection, $$x$$ belongs to both $$A$$ and $$B$$, so in particular $$x\in A$$. This works for
-every element of $$A\cap B$$, proving the subset relation.
+Take any $$x \in (A \cap B) \cup (A \cap C)$$. By the definition of union, $$x \in A \cap B$$ or
+$$x \in A \cap C$$, so there are two cases:
 
-**Prove that $$A\subseteq A\cup B$$.** Assume that $$x\in A$$. Then the statement “$$x$$ is in $$A$$
-or in $$B$$” is true because its first part is true. By the definition of union, $$x\in A\cup B$$.
-This works for every element of $$A$$, proving the second subset relation.
+- **Case 1, $$x \in A \cap B$$.** Then $$x$$ is in both $$A$$ and $$B$$, so in particular
+  $$x \in A$$.
+- **Case 2, $$x \in A \cap C$$.** Then $$x$$ is in both $$A$$ and $$C$$, so again $$x \in A$$.
 
-For the two sets given, $$A \cap B = \{2, 4\}$$ and $$A \cup B = \{1, 2, 3, 4, 5\}$$. As the proof
-says, $$\{2, 4\} \subseteq \{1, 2, 4\} \subseteq \{1, 2, 3, 4, 5\}$$.
+Either way $$x \in A$$, which proves the subset statement.
+
+For the sets given, $$A \cap B = \{2, 4\}$$ and $$A \cap C = \{1\}$$, so the left side is
+$$\{1, 2, 4\}$$. Here it is all of $$A$$, because every element of $$A$$ is in $$B$$ or in $$C$$.
+With $$C = \varnothing$$ instead, the left side would be $$\{2, 4\}$$, a smaller subset of $$A$$.
 
 :::
 
@@ -780,11 +587,12 @@ Write each sum using $$\Sigma$$.
 
 :::solution
 
-1. The terms are $$3i$$ for $$i = 1$$ to $$10$$: $$\sum_{i=1}^{10} 3i$$.
-2. The terms are the squares $$i^2$$ for $$i = 1$$ to $$10$$: $$\sum_{i=1}^{10} i^2$$.
-3. The terms are $$\frac{1}{i}$$ for $$i = 2$$ to $$10$$: $$\sum_{i=2}^{10} \frac{1}{i}$$.
+1. The terms are $$3i$$ for $$i = 1$$ to $$10$$, so the sum is $$\sum_{i=1}^{10} 3i$$.
+2. The terms are the squares $$i^2$$ for $$i = 1$$ to $$10$$, so the sum is $$\sum_{i=1}^{10} i^2$$.
+3. The terms are $$\frac{1}{i}$$ for $$i = 2$$ to $$10$$, so the sum is
+   $$\sum_{i=2}^{10} \frac{1}{i}$$.
 
-Other answers are also right, for example $$\sum_{j=1}^{9} \frac{1}{j + 1}$$ for the last one: what
+Other answers are right too, such as $$\sum_{j=1}^{9} \frac{1}{j + 1}$$ for the last one. What
 matters is that the same terms are added.
 
 :::
@@ -812,7 +620,7 @@ The last sum adds $$1$$ twenty times, so it is $$20$$, not $$1$$.
 
 ::::exercise{#ex-sum-of-products}
 
-The rules for sums (:ref{#notation-sum-rules}) say that a sum of sums splits into two sums. It is
+The rules for sums (:ref{#notation-sum-rules}) say that a sum of sums splits into two sums. It's
 tempting to think a sum of products splits the same way, into a product of two sums:
 
 ```math
@@ -822,7 +630,7 @@ tempting to think a sum of products splits the same way, into a product of two s
 This exercise shows that it doesn't.
 
 1. Write out both sides without the sum sign. The left side multiplies the terms in pairs and then
-   adds; the right side adds each list first and then multiplies.
+   adds. The right side adds each list first and then multiplies.
 2. Find numbers $$x_1$$, $$x_2$$, $$y_1$$ and $$y_2$$ that make the two sides different. One example
    is enough to show the rule is false (:ref{#counterexample}).
 
@@ -854,6 +662,199 @@ two sides agree only for numbers that make those extra terms add to $$0$$.
 
 ::::
 
+## Proof by Induction
+
+::::exercise{#ex-odd-sum-squares}
+
+Prove by induction that for every positive integer $$n$$,
+
+```math
+1 + 3 + 5 + \cdots + (2n - 1) = n^2.
+```
+
+:::solution
+
+Let $$P(n)$$ be the statement $$1 + 3 + \cdots + (2n - 1) = n^2$$.
+
+**Base case.** $$P(1)$$ says $$1 = 1^2$$, which is true.
+
+**Inductive step.** Let $$k$$ be any positive integer.
+
+- **Given:** $$P(k)$$ is true, so $$1+3+\cdots+(2k-1)=k^2$$.
+- **Want:** prove $$P(k+1)$$, which says $$1+3+\cdots+(2k-1)+(2k+1)=(k+1)^2$$. The new term is
+  $$2k+1$$, the next odd number after $$2k-1$$.
+
+Use the inductive hypothesis on the known part of the new sum:
+
+```math
+\begin{aligned}
+1+3+\cdots+(2k-1)+(2k+1)
+  &=k^2+2k+1 && \text{use }P(k)\\
+  &=(k+1)^2.
+\end{aligned}
+```
+
+This is exactly $$P(k+1)$$, so the inductive step is done.
+
+**Conclusion.** The base case and the inductive step both hold. So by induction (:ref{#induction}),
+$$P(n)$$ is true for every positive integer $$n$$.
+
+:::
+
+::::
+
+::::exercise{#ex-four-power-plus-five}
+
+Prove by induction that $$3$$ divides $$4^n + 5$$ for every positive integer $$n$$.
+
+:::solution
+
+Let $$P(n)$$ be the statement "$$3$$ divides $$4^n+5$$".
+
+**Base case.** Since $$4^1+5=9=3\cdot3$$, $$P(1)$$ is true.
+
+**Inductive step.** Let $$k$$ be any positive integer.
+
+- **Given:** $$P(k)$$ is true, so $$4^k+5=3m$$ for some integer $$m$$.
+- **Want:** write $$4^{k+1}+5$$ as $$3$$ times an integer.
+
+Rewrite the next case so that $$4^k+5$$ appears. Multiplying it by $$4$$ gives $$4^{k+1}+20$$, which
+is $$15$$ too much, so take $$15$$ away:
+
+```math
+\begin{aligned}
+4^{k+1}+5
+  &=4(4^k+5)-15\\
+  &=4(3m)-15 && \text{use }P(k)\\
+  &=3(4m-5).
+\end{aligned}
+```
+
+Since $$4m-5$$ is an integer, this is a multiple of $$3$$, and $$P(k+1)$$ is true.
+
+**Conclusion.** By induction, $$3$$ divides $$4^n+5$$ for every positive integer $$n$$.
+
+:::
+
+::::
+
+::::exercise{#ex-three-power-bound}
+
+Prove by induction that $$3^n \ge 2^n + n$$ for every positive integer $$n$$.
+
+:::solution
+
+Let $$P(n)$$ be the inequality $$3^n\ge2^n+n$$.
+
+**Base case.** For $$n=1$$, both sides equal $$3$$, so $$P(1)$$ is true.
+
+**Inductive step.** Let $$k$$ be any positive integer.
+
+- **Given:** $$3^k\ge2^k+k$$.
+- **Want:** prove $$3^{k+1}\ge2^{k+1}+k+1$$.
+
+Going from $$3^k$$ to $$3^{k+1}$$ means multiplying by $$3$$. Multiplying both sides of the Given by
+a positive number keeps it the same way round (:ref{#numbers/order-multiply}), and if the two sides
+are equal they stay equal:
+
+```math
+3^{k+1}=3\cdot3^k\ge3(2^k+k)=3\cdot2^k+3k.
+```
+
+The target has $$2^{k+1}=2\cdot2^k$$, so split off one $$2^k$$ and compare what's left:
+
+```math
+3\cdot2^k+3k=2^{k+1}+(2^k+3k)\ge2^{k+1}+k+1,
+```
+
+because $$2^k+3k\ge k+1$$, since $$2^k\ge1$$ and $$3k\ge k$$. Putting the two together gives
+$$3^{k+1}\ge2^{k+1}+k+1$$, which is the Want.
+
+**Conclusion.** By induction, $$3^n\ge2^n+n$$ for every positive integer $$n$$.
+
+:::
+
+::::
+
+::::exercise{#ex-broken-induction}
+
+Here is an argument. "Let $$P(n)$$ say that $$n^2 + n$$ is odd. Suppose $$k^2 + k$$ is odd. Then
+$$(k + 1)^2 + (k + 1) = (k^2 + k) + 2k + 2$$. That's an odd number plus an even number, so it's odd.
+So by induction, $$n^2 + n$$ is odd for every positive integer $$n$$." What is wrong?
+
+:::solution
+
+The inductive step is correct. **If** $$k^2 + k$$ were odd, then $$(k + 1)^2 + (k + 1)$$ would be
+odd too. But there is no base case, and there couldn't be one, because $$P(1)$$ says $$1 + 1 = 2$$
+is odd, which is false.
+
+The dominoes are well spaced, but nobody pushes the first one, so nothing follows. In fact
+$$n^2 + n$$ is **even** for every integer $$n$$, as the two-case proof on
+[What a Proof Is](./04-proofs.mdx) shows.
+
+:::
+
+::::
+
+::::exercise{#ex-where-to-start}
+
+For which positive integers $$n$$ is $$3^n > n^3$$? Make a table for $$n = 1$$ to $$6$$, then prove
+by induction that $$3^n > n^3$$ for every $$n \ge 4$$.
+
+:::solution
+
+| $$n$$   | $$1$$ | $$2$$ | $$3$$  | $$4$$  | $$5$$   | $$6$$   |
+| ------- | ----- | ----- | ------ | ------ | ------- | ------- |
+| $$3^n$$ | $$3$$ | $$9$$ | $$27$$ | $$81$$ | $$243$$ | $$729$$ |
+| $$n^3$$ | $$1$$ | $$8$$ | $$27$$ | $$64$$ | $$125$$ | $$216$$ |
+
+It holds for $$n = 1$$ and $$2$$, fails for $$n = 3$$ (where the two are equal), and holds from
+$$n = 4$$ on, which the induction shows.
+
+**Base case.** $$3^4 = 81 > 64 = 4^3$$.
+
+**Inductive step.** Let $$k\ge4$$.
+
+- **Given:** $$3^k>k^3$$.
+- **Want:** prove $$3^{k+1}>(k+1)^3$$.
+
+Multiplying the Given by $$3$$ (:ref{#numbers/order-multiply}) gives
+
+```math
+3^{k+1}=3\cdot3^k>3k^3.
+```
+
+So it's enough to show that $$3k^3>(k+1)^3$$. To compare them, subtract:
+
+```math
+3k^3 - (k + 1)^3 = 2k^3 - 3k^2 - 3k - 1 = k\bigl(k(2k - 3) - 3\bigr) - 1.
+```
+
+Using $$k\ge4$$, we have $$2k-3\ge5$$, and so
+
+```math
+k\bigl(k(2k-3)-3\bigr)-1
+\ge4(4\cdot5-3)-1
+=67>0.
+```
+
+So $$3k^3>(k+1)^3$$. Together with the inequality from the inductive hypothesis,
+
+```math
+3^{k+1}>3k^3>(k+1)^3.
+```
+
+This is exactly the Want, so the inductive step is done. (The step would also work from $$k = 3$$,
+since $$3 \cdot 27 = 81 > 64$$. It's the base case that has to wait until $$4$$.)
+
+**Conclusion.** By induction, $$3^n > n^3$$ for every $$n \ge 4$$. With the table, it holds for
+every positive integer except $$3$$. The base case can't be $$n = 1$$, because the chain would have
+to pass through $$n = 3$$, where the claim is false.
+
+:::
+
+::::
+
 ::::exercise{#ex-sum-of-squares-induction}
 
 Prove by induction that for every positive integer $$n$$,
@@ -867,12 +868,13 @@ Prove by induction that for every positive integer $$n$$,
 Let $$P(n)$$ be the displayed formula.
 
 **Base case.** For $$n=1$$, the left side is $$1^2=1$$ and the right side is
-$$\frac{1\cdot2\cdot3}{6}=1$$. Thus $$P(1)$$ is true.
+$$\frac{1\cdot2\cdot3}{6}=1$$. So $$P(1)$$ is true.
 
-**Inductive step.** Let $$k$$ be an arbitrary positive integer.
+**Inductive step.** Let $$k$$ be any positive integer.
 
 - **Given:** $$P(k)$$ is true, so $$\sum_{i=1}^k i^2=\frac{k(k+1)(2k+1)}6$$.
-- **Want:** prove $$\sum_{i=1}^{k+1}i^2=\frac{(k+1)(k+2)(2k+3)}6$$, which is $$P(k+1)$$.
+- **Want:** prove $$P(k+1)$$, which says $$\sum_{i=1}^{k+1}i^2=\frac{(k+1)(k+2)(2k+3)}6$$, because
+  $$2(k+1)+1=2k+3$$.
 
 The sum up to $$k+1$$ is the known sum plus the new term $$(k+1)^2$$:
 
@@ -886,11 +888,9 @@ The sum up to $$k+1$$ is the known sum plus the new term $$(k+1)^2$$:
 \end{aligned}
 ```
 
-The last factorisation uses $$(k+2)(2k+3)=2k^2+7k+6$$. The final line is exactly the target because
-$$2(k+1)+1=2k+3$$. Thus $$P(k+1)$$ is true.
+The last line uses $$(k+2)(2k+3)=2k^2+7k+6$$. It is exactly the Want, so $$P(k+1)$$ is true.
 
-**Conclusion.** The base case and inductive step are complete. By induction (:ref{#induction}), the
-formula holds for every positive integer $$n$$.
+**Conclusion.** By induction (:ref{#induction}), the formula holds for every positive integer $$n$$.
 
 :::
 
@@ -898,33 +898,35 @@ formula holds for every positive integer $$n$$.
 
 ## Mixed Proof Practice
 
-These problems do not name the method. Begin by writing the domain, quantifier and shape of the
-claim, followed by **Given → Want → Bridge**. Part of the task is deciding what kind of argument
-fits.
+These problems don't say which method to use. Start by writing down what kind of number each letter
+is, whether the claim says "for every" or "there is", and the Given and the Want. Then decide which
+kind of argument fits.
 
 ::::exercise{#ex-mixed-choose-method}
 
-For each claim, choose a promising first method—direct proof, counterexample, contrapositive,
-contradiction, cases or induction—and explain why its shape suggests that method. Do not prove the
-claims yet.
+For each claim, choose a first method to try, out of direct proof, counterexample, contrapositive,
+contradiction, cases and induction. Explain what about the claim suggests it. Don't prove the claims
+yet.
 
-1. If an integer $$n^2$$ is odd, then $$n$$ is odd.
+1. For an integer $$n$$, if $$n^3$$ is even, then $$n$$ is even.
 2. Every prime number is odd.
-3. There are no integers $$a$$ and $$b$$ with $$4a+6b=9$$.
-4. For every positive integer $$n$$, $$1+3+\cdots+(2n-1)=n^2$$.
+3. For every integer $$n$$, $$n^2 \neq 3n + 1$$.
+4. For every positive integer $$n$$, $$7$$ divides $$8^n - 1$$.
 
 :::solution
 
-1. **Contrapositive:** assuming $$n$$ is not odd means it is even, which gives a usable formula
-   $$n=2k$$ to square.
-2. **Counterexample:** the claim is universal and false; the prime number $$2$$ is not odd.
-3. **Contradiction:** the claim says that certain integers do not exist. Assuming they do makes the
-   left side even while the right side is odd.
-4. **Induction:** the statement is indexed by every positive integer, and the case $$n+1$$ adds one
-   new odd term to the case $$n$$.
+1. **Contrapositive.** Assuming $$n$$ is odd gives a formula, $$n = 2k + 1$$, that you can cube.
+   Going directly would start from $$n^3$$, with no route back to $$n$$.
+2. **Counterexample.** The claim is a "for every" claim, and it's false, because the prime number
+   $$2$$ isn't odd.
+3. **Cases.** Split on whether $$n$$ is even or odd. When $$n$$ is even, $$n^2$$ is even and
+   $$3n + 1$$ is odd. When $$n$$ is odd, $$n^2$$ is odd and $$3n + 1$$ is even. Either way the two
+   sides can't be equal.
+4. **Induction.** The claim is about every positive integer, and $$8^{n+1} - 1$$ can be built from
+   $$8^n - 1$$, just as $$4^{n+1} - 1$$ was built from $$4^n - 1$$ in
+   [Proof by Induction](./07-induction.mdx).
 
-Other valid methods may exist. The point is to connect the structure of the claim to a useful
-starting move.
+Other methods can work too. The point is to connect the shape of the claim to a first move.
 
 :::
 
@@ -932,21 +934,21 @@ starting move.
 
 ::::exercise{#ex-mixed-repair-proof}
 
-A student tries to prove: “The product of two odd integers is odd.”
+A student tries to prove "the product of two odd integers is odd".
 
 > Let $$a=2k+1$$ and $$b=2k+1$$. Then $$ab=(2k+1)^2=2(2k^2+2k)+1$$, so the product is odd.
 
-Identify the gap, then repair the proof.
+Find the gap, then repair the proof.
 
 :::solution
 
-The same witness $$k$$ was used for both odd numbers, which silently assumes $$a=b$$. Different
-letters may take equal values, but two arbitrary odd integers need independent witnesses.
+The same letter $$k$$ was used for both odd numbers, which quietly assumes $$a=b$$. Different
+letters can take equal values, but two arbitrary odd integers need a letter each.
 
-**Given.** Let $$a$$ and $$b$$ be arbitrary odd integers. Write $$a=2k+1$$ and $$b=2l+1$$ for
-integers $$k$$ and $$l$$.
+**Given.** Let $$a$$ and $$b$$ be any odd integers. Write $$a=2k+1$$ and $$b=2l+1$$ for integers
+$$k$$ and $$l$$.
 
-**Want.** Show that $$ab$$ has the form $$2\times(\text{an integer})+1$$.
+**Want.** Show that $$ab$$ is $$2$$ times an integer, plus $$1$$.
 
 **Bridge.**
 
@@ -954,7 +956,7 @@ integers $$k$$ and $$l$$.
 ab=(2k+1)(2l+1)=4kl+2k+2l+1=2(2kl+k+l)+1.
 ```
 
-Since $$2kl+k+l$$ is an integer, the product has the required form. Therefore $$ab$$ is odd.
+Since $$2kl+k+l$$ is an integer, $$ab$$ is odd.
 
 :::
 
@@ -970,35 +972,36 @@ A=\{n\in\mathbb Z:n\text{ is a multiple of }6\},
 B=\{n\in\mathbb Z:n\text{ is even and a multiple of }3\}.
 ```
 
-Prove that $$A=B$$. Label the two directions and use **Given → Want → Bridge** in your planning.
+Prove that $$A=B$$. Label the two directions, and plan each one with a Given, a Want and a Bridge.
 
 :::solution
 
-To prove that the sets are equal, we prove both subset directions (:ref{#set-equality}).
+To prove that the sets are equal, prove both subset directions (:ref{#set-equality}).
 
-**First direction: prove that $$A\subseteq B$$.**
+**First direction, $$A\subseteq B$$.**
 
-- **Given:** take an arbitrary $$n\in A$$. Then $$n=6k$$ for some integer $$k$$.
+- **Given:** take any $$n\in A$$. Then $$n=6k$$ for some integer $$k$$.
 - **Want:** show that $$n$$ is both even and a multiple of $$3$$, so that $$n\in B$$.
-- **Bridge:** since $$n=6k=2(3k)$$, it is even. Since $$n=6k=3(2k)$$, it is also a multiple of
-  $$3$$. Therefore $$n\in B$$ and $$A\subseteq B$$.
+- **Bridge:** since $$n=6k=2(3k)$$, it's even. Since $$n=6k=3(2k)$$, it's also a multiple of $$3$$.
+  So $$n\in B$$, and $$A\subseteq B$$.
 
-**Second direction: prove that $$B\subseteq A$$.**
+**Second direction, $$B\subseteq A$$.**
 
-- **Given:** take an arbitrary $$n\in B$$. Then $$n$$ is even and is a multiple of $$3$$. Write
-  $$n=3s$$ for some integer $$s$$.
+- **Given:** take any $$n\in B$$. Then $$n$$ is even and a multiple of $$3$$, so $$n=3s$$ for some
+  integer $$s$$.
 - **Want:** show that $$n$$ is a multiple of $$6$$, so that $$n\in A$$.
-- **Bridge:** we first show that $$s$$ is even. If $$s$$ were odd, then $$3s$$ would be a product
-  of two odd integers and would therefore be odd. But $$3s=n$$, and our assumption says that $$n$$
-  is even. This contradiction shows that $$s$$ must be even. Write $$s=2k$$. Then
+- **Bridge:** first show that $$s$$ is even. If $$s$$ were odd, then $$3s$$ would be a product of
+  two odd integers, and so odd (:ref{#ex-mixed-repair-proof}). But $$3s=n$$ is even, and no integer
+  is both even and odd (:ref{#numbers/even-or-odd}). So $$s$$ isn't odd, which means it's even, and
+  $$s=2k$$ for some integer $$k$$. Then
 
   ```math
   n=3s=3(2k)=6k.
   ```
 
-  Thus $$n$$ is a multiple of $$6$$, so $$n\in A$$ and $$B\subseteq A$$.
+  So $$n$$ is a multiple of $$6$$, and $$n\in A$$. This proves $$B\subseteq A$$.
 
-**Conclusion.** Both inclusions hold, so $$A=B$$.
+**Conclusion.** Both directions hold, so $$A=B$$.
 
 :::
 
